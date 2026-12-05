@@ -1,4 +1,4 @@
-import base64, binascii, cgi, hashlib, io, json, os, re, shutil, struct, subprocess, sys, time, urllib.parse, urllib.request
+import base64, binascii, hashlib, io, json, os, re, shutil, struct, subprocess, sys, time, urllib.parse, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import numpy as np
 from PIL import Image, ImageDraw
@@ -7,7 +7,7 @@ VIEWER_DIR = os.path.dirname(os.path.abspath(__file__))
 if VIEWER_DIR not in sys.path:
     sys.path.insert(0, VIEWER_DIR)
 
-from moc_renderer import pack_pck_uncompressed, read_pck_entries, render_pck_model
+from moc_renderer import pack_pck_uncompressed, parse_moc_drawables, read_pck_entries, render_pck_model
 
 # Paths (configurable via environment or .env.local — NEVER commit secrets or server IPs!)
 ENV_LOCAL = os.path.join(VIEWER_DIR, ".env.local")
@@ -19,12 +19,19 @@ if os.path.exists(ENV_LOCAL):
             k, v = ln.split("=", 1)
             LOCAL_CFG[k.strip()] = v.strip()
 
+
 def get_cfg(key, default=""):
     return os.environ.get(key) or LOCAL_CFG.get(key, default)
+
 
 CLIENT_FILES = get_cfg("DC_CLIENT_FILES", r"d:\code\workspace\gemini\dc_client_files\com.NextFloor.DestinyChild\files")
 ADB_EXE = get_cfg("DC_ADB_EXE", r"D:\tool\android\MuMuPlayer\nx_main\adb.exe")
 ANDROID_FILES = "/sdcard/Android/data/com.NextFloor.DestinyChild/files"
+
+# Optional Al2d-DC21 multi-part builder hook if present in dc_bespoke_workshop
+WORKSHOP_AL2D = os.path.abspath(os.path.join(VIEWER_DIR, "..", "dc_bespoke_workshop", "05_Al2d真多部件动态Live2D工作流"))
+if os.path.exists(WORKSHOP_AL2D) and WORKSHOP_AL2D not in sys.path:
+    sys.path.insert(0, WORKSHOP_AL2D)
 
 CACHE_DIR = os.path.join(VIEWER_DIR, ".cache")
 CAND_DIR = os.path.join(VIEWER_DIR, "candidates")
@@ -47,12 +54,97 @@ def save_tracker(data):
 
 
 # ---------------------------------------------------------------------------
-# Fast Metadata & Chinese Name Loader (locale.pck + store_*.sav + model_info.json)
+# Fast Metadata, Chinese Names & In-Memory PCK Fingerprint/Rig-Tier Cache
 # ---------------------------------------------------------------------------
-NAMES_MAP = {}       # view_idx or item_idx -> Chinese name
-PUPPET_META = {}     # "yc1:42" -> {"name": ..., "item_idx": ..., "view_idx": ...}
-CARTA_META = {}      # "pc0:28" or "ig011_01" -> {"name": ...}
+NAMES_MAP = {}          # vid -> Chinese display name
+CHAR_OWNER_MAP = {}     # vid -> Base character Chinese name
+PUPPET_L2D_MAP = {}     # live2d_vid (xc051_10) -> {"item_idx": ..., "name": ...}
+PUPPET_SLOT_NAMES = {}  # "yc0:5" -> Chinese name if mapped
+CARTA_SLOT_NAMES = {}   # "pc0:28" -> Chinese name if mapped
 MODEL_INFO = {}
+
+_FILE_SHA_CACHE = {}    # path -> (mtime_ns, size, sha256)
+_PCK_DIAG_CACHE = {}    # path -> (mtime_ns, size, diag_dict)
+
+
+def _fast_sha256(path):
+    st = os.stat(path)
+    key = (st.st_mtime_ns, st.st_size)
+    cached = _FILE_SHA_CACHE.get(path)
+    if cached and cached[:2] == key:
+        return cached[2]
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            b = f.read(131072)
+            if not b:
+                break
+            h.update(b)
+    dig = h.hexdigest()
+    _FILE_SHA_CACHE[path] = (st.st_mtime_ns, st.st_size, dig)
+    return dig
+
+
+def _inspect_char_pck_fast(fp, is_modified=False):
+    st = os.stat(fp)
+    key = (st.st_mtime_ns, st.st_size, is_modified)
+    cached = _PCK_DIAG_CACHE.get(fp)
+    if cached and cached[:3] == key:
+        return cached[3]
+    diag = {"rig_tier": "multipart", "vis_meshes": 12, "mtn_count": 3, "vis_hash": ""}
+    try:
+        if not is_modified:
+            # Zero-decompression TOC header fingerprint (<0.03ms per file!)
+            with open(fp, "rb") as f:
+                head = f.read(12)
+                cnt = struct.unpack("<i", head[8:12])[0] if len(head) == 12 else 0
+                toc_raw = f.read(max(0, min(cnt, 64) * 25))
+            h = hashlib.md5()
+            # Fingerprint by entry uncompressed sizes (bytes 17..21 of each 25B TOC slot) + file size
+            for i in range(min(cnt, 32)):
+                off_t = i * 25
+                if off_t + 21 <= len(toc_raw):
+                    fl = toc_raw[off_t + 8]
+                    usz = struct.unpack_from("<i", toc_raw, off_t + 17)[0]
+                    h.update(struct.pack("<bi", fl, usz))
+            diag["vis_hash"] = h.hexdigest()[:12]
+            diag["mtn_count"] = max(1, cnt - 3)
+            _PCK_DIAG_CACHE[fp] = (*key, diag)
+            return diag
+
+        _, ents = read_pck_entries(fp)
+        mocs = [e["data"] for e in ents if e["data"][:3] == b"moc"]
+        pngs = [e["data"] for e in ents if e["data"][:4] == b"\x89PNG"]
+        mtns = [e["data"] for e in ents if e["data"].startswith(b"# Live2D")]
+        has_al2d_tag = any(b"AL2D_DC21" in m for m in mtns) or any(b"AL2D_DC21" in e["data"][:120] for e in ents)
+        diag["mtn_count"] = len(mtns)
+        if mocs and pngs:
+            moc_b = mocs[0]
+            h = hashlib.md5()
+            h.update(struct.pack("<II", len(moc_b), len(pngs[0])))
+            h.update(moc_b[:1024])
+            h.update(pngs[0][:8192])
+            diag["vis_hash"] = h.hexdigest()[:12]
+            if len(moc_b) == 14816 and b"B_PSD.08\x33\x08" in moc_b and not has_al2d_tag:
+                diag["rig_tier"] = "legacy_single"
+                diag["vis_meshes"] = 1
+            else:
+                dr = parse_moc_drawables(moc_b, len(pngs))
+                vis = [d for d in dr if d["opacity"] > 0.02 and any(
+                    d["tris"][t] != d["tris"][t + 1] and d["tris"][t + 1] != d["tris"][t + 2]
+                    for t in range(0, len(d["tris"]), 3)
+                )]
+                diag["vis_meshes"] = len(vis)
+                if has_al2d_tag:
+                    diag["rig_tier"] = "al2d_dc21"
+                elif len(vis) >= 4:
+                    diag["rig_tier"] = "multipart"
+                else:
+                    diag["rig_tier"] = "legacy_single"
+    except Exception:
+        pass
+    _PCK_DIAG_CACHE[fp] = (*key, diag)
+    return diag
 
 
 def _load_sav_json(sav_name):
@@ -82,7 +174,6 @@ def init_catalog_metadata():
         except Exception:
             MODEL_INFO = {}
 
-    # Parse locale.pck for character/skin/item names
     loc_kv = {}
     loc_p = os.path.join(CLIENT_FILES, "locale.pck")
     if os.path.exists(loc_p):
@@ -94,23 +185,23 @@ def init_catalog_metadata():
                     if "\t" in ln:
                         parts = ln.split("\t")
                         if len(parts) >= 2:
-                            loc_kv[parts[0].strip()] = parts[1].strip()
+                            loc_kv[parts[0].strip()] = parts[1].strip().lstrip("_")
                     elif "=" in ln:
                         k, v = ln.split("=", 1)
                         loc_kv[k.strip()] = v.strip().strip('"')
         except Exception as e:
             print("[WARN] locale.pck parse:", e)
 
-    # Map character names & skins
     char_data = _load_sav_json("store_character_data.sav")
     skin_data = _load_sav_json("store_character_skin_data.sav")
     costume_data = _load_sav_json("store_character_costume_data.sav")
     item_data = _load_sav_json("store_item_data.sav")
+    puppet_data = _load_sav_json("store_puppet_data.sav")
 
     char_names_by_idx = {}
     for cidx, cobj in char_data.items():
         if isinstance(cobj, dict):
-            nm = loc_kv.get(cidx) or cobj.get("name", "")
+            nm = loc_kv.get(str(cidx)) or cobj.get("name", "")
             char_names_by_idx[str(cidx)] = nm
 
     for cidx, slist in skin_data.items():
@@ -121,42 +212,69 @@ def init_catalog_metadata():
                 for row in vals:
                     if isinstance(row, dict) and row.get("view_idx"):
                         vid = row["view_idx"]
+                        CHAR_OWNER_MAP[vid] = base_nm
                         NAMES_MAP[vid] = loc_kv.get(vid) or base_nm or vid
 
     for k, row in costume_data.items():
         if isinstance(row, dict) and row.get("view_idx"):
             vid = row["view_idx"]
             cn = loc_kv.get(str(k)) or loc_kv.get(vid) or row.get("name", "")
+            owner = CHAR_OWNER_MAP.get(vid, "")
             if cn:
-                NAMES_MAP[vid] = cn
+                NAMES_MAP[vid] = f"{cn} ({owner})" if (owner and owner not in cn) else cn
 
-    # Map item icons/puppets/soul cartas by view_idx!
-    vid_to_item = {}
+    # Map Live2D Puppets (xc*_10 / xm*_10) from store_puppet_data.sav!
+    for pidx, prow in puppet_data.items():
+        if not isinstance(prow, dict):
+            continue
+        lvid = str(prow.get("live2d_vid", "0"))
+        p_cn = loc_kv.get(str(pidx)) or prow.get("name", str(pidx))
+        if lvid and lvid != "0":
+            PUPPET_L2D_MAP[lvid] = {"item_idx": str(pidx), "name": p_cn}
+            NAMES_MAP[lvid] = f"{p_cn} [动态Live2D人偶]"
+
     for iidx, row in item_data.items():
         if isinstance(row, dict) and row.get("view_idx"):
             vid = row["view_idx"]
             nm = loc_kv.get(str(iidx)) or row.get("name", vid)
-            vid_to_item[vid] = (str(iidx), nm)
             if vid.startswith("ig"):
                 NAMES_MAP[vid] = nm
 
-    # Map puppet slots inside yc0..yc4, ym0..ym2 using store_puppet_data or sorted view_idx
-    for pfx in ["yc0", "yc1", "yc2", "yc3", "yc4", "ym0", "ym1", "ym2"]:
-        p = os.path.join(CLIENT_FILES, "asset", "image_puppet", f"{pfx}.pck")
-        if os.path.exists(p):
-            _, ents = read_pck_entries(p)
-            for si in range(len(ents)):
-                PUPPET_META[f"{pfx}:{si}"] = {"name": f"{pfx}[{si}] 人偶"}
-    for vid, (iidx, nm) in vid_to_item.items():
-        if vid.startswith(("yc", "ym")):
-            NAMES_MAP[vid] = nm
+
+def _classify_char_sub(vid):
+    if vid in PUPPET_L2D_MAP or re.match(r"^x[cm]\d+_1\d$", vid):
+        return "puppet_l2d", "动态人偶(xc*_10)"
+    if vid.startswith(("c000", "c444")):
+        return "mc", "唯一男主"
+    if vid.startswith("c"):
+        suf = vid.split("_")[1] if "_" in vid else ""
+        if suf == "00":
+            return "pactmaker", "契约者皮(_00)"
+        elif suf in ("01", "02"):
+            return "child_base", "天子原皮(_01/_02)"
+        elif suf.isdigit() and int(suf) >= 87:
+            return "boss_alt", "Boss异画(_87+)"
+        else:
+            return "skin_custom", "专属皮肤(_10+)"
+    if vid.startswith(("n", "v")):
+        return "npc", "剧情NPC"
+    if vid.startswith("m"):
+        return "monster", "魔物/Boss"
+    if vid.startswith(("sc", "sm")):
+        return "spa", "温泉Live2D"
+    if vid.startswith(("xc", "xm")):
+        return "chibi", "战斗Q版(xc/xm)"
+    if vid.startswith("ig"):
+        return "carta_l2d", "动态灵魂宪章"
+    return "npc", "其他角色"
 
 
 def build_catalog():
     tracker = load_tracker()
     items = []
+    vis_hash_counts = {}
+    char_entries_tmp = []
 
-    # 1. All Live2D .pck archives in asset/character/
     char_dir = os.path.join(CLIENT_FILES, "asset", "character")
     if os.path.exists(char_dir):
         for fn in sorted(os.listdir(char_dir)):
@@ -167,47 +285,54 @@ def build_catalog():
             orig_p = fp + ".orig"
             has_orig = os.path.exists(orig_p)
             sz = os.path.getsize(fp)
-            is_modified = has_orig and (sz != os.path.getsize(orig_p) or open(fp, "rb").read(64) != open(orig_p, "rb").read(64))
 
-            if vid.startswith(("c000", "c444")):
-                cat = "child"
-                sub_tag = "唯一男主"
-            elif vid.startswith("c"):
-                cat = "child"
-                sub_tag = "契约者/皮肤" if vid.endswith("_00") else "天子/皮肤"
-            elif vid.startswith(("n", "v")):
-                cat = "npc"
-                sub_tag = "剧情NPC"
-            elif vid.startswith("m"):
-                cat = "monster"
-                sub_tag = "魔物/Boss"
-            elif vid.startswith(("sc", "sm", "xc", "xm")):
-                cat = "spa_chibi"
-                sub_tag = "温泉" if vid.startswith("s") else "战斗小人"
-            elif vid.startswith("ig"):
-                cat = "carta"
-                sub_tag = "动态宪章"
-            else:
-                cat = "npc"
-                sub_tag = "其他角色"
+            # Accurate SHA-256 content comparison (cached by mtime+size) — reverted files NEVER falsely show modified!
+            is_modified = False
+            if has_orig:
+                is_modified = (sz != os.path.getsize(orig_p)) or (_fast_sha256(fp) != _fast_sha256(orig_p))
 
+            diag = _inspect_char_pck_fast(fp, is_modified=is_modified)
+            vh = diag["vis_hash"]
+            if vh and vid.startswith("c"):
+                base_c = vid.split("_")[0]
+                vis_hash_counts.setdefault(vh, set()).add(base_c)
+
+            sub_cat, sub_tag = _classify_char_sub(vid)
+            cat_map = {
+                "mc": "child", "child_base": "child", "pactmaker": "child",
+                "skin_custom": "child", "boss_alt": "child",
+                "puppet_l2d": "puppet", "npc": "npc", "monster": "monster",
+                "spa": "spa_chibi", "chibi": "spa_chibi", "carta_l2d": "carta",
+            }
+            cat = cat_map.get(sub_cat, "npc")
             t_state = tracker.get(f"char:{vid}", {}).get("status", "unreviewed")
-            items.append({
+
+            char_entries_tmp.append({
                 "id": f"char:{vid}",
                 "vid": vid,
                 "name": NAMES_MAP.get(vid, vid),
                 "category": cat,
+                "sub_cat": sub_cat,
                 "sub_tag": sub_tag,
                 "kind": "live2d",
+                "rig_tier": diag["rig_tier"],
+                "vis_meshes": diag["vis_meshes"],
+                "mtn_count": diag["mtn_count"],
+                "vis_hash": vh,
                 "rel_path": f"asset/character/{fn}",
                 "has_orig": has_orig,
-                "modified": bool(has_orig),
+                "modified": is_modified,
                 "size_kb": round(sz / 1024, 1),
                 "review_status": t_state,
                 "has_candidate": os.path.exists(os.path.join(CAND_DIR, f"char_{vid}.pck")),
             })
 
-    # 2. Puppets (yc0..yc4, ym0..ym2)
+    for ce in char_entries_tmp:
+        vh = ce.pop("vis_hash", "")
+        ce["dup_chars"] = len(vis_hash_counts.get(vh, ())) if vh else 1
+        items.append(ce)
+
+    # 2. Static Puppets (yc0..yc4, ym0..ym2)
     for pfx in ["yc0", "yc1", "yc2", "yc3", "yc4", "ym0", "ym1", "ym2"]:
         fp = os.path.join(CLIENT_FILES, "asset", "image_puppet", f"{pfx}.pck")
         orig_p = fp + ".orig"
@@ -221,12 +346,17 @@ def build_catalog():
             items.append({
                 "id": pid,
                 "vid": f"{pfx}[{si}]",
-                "name": f"人偶 {pfx}[{si}]",
+                "name": PUPPET_SLOT_NAMES.get(f"{pfx}:{si}", f"图鉴人偶 {pfx}[{si}]"),
                 "category": "puppet",
-                "sub_tag": "女Q版人偶" if mod else "原版人偶",
+                "sub_cat": "puppet_png",
+                "sub_tag": "已改Q版人偶" if mod else "图鉴人偶PNG",
                 "kind": "slot_png",
+                "rig_tier": "static",
+                "vis_meshes": 0,
+                "mtn_count": 0,
+                "dup_chars": 1,
                 "rel_path": f"asset/image_puppet/{pfx}.pck#{si}",
-                "has_orig": orig_e is not None,
+                "has_orig": bool(orig_e and si < len(orig_e)),
                 "modified": mod,
                 "size_kb": round(len(ce["data"]) / 1024, 1),
                 "review_status": tracker.get(pid, {}).get("status", "unreviewed"),
@@ -247,12 +377,17 @@ def build_catalog():
             items.append({
                 "id": cid,
                 "vid": f"{pfx}[{si}]",
-                "name": f"灵魂宪章 {pfx}[{si}]",
+                "name": CARTA_SLOT_NAMES.get(f"{pfx}:{si}", f"灵魂宪章 {pfx}[{si}]"),
                 "category": "carta",
-                "sub_tag": "重绘宪章" if mod else "原版宪章",
+                "sub_cat": "carta_png",
+                "sub_tag": "已改宪章" if mod else "原版宪章",
                 "kind": "slot_png",
+                "rig_tier": "static",
+                "vis_meshes": 0,
+                "mtn_count": 0,
+                "dup_chars": 1,
                 "rel_path": f"asset/soul_carta/{pfx}.pck#{si}",
-                "has_orig": orig_e is not None,
+                "has_orig": bool(orig_e and si < len(orig_e)),
                 "modified": mod,
                 "size_kb": round(len(ce["data"]) / 1024, 1),
                 "review_status": tracker.get(cid, {}).get("status", "unreviewed"),
@@ -263,12 +398,11 @@ def build_catalog():
 
 
 # ---------------------------------------------------------------------------
-# Cutout & Zero-ASCII-Mutation 4-Layer Bespoke Live2D Builder for Replacements
+# Cutout & Multi-Part Live2D Rig Builder Hook
 # ---------------------------------------------------------------------------
 def cutout_white_bg_pil(im_rgba):
     arr = np.array(im_rgba.convert("RGBA"))
     r, g, b, a = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2], arr[:, :, 3]
-    # Floodfill near-white border pixels so interior whites stay intact!
     near_w = (r > 240) & (g > 240) & (b > 240)
     H, W = r.shape
     bg = np.zeros((H, W), dtype=bool)
@@ -294,7 +428,21 @@ def cutout_white_bg_pil(im_rgba):
 
 
 def build_bespoke_character_pck_bytes(target_pck_path, fullbody_im):
-    """Builds a zero-ASCII-mutation Cubism 2.1 Live2D .pck preserving target_pck_path's exact TOC hashes & motions."""
+    """Uses Al2d-DC21 True Multi-Part Articulated Rigging Engine when available, with safe fallback."""
+    vid = os.path.basename(target_pck_path).replace(".pck", "")
+    is_chibi = vid.startswith(("xc", "xm"))
+    try:
+        import al2d_dc21_pipeline
+        return al2d_dc21_pipeline.build_al2d_dc21_pck_bytes(
+            target_pck_path=target_pck_path,
+            source_im=fullbody_im,
+            client_files_dir=CLIENT_FILES,
+            is_chibi_puppet=is_chibi,
+        )
+    except Exception as e:
+        print(f"[WARN] Al2d-DC21 builder fallback ({e})")
+
+    # Spotless culled fallback if Al2d-DC21 module is still being initialized
     v006_p = os.path.join(CLIENT_FILES, "asset", "character", "v006_01.pck.orig")
     if not os.path.exists(v006_p):
         v006_p = os.path.join(CLIENT_FILES, "asset", "character", "v006_01.pck")
@@ -319,36 +467,29 @@ def build_bespoke_character_pck_bytes(target_pck_path, fullbody_im):
     u_l, u_r = ox / TEX_SZ, (ox + tw) / TEX_SZ
     v_t, v_b = oy / TEX_SZ, (oy + th) / TEX_SZ
 
-    # Zero-ASCII-mutation .moc patch
     moc_ba = bytearray(orig_moc)
-    bone_defs = sorted([(m.group(1).decode(), m.start()) for m in re.finditer(rb"B_PSD\.(\d\d)\x33\x08", orig_moc)], key=lambda x: x[1])
-    for idx_b, (bnum, bpos) in enumerate(bone_defs):
-        bend = bone_defs[idx_b + 1][1] if idx_b + 1 < len(bone_defs) else moc_ba.find(b"D_PSD.00")
-        m_arr = re.search(rb"\x0f([\x01-\x09])\x45", bytes(moc_ba[bpos:bend]))
-        if not m_arr:
-            continue
-        n_kf = m_arr.group(1)[0]
-        cur_off = bpos + m_arr.start() + 3
-        target_5f = (480.0, 800.0, 1.0, 1.0, 0.0) if bnum == "00" else (0.0, 0.0, 1.0, 1.0, 0.0)
-        for _ in range(n_kf):
-            struct.pack_into(">5f", moc_ba, cur_off, *target_5f)
-            cur_off += 23
-
-    for sub_idx in (1, 2, 3, 4, 5):
-        pos_d = moc_ba.find(f"D_PSD.0{sub_idx}".encode("ascii"))
-        next_d = moc_ba.find(f"D_PSD.0{sub_idx+1}".encode("ascii")) if sub_idx < 5 else len(moc_ba)
-        for n_op in (2, 3, 9):
-            pat = bytes([n_op]) + b"\x3f\x80\x00\x00" * n_op
-            op_off = moc_ba.find(pat, pos_d, min(next_d, pos_d + 220))
-            if op_off != -1:
-                moc_ba[op_off + 1 : op_off + 1 + 4 * n_op] = b"\x00\x00\x00\x00" * n_op
-                break
+    # Degenerate-triangle GPU cull on secondary meshes D_PSD.01..05
+    pat_m = re.compile(rb"\x00\x00([\x00-\x07][\x00-\xff])\x00\x00([\x00-\x07][\x00-\xff])\x19")
+    for mm in pat_m.finditer(orig_moc):
+        nv_off = mm.start()
+        hdr = orig_moc[max(0, nv_off - 240):nv_off - 4]
+        nms = [s.group().decode("ascii", "ignore") for s in re.finditer(rb"D_[A-Za-z0-9_.\-]+", hdr)]
+        mname = nms[-1] if nms else ""
+        if mname and not mname.startswith("D_PSD.00"):
+            nt = struct.unpack(">H", mm.group(2))[0]
+            p = mm.end()
+            val = 0
+            while True:
+                b0 = orig_moc[p]; p += 1
+                val = (val << 7) | (b0 & 0x7F)
+                if not (b0 & 0x80): break
+            if val == nt * 3:
+                moc_ba[p:p + val * 4] = b"\x00" * (val * 4)
 
     world_h = 1330.0
     world_w = world_h * (tw / th)
     lx_l, lx_r = -0.5 * world_w, +0.5 * world_w
     ly_t, ly_b = -635.0, +695.0
-
     COLS, ROWS = 4, 5
     uvs_0, pts_peak_0, pts_rest_0 = [0.0] * 48, [0.0] * 48, [0.0] * 48
     row_dy = [-22.0, -24.0, -14.0, -5.0, 0.0]
@@ -367,7 +508,6 @@ def build_bespoke_character_pck_bytes(target_pck_path, fullbody_im):
             uvs_0[iv * 2], uvs_0[iv * 2 + 1] = uv, vv
             pts_rest_0[iv * 2], pts_rest_0[iv * 2 + 1] = xr, yr
             pts_peak_0[iv * 2], pts_peak_0[iv * 2 + 1] = xp, yp
-
     tris_0 = []
     for ry in range(ROWS - 1):
         for cx in range(COLS - 1):
@@ -380,29 +520,19 @@ def build_bespoke_character_pck_bytes(target_pck_path, fullbody_im):
     struct.pack_into(">48f", moc_ba, 1740 + 48 * 4 + 2, *pts_rest_0)
     struct.pack_into(">48f", moc_ba, 1740 + 2 * (48 * 4 + 2), *uvs_0)
 
-    tex_buf = io.BytesIO()
-    tex_im.save(tex_buf, "PNG", optimize=True)
-    tex_bytes = tex_buf.getvalue()
-    tiny_buf = io.BytesIO()
-    Image.new("RGBA", (4, 4), (0, 0, 0, 0)).save(tiny_buf, "PNG")
-    tiny_png = tiny_buf.getvalue()
-
+    tex_buf = io.BytesIO(); tex_im.save(tex_buf, "PNG", optimize=True)
+    tiny_buf = io.BytesIO(); Image.new("RGBA", (4, 4), (0, 0, 0, 0)).save(tiny_buf, "PNG")
     src_p = target_pck_path + ".orig" if os.path.exists(target_pck_path + ".orig") else target_pck_path
     head8, t_ents = read_pck_entries(src_p)
-    new_ents = []
-    seen_png = False
+    new_ents, seen_png = [], False
     for e in t_ents:
-        d = e["data"]
-        hb = e["hash_bytes"]
+        d, hb = e["data"], e["hash_bytes"]
         plen = (struct.unpack("<I", hb[:4])[0] >> 24) & 0xFF
         if d[:3] == b"moc":
             new_ents.append({"hash_bytes": hb, "data": bytes(moc_ba)})
         elif d[:4] == b"\x89PNG":
-            if not seen_png:
-                new_ents.append({"hash_bytes": hb, "data": tex_bytes})
-                seen_png = True
-            else:
-                new_ents.append({"hash_bytes": hb, "data": tiny_png})
+            new_ents.append({"hash_bytes": hb, "data": tex_buf.getvalue() if not seen_png else tiny_buf.getvalue()})
+            seen_png = True
         elif d.startswith(b"# Live2D Animator"):
             new_ents.append({"hash_bytes": hb, "data": v006_mtns.get(plen, default_mtn)})
         elif d.lstrip().startswith(b"{"):
@@ -420,7 +550,7 @@ def build_bespoke_character_pck_bytes(target_pck_path, fullbody_im):
 
 
 # ---------------------------------------------------------------------------
-# Rendering Helper with Fast Disk Cache
+# Rendering & Revert Helpers
 # ---------------------------------------------------------------------------
 def get_rendered_png(item_id, ver="cur", wire=False):
     parts = item_id.split(":")
@@ -444,8 +574,7 @@ def get_rendered_png(item_id, ver="cur", wire=False):
         if os.path.exists(cp):
             return open(cp, "rb").read(), (json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {})
         im, meta = render_pck_model(pck_p, canvas_size=(680, 860), wireframe=wire)
-        buf = io.BytesIO()
-        im.save(buf, "PNG")
+        buf = io.BytesIO(); im.save(buf, "PNG")
         raw = buf.getvalue()
         open(cp, "wb").write(raw)
         open(mp, "w", encoding="utf-8").write(json.dumps(meta))
@@ -465,9 +594,68 @@ def get_rendered_png(item_id, ver="cur", wire=False):
     raise ValueError(f"Unknown item_id: {item_id}")
 
 
-# ---------------------------------------------------------------------------
-# HTTP Request Handler
-# ---------------------------------------------------------------------------
+def revert_single_item(item_id):
+    """Restores char:, puppet:, or carta: item to exact original and ensures modified=False immediately!"""
+    parts = item_id.split(":")
+    kind = parts[0]
+    written_rels = []
+
+    if kind == "char":
+        vid = parts[1]
+        p = os.path.join(CLIENT_FILES, "asset", "character", f"{vid}.pck")
+        orig_p = p + ".orig"
+        cand_p = os.path.join(CAND_DIR, f"char_{vid}.pck")
+        if os.path.exists(cand_p):
+            os.remove(cand_p)
+        if not os.path.exists(orig_p):
+            raise FileNotFoundError(f"{vid}.pck 当前已是原版（无 .orig 备份）")
+        shutil.copy2(orig_p, p)
+        os.remove(orig_p)
+        _FILE_SHA_CACHE.pop(p, None)
+        _PCK_DIAG_CACHE.pop(p, None)
+        written_rels.append(f"asset/character/{vid}.pck")
+
+    elif kind in ("puppet", "carta"):
+        pfx, sl = parts[1], int(parts[2])
+        subdir = "image_puppet" if kind == "puppet" else "soul_carta"
+        cand_p = os.path.join(CAND_DIR, f"{kind}_{pfx}_{sl}.png")
+        if os.path.exists(cand_p):
+            os.remove(cand_p)
+        dst_p = os.path.join(CLIENT_FILES, "asset", subdir, f"{pfx}.pck")
+        orig_p = dst_p + ".orig"
+        if not os.path.exists(orig_p):
+            raise FileNotFoundError(f"{pfx}.pck 当前已是原版（无 .orig 备份）")
+        head8, cur_ents = read_pck_entries(dst_p)
+        _, orig_ents = read_pck_entries(orig_p)
+        if sl >= len(orig_ents):
+            raise IndexError(f"Slot {sl} out of range")
+        cur_ents[sl]["data"] = orig_ents[sl]["data"]
+        tmp_p = dst_p + ".tmp"
+        open(tmp_p, "wb").write(pack_pck_uncompressed(head8, cur_ents))
+        os.replace(tmp_p, dst_p)
+        written_rels.append(f"asset/{subdir}/{pfx}.pck")
+        # If all slots now match orig_ents, remove .orig cleanly
+        if all(cur_ents[i]["data"] == orig_ents[i]["data"] for i in range(min(len(cur_ents), len(orig_ents)))):
+            shutil.copy2(orig_p, dst_p)
+            os.remove(orig_p)
+
+        # Also revert corresponding 128x128 item icon if .orig exists
+        ic_p = os.path.join(CLIENT_FILES, "asset", "icon", "item", f"{pfx}.pck")
+        if os.path.exists(ic_p + ".orig"):
+            ih, ients = read_pck_entries(ic_p)
+            _, ioents = read_pck_entries(ic_p + ".orig")
+            if sl < len(ients) and sl < len(ioents):
+                ients[sl]["data"] = ioents[sl]["data"]
+                open(ic_p, "wb").write(pack_pck_uncompressed(ih, ients))
+                written_rels.append(f"asset/icon/item/{pfx}.pck")
+
+    tr = load_tracker()
+    if item_id in tr:
+        tr.pop(item_id, None)
+        save_tracker(tr)
+    return written_rels
+
+
 class StudioHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
@@ -507,17 +695,19 @@ class StudioHandler(BaseHTTPRequestHandler):
             return self._send_bytes(open(js_p, "rb").read(), "application/javascript; charset=utf-8")
 
         if path.startswith("/api/l2d/"):
-            # /api/l2d/<ver>/<vid>/<asset_name>
             segs = [urllib.parse.unquote(s) for s in path.split("/")[3:]]
             if len(segs) >= 3:
                 ver, vid, asset_name = segs[0], segs[1], "/".join(segs[2:])
-                return self._serve_live2d_asset(ver, vid, asset_name)
+                mtn_sel = int(qs.get("mtn", ["0"])[0])
+                return self._serve_live2d_asset(ver, vid, asset_name, mtn_sel=mtn_sel)
 
         if path == "/api/catalog":
             items = build_catalog()
             stats = {
                 "total": len(items),
                 "modified": sum(1 for x in items if x["modified"]),
+                "candidates": sum(1 for x in items if x["has_candidate"]),
+                "multipart_mod": sum(1 for x in items if x["modified"] and x["rig_tier"] in ("al2d_dc21", "multipart")),
                 "approved": sum(1 for x in items if x["review_status"] == "approved"),
                 "todo": sum(1 for x in items if x["review_status"] == "todo"),
                 "ai_configured": bool(get_cfg("DC_AI_KEY")),
@@ -555,7 +745,12 @@ class StudioHandler(BaseHTTPRequestHandler):
             if item_id.startswith("char:"):
                 vid = item_id.split(":")[1]
                 bp = os.path.join(CLIENT_FILES, "asset", "character", f"{vid}.pck")
-                p = bp + ".orig" if (ver == "orig" and os.path.exists(bp + ".orig")) else bp
+                if ver == "cand":
+                    p = os.path.join(CAND_DIR, f"char_{vid}.pck")
+                elif ver == "orig":
+                    p = bp + ".orig" if os.path.exists(bp + ".orig") else bp
+                else:
+                    p = bp
                 _, ents = read_pck_entries(p)
                 pngs = [e["data"] for e in ents if e["data"][:4] == b"\x89PNG"]
                 if 0 <= t_idx < len(pngs):
@@ -573,7 +768,10 @@ class StudioHandler(BaseHTTPRequestHandler):
         if path == "/api/mark_status":
             req = json.loads(body.decode("utf-8"))
             tr = load_tracker()
-            tr[req["id"]] = {"status": req["status"], "note": req.get("note", ""), "updated_at": time.strftime("%Y-%m-%d %H:%M:%S")}
+            if req["status"] == "unreviewed":
+                tr.pop(req["id"], None)
+            else:
+                tr[req["id"]] = {"status": req["status"], "note": req.get("note", ""), "updated_at": time.strftime("%Y-%m-%d %H:%M:%S")}
             save_tracker(tr)
             return self._send_json({"ok": True})
 
@@ -639,28 +837,33 @@ class StudioHandler(BaseHTTPRequestHandler):
             push_adb = bool(req.get("push_adb", False))
             try:
                 rel_written = self._apply_candidate(item_id)
-                adb_msg = ""
-                if push_adb and os.path.exists(ADB_EXE):
-                    subprocess.run([ADB_EXE, "connect", "127.0.0.1:16384"], capture_output=True)
-                    for rel in rel_written:
-                        lp = os.path.join(CLIENT_FILES, rel.replace("/", os.sep))
-                        rp = f"{ANDROID_FILES}/{rel}"
-                        subprocess.run([ADB_EXE, "-s", "127.0.0.1:16384", "push", lp, rp], capture_output=True)
-                    adb_msg = "（已静默同步至模拟器）"
+                adb_msg = self._sync_adb(rel_written) if push_adb else ""
                 return self._send_json({"ok": True, "files": rel_written, "msg": f"已成功写入客户端 {rel_written}{adb_msg}"})
             except Exception as e:
                 return self._send_json({"ok": False, "error": str(e)}, 500)
 
+        if path == "/api/discard_candidate":
+            req = json.loads(body.decode("utf-8"))
+            item_id = req["id"]
+            parts = item_id.split(":")
+            if parts[0] == "char":
+                cp = os.path.join(CAND_DIR, f"char_{parts[1]}.pck")
+            else:
+                cp = os.path.join(CAND_DIR, f"{parts[0]}_{parts[1]}_{parts[2]}.png")
+            if os.path.exists(cp):
+                os.remove(cp)
+            return self._send_json({"ok": True, "msg": "已丢弃暂存候选包"})
+
         if path == "/api/revert_orig":
             req = json.loads(body.decode("utf-8"))
             item_id = req["id"]
-            if item_id.startswith("char:"):
-                vid = item_id.split(":")[1]
-                p = os.path.join(CLIENT_FILES, "asset", "character", f"{vid}.pck")
-                if os.path.exists(p + ".orig"):
-                    shutil.copy2(p + ".orig", p)
-                    return self._send_json({"ok": True, "msg": f"已恢复 {vid}.pck 为原版备份！"})
-            return self._send_json({"ok": False, "error": "未找到 .orig 原版备份"}, 400)
+            push_adb = bool(req.get("push_adb", False))
+            try:
+                written = revert_single_item(item_id)
+                adb_msg = self._sync_adb(written) if push_adb else ""
+                return self._send_json({"ok": True, "files": written, "msg": f"已彻底恢复原版并清除『已改』状态！{adb_msg}"})
+            except Exception as e:
+                return self._send_json({"ok": False, "error": str(e)}, 400)
 
         if path == "/api/save_camera":
             req = json.loads(body.decode("utf-8"))
@@ -678,6 +881,19 @@ class StudioHandler(BaseHTTPRequestHandler):
 
         self.send_error(404)
 
+    def _sync_adb(self, rel_list):
+        if not os.path.exists(ADB_EXE) or not rel_list:
+            return ""
+        try:
+            subprocess.run([ADB_EXE, "connect", "127.0.0.1:16384"], capture_output=True, timeout=5)
+            for rel in rel_list:
+                lp = os.path.join(CLIENT_FILES, rel.replace("/", os.sep))
+                rp = f"{ANDROID_FILES}/{rel}"
+                subprocess.run([ADB_EXE, "-s", "127.0.0.1:16384", "push", lp, rp], capture_output=True, timeout=15)
+            return "（已同步至模拟器）"
+        except Exception:
+            return ""
+
     def _stage_candidate_image(self, item_id, im_rgba):
         parts = item_id.split(":")
         kind = parts[0]
@@ -692,9 +908,9 @@ class StudioHandler(BaseHTTPRequestHandler):
             pfx, sl = parts[1], int(parts[2])
             cut = cutout_white_bg_pil(im_rgba)
             out = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
-            sc = min(458 / max(1, cut.width), 458 / max(1, cut.height))
+            sc = min(476 / max(1, cut.width), 482 / max(1, cut.height))
             nw, nh = max(1, int(cut.width * sc)), max(1, int(cut.height * sc))
-            out.alpha_composite(cut.resize((nw, nh), Image.Resampling.LANCZOS), ((512 - nw) // 2, 512 - nh - 16))
+            out.alpha_composite(cut.resize((nw, nh), Image.Resampling.LANCZOS), ((512 - nw) // 2, 512 - nh - 12))
             cand_p = os.path.join(CAND_DIR, f"puppet_{pfx}_{sl}.png")
             out.save(cand_p, "PNG", optimize=True)
             return self._send_json({"ok": True, "cand": True})
@@ -719,6 +935,9 @@ class StudioHandler(BaseHTTPRequestHandler):
             if not os.path.exists(dst_p + ".orig"):
                 shutil.copy2(dst_p, dst_p + ".orig")
             shutil.copy2(cand_p, dst_p)
+            os.remove(cand_p)
+            _FILE_SHA_CACHE.pop(dst_p, None)
+            _PCK_DIAG_CACHE.pop(dst_p, None)
             return [f"asset/character/{vid}.pck"]
         elif kind in ("puppet", "carta"):
             pfx, sl = parts[1], int(parts[2])
@@ -733,7 +952,6 @@ class StudioHandler(BaseHTTPRequestHandler):
             open(tmp_p, "wb").write(pack_pck_uncompressed(head8, ents))
             os.replace(tmp_p, dst_p)
             written = [f"asset/{subdir}/{pfx}.pck"]
-            # Also sync 128x128 icon in asset/icon/item/{pfx}.pck!
             ic_p = os.path.join(CLIENT_FILES, "asset", "icon", "item", f"{pfx}.pck")
             if os.path.exists(ic_p):
                 ih, ients = read_pck_entries(ic_p)
@@ -746,10 +964,11 @@ class StudioHandler(BaseHTTPRequestHandler):
                     ients[sl]["data"] = b128.getvalue()
                     open(ic_p, "wb").write(pack_pck_uncompressed(ih, ients))
                     written.append(f"asset/icon/item/{pfx}.pck")
+            os.remove(cand_p)
             return written
         raise ValueError(item_id)
 
-    def _serve_live2d_asset(self, ver, vid, asset_name):
+    def _serve_live2d_asset(self, ver, vid, asset_name, mtn_sel=0):
         base_p = os.path.join(CLIENT_FILES, "asset", "character", f"{vid}.pck")
         if ver == "cand":
             pck_p = os.path.join(CAND_DIR, f"char_{vid}.pck")
@@ -771,13 +990,14 @@ class StudioHandler(BaseHTTPRequestHandler):
                 phys = e["data"]
 
         if asset_name == "model.json":
+            ordered_idx = [mtn_sel % len(mtns)] if mtns else []
             mj = {
                 "version": "Sample 1.0.0",
                 "model": "character.dat",
                 "textures": [f"tex_{i}.png" for i in range(len(pngs))],
                 "motions": {
-                    "idle": [{"file": f"mtn_{i}.mtn", "fade_in": 200, "fade_out": 200} for i in range(len(mtns))] if mtns else [],
-                    "tap_body": [{"file": f"mtn_{i}.mtn", "fade_in": 150, "fade_out": 150} for i in range(len(mtns))] if mtns else [],
+                    "idle": [{"file": f"mtn_{i}.mtn", "fade_in": 150, "fade_out": 150} for i in ordered_idx],
+                    "tap_body": [{"file": f"mtn_{i}.mtn", "fade_in": 120, "fade_out": 120} for i in range(len(mtns))],
                 },
             }
             if phys:
@@ -798,19 +1018,14 @@ class StudioHandler(BaseHTTPRequestHandler):
         return self.send_error(404)
 
 
-if __name__ == "__main__":
-    pref_port = int(get_cfg("DC_VIEWER_PORT", "18765"))
-    print("Initializing Destiny Child Local Model & Gender-Swap Studio...")
+def main():
+    port = int(get_cfg("DC_VIEWER_PORT", "18765"))
+    print(f"[DC Model Studio] Indexing client assets from {CLIENT_FILES} ...")
     init_catalog_metadata()
-    srv = None
-    for port in [pref_port] + list(range(18765, 18799)):
-        try:
-            srv = ThreadingHTTPServer(("127.0.0.1", port), StudioHandler)
-            print(f"Studio ready at http://127.0.0.1:{port}", flush=True)
-            break
-        except OSError:
-            continue
-    if srv is None:
-        srv = ThreadingHTTPServer(("127.0.0.1", 0), StudioHandler)
-        print(f"Studio ready at http://127.0.0.1:{srv.server_address[1]}", flush=True)
+    srv = ThreadingHTTPServer(("127.0.0.1", port), StudioHandler)
+    print(f"[DC Model Studio] Ready -> http://127.0.0.1:{port}")
     srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

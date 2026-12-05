@@ -2,93 +2,115 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>Destiny Child · 性转天子与NPC本地快速校验替换工作台</title>
+<title>Destiny Child · Al2d-DC21 多部件动态模型与性转全追踪校验台</title>
 <style>
   :root {
-    --bg: #12131a; --panel: #1a1c26; --panel2: #232634; --border: #32364a;
-    --gold: #f0c46c; --accent: #ff6b9d; --ok: #42d392; --warn: #ffb84d; --text: #eaeef7; --muted: #9299b0;
+    --bg: #11131a; --panel: #191c26; --panel2: #222636; --border: #32374d;
+    --gold: #f0c46c; --accent: #ff6b9d; --ok: #42d392; --warn: #ffb84d; --cyan: #5ce1e6; --text: #eaeef7; --muted: #9299b0;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Microsoft YaHei", system-ui, sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-  header { height: 50px; background: #161822; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; }
-  header h1 { font-size: 16px; color: var(--gold); letter-spacing: 0.5px; }
+  header { height: 48px; background: #151722; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+  header h1 { font-size: 15px; color: var(--gold); letter-spacing: 0.4px; }
   .stats { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
   .stats b { color: var(--text); }
-  .layout { flex: 1; display: grid; grid-template-columns: 330px 1fr 350px; min-height: 0; }
+  .layout { flex: 1; display: grid; grid-template-columns: 356px 1fr 356px; min-height: 0; }
 
   /* Left Sidebar */
   .sidebar { background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
-  .search-box { padding: 10px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
-  .search-box input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 6px; font-size: 13px; }
-  .tabs, .filters { display: flex; flex-wrap: wrap; gap: 5px; }
-  .pill { font-size: 11px; padding: 4px 8px; border-radius: 5px; background: var(--panel2); color: var(--muted); cursor: pointer; border: 1px solid transparent; user-select: none; }
+  .search-box { padding: 10px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+  .search-box input, .search-box select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 6px 9px; border-radius: 6px; font-size: 12px; }
+  .flt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tabs, .filters { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pill { font-size: 11px; padding: 3px 7px; border-radius: 5px; background: var(--panel2); color: var(--muted); cursor: pointer; border: 1px solid transparent; user-select: none; }
   .pill.active { background: #2f2838; color: var(--gold); border-color: var(--gold); }
   .item-list { flex: 1; overflow-y: auto; padding: 6px; }
-  .item-row { padding: 8px 10px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; border: 1px solid transparent; }
+  .item-row { padding: 7px 9px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; border: 1px solid transparent; gap: 6px; }
   .item-row:hover { background: var(--panel2); }
   .item-row.active { background: #2a2436; border-color: var(--gold); }
-  .item-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 195px; }
+  .item-title { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 195px; }
   .item-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .badges { display: flex; gap: 4px; align-items: center; }
-  .badge { font-size: 10px; padding: 2px 5px; border-radius: 4px; }
+  .badges { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .badge { font-size: 10px; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
   .b-mod { background: rgba(255,107,157,0.18); color: #ff85af; border: 1px solid rgba(255,107,157,0.4); }
+  .b-cand { background: rgba(92,225,230,0.18); color: var(--cyan); border: 1px solid rgba(92,225,230,0.45); }
+  .b-al2d { background: rgba(66,211,146,0.2); color: var(--ok); border: 1px solid rgba(66,211,146,0.45); }
+  .b-dup { background: rgba(255,184,77,0.16); color: var(--warn); }
   .b-ok { background: rgba(66,211,146,0.18); color: var(--ok); }
-  .b-todo { background: rgba(255,184,77,0.2); color: var(--warn); }
+  .b-todo { background: rgba(255,184,77,0.22); color: var(--warn); }
 
   /* Center Dual Stage */
   .stage-wrap { display: flex; flex-direction: column; min-height: 0; background: #0e1016; }
-  .toolbar { padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12px; }
-  .btn { background: var(--panel2); color: var(--text); border: 1px solid var(--border); padding: 5px 11px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+  .toolbar { padding: 7px 12px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; gap: 7px; align-items: center; flex-wrap: wrap; font-size: 12px; }
+  .btn { background: var(--panel2); color: var(--text); border: 1px solid var(--border); padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
   .btn:hover { border-color: var(--gold); color: var(--gold); }
+  .btn.active-mtn { border-color: var(--cyan); color: var(--cyan); background: #192b34; }
   .btn.primary { background: linear-gradient(135deg, #d89b3c, #b97720); color: #111; font-weight: 700; border: none; }
   .btn.success { background: #218c61; border-color: #34b882; color: #fff; font-weight: 600; }
   .btn.danger { background: #5a2330; border-color: #96384d; color: #ffb3c1; }
-  .viewports { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; min-height: 0; }
+  .viewports { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; min-height: 0; }
   .vp { border: 1px solid var(--border); border-radius: 8px; position: relative; display: flex; flex-direction: column; overflow: hidden; }
   .vp.checker { background-image: linear-gradient(45deg, #1b1d26 25%, transparent 25%), linear-gradient(-45deg, #1b1d26 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1b1d26 75%), linear-gradient(-45deg, transparent 75%, #1b1d26 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0px; background-color: #13151c; }
   .vp.light { background: #e9ecf2; }
-  .vp-hdr { padding: 6px 12px; background: rgba(18,19,26,0.82); font-size: 12px; color: var(--gold); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; z-index: 2; }
+  .vp-hdr { padding: 6px 12px; background: rgba(18,19,26,0.85); font-size: 12px; color: var(--gold); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; z-index: 2; }
   .vp-body { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
-  .vp-body img { max-width: 96%; max-height: 96%; object-fit: contain; transition: transform 0.15s ease; }
-  .breathe { animation: dcBreathe 2.8s ease-in-out infinite; transform-origin: 50% 92%; }
-  @keyframes dcBreathe { 0%, 100% { transform: scale(1, 1) translateY(0); } 50% { transform: scale(1.012, 0.992) translateY(-4px); } }
+  .vp-body img { max-width: 96%; max-height: 96%; object-fit: contain; }
 
   /* Right Inspector */
-  .inspector { background: var(--panel); border-left: 1px solid var(--border); padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-  .card { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .inspector { background: var(--panel); border-left: 1px solid var(--border); padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 11px; display: flex; flex-direction: column; gap: 8px; }
   .card h3 { font-size: 13px; color: var(--gold); }
   .kv { font-size: 12px; color: var(--muted); line-height: 1.6; }
   .kv span { color: var(--text); }
-  textarea { width: 100%; min-height: 96px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-size: 12px; line-height: 1.45; resize: vertical; }
+  textarea { width: 100%; min-height: 88px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px; font-size: 12px; line-height: 1.45; resize: vertical; }
   .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .num-in { width: 72px; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 4px 6px; border-radius: 4px; font-size: 12px; }
+  .num-in { width: 68px; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 4px 6px; border-radius: 4px; font-size: 12px; }
   #toast { position: fixed; bottom: 18px; right: 18px; background: #242938; border: 1px solid var(--gold); color: var(--text); padding: 10px 16px; border-radius: 8px; font-size: 13px; display: none; z-index: 99; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
 </style>
 </head>
 <body>
 <header>
-  <h1>★ 天命之子 Destiny Child · 本地模型与全性转 NPC 快速校验替换工作台</h1>
+  <h1>★ 天命之子 Destiny Child · Al2d-DC21 真多部件动态骨骼 & 全人物/人偶精准校验台</h1>
   <div class="stats" id="statsBar">正在扫描本地客户端资产...</div>
 </header>
 
 <div class="layout">
   <aside class="sidebar">
     <div class="search-box">
-      <input type="text" id="qInput" placeholder="搜索 ID / 中文名 (如 c315, n00, 玛蒙, m255)..." oninput="renderList()">
+      <input type="text" id="qInput" placeholder="搜索 ID / 中文名 (如 c000_10, xc051_10, 弗雷伊人偶, c481)..." oninput="renderList()">
       <div class="tabs" id="catTabs">
         <div class="pill active" data-cat="all" onclick="setCat('all')">全部</div>
+        <div class="pill" data-cat="mc" onclick="setCat('mc')">唯一男主</div>
+        <div class="pill" data-cat="child_base" onclick="setCat('child_base')">天子原皮</div>
+        <div class="pill" data-cat="pactmaker" onclick="setCat('pactmaker')">契约者_00</div>
+        <div class="pill" data-cat="skin_custom" onclick="setCat('skin_custom')">专属皮_10+</div>
+        <div class="pill" data-cat="puppet_l2d" onclick="setCat('puppet_l2d')">动态人偶(xc)</div>
+        <div class="pill" data-cat="puppet_png" onclick="setCat('puppet_png')">图鉴人偶(yc)</div>
         <div class="pill" data-cat="npc" onclick="setCat('npc')">剧情NPC</div>
-        <div class="pill" data-cat="child" onclick="setCat('child')">天子/皮肤</div>
-        <div class="pill" data-cat="monster" onclick="setCat('monster')">魔物m*</div>
-        <div class="pill" data-cat="puppet" onclick="setCat('puppet')">人偶</div>
-        <div class="pill" data-cat="carta" onclick="setCat('carta')">灵魂宪章</div>
-        <div class="pill" data-cat="spa_chibi" onclick="setCat('spa_chibi')">温泉/小人</div>
+        <div class="pill" data-cat="chibi" onclick="setCat('chibi')">战斗小人</div>
+        <div class="pill" data-cat="carta" onclick="setCat('carta')">宪章</div>
       </div>
       <div class="filters" id="modFilters">
-        <div class="pill active" data-flt="modified" onclick="setFlt('modified')">已性转/已改</div>
-        <div class="pill" data-flt="all" onclick="setFlt('all')">含未改原版</div>
+        <div class="pill active" data-flt="all" onclick="setFlt('all')">全部状态</div>
+        <div class="pill" data-flt="modified" onclick="setFlt('modified')">真正已改</div>
+        <div class="pill" data-flt="unmodified" onclick="setFlt('unmodified')">原版/已恢复</div>
+        <div class="pill" data-flt="cand" onclick="setFlt('cand')">★待审候选</div>
         <div class="pill" data-flt="todo" onclick="setFlt('todo')">待重制</div>
-        <div class="pill" data-flt="approved" onclick="setFlt('approved')">已确认满意</div>
+        <div class="pill" data-flt="approved" onclick="setFlt('approved')">已确认</div>
+      </div>
+      <div class="flt-row">
+        <select id="rigSelect" onchange="renderList()">
+          <option value="all">骨骼品质: 全部</option>
+          <option value="al2d_dc21">★ Al2d-DC21 真多部件动态</option>
+          <option value="multipart">原生多部件骨骼 (4+层)</option>
+          <option value="legacy_single">⚠️ 旧单图微动 (待升级多部件)</option>
+          <option value="static">静态贴图 (PNG)</option>
+        </select>
+        <select id="dupSelect" onchange="renderList()">
+          <option value="all">去重追踪: 全部</option>
+          <option value="dup">🔁 跨角色重复皮肤组</option>
+          <option value="unique">💎 独立唯一模型</option>
+        </select>
       </div>
     </div>
     <div class="item-list" id="itemList"></div>
@@ -96,11 +118,15 @@
 
   <main class="stage-wrap">
     <div class="toolbar">
-      <button class="btn" onclick="toggleWire()">网格线 (UV Wireframe): <b id="wireLbl">关</b></button>
-      <button class="btn" onclick="toggleBreathe()">呼吸动态模拟: <b id="breatheLbl">开</b></button>
-      <button class="btn" onclick="toggleBg()">切换深/浅底色检查白边</button>
-      <button class="btn" onclick="toggleTexMode()">查看模式: <b id="texModeLbl">骨骼正向渲染</b></button>
-      <span style="color:var(--muted);margin-left:auto" id="curPathLbl">请选择左侧角色/NPC</span>
+      <button class="btn" onclick="toggleTexMode()">视图: <b id="texModeLbl">实时 WebGL Live2D</b></button>
+      <button class="btn" onclick="toggleWire()">静态网格线: <b id="wireLbl">关</b></button>
+      <button class="btn" onclick="toggleBg()">深/浅底色</button>
+      <span id="mtnBtns" style="display:inline-flex;gap:5px">
+        <button class="btn active-mtn" id="mtnBtn0" onclick="setMtn(0)">动作0 (待机/Attack)</button>
+        <button class="btn" id="mtnBtn1" onclick="setMtn(1)">动作1 (Idle/互动)</button>
+        <button class="btn" id="mtnBtn2" onclick="setMtn(2)">动作2 (大招/受击)</button>
+      </span>
+      <span style="color:var(--muted);margin-left:auto;font-size:11.5px" id="curPathLbl">请选择左侧角色/人偶</span>
     </div>
     <div class="viewports">
       <div class="vp checker" id="vpLeft">
@@ -122,8 +148,8 @@
 
   <aside class="inspector">
     <div class="card">
-      <h3>模型与网格诊断信息</h3>
-      <div class="kv" id="metaBox">点击左侧任意天子 / NPC / 人偶 / 宪章即可秒级正向渲染对比，无需启动模拟器。</div>
+      <h3>模型、多部件层数与去重诊断</h3>
+      <div class="kv" id="metaBox">点击左侧任意天子 / 动态人偶 / NPC 即可实时对比原版与 Al2d-DC21 多部件动态骨骼。</div>
       <div class="row">
         <button class="btn success" onclick="markStatus('approved')">✅ 标记满意</button>
         <button class="btn danger" onclick="markStatus('todo')">🔄 标记待重制</button>
@@ -132,32 +158,36 @@
     </div>
 
     <div class="card" id="camCard" style="display:none">
-      <h3>站姿比例与镜头校准 (model_info.json)</h3>
+      <h3>站姿比例与人偶/大厅镜头校准 (model_info.json)</h3>
       <div class="row">
         <label style="font-size:12px">缩放 Scale</label>
-        <input class="num-in" type="number" step="0.02" id="camScale" value="1.02">
+        <input class="num-in" type="number" step="0.02" id="camScale" value="1.00">
         <label style="font-size:12px">X</label>
         <input class="num-in" type="number" step="5" id="camX" value="0">
         <label style="font-size:12px">Y</label>
-        <input class="num-in" type="number" step="5" id="camY" value="-15">
+        <input class="num-in" type="number" step="5" id="camY" value="0">
       </div>
       <button class="btn" onclick="saveCamera()">保存镜头参数至 model_info.json</button>
     </div>
 
     <div class="card">
-      <h3>快速替换工作流（暂存预览 → 确认落盘）</h3>
-      <div style="font-size:11px;color:var(--muted)">1. 上传本地透明底或纯白底立绘（自动抠图 + 零符号偏移绑定 Live2D 骨骼）：</div>
+      <h3>Al2d-DC21 多部件替换与一键恢复原版</h3>
+      <div style="font-size:11px;color:var(--muted)">1. 上传本地立绘（自动执行 Al2d 分层补全 + 多部件眨眼/呼吸/摆发/手臂骨骼绑定）：</div>
       <input type="file" id="fileUp" accept="image/*" onchange="uploadLocalPng(this)" style="font-size:12px">
 
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">2. 或调用本地 GPT 原生赛璐璐重绘（去假细节纹理约束）：</div>
-      <textarea id="promptBox">基于原版角色构图、服饰特征与剪影比例，将其重绘为《天命之子 Destiny Child》（金亨泰/Shift-Up）官方原版风格的魅力女性角色全身立绘，纯白背景(#FFFFFF)。严格使用干净利落的赛璐璐轮廓线、清晰大色块与平滑柔和的喷枪渐变阴影；严禁细碎假发丝、写实毛孔、油腻噪点或拼贴痕迹，确保头身比例自然完整。</textarea>
-      <button class="btn primary" id="btnGpt" onclick="runGptRedraw()">✨ 调用 GPT 生成暂存候选图</button>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">2. 或调用 GPT-Image-2.6 原生赛璐璐重绘并自动生成多部件动态候选包：</div>
+      <textarea id="promptBox">基于原版角色构图、服饰特征与剪影比例，将其重绘为《天命之子 Destiny Child》（金亨泰/Shift-Up）官方原版风格的魅力女性角色全身立绘，纯白背景(#FFFFFF)。严格使用干净利落的赛璐璐轮廓线、清晰大色块与平滑柔和的喷枪渐变阴影；四肢、发束、五官结构清晰分明以便多部件 Live2D 拆层绑定。</textarea>
+      <button class="btn primary" id="btnGpt" onclick="runGptRedraw()">✨ 调用 GPT 生成多部件动态候选</button>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:4px 0">
       <div class="row">
         <button class="btn success" onclick="applyCandidate(false)">💾 确认写入客户端</button>
-        <button class="btn success" onclick="applyCandidate(true)">📱 写入并静默推模拟器</button>
-        <button class="btn danger" onclick="revertOrig()">↩️ 恢复原版(.orig)</button>
+        <button class="btn success" onclick="applyCandidate(true)">📱 写入并推模拟器</button>
+        <button class="btn" id="btnDiscardCand" style="display:none" onclick="discardCand()">🗑️ 丢弃候选</button>
+      </div>
+      <div class="row">
+        <button class="btn danger" onclick="revertOrig(false)">↩️ 恢复原版 (彻底清除已改标记)</button>
+        <button class="btn danger" onclick="revertOrig(true)">↩️ 恢复并推模拟器</button>
       </div>
     </div>
   </aside>
@@ -167,19 +197,19 @@
 <script>
 let ALL_ITEMS = [];
 let CUR_CAT = 'all';
-let CUR_FLT = 'modified';
+let CUR_FLT = 'all';
 let CUR_ITEM = null;
 let WIRE = false;
-let BREATHE = true;
 let LIGHT_BG = false;
-let TEX_MODE = false;
+let TEX_MODE = 0; // 0=WebGL Live2D, 1=Python静态正向网格渲染, 2=原始贴图集Atlas
+let CUR_MTN = 0;
 
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(window._tTimer);
-  window._tTimer = setTimeout(() => el.style.display = 'none', 3600);
+  window._tTimer = setTimeout(() => el.style.display = 'none', 3800);
 }
 
 async function loadCatalog(keepSelection=true) {
@@ -187,14 +217,15 @@ async function loadCatalog(keepSelection=true) {
   ALL_ITEMS = r.items;
   const s = r.stats;
   document.getElementById('statsBar').innerHTML =
-    `<span>总条目: <b>${s.total}</b></span>` +
-    `<span>已性转/修改: <b style="color:#ff85af">${s.modified}</b></span>` +
-    `<span>已确认满意: <b style="color:#42d392">${s.approved}</b></span>` +
-    `<span>待重制: <b style="color:#ffb84d">${s.todo}</b></span>` +
-    `<span>GPT接口: <b>${s.ai_configured ? '已就绪' : '未配置(.env.local)'}</b></span>`;
+    `<span>总资产: <b>${s.total}</b></span>` +
+    `<span>真正已改: <b style="color:#ff85af">${s.modified}</b></span>` +
+    `<span>多部件动态已改: <b style="color:#42d392">${s.multipart_mod}</b></span>` +
+    `<span>待审候选: <b style="color:#5ce1e6">${s.candidates}</b></span>` +
+    `<span>已确认: <b style="color:#42d392">${s.approved}</b></span>` +
+    `<span>待重制: <b style="color:#ffb84d">${s.todo}</b></span>`;
   renderList();
   if (!keepSelection && ALL_ITEMS.length) {
-    const first = ALL_ITEMS.find(x => x.vid === 'c488_00') || ALL_ITEMS.find(x => x.modified) || ALL_ITEMS[0];
+    const first = ALL_ITEMS.find(x => x.vid === 'c000_10') || ALL_ITEMS.find(x => x.vid === 'xc051_10') || ALL_ITEMS[0];
     if (first) selectItem(first.id);
   } else if (CUR_ITEM) {
     const updated = ALL_ITEMS.find(x => x.id === CUR_ITEM.id);
@@ -214,52 +245,96 @@ function setFlt(f) {
   renderList();
 }
 
+function setMtn(idx) {
+  CUR_MTN = idx;
+  [0, 1, 2].forEach(i => {
+    const b = document.getElementById('mtnBtn' + i);
+    if (b) b.classList.toggle('active-mtn', i === idx);
+  });
+  refreshViewportImages(CUR_ITEM && CUR_ITEM.has_candidate);
+}
+
 function renderList() {
   const q = document.getElementById('qInput').value.trim().toLowerCase();
+  const rigFlt = document.getElementById('rigSelect').value;
+  const dupFlt = document.getElementById('dupSelect').value;
   const box = document.getElementById('itemList');
+
   const filtered = ALL_ITEMS.filter(it => {
-    if (CUR_CAT !== 'all' && it.category !== CUR_CAT) return false;
+    if (CUR_CAT !== 'all') {
+      if (CUR_CAT === 'carta') {
+        if (it.category !== 'carta') return false;
+      } else if (CUR_CAT === 'chibi') {
+        if (it.sub_cat !== 'chibi' && it.sub_cat !== 'spa') return false;
+      } else if (it.sub_cat !== CUR_CAT) {
+        return false;
+      }
+    }
     if (CUR_FLT === 'modified' && !it.modified) return false;
+    if (CUR_FLT === 'unmodified' && it.modified) return false;
+    if (CUR_FLT === 'cand' && !it.has_candidate) return false;
     if (CUR_FLT === 'todo' && it.review_status !== 'todo') return false;
     if (CUR_FLT === 'approved' && it.review_status !== 'approved') return false;
+
+    if (rigFlt !== 'all' && it.rig_tier !== rigFlt) return false;
+    if (dupFlt === 'dup' && !(it.dup_chars > 1)) return false;
+    if (dupFlt === 'unique' && it.dup_chars > 1) return false;
+
     if (q && !(it.id.toLowerCase().includes(q) || it.name.toLowerCase().includes(q) || it.vid.toLowerCase().includes(q) || it.sub_tag.toLowerCase().includes(q))) return false;
     return true;
   });
-  box.innerHTML = filtered.slice(0, 450).map(it => {
+
+  box.innerHTML = filtered.slice(0, 500).map(it => {
     const act = CUR_ITEM && CUR_ITEM.id === it.id ? 'active' : '';
     let b = '';
+    if (it.has_candidate) b += `<span class="badge b-cand">候选</span>`;
     if (it.modified) b += `<span class="badge b-mod">已改</span>`;
+    if (it.rig_tier === 'al2d_dc21') b += `<span class="badge b-al2d">Al2d多部件</span>`;
+    else if (it.modified && it.rig_tier === 'multipart') b += `<span class="badge b-al2d">${it.vis_meshes}层动态</span>`;
+    if (it.dup_chars > 1) b += `<span class="badge b-dup">重${it.dup_chars}</span>`;
     if (it.review_status === 'approved') b += `<span class="badge b-ok">✓</span>`;
     if (it.review_status === 'todo') b += `<span class="badge b-todo">待改</span>`;
     return `<div class="item-row ${act}" onclick="selectItem('${it.id}')">
-      <div>
-        <div class="item-title">${it.name}</div>
-        <div class="item-sub">${it.vid} · ${it.sub_tag} (${it.size_kb}KB)</div>
+      <div style="min-width:0">
+        <div class="item-title" title="${it.name}">${it.name}</div>
+        <div class="item-sub">${it.vid} · ${it.sub_tag} ${it.vis_meshes ? '· '+it.vis_meshes+'层' : ''}</div>
       </div>
       <div class="badges">${b}</div>
     </div>`;
-  }).join('') + (filtered.length > 450 ? `<div style="padding:8px;font-size:11px;color:var(--muted)">共匹配 ${filtered.length} 项，请用搜索框精确筛选...</div>` : '');
+  }).join('') + (filtered.length > 500 ? `<div style="padding:8px;font-size:11px;color:var(--muted)">共匹配 ${filtered.length} 项（显示前500项），请用搜索框精确过滤...</div>` :
+    (filtered.length === 0 ? `<div style="padding:16px;font-size:12px;color:var(--muted);text-align:center">当前筛选条件下无条目</div>` : ''));
 }
 
-async function selectItem(id, showCand=false) {
+async function selectItem(id, forceCand=null) {
   const it = ALL_ITEMS.find(x => x.id === id);
   if (!it) return;
   CUR_ITEM = it;
   renderList();
   document.getElementById('curPathLbl').textContent = `${it.name} (${it.rel_path})`;
-  document.getElementById('origTag').textContent = it.has_orig ? '含 .orig 备份' : '当前即原版';
-  const useCand = showCand || it.has_candidate;
-  document.getElementById('rightTitle').textContent = useCand ? '★ 暂存候选图预览 (尚未覆盖客户端)' : '当前客户端模型 (.pck)';
+  document.getElementById('origTag').textContent = it.modified ? '原版 .orig 备份' : '当前即为原版未改';
+  const useCand = forceCand !== null ? forceCand : it.has_candidate;
+  document.getElementById('rightTitle').textContent = useCand
+    ? '★ 暂存候选动态模型预览 (尚未覆盖客户端)'
+    : (it.modified ? '当前客户端已替换模型 (.pck)' : '当前客户端原版模型 (.pck)');
+  document.getElementById('curTag').textContent = it.rig_tier === 'al2d_dc21' ? '★ Al2d-DC21 多部件骨骼' : (it.vis_meshes ? `${it.vis_meshes}层网格` : '');
+  document.getElementById('btnDiscardCand').style.display = it.has_candidate ? 'inline-block' : 'none';
+  document.getElementById('mtnBtns').style.display = it.id.startsWith('char:') ? 'inline-flex' : 'none';
   refreshViewportImages(useCand);
 
   const det = await fetch(`/api/detail?id=${encodeURIComponent(id)}`).then(x => x.json());
   if (det.ok) {
     const m = det.meta || {};
+    const tierTxt = {
+      'al2d_dc21': '<b style="color:#42d392">★ Al2d-DC21 真多部件可动骨骼 (独立头/眨眼/发束/躯干/四肢)</b>',
+      'multipart': '<b style="color:#5ce1e6">原生多部件骨骼 Live2D</b>',
+      'legacy_single': '<b style="color:#ffb84d">旧版单层网格微动 (可升级 Al2d-DC21 多部件)</b>',
+      'static': '静态 PNG 贴图'
+    }[it.rig_tier] || it.rig_tier;
     document.getElementById('metaBox').innerHTML =
-      `<div>资源 ID: <span>${it.id}</span></div>` +
-      `<div>文件路径: <span>${it.rel_path}</span></div>` +
-      (m.mesh_count !== undefined ? `<div>Live2D 网格: <span>${m.visible_meshes || m.mesh_count}/${m.mesh_count} 层</span> · 贴图: <span>${m.tex_count} 张 ${JSON.stringify(m.tex_sizes||[])}</span> · 动作: <span>${m.mtn_count} 个</span></div>` : '') +
-      (m.is_bespoke_4layer ? `<div style="color:#42d392">★ 零偏移定制 4 层女性化骨骼 (.moc 14816B)</div>` : '');
+      `<div>资源 ID: <span>${it.id}</span> · 状态: <span>${it.modified ? '<b style="color:#ff85af">真正已修改</b>' : '<b style="color:#42d392">原版未动/已恢复</b>'}</span></div>` +
+      `<div>分类: <span>${it.sub_tag}</span> · 跨角色复用: <span>${it.dup_chars > 1 ? '<b style="color:#ffb84d">共 '+it.dup_chars+' 名角色共用此模型</b>' : '独立唯一模型'}</span></div>` +
+      `<div>骨骼品质: ${tierTxt}</div>` +
+      (m.mesh_count !== undefined ? `<div>可见部件层: <span>${m.visible_meshes || m.mesh_count}/${m.mesh_count} 层</span> · 贴图: <span>${m.tex_count} 张 ${JSON.stringify(m.tex_sizes||[])}</span> · 动作槽: <span>${m.mtn_count} 个</span></div>` : '');
     const camCard = document.getElementById('camCard');
     if (id.startsWith('char:')) {
       camCard.style.display = 'flex';
@@ -280,19 +355,19 @@ function refreshViewportImages(useCand=false) {
   const fO = document.getElementById('frameOrig'), fC = document.getElementById('frameCur');
   const iO = document.getElementById('imgOrig'), iC = document.getElementById('imgCur');
 
-  if (CUR_ITEM.id.startsWith('char:') && !TEX_MODE) {
+  if (CUR_ITEM.id.startsWith('char:') && TEX_MODE === 0 && !WIRE) {
     iO.style.display = 'none'; iC.style.display = 'none';
     fO.style.display = 'block'; fC.style.display = 'block';
     const vid = encodeURIComponent(CUR_ITEM.vid);
-    fO.src = `/player.html?ver=orig&vid=${vid}&_=${ts}`;
-    fC.src = `/player.html?ver=${useCand?'cand':'cur'}&vid=${vid}&_=${ts}`;
+    fO.src = `/player.html?ver=orig&vid=${vid}&mtn=${CUR_MTN}&_=${ts}`;
+    fC.src = `/player.html?ver=${useCand?'cand':'cur'}&vid=${vid}&mtn=${CUR_MTN}&_=${ts}`;
   } else {
     fO.style.display = 'none'; fC.style.display = 'none';
     fO.src = 'about:blank'; fC.src = 'about:blank';
     iO.style.display = 'block'; iC.style.display = 'block';
-    if (TEX_MODE && CUR_ITEM.id.startsWith('char:')) {
+    if (TEX_MODE === 2 && CUR_ITEM.id.startsWith('char:')) {
       iO.src = `/api/texture?id=${idEnc}&ver=orig&t=0&_=${ts}`;
-      iC.src = `/api/texture?id=${idEnc}&ver=cur&t=0&_=${ts}`;
+      iC.src = `/api/texture?id=${idEnc}&ver=${useCand?'cand':'cur'}&t=0&_=${ts}`;
     } else {
       iO.src = `/api/render?id=${idEnc}&ver=orig&wire=${WIRE?1:0}&_=${ts}`;
       iC.src = `/api/render?id=${idEnc}&ver=${useCand?'cand':'cur'}&wire=${WIRE?1:0}&_=${ts}`;
@@ -302,14 +377,8 @@ function refreshViewportImages(useCand=false) {
 
 function toggleWire() {
   WIRE = !WIRE;
-  document.getElementById('wireLbl').textContent = WIRE ? '开' : '关';
+  document.getElementById('wireLbl').textContent = WIRE ? '开 (切换静态网格)' : '关';
   refreshViewportImages(CUR_ITEM && CUR_ITEM.has_candidate);
-}
-
-function toggleBreathe() {
-  BREATHE = !BREATHE;
-  document.getElementById('breatheLbl').textContent = BREATHE ? '开' : '关';
-  document.getElementById('imgCur').classList.toggle('breathe', BREATHE);
 }
 
 function toggleBg() {
@@ -322,15 +391,16 @@ function toggleBg() {
 }
 
 function toggleTexMode() {
-  TEX_MODE = !TEX_MODE;
-  document.getElementById('texModeLbl').textContent = TEX_MODE ? '原始 PNG 贴图集' : '骨骼正向渲染';
-  refreshViewportImages(false);
+  TEX_MODE = (TEX_MODE + 1) % 3;
+  const names = ['实时 WebGL Live2D', 'Python 静态骨骼渲染', '拆层贴图集 Atlas (tex_0)'];
+  document.getElementById('texModeLbl').textContent = names[TEX_MODE];
+  refreshViewportImages(CUR_ITEM && CUR_ITEM.has_candidate);
 }
 
 async function markStatus(st) {
   if (!CUR_ITEM) return;
   await fetch('/api/mark_status', {method:'POST', body:JSON.stringify({id:CUR_ITEM.id, status:st})});
-  toast(`已更新 [${CUR_ITEM.name}] 状态为: ${st}`);
+  toast(`已更新 [${CUR_ITEM.name}] 审核状态`);
   await loadCatalog(true);
 }
 
@@ -350,14 +420,14 @@ function uploadLocalPng(inp) {
   if (!CUR_ITEM || !inp.files.length) return;
   const reader = new FileReader();
   reader.onload = async () => {
-    toast('正在抠图并构建暂存候选包...');
+    toast('正在抠图并构建 Al2d-DC21 多部件动态候选包...');
     const r = await fetch('/api/stage_upload', {
       method: 'POST',
       body: JSON.stringify({id: CUR_ITEM.id, image_b64: reader.result})
     }).then(x => x.json());
     if (r.ok) {
-      CUR_ITEM.has_candidate = true;
-      toast('暂存候选已生成！请看右侧预览窗，满意后点【确认写入客户端】。');
+      await loadCatalog(true);
+      toast('★ 多部件动态候选已生成！右侧正在实时播放，满意后点【确认写入客户端】。');
       selectItem(CUR_ITEM.id, true);
     } else toast('失败: ' + r.error);
   };
@@ -367,7 +437,7 @@ function uploadLocalPng(inp) {
 async function runGptRedraw() {
   if (!CUR_ITEM) return;
   const btn = document.getElementById('btnGpt');
-  btn.disabled = true; btn.textContent = '⏳ 正在调用 GPT 赛璐璐重绘 (约15-25秒)...';
+  btn.disabled = true; btn.textContent = '⏳ 正在调用 GPT 重绘并拆层绑定骨骼...';
   try {
     let orig_b64 = '';
     const fO = document.getElementById('frameOrig');
@@ -379,14 +449,14 @@ async function runGptRedraw() {
       body: JSON.stringify({id: CUR_ITEM.id, prompt: document.getElementById('promptBox').value, orig_b64})
     }).then(x => x.json());
     if (r.ok) {
-      CUR_ITEM.has_candidate = true;
-      toast('✨ GPT 候选图生成完毕！请对比左右视口，确认无误后点【确认写入客户端】。');
+      await loadCatalog(true);
+      toast('✨ GPT 多部件动态候选生成完毕！请对比左右视口，确认后点【确认写入客户端】。');
       selectItem(CUR_ITEM.id, true);
     } else {
       toast('GPT 生成失败: ' + r.error);
     }
   } finally {
-    btn.disabled = false; btn.textContent = '✨ 调用 GPT 生成暂存候选图';
+    btn.disabled = false; btn.textContent = '✨ 调用 GPT 生成多部件动态候选';
   }
 }
 
@@ -397,16 +467,30 @@ async function applyCandidate(pushAdb) {
     body: JSON.stringify({id: CUR_ITEM.id, push_adb: pushAdb})
   }).then(x => x.json());
   if (r.ok) {
-    CUR_ITEM.has_candidate = false;
     toast(r.msg);
     await loadCatalog(true);
     selectItem(CUR_ITEM.id, false);
   } else toast('写入失败: ' + r.error);
 }
 
-async function revertOrig() {
-  if (!CUR_ITEM || !confirm(`确定要将 ${CUR_ITEM.name} 恢复为原版 .orig 备份吗？`)) return;
-  const r = await fetch('/api/revert_orig', {method:'POST', body:JSON.stringify({id:CUR_ITEM.id})}).then(x=>x.json());
+async function discardCand() {
+  if (!CUR_ITEM) return;
+  const r = await fetch('/api/discard_candidate', {method:'POST', body:JSON.stringify({id:CUR_ITEM.id})}).then(x=>x.json());
+  if (r.ok) {
+    toast(r.msg);
+    await loadCatalog(true);
+    selectItem(CUR_ITEM.id, false);
+  }
+}
+
+async function revertOrig(pushAdb=false) {
+  if (!CUR_ITEM) return;
+  if (!CUR_ITEM.modified && !CUR_ITEM.has_candidate) {
+    toast('当前条目已经是未修改原版状态！');
+    return;
+  }
+  if (!confirm(`确定要将 [${CUR_ITEM.name}] 彻底恢复为原版备份（并清除『已改』标签）吗？`)) return;
+  const r = await fetch('/api/revert_orig', {method:'POST', body:JSON.stringify({id:CUR_ITEM.id, push_adb:pushAdb})}).then(x=>x.json());
   if (r.ok) {
     toast(r.msg);
     await loadCatalog(true);

@@ -133,9 +133,9 @@ def parse_moc_drawables(moc_bytes, num_textures):
         opacity = 1.0
         draw_order = 500
         # Check float[n_kf] opacity right before tex_no (typically ends 4..12 bytes before nv_off - 4)
-        for back in range(4, min(64, len(hdr)), 1):
+        for back in range(4, min(40, len(hdr)), 1):
             off_op = len(hdr) - back - n_kf * 4
-            if off_op >= 1 and hdr[off_op - 1] in (n_kf, 0x80 | n_kf):
+            if off_op >= 2 and hdr[off_op - 2] == 0x0F and hdr[off_op - 1] in (n_kf, 0x80 | n_kf):
                 ops = struct.unpack_from(f">{n_kf}f", hdr, off_op)
                 if all(-0.01 <= o <= 1.01 for o in ops):
                     opacity = ops[n_kf // 2]
@@ -149,7 +149,33 @@ def parse_moc_drawables(moc_bytes, num_textures):
 
         # Choose rest keyframe: for bespoke v006 (n_kf==2 on D_PSD.00/01), kf[1] is rest pose (0.0); for odd n_kf, n_kf//2 is center!
         rest_idx = 1 if (n_kf == 2 and mesh_name.startswith("D_PSD.0")) else (n_kf // 2)
-        pts_rest = kfs[min(rest_idx, len(kfs) - 1)]
+        pts_rest = list(kfs[min(rest_idx, len(kfs) - 1)])
+
+        # Apply parent deformer transform for multi-part v006 / Al2d-DC21 rigs (len==14816)!
+        if len(moc_bytes) == 14816 and mesh_name.startswith("D_PSD.0"):
+            if mesh_name.startswith("D_PSD.02"):
+                b03 = moc_bytes.find(b"B_PSD.033")
+                off03 = moc_bytes.find(b"\x0f\x02\x45", b03, b03 + 120)
+                if off03 != -1:
+                    sx, sy = struct.unpack_from(">2f", moc_bytes, off03 + 3 + 23)
+                    pts_rest[0::2] = [x + sx for x in pts_rest[0::2]]
+                    pts_rest[1::2] = [y + sy for y in pts_rest[1::2]]
+            elif mesh_name.startswith("D_PSD.03"):
+                b02 = moc_bytes.find(b"B_PSD.023")
+                off02 = moc_bytes.find(b"\x0f\x02\x45", b02, b02 + 120)
+                if off02 != -1:
+                    sx, sy = struct.unpack_from(">2f", moc_bytes, off02 + 3 + 23)
+                    pts_rest[0::2] = [x + sx for x in pts_rest[0::2]]
+                    pts_rest[1::2] = [y + sy for y in pts_rest[1::2]]
+            elif mesh_name.startswith(("D_PSD.04", "D_PSD.05")):
+                b06 = moc_bytes.find(b"B_PSD.063")
+                w06 = moc_bytes.find(b"\x0f\x02\x1b\x32", b06, b06 + 100)
+                if w06 != -1:
+                    off_kf1 = w06 + 4 + 50 * 4 + 2
+                    wx0, wy0 = struct.unpack_from(">2f", moc_bytes, off_kf1)
+                    wx1, wy1 = struct.unpack_from(">2f", moc_bytes, off_kf1 + 48 * 4)
+                    pts_rest[0::2] = [wx0 + u * (wx1 - wx0) for u in pts_rest[0::2]]
+                    pts_rest[1::2] = [wy0 + v * (wy1 - wy0) for v in pts_rest[1::2]]
 
         # Also check if bespoke v006 root bone B_PSD.00 has an offset (480, 800) vs local coords
         drawables.append({
