@@ -1,0 +1,39 @@
+{
+  "schema": "dc295_new_child_v1",
+  "character_idx": 10900001,
+  "base_view_idx": "c901_01",
+  "awakened_view_idx": "c901_02",
+  "name_cn": "星穹书姬·阿斯特蕾雅",
+  "title_base_cn": "观星的_阿斯特蕾雅",
+  "title_awakened_cn": "誓约星神_阿斯特蕾雅",
+  "description_cn": "记录群星轨迹的神秘书姬，只为唯一Master谱写命中注定的纯爱星图.",
+  "skin_desc_cn": "编织星辉与夜色而成的华丽礼装.",
+  "cv_cn": "李龙新",
+  "start_grade": 5,
+  "attribute": 4,
+  "role": 3,
+  "stats": {
+    "hp": 2380,
+    "atk": 1120,
+    "def": 1060,
+    "agi": 980,
+    "cri": 890
+  },
+  "skills": {
+    "skill_1": "11040401",
+    "skill_2": "25430080",
+    "skill_3": "35430080",
+    "skill_4": "45430080",
+    "skill_5": "55430020"
+  },
+  "model_scale": 0.92,
+  "assets": {
+    "base_pck": "../04_待确认外部样板模型/staged_pcks/c481_00.pck",
+    "awakened_pck": "../04_待确认外部样板模型/staged_pcks/c481_00.pck",
+    "voice_dir": "../02_韩系顶级声优_IndexTTS2与GoogleFlow配音工程/output_ogg"
+  },
+  "summon_pool": {
+    "enabled": true,
+    "five_star_pool": true
+  }
+}
