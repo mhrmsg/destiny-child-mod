@@ -1,0 +1,647 @@
+﻿{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longer",
+      "wait": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "主人, 不能随便动.",
+      "background": "bg269_f",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20247211"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "有谁… 好像在那?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20247220"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "纳尔维?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20247280"
+    },
+    "5": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "shorter",
+      "fade_in": "shorter",
+      "hold": "shorter"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "快来, 少爷.在等着呢.",
+      "background": "bg289_f",
+      "char": "c319_01",
+      "speaker": "same",
+      "before_effect": "enter_from_right_fast",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20247340"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "不是柳树少爷么?你怎么在这里？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20247350"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "因为想给少爷看看\\于是找来了.嘛…",
+      "char": "c319_01",
+      "speaker": "same",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20247360"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "达…",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "surprise",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20247381"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c003_01",
+      "speaker": "same",
+      "facial": "confused",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "达菲…?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20247390"
+    },
+    "12": {
+      "type": "curtain",
+      "background": "season03_3_title",
+      "bgm": "100",
+      "fade_out": "longest2",
+      "wait": "longest",
+      "fade_in": "longest2",
+      "hold": "longest2"
+    }
+  },
+  "phase2": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longest2",
+      "fade_in": "longest",
+      "hold": "longest"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "<b>签约贝尔诺特几日后.</b>",
+      "background": "bg263_F",
+      "bgm": "9",
+      "char": "none",
+      "speaker": "none"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "你好?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260001"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "近来常见的很呢.",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260011"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "鲁伯斯和洛尹都好么?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260021"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "多亏你了.顺便说下你的主人和那个小鬼的训练\\是不久前才结束的吧?",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260033"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "再也不用来洛尹的道场了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260043"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "话说贝尔诺特来了么?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260051"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "说是要成为洛尹的弟子后\\就很难再见到了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260061"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "哈哈!看来是玩够使魔的游戏了.\\贝尔诺特刚才和洛尹出去了.",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260073"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "说要是谈判来的, 但只是无聊罢了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260081"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "托他的福把我一个人留下\\在这里清扫道场.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260091"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "各种意义上来说你辛苦了.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260101"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "仅此而已?",
+      "bgm": "100",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "voiceid": "20260114"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "嗯?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260121"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "贝尔诺特好像并不是因为\\好奇才来找我的吧…",
+      "bgm": "92",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260131"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "虽然贝尔诺特是很难驾驭的恶魔,\\但是对你的主人不是挺好的么?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260141"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "直截了当的说.\\反正就算传过来也听不懂.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "voiceid": "20260152"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "<color=808080>(比我想象中要乖巧的人.</color>\\<color=808080>到此为止想要隐藏内心的我也是徒劳的…)</color>",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "dark",
+      "voiceid": "20260192"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "这么说的话…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260162"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "没有看到达菲咯?\\我知道和杜兰达很相配来的.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260172"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "那个小鬼发生什么事了么?",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260181"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "详情无可奉告,\\但我知道达菲从昨天开始就没有回家.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260201"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "哼… 在争霸战中竟然弄丢了女妖…\\主人需要担心的可真不少.",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260213"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "<color=808080>(就连主人都有不知道的</color>\\<color=808080>没啥好说的.)</color>",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "dark",
+      "voiceid": "20260221"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "实话实说,\\现在能回答我的问题了么?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260231"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "是说第二天就不知去向了吧?\\如果是达菲的话… 昨天到是看到了.",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260241"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "本来以为独自在游乐场玩来想上去说话\\来的, 那人突然出现把她带走了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260251"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "那是谁呢?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20260263"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "柳树公子么.\\是你主人的使魔.",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260271"
+    },
+    "31": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longer",
+      "fade_in": "normal",
+      "hold": "normal"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "其他家伙都是绿油油的,\\就这一个家伙蔫蔫的.",
+      "background": "bg070_f",
+      "bgm": "9",
+      "char": "c289_00",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "gray",
+      "voiceid": "20260281"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "是伤住根了么?哼…\\不管怎么说还是买些高级营养剂比较好.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "toonear",
+      "screen_effect": "gray",
+      "voiceid": "20260292"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "顺便说下若有漂亮的花盆… 嗯?",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "normal",
+      "screen_effect": "gray",
+      "voiceid": "20260301"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "藏好点～头发都漏出来了～",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "screen_effect": "gray",
+      "voiceid": "20260312"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "今天也是一个人玩.",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "voiceid": "20260321"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "仔细想想…\\这货还真的不适合魔王争霸战.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "voiceid": "20260333"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "话说见到无忧无虑的主人\\这算是幸运的吧…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "voiceid": "20260342"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "这次是达菲抓人~ 下次还是达菲抓人~\\下下次依然~",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy",
+      "screen_effect": "gray",
+      "voiceid": "20260352"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "…真是个宝贝.\\哈哈… 捉迷藏… 怎么玩来的?",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "left",
+      "after_effect": "go_to_right_slow",
+      "screen_effect": "gray",
+      "voiceid": "20260362"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "啊!柳少!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy",
+      "screen_effect": "gray",
+      "voiceid": "20260371"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "叫我柳树公子.\\独自在这里干嘛呢?",
+      "bgm": "134",
+      "char": "c319_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast",
+      "screen_effect": "gray",
+      "voiceid": "20260380"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "柳树公子?",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "enter_from_right_fast",
+      "screen_effect": "gray",
+      "voiceid": "20260392"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "正在抓人呢.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "screen_effect": "gray",
+      "voiceid": "20260401"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "哈哈!真是个有趣的笑话.一个人捉迷藏.\\是啊, 一个人捉迷藏的话怎么玩?",
+      "char": "c319_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "voiceid": "20260410"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "柳树少爷也想玩么?\\那么… 不是一个人而是两个人的捉迷藏?",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "facial": "smile",
+      "screen_effect": "gray",
+      "voiceid": "20260421"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "这样就行了.孩子的想法…\\相对一个人来说貌似两个人更有意思…",
+      "char": "c319_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "voiceid": "20260430"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "想和孩子一起玩么?",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "gray",
+      "voiceid": "20260440"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "嗯!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "facial": "joy",
+      "screen_effect": "gray",
+      "voiceid": "20260451"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "那么, 换个地方吧.",
+      "char": "c319_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "voiceid": "20260460"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "嗯?达菲喜欢这里…",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "voiceid": "20260471"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "是个比这里更有意思的地方哦.\\相信我跟我来吧.",
+      "char": "c319_01",
+      "speaker": "same",
+      "pos": "right",
+      "after_effect": "go_to_right_point",
+      "screen_effect": "gray",
+      "voiceid": "20260480"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "知道了!嘿嘿.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "after_effect": "go_to_right_point",
+      "screen_effect": "gray",
+      "voiceid": "20260491"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "是个温顺的恶魔…\\真的挺适合做使魔的.",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "voiceid": "20260502"
+    },
+    "55": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal",
+      "fade_in": "normal",
+      "hold": "normal"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "以为是你的主人授意让你\\带走达菲的… 但好像并不是那样?",
+      "background": "bg263_F",
+      "bgm": "92",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20260513"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "<color=808080>(柳树公子为什么…)</color>",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "dark",
+      "voiceid": "20260522"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "知道了.谢谢你的协助.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "after_effect": "go_to_left_point",
+      "voiceid": "20260531"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "c289_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "60": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longest",
+      "wait": "longer"
+    }
+  }
+}

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Destiny Child · 性转天子与NPC本地快速校验替换工作台</title>
+<style>
+  :root {
+    --bg: #12131a; --panel: #1a1c26; --panel2: #232634; --border: #32364a;
+    --gold: #f0c46c; --accent: #ff6b9d; --ok: #42d392; --warn: #ffb84d; --text: #eaeef7; --muted: #9299b0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei", system-ui, sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  header { height: 50px; background: #161822; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; }
+  header h1 { font-size: 16px; color: var(--gold); letter-spacing: 0.5px; }
+  .stats { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+  .stats b { color: var(--text); }
+  .layout { flex: 1; display: grid; grid-template-columns: 330px 1fr 350px; min-height: 0; }
+
+  /* Left Sidebar */
+  .sidebar { background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+  .search-box { padding: 10px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .search-box input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 6px; font-size: 13px; }
+  .tabs, .filters { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill { font-size: 11px; padding: 4px 8px; border-radius: 5px; background: var(--panel2); color: var(--muted); cursor: pointer; border: 1px solid transparent; user-select: none; }
+  .pill.active { background: #2f2838; color: var(--gold); border-color: var(--gold); }
+  .item-list { flex: 1; overflow-y: auto; padding: 6px; }
+  .item-row { padding: 8px 10px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px; border: 1px solid transparent; }
+  .item-row:hover { background: var(--panel2); }
+  .item-row.active { background: #2a2436; border-color: var(--gold); }
+  .item-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 195px; }
+  .item-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .badges { display: flex; gap: 4px; align-items: center; }
+  .badge { font-size: 10px; padding: 2px 5px; border-radius: 4px; }
+  .b-mod { background: rgba(255,107,157,0.18); color: #ff85af; border: 1px solid rgba(255,107,157,0.4); }
+  .b-ok { background: rgba(66,211,146,0.18); color: var(--ok); }
+  .b-todo { background: rgba(255,184,77,0.2); color: var(--warn); }
+
+  /* Center Dual Stage */
+  .stage-wrap { display: flex; flex-direction: column; min-height: 0; background: #0e1016; }
+  .toolbar { padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12px; }
+  .btn { background: var(--panel2); color: var(--text); border: 1px solid var(--border); padding: 5px 11px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+  .btn:hover { border-color: var(--gold); color: var(--gold); }
+  .btn.primary { background: linear-gradient(135deg, #d89b3c, #b97720); color: #111; font-weight: 700; border: none; }
+  .btn.success { background: #218c61; border-color: #34b882; color: #fff; font-weight: 600; }
+  .btn.danger { background: #5a2330; border-color: #96384d; color: #ffb3c1; }
+  .viewports { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; min-height: 0; }
+  .vp { border: 1px solid var(--border); border-radius: 8px; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+  .vp.checker { background-image: linear-gradient(45deg, #1b1d26 25%, transparent 25%), linear-gradient(-45deg, #1b1d26 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1b1d26 75%), linear-gradient(-45deg, transparent 75%, #1b1d26 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0px; background-color: #13151c; }
+  .vp.light { background: #e9ecf2; }
+  .vp-hdr { padding: 6px 12px; background: rgba(18,19,26,0.82); font-size: 12px; color: var(--gold); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; z-index: 2; }
+  .vp-body { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+  .vp-body img { max-width: 96%; max-height: 96%; object-fit: contain; transition: transform 0.15s ease; }
+  .breathe { animation: dcBreathe 2.8s ease-in-out infinite; transform-origin: 50% 92%; }
+  @keyframes dcBreathe { 0%, 100% { transform: scale(1, 1) translateY(0); } 50% { transform: scale(1.012, 0.992) translateY(-4px); } }
+
+  /* Right Inspector */
+  .inspector { background: var(--panel); border-left: 1px solid var(--border); padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .card h3 { font-size: 13px; color: var(--gold); }
+  .kv { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .kv span { color: var(--text); }
+  textarea { width: 100%; min-height: 96px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-size: 12px; line-height: 1.45; resize: vertical; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .num-in { width: 72px; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 4px 6px; border-radius: 4px; font-size: 12px; }
+  #toast { position: fixed; bottom: 18px; right: 18px; background: #242938; border: 1px solid var(--gold); color: var(--text); padding: 10px 16px; border-radius: 8px; font-size: 13px; display: none; z-index: 99; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+</style>
+</head>
+<body>
+<header>
+  <h1>★ 天命之子 Destiny Child · 本地模型与全性转 NPC 快速校验替换工作台</h1>
+  <div class="stats" id="statsBar">正在扫描本地客户端资产...</div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="search-box">
+      <input type="text" id="qInput" placeholder="搜索 ID / 中文名 (如 c315, n00, 玛蒙, m255)..." oninput="renderList()">
+      <div class="tabs" id="catTabs">
+        <div class="pill active" data-cat="all" onclick="setCat('all')">全部</div>
+        <div class="pill" data-cat="npc" onclick="setCat('npc')">剧情NPC</div>
+        <div class="pill" data-cat="child" onclick="setCat('child')">天子/皮肤</div>
+        <div class="pill" data-cat="monster" onclick="setCat('monster')">魔物m*</div>
+        <div class="pill" data-cat="puppet" onclick="setCat('puppet')">人偶</div>
+        <div class="pill" data-cat="carta" onclick="setCat('carta')">灵魂宪章</div>
+        <div class="pill" data-cat="spa_chibi" onclick="setCat('spa_chibi')">温泉/小人</div>
+      </div>
+      <div class="filters" id="modFilters">
+        <div class="pill active" data-flt="modified" onclick="setFlt('modified')">已性转/已改</div>
+        <div class="pill" data-flt="all" onclick="setFlt('all')">含未改原版</div>
+        <div class="pill" data-flt="todo" onclick="setFlt('todo')">待重制</div>
+        <div class="pill" data-flt="approved" onclick="setFlt('approved')">已确认满意</div>
+      </div>
+    </div>
+    <div class="item-list" id="itemList"></div>
+  </aside>
+
+  <main class="stage-wrap">
+    <div class="toolbar">
+      <button class="btn" onclick="toggleWire()">网格线 (UV Wireframe): <b id="wireLbl">关</b></button>
+      <button class="btn" onclick="toggleBreathe()">呼吸动态模拟: <b id="breatheLbl">开</b></button>
+      <button class="btn" onclick="toggleBg()">切换深/浅底色检查白边</button>
+      <button class="btn" onclick="toggleTexMode()">查看模式: <b id="texModeLbl">骨骼正向渲染</b></button>
+      <span style="color:var(--muted);margin-left:auto" id="curPathLbl">请选择左侧角色/NPC</span>
+    </div>
+    <div class="viewports">
+      <div class="vp checker" id="vpLeft">
+        <div class="vp-hdr"><span>原版备份 (.orig 实时 Live2D / 原图)</span><span id="origTag"></span></div>
+        <div class="vp-body">
+          <iframe id="frameOrig" style="width:100%;height:100%;border:none;display:none"></iframe>
+          <img id="imgOrig" alt="原版预览" style="display:none">
+        </div>
+      </div>
+      <div class="vp checker" id="vpRight">
+        <div class="vp-hdr"><span id="rightTitle">当前客户端模型 (.pck 实时 Live2D)</span><span id="curTag"></span></div>
+        <div class="vp-body">
+          <iframe id="frameCur" style="width:100%;height:100%;border:none;display:none"></iframe>
+          <img id="imgCur" alt="当前/候选预览" style="display:none">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="inspector">
+    <div class="card">
+      <h3>模型与网格诊断信息</h3>
+      <div class="kv" id="metaBox">点击左侧任意天子 / NPC / 人偶 / 宪章即可秒级正向渲染对比，无需启动模拟器。</div>
+      <div class="row">
+        <button class="btn success" onclick="markStatus('approved')">✅ 标记满意</button>
+        <button class="btn danger" onclick="markStatus('todo')">🔄 标记待重制</button>
+        <button class="btn" onclick="markStatus('unreviewed')">清除标记</button>
+      </div>
+    </div>
+
+    <div class="card" id="camCard" style="display:none">
+      <h3>站姿比例与镜头校准 (model_info.json)</h3>
+      <div class="row">
+        <label style="font-size:12px">缩放 Scale</label>
+        <input class="num-in" type="number" step="0.02" id="camScale" value="1.02">
+        <label style="font-size:12px">X</label>
+        <input class="num-in" type="number" step="5" id="camX" value="0">
+        <label style="font-size:12px">Y</label>
+        <input class="num-in" type="number" step="5" id="camY" value="-15">
+      </div>
+      <button class="btn" onclick="saveCamera()">保存镜头参数至 model_info.json</button>
+    </div>
+
+    <div class="card">
+      <h3>快速替换工作流（暂存预览 → 确认落盘）</h3>
+      <div style="font-size:11px;color:var(--muted)">1. 上传本地透明底或纯白底立绘（自动抠图 + 零符号偏移绑定 Live2D 骨骼）：</div>
+      <input type="file" id="fileUp" accept="image/*" onchange="uploadLocalPng(this)" style="font-size:12px">
+
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">2. 或调用本地 GPT 原生赛璐璐重绘（去假细节纹理约束）：</div>
+      <textarea id="promptBox">基于原版角色构图、服饰特征与剪影比例，将其重绘为《天命之子 Destiny Child》（金亨泰/Shift-Up）官方原版风格的魅力女性角色全身立绘，纯白背景(#FFFFFF)。严格使用干净利落的赛璐璐轮廓线、清晰大色块与平滑柔和的喷枪渐变阴影；严禁细碎假发丝、写实毛孔、油腻噪点或拼贴痕迹，确保头身比例自然完整。</textarea>
+      <button class="btn primary" id="btnGpt" onclick="runGptRedraw()">✨ 调用 GPT 生成暂存候选图</button>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:4px 0">
+      <div class="row">
+        <button class="btn success" onclick="applyCandidate(false)">💾 确认写入客户端</button>
+        <button class="btn success" onclick="applyCandidate(true)">📱 写入并静默推模拟器</button>
+        <button class="btn danger" onclick="revertOrig()">↩️ 恢复原版(.orig)</button>
+      </div>
+    </div>
+  </aside>
+</div>
+<div id="toast"></div>
+
+<script>
+let ALL_ITEMS = [];
+let CUR_CAT = 'all';
+let CUR_FLT = 'modified';
+let CUR_ITEM = null;
+let WIRE = false;
+let BREATHE = true;
+let LIGHT_BG = false;
+let TEX_MODE = false;
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => el.style.display = 'none', 3600);
+}
+
+async function loadCatalog(keepSelection=true) {
+  const r = await fetch('/api/catalog').then(x => x.json());
+  ALL_ITEMS = r.items;
+  const s = r.stats;
+  document.getElementById('statsBar').innerHTML =
+    `<span>总条目: <b>${s.total}</b></span>` +
+    `<span>已性转/修改: <b style="color:#ff85af">${s.modified}</b></span>` +
+    `<span>已确认满意: <b style="color:#42d392">${s.approved}</b></span>` +
+    `<span>待重制: <b style="color:#ffb84d">${s.todo}</b></span>` +
+    `<span>GPT接口: <b>${s.ai_configured ? '已就绪' : '未配置(.env.local)'}</b></span>`;
+  renderList();
+  if (!keepSelection && ALL_ITEMS.length) {
+    const first = ALL_ITEMS.find(x => x.vid === 'c488_00') || ALL_ITEMS.find(x => x.modified) || ALL_ITEMS[0];
+    if (first) selectItem(first.id);
+  } else if (CUR_ITEM) {
+    const updated = ALL_ITEMS.find(x => x.id === CUR_ITEM.id);
+    if (updated) CUR_ITEM = updated;
+  }
+}
+
+function setCat(c) {
+  CUR_CAT = c;
+  document.querySelectorAll('#catTabs .pill').forEach(el => el.classList.toggle('active', el.dataset.cat === c));
+  renderList();
+}
+
+function setFlt(f) {
+  CUR_FLT = f;
+  document.querySelectorAll('#modFilters .pill').forEach(el => el.classList.toggle('active', el.dataset.flt === f));
+  renderList();
+}
+
+function renderList() {
+  const q = document.getElementById('qInput').value.trim().toLowerCase();
+  const box = document.getElementById('itemList');
+  const filtered = ALL_ITEMS.filter(it => {
+    if (CUR_CAT !== 'all' && it.category !== CUR_CAT) return false;
+    if (CUR_FLT === 'modified' && !it.modified) return false;
+    if (CUR_FLT === 'todo' && it.review_status !== 'todo') return false;
+    if (CUR_FLT === 'approved' && it.review_status !== 'approved') return false;
+    if (q && !(it.id.toLowerCase().includes(q) || it.name.toLowerCase().includes(q) || it.vid.toLowerCase().includes(q) || it.sub_tag.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  box.innerHTML = filtered.slice(0, 450).map(it => {
+    const act = CUR_ITEM && CUR_ITEM.id === it.id ? 'active' : '';
+    let b = '';
+    if (it.modified) b += `<span class="badge b-mod">已改</span>`;
+    if (it.review_status === 'approved') b += `<span class="badge b-ok">✓</span>`;
+    if (it.review_status === 'todo') b += `<span class="badge b-todo">待改</span>`;
+    return `<div class="item-row ${act}" onclick="selectItem('${it.id}')">
+      <div>
+        <div class="item-title">${it.name}</div>
+        <div class="item-sub">${it.vid} · ${it.sub_tag} (${it.size_kb}KB)</div>
+      </div>
+      <div class="badges">${b}</div>
+    </div>`;
+  }).join('') + (filtered.length > 450 ? `<div style="padding:8px;font-size:11px;color:var(--muted)">共匹配 ${filtered.length} 项，请用搜索框精确筛选...</div>` : '');
+}
+
+async function selectItem(id, showCand=false) {
+  const it = ALL_ITEMS.find(x => x.id === id);
+  if (!it) return;
+  CUR_ITEM = it;
+  renderList();
+  document.getElementById('curPathLbl').textContent = `${it.name} (${it.rel_path})`;
+  document.getElementById('origTag').textContent = it.has_orig ? '含 .orig 备份' : '当前即原版';
+  const useCand = showCand || it.has_candidate;
+  document.getElementById('rightTitle').textContent = useCand ? '★ 暂存候选图预览 (尚未覆盖客户端)' : '当前客户端模型 (.pck)';
+  refreshViewportImages(useCand);
+
+  const det = await fetch(`/api/detail?id=${encodeURIComponent(id)}`).then(x => x.json());
+  if (det.ok) {
+    const m = det.meta || {};
+    document.getElementById('metaBox').innerHTML =
+      `<div>资源 ID: <span>${it.id}</span></div>` +
+      `<div>文件路径: <span>${it.rel_path}</span></div>` +
+      (m.mesh_count !== undefined ? `<div>Live2D 网格: <span>${m.visible_meshes || m.mesh_count}/${m.mesh_count} 层</span> · 贴图: <span>${m.tex_count} 张 ${JSON.stringify(m.tex_sizes||[])}</span> · 动作: <span>${m.mtn_count} 个</span></div>` : '') +
+      (m.is_bespoke_4layer ? `<div style="color:#42d392">★ 零偏移定制 4 层女性化骨骼 (.moc 14816B)</div>` : '');
+    const camCard = document.getElementById('camCard');
+    if (id.startsWith('char:')) {
+      camCard.style.display = 'flex';
+      const hm = (det.model_info && det.model_info.home) || {scale: 1.0, position: {x: 0, y: 0}};
+      document.getElementById('camScale').value = hm.scale ?? 1.0;
+      document.getElementById('camX').value = (hm.position && hm.position.x) ?? 0;
+      document.getElementById('camY').value = (hm.position && hm.position.y) ?? 0;
+    } else {
+      camCard.style.display = 'none';
+    }
+  }
+}
+
+function refreshViewportImages(useCand=false) {
+  if (!CUR_ITEM) return;
+  const ts = Date.now();
+  const idEnc = encodeURIComponent(CUR_ITEM.id);
+  const fO = document.getElementById('frameOrig'), fC = document.getElementById('frameCur');
+  const iO = document.getElementById('imgOrig'), iC = document.getElementById('imgCur');
+
+  if (CUR_ITEM.id.startsWith('char:') && !TEX_MODE) {
+    iO.style.display = 'none'; iC.style.display = 'none';
+    fO.style.display = 'block'; fC.style.display = 'block';
+    const vid = encodeURIComponent(CUR_ITEM.vid);
+    fO.src = `/player.html?ver=orig&vid=${vid}&_=${ts}`;
+    fC.src = `/player.html?ver=${useCand?'cand':'cur'}&vid=${vid}&_=${ts}`;
+  } else {
+    fO.style.display = 'none'; fC.style.display = 'none';
+    fO.src = 'about:blank'; fC.src = 'about:blank';
+    iO.style.display = 'block'; iC.style.display = 'block';
+    if (TEX_MODE && CUR_ITEM.id.startsWith('char:')) {
+      iO.src = `/api/texture?id=${idEnc}&ver=orig&t=0&_=${ts}`;
+      iC.src = `/api/texture?id=${idEnc}&ver=cur&t=0&_=${ts}`;
+    } else {
+      iO.src = `/api/render?id=${idEnc}&ver=orig&wire=${WIRE?1:0}&_=${ts}`;
+      iC.src = `/api/render?id=${idEnc}&ver=${useCand?'cand':'cur'}&wire=${WIRE?1:0}&_=${ts}`;
+    }
+  }
+}
+
+function toggleWire() {
+  WIRE = !WIRE;
+  document.getElementById('wireLbl').textContent = WIRE ? '开' : '关';
+  refreshViewportImages(CUR_ITEM && CUR_ITEM.has_candidate);
+}
+
+function toggleBreathe() {
+  BREATHE = !BREATHE;
+  document.getElementById('breatheLbl').textContent = BREATHE ? '开' : '关';
+  document.getElementById('imgCur').classList.toggle('breathe', BREATHE);
+}
+
+function toggleBg() {
+  LIGHT_BG = !LIGHT_BG;
+  ['vpLeft', 'vpRight'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.toggle('light', LIGHT_BG);
+    el.classList.toggle('checker', !LIGHT_BG);
+  });
+}
+
+function toggleTexMode() {
+  TEX_MODE = !TEX_MODE;
+  document.getElementById('texModeLbl').textContent = TEX_MODE ? '原始 PNG 贴图集' : '骨骼正向渲染';
+  refreshViewportImages(false);
+}
+
+async function markStatus(st) {
+  if (!CUR_ITEM) return;
+  await fetch('/api/mark_status', {method:'POST', body:JSON.stringify({id:CUR_ITEM.id, status:st})});
+  toast(`已更新 [${CUR_ITEM.name}] 状态为: ${st}`);
+  await loadCatalog(true);
+}
+
+async function saveCamera() {
+  if (!CUR_ITEM || !CUR_ITEM.id.startsWith('char:')) return;
+  const body = {
+    vid: CUR_ITEM.vid,
+    scale: parseFloat(document.getElementById('camScale').value),
+    x: parseInt(document.getElementById('camX').value, 10),
+    y: parseInt(document.getElementById('camY').value, 10),
+  };
+  const r = await fetch('/api/save_camera', {method:'POST', body:JSON.stringify(body)}).then(x=>x.json());
+  if (r.ok) toast(`已保存 ${CUR_ITEM.vid} 镜头参数至 model_info.json！`);
+}
+
+function uploadLocalPng(inp) {
+  if (!CUR_ITEM || !inp.files.length) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    toast('正在抠图并构建暂存候选包...');
+    const r = await fetch('/api/stage_upload', {
+      method: 'POST',
+      body: JSON.stringify({id: CUR_ITEM.id, image_b64: reader.result})
+    }).then(x => x.json());
+    if (r.ok) {
+      CUR_ITEM.has_candidate = true;
+      toast('暂存候选已生成！请看右侧预览窗，满意后点【确认写入客户端】。');
+      selectItem(CUR_ITEM.id, true);
+    } else toast('失败: ' + r.error);
+  };
+  reader.readAsDataURL(inp.files[0]);
+}
+
+async function runGptRedraw() {
+  if (!CUR_ITEM) return;
+  const btn = document.getElementById('btnGpt');
+  btn.disabled = true; btn.textContent = '⏳ 正在调用 GPT 赛璐璐重绘 (约15-25秒)...';
+  try {
+    let orig_b64 = '';
+    const fO = document.getElementById('frameOrig');
+    if (CUR_ITEM.id.startsWith('char:') && fO.contentWindow && fO.contentWindow.captureLive2DPng) {
+      orig_b64 = fO.contentWindow.captureLive2DPng();
+    }
+    const r = await fetch('/api/stage_gpt_redraw', {
+      method: 'POST',
+      body: JSON.stringify({id: CUR_ITEM.id, prompt: document.getElementById('promptBox').value, orig_b64})
+    }).then(x => x.json());
+    if (r.ok) {
+      CUR_ITEM.has_candidate = true;
+      toast('✨ GPT 候选图生成完毕！请对比左右视口，确认无误后点【确认写入客户端】。');
+      selectItem(CUR_ITEM.id, true);
+    } else {
+      toast('GPT 生成失败: ' + r.error);
+    }
+  } finally {
+    btn.disabled = false; btn.textContent = '✨ 调用 GPT 生成暂存候选图';
+  }
+}
+
+async function applyCandidate(pushAdb) {
+  if (!CUR_ITEM) return;
+  const r = await fetch('/api/apply_candidate', {
+    method: 'POST',
+    body: JSON.stringify({id: CUR_ITEM.id, push_adb: pushAdb})
+  }).then(x => x.json());
+  if (r.ok) {
+    CUR_ITEM.has_candidate = false;
+    toast(r.msg);
+    await loadCatalog(true);
+    selectItem(CUR_ITEM.id, false);
+  } else toast('写入失败: ' + r.error);
+}
+
+async function revertOrig() {
+  if (!CUR_ITEM || !confirm(`确定要将 ${CUR_ITEM.name} 恢复为原版 .orig 备份吗？`)) return;
+  const r = await fetch('/api/revert_orig', {method:'POST', body:JSON.stringify({id:CUR_ITEM.id})}).then(x=>x.json());
+  if (r.ok) {
+    toast(r.msg);
+    await loadCatalog(true);
+    selectItem(CUR_ITEM.id, false);
+  } else toast(r.error);
+}
+
+loadCatalog(false);
+</script>
+</body>
+</html>

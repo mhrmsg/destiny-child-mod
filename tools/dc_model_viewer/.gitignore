@@ -1,0 +1,5 @@
+.env.local
+.cache/
+candidates/
+__pycache__/
+*.pyc

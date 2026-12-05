@@ -1,0 +1,185 @@
+﻿{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "你…是不是在无视我?",
+      "background": "bg086_f",
+      "bgm": "4",
+      "char": "c000_01",
+      "speaker": "same"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "才,此不是.我,我是忘记了.",
+      "char": "c269_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "忘记了~?房间乱成这个样子你让我相信你?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "我不是故意的,哼~!我是真的忘记了,哼!",
+      "char": "c269_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "狠下心捣乱也不可能像你这样乱七八糟的!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "我都说了别再我房间里捣乱\\刚说完没多久还跟我闯祸?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "confused"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "哇啊啊啊啊~!!你跟我发火了!!",
+      "char": "c269_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "哈啊…没法活了…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sigh"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "家里这叫什么?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation",
+      "before_effect": "enter_from_right_fast"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "呃呃~!!你发火之前听我说!\\这不是我的作品是那个小妖精的作品!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "衣服全都翻出来丢在了地板上, 墙壁都是被乱涂,",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "窗帘被撕破,刚买没多久的书变成卫生纸了…\\这些都是妖精一个人干的?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "这么小,年幼,软弱的天子干的?\\你能不能跟我说点有用的,主人.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "妖精.丽莎误会了.快点说实话.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "哇啊啊昂~!!你发火了!你跟我发火了!\\我害怕~!!呜啊啊~!!",
+      "char": "c269_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "dialog_shake"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "你不光诬赖她\\还喊?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "作为主人有点过分的不够格.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "我都说了我不是~!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "最近貌似疏忽了对主人的教育.\\跟我来.我要好好教训你.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "after_effect": "go_to_right_point"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "我,我错了!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "cry",
+      "after_effect": "go_to_right_point"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "哇啊啊啊啊~!!呃…呜呜…哎呀?怎么谁都不在?",
+      "char": "c269_01",
+      "speaker": "same"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "什么鬼~!大家都去玩了吗?\\都不带我~!!带我一起走,姐姐~!!",
+      "char": "keep",
+      "speaker": "same",
+      "after_effect": "go_to_right_point"
+    },
+    "24": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

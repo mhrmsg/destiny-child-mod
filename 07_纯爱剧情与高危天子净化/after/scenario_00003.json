@@ -1,0 +1,680 @@
+﻿{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "3那么~ 今天的配额结束!\\",
+      "background": "bg224_f",
+      "bgm": "9",
+      "char": "c294_01",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack",
+      "voiceid": "2201731"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "做得这么粗糙没关系吗…!?\\这个, 说出来是天子做的都让人感到难堪的家伙们.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2201743"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "对于昨天也没什么可说的.\\",
+      "char": "c294_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2201752"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "不觉得有点奇怪吗?\\还以为指令会有什么不同还是和昨天一样啊?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "voiceid": "2201763"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "是想试探我们的行动吧.\\",
+      "char": "c294_01",
+      "speaker": "same",
+      "voiceid": "2201772"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "和那个没关系.反正巴贝尔和我之间的契约 \\是像浮云一般抽象的契约.",
+      "char": "c294_00",
+      "speaker": "same",
+      "mvd": "ux/battle/sfx_enchant.mvd|boom_start",
+      "voiceid": "2201782"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "这种荒唐的契约谁相信了谁才是傻瓜.\\",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2201792"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "真是恶毒, 这些恶魔…  \\",
+      "char": "c000_01",
+      "speaker": "same",
+      "facial": "irritation",
+      "voiceid": "2201803"
+    },
+    "9": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "巴贝尔先生~ \\这是今天的配额~",
+      "background": "bg121_f",
+      "bgm": "59",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_left_fast",
+      "voiceid": "2201811"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "…辛苦了.\\在这里请称我为巴贝尔修女.",
+      "char": "c317_00",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2201822"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "我知道了 巴贝尔先生~ \\",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2201832"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "…请进.\\",
+      "char": "c317_00",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2201844"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "果然不能只看标准.\\对带来的怪物一点也不关心.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "2201852"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "啊,对了.\\那么, 要看看吗?<b>巴托里</b> .",
+      "char": "c317_00",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2201862"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "…在这里请叫我伊丽莎白.\\",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2201871"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "伊,伊,伊丽莎白…姐妹!",
+      "char": "c295_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_right_fast",
+      "voiceid": "2201882"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "呜呜呜… \\呃啊啊啊!",
+      "char": "keep",
+      "speaker": "same",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack",
+      "voiceid": "2201892"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "啊, 果然… \\还是没有忍住.",
+      "char": "c317_00",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2201902"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "…!\\这个, 该怎么…",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2201912"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "恢复精神了吗?!\\",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2201922"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "…修改过了吗?\\",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2201933"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "是那样的条件吗?\\还是变回了德蕾莎姐妹.",
+      "char": "c317_00",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2201942"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "如果获得更多的成果, \\我也会给予符合她心意的结果.",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2201952"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "虽然还很微小但是, \\那个… 随着你所做的事情慢慢的改变吧",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2201962"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "明天会给你下达一些不一样的指令.\\",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2201972"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "那么明天见.\\",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "voiceid": "2201982"
+    },
+    "28": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "今天我自己去吧.\\",
+      "background": "bg224_f",
+      "bgm": "58",
+      "char": "c294_01",
+      "speaker": "same",
+      "one_ani": "attack",
+      "mvd": "ux/battle/sfx_enchant.mvd|boom_start",
+      "voiceid": "2201992"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "啊?怎么突然…?\\",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused",
+      "voiceid": "2202003"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "难道我只是在拖后腿吗?!\\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky",
+      "voiceid": "2202012"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "不是的, 不是的.\\是那样的命令.",
+      "char": "c294_01",
+      "speaker": "same",
+      "voiceid": "2202022"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "<b>《只有通过自己的力量把天子召集过来》\\",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2202032"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "<b>《禁止抢夺主人失去的天子和 \\其他恶魔的天子》",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "voiceid": "2202042"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "真是麻烦的规则… \\",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "voiceid": "2202051"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "是吧?\\好像有什么鬼名堂的样子.",
+      "char": "c294_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2202062"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "非要让我亲自召集天子\\真是让人难以理解的命令…",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2202072"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "…无论如何请小心.\\如果发生了什么情… 就, 联系我吧.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2202083"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "嘿嘿.\\真的是特别担心呢.",
+      "char": "c294_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2202092"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "那么到此为止吧.\\谢谢你,让你费心了 .",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "voiceid": "2202102"
+    },
+    "41": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "哼~\\",
+      "background": "bg034_f",
+      "bgm": "4",
+      "char": "c003_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "joy",
+      "voiceid": "2202112"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "呃啊啊!\\",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shock",
+      "one_ani": "attack",
+      "voiceid": "2202121"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "你这个坏大角… \\怪不得想要偷偷溜走!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2202132"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "把魔王争夺战抛到脑后, \\独自在这里玩游戏!",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "voiceid": "2202142"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "嘘!嘘!\\小点声, 达菲!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2202152"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "你怎么会来这里?\\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "voiceid": "2202162"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "像往常一样啊… \\",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2202171"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "溜达过来的… \\你真的是我们家的骄傲啊…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "nonsense",
+      "voiceid": "2202182"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "噗哈哈.\\",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "victory",
+      "voiceid": "2202192"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "但是主人~\\巴托里和你是什么关系?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "voiceid": "2202202"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "难道… \\是那样的关系?嘿嘿~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "victory",
+      "voiceid": "2202212"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "你知道那样的关系又是什么关系?\\",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "2202222"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "我当然知道!\\",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2202232"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "就是那种羞羞的关系啊!\\",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "victory",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "2202242"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "羞羞的关系又是什么关系?\\",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sigh",
+      "voiceid": "2202252"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "… \\ ",
+      "char": "c003_01",
+      "speaker": "same",
+      "facial": "victory",
+      "voiceid": "2202262"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "果然不明白.\\",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah",
+      "voiceid": "2202271"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "先跟我过来!\\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2202282"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "哎呀~ \\达菲很忙的啦!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle",
+      "screen_effect": "dialog_shake",
+      "voiceid": "2202292"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "现在开始我要和杜兰达\\一起去玩泥巴!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy",
+      "voiceid": "2202302"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "是啊, 重要的事情就在眼前… \\杜兰达知道那件事吗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah",
+      "voiceid": "2202313"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "那个现在正要去谈.\\",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "victory",
+      "voiceid": "2202322"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "真拿你没办法… \\那么今天就跟我合作吧.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2202332"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "事实上想要交给你 \\一件特殊的任务知道吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "voiceid": "2202342"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "特殊的任务…?\\",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "voiceid": "2202352"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "是啊.\\如果不是有能力的魅魔就做不到的事情.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle",
+      "voiceid": "2202362"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "那么达菲只好帮帮你了.\\是什么事说来听听!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "victory",
+      "voiceid": "2202371"
+    },
+    "69": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "这是非常了不起的事… \\",
+      "background": "bg112_f",
+      "bgm": "9",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "angry",
+      "voiceid": "2202382"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "主人, 难道要紧紧地跟在 \\巴托里的后面吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky",
+      "voiceid": "2202392"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "那是犯罪啊.\\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "angry",
+      "voiceid": "2202402"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "这不是到现在为止一直跟在我后面的 \\家伙该说的话吧!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah",
+      "voiceid": "2202411"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "对你的那种选择性的正义感 \\表示由衷的敬佩.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2202422"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "那么, 就不要光嘴上说说,表现出你的实力吧!\\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2202431"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "能做好吗?蹑手蹑脚的跟着就行了.\\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2202442"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "呜呜… 总感觉跟着的是一块巧克力牛奶… \\",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "angry",
+      "voiceid": "2202452"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "蹑手蹑脚跟着的两个… \\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy",
+      "voiceid": "2202462"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "你的那种选择性的正义感真的… \\算了… 我知道了.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy",
+      "voiceid": "2202472"
+    },
+    "80": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

@@ -1,0 +1,379 @@
+﻿{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "9",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "longest"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "赞美!你好.\\",
+      "background": "bg195_f",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2013272"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "你好,赞美!\\",
+      "char": "none",
+      "speaker": "girl",
+      "voiceid": "2013281"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "3分钟之后开始检查迟到生了~\\大家要加快脚步哦~",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2013292"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "哎呀,加快脚步的话就不能端正了啊~\\",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "enter_from_right_fast",
+      "voiceid": "2013301"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "（主人啊…）\\",
+      "char": "c001_14",
+      "speaker": "none",
+      "facial": "confused",
+      "screen_effect": "dark",
+      "voiceid": "2013312"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "赞,赞美…\\ …",
+      "char": "c294_00",
+      "speaker": "same",
+      "voiceid": "2013321"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "啊哈哈哈哈,\\我们转学生 好像还不怎么清楚校规是吧,哈~?",
+      "char": "c001_14",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "voiceid": "2013333"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "啊啊,没关系.看起来很紧张的样子… \\有点担心呢.",
+      "char": "c294_00",
+      "speaker": "same",
+      "voiceid": "2013342"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "啊!现在开始上学的学生算迟到哦.  \\从那边的学生开始请记名字进学校~",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "voiceid": "2013351"
+    },
+    "11": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "主人!主人!你不觉得唯独对学生会长\\ 太刻薄了吗~?",
+      "background": "bg060_f",
+      "bgm": "keep",
+      "char": "c001_14",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "teach",
+      "voiceid": "2013363"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "平时看见女的撒腿就跑的人\\ 何为要…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2013372"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "啥~?哈~啊?你好像弄错了吧,我是见到男生\\ 也会逃跑的脸皮薄的独行者!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "voiceid": "2013381"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "但是在这种像四周都被人类包围的封闭的空间里\\ 我的一举一动都被监视着\\ 我还怕什么!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah",
+      "voiceid": "2013391"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "哼哼,那个什么礼拜什么的东西能不能不做了…",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "fury",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "2013402"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "哎呀,头要炸了… \\谁能能救救我…要么净化我…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "voiceid": "2013412"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "哎呀…居然成了高冷小姐姐! \\来来,先镇定一下回教室吧~",
+      "char": "c001_14",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2013422"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "呃呃呃…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "before_effect": "go_to_left_slow",
+      "voiceid": "2013433"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "我还说呢,怎么这么积极行动\\要探索学校内部…",
+      "char": "c001_14",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2013441"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "是因为一周连续做了三次祈祷的事啊.\\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2013452"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "……\\ 要慢慢准备收场了呢?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense",
+      "voiceid": "2013461"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "…但是变得这么坚强,有点可惜了呢?\\ 要不要再待一会儿呢?",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "2013472"
+    },
+    "24": {
+      "type": "curtain",
+      "background": "back_dim50",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "赞美!\\你好…",
+      "background": "bg195_f",
+      "char": "none",
+      "speaker": "girl",
+      "voiceid": "2013482"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "…哎呀,不管了,赞美!\\额啊,咳咳咳咳…还是把我杀了吧,真的…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "unfair",
+      "before_effect": "enter_from_right_fast",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack",
+      "voiceid": "2013491"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "额嗯…果然还得快点收场才行.\\",
+      "char": "c001_14",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "before_effect": "enter_from_right_fast",
+      "voiceid": "2013502"
+    },
+    "28": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "… \\这…怎么办?",
+      "background": "bg222_f",
+      "bgm": "59",
+      "char": "c317_00",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2013517"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "哎呀?什么事啊,巴贝拉修女. \\貌似你有很多烦心事…",
+      "char": "m054_00",
+      "speaker": "same_full",
+      "pos": "right",
+      "distance": "near",
+      "voiceid": "2013522"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "啊,这我原来不想显露出来的…\\呃嗯…其实吧.",
+      "char": "c317_00",
+      "speaker": "same_full",
+      "pos": "left",
+      "voiceid": "2013533"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "合唱部的达丽雅姐妹消失了.\\",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "left",
+      "voiceid": "2013543"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "哎呀,哎呀这可真是大事.\\达丽雅姐妹的话,是在前一个学校闯祸的那个…?",
+      "char": "m054_00",
+      "speaker": "same_full",
+      "pos": "right",
+      "voiceid": "2013552"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "是有点…闯过祸的姐妹.\\但是,现在不应该讨论这个事情.",
+      "char": "c317_00",
+      "speaker": "same_full",
+      "pos": "left",
+      "voiceid": "2013563"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "是~是,对不起,不知不觉的就.\\",
+      "char": "m054_00",
+      "speaker": "same_full",
+      "pos": "right",
+      "voiceid": "2013572"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "不是啊.我好像也有点刁难你了,哈啊…\\但是.我感觉得一点点准备什么措施才行.",
+      "char": "c317_00",
+      "speaker": "same_full",
+      "pos": "left",
+      "voiceid": "2013583"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "当然,赞美!\\",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "left",
+      "before_effect": "go_to_right_point",
+      "voiceid": "2013592"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "是~是~赞美~\\…",
+      "char": "m054_00",
+      "speaker": "same_full",
+      "pos": "right",
+      "voiceid": "2013602"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "整个就是个热血新手老师嘛,巴贝拉修女… \\这种人最让人疲惫的说.",
+      "char": "keep",
+      "speaker": "same_full",
+      "voiceid": "2013612"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "话说,最近怎么这么累呢? \\不知道为什么…总跟喝多了一样有头痛.",
+      "char": "keep",
+      "speaker": "same_full",
+      "voiceid": "2013623"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "…啊,哎呀…?\\ 巴,巴贝拉修女…帮帮…我…",
+      "bgm": "100",
+      "char": "keep",
+      "speaker": "same_full",
+      "distance": "near",
+      "voiceid": "2013632"
+    },
+    "42": {
+      "type": "curtain",
+      "background": "bg222_f",
+      "fade_out": "longest",
+      "wait": "longer",
+      "fade_in": "normal"
+    },
+    "43": {
+      "type": "curtain",
+      "background": "back_red",
+      "fade_out": "longer",
+      "wait": "normal",
+      "fade_in": "shortest"
+    },
+    "44": {
+      "type": "curtain",
+      "background": "bg197_f",
+      "fade_out": "normal",
+      "fade_in": "longest",
+      "hold": "normal"
+    },
+    "45": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

@@ -1,0 +1,654 @@
+﻿{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "《魔王争夺战开始时.》",
+      "background": "bg118_f",
+      "bgm": "9",
+      "char": "none",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "这里就是人界… 没想到这里还挺大…",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "sound": "klaxon",
+      "timeout_forced": "longest_2s"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "你想死?!\\你在路中央干什么!",
+      "char": "none",
+      "speaker": "driver",
+      "speaker_icon": "scenario_icon_02",
+      "pos": "center"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "真是个忙碌的地方…",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused"
+    },
+    "7": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "8": {
+      "type": "curtain",
+      "background": "bg054_f",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "漫无目的… 地走着\\好像走到了危险的地方…",
+      "bgm": "99",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "啊, 漂亮的恶魔阁下!和我签约啊?\\只要我不死我都要都姐姐签约~",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center",
+      "facial": "serious",
+      "before_effect": "enter_from_left_fast"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "对不起,\\我不会参加争夺战的…",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "啥?不参加争夺战\\为什么要来到人界呢?",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "我就是寻思来看看能帮上点什么忙.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "你说的话真是越来越不靠谱了.\\你不想跟我签约了呗?",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "对不起.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "哈啊… 这样让你走真是太遗憾了…\\看来我的爱好就是送走恶魔.",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "呵呵… 这该怎么办?\\人类男性可不是我喜欢的类型.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "哎呀, 别这么说, 我们就签一次约吧.",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "虽然我不知道你为什么来人界\\不过一个人生活真的很不方便.",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "我看你也没有助手,\\是不是应该带上一个天子呢?",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "哎呀, 你就亲切点嘛.\\你不是也很需要助手吗?",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "是啊, 是啊~ 请和我…",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "可能是发生了什么事……\\客人找上来了……",
+      "bgm": "24",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "你, 你好, 大姐!",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "来了客人…… 就应该请到屋内…",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "客人?",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "看来你还不知道啊…这里就是我经营的…\\店面……",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "哎呦, 我好像是失礼了.\\我真的没想影响生意.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "我的妹妹…\\好像给恶魔阁下惹麻烦了……",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "对不起!",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "不是那样的.不参加争夺战的恶魔来到\\人界就是个错.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "那是犯了死罪…",
+      "char": "none",
+      "speaker": "Demon followerA",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "哎呀呀… 可是人类的寿命本来就短\\所以因为这种事死了就得了.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "呵呵… 看到不参加争夺战的恶魔…\\出现在人界……",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "那简直就是…… 难如摘天上的星星……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "能够这样相见…… 也是缘分…\\要不我请你… 喝杯茶吧……?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "哎呀…",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "38": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "39": {
+      "type": "curtain",
+      "background": "bg087_f",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "茶… 你爱喝吗……?",
+      "bgm": "19",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "真的好香啊.茶点也非常好吃.\\我在路上都走累了, 多亏了你我可算松口气了.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "如果您不介意… 可以说说您为什么\\不参加…… 争夺战吗……?",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "啊… 也没什么特别的理由.我只不过就是不喜欢\\战斗罢了.你很失望吧?",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "说这种话或许很不妥当…… 实际上恶魔…\\也并不是都喜欢血液和杀戮的…",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "在我的顾客中… 也有和千叶阁下很像的恶魔…\\呢……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "哎呀, 你说还有那样的恶魔?\\真让人开心.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "要是有机会…我一定给你介绍认识一下……",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "大姐!",
+      "char": "none",
+      "speaker": "henchman",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "这是在干什么?在客人面前…",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "对不起!",
+      "char": "none",
+      "speaker": "henchman",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "不是重要的事就先别说了.",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "出大事了!\\恶魔打了我们的孩子!",
+      "char": "none",
+      "speaker": "henchman",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center",
+      "screen_effect": "dialog_shake",
+      "bgm": "92"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "与我们签约的恶魔也都在一起战斗\\不过他们人数太少了!",
+      "char": "none",
+      "speaker": "henchman",
+      "speaker_icon": "scenario_icon_02_4",
+      "pos": "center"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "该死, 看来情况不妙啊.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "不要太担心……",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "那是不可能的.\\好不容易受到这样的好茶款待.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "怎么说这种话……",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "58": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "咳咳!现在是不是应该撤退?",
+      "background": "bg270_f",
+      "bgm": "6",
+      "char": "none",
+      "speaker": "devil1",
+      "speaker_icon": "scenario_icon_05",
+      "pos": "center"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "这帮卑鄙的家伙!\\竟敢抢夺我们的契约者?",
+      "char": "none",
+      "speaker": "devil2",
+      "speaker_icon": "scenario_icon_09",
+      "pos": "center"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "别担心了.\\我们会友好地相处的.",
+      "char": "none",
+      "speaker": "devil1",
+      "speaker_icon": "scenario_icon_05",
+      "pos": "center"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "嗷呜…",
+      "char": "none",
+      "speaker": "Demon followerB",
+      "speaker_icon": "scenario_icon_02",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "哎呀, 是不是该快点签约了?\\不然契约者可就要死光了?",
+      "char": "none",
+      "speaker": "devil1",
+      "speaker_icon": "scenario_icon_05",
+      "pos": "center"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "这也太不像话了吧?",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_left_fast"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "大, 大姐!",
+      "char": "none",
+      "speaker": "Demon followerB",
+      "speaker_icon": "scenario_icon_02",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "兰佩伊!",
+      "char": "none",
+      "speaker": "devil2",
+      "speaker_icon": "scenario_icon_09",
+      "pos": "center"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "我看现在还不算太晚.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "什么, 这是这次新签约的恶魔?",
+      "char": "none",
+      "speaker": "devil1",
+      "speaker_icon": "scenario_icon_05",
+      "pos": "center"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "我不参加争夺战.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "不要乱插手, 上一边去.",
+      "char": "none",
+      "speaker": "devil1",
+      "speaker_icon": "scenario_icon_05",
+      "pos": "center"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "兰佩伊, 把朋友们都带上吧.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "你一个人没事吗…?",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "呵呵, 虽然我不喜欢战斗\\但我也不是软弱到会借人类之手的弱者.",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "对不起… 是我失言了……",
+      "char": "c057_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "那么, 我只好硬着头皮请求千叶阁下…\\把这事结束了……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "after_effect": "go_to_right_point"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "哎呀, 全都跑了!",
+      "char": "none",
+      "speaker": "devil1",
+      "speaker_icon": "scenario_icon_05",
+      "pos": "center"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "抱歉, 从现在开始你要对付我了\\不要担心.",
+      "bgm": "143",
+      "char": "c429_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_forced": "longest_1.5s",
+      "mvd": "effect/scenario/c339_davi_sommon_001/scenario_set.mvd"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "不会太漫长的…",
+      "background": "bg270_f",
+      "char": "c467_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "one_ani": "attack"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "我没听说过有这样的恶魔…",
+      "char": "none",
+      "speaker": "devil1",
+      "speaker_icon": "scenario_icon_05",
+      "pos": "center"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "现在开始我算是知道原因了.",
+      "char": "c467_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "82": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "longest_1.5s"
+    }
+  }
+}

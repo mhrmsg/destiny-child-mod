@@ -1,0 +1,1368 @@
+﻿{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "哈哈… 这可真是… 搞笑的家伙…",
+      "background": "bg311_f",
+      "bgm": "142",
+      "char": "c361_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "normal",
+      "facial": "pain",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20609770"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "你吃错东西了吧… 让一个驱魔师这样的家伙\\营救恶魔… 你在胡闹什么……",
+      "char": "c361_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pain",
+      "one_ani": "attack",
+      "voiceid": "20609780"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "以为是什么货色…\\该死, 真是肮脏…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pain",
+      "after_effect": "shake",
+      "voiceid": "20609790"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "快滚开.",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "voiceid": "20609800"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "咳咳… 还是不能理解.\\当初是那个家伙.",
+      "char": "c361_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pain",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20609810"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "什么…",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20609820"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "阿罗… 汗…",
+      "bgm": "134",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused",
+      "voiceid": "20609830"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "现在似乎清醒了.\\真是万幸…",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "voiceid": "20609840"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "你怎么…",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20609851"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "用了读心术.我应该得到\\你的许可, 但是没办法.对不起.",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "voiceid": "20609860"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "这样的嘛… 现在无所谓了.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "voiceid": "20609870"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "这些东西真是倒霉透了.\\当初这是我们两个战斗的地方.",
+      "char": "c361_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pain",
+      "voiceid": "20609881"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "这本不是驱魔师该插手的事情!",
+      "char": "c361_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "one_ani": "attack",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "20609891"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "你也该带朋友来么?",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20609900"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "就会耍嘴皮…",
+      "char": "c361_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20609910"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "所以, 不能认可我是你的主人?",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "voiceid": "20609921"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "不做的话会怎样?还要揍我么?啧, 这次虽然不会放心上\\但也不要因此而放松.",
+      "char": "c361_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pain",
+      "before_effect": "shake",
+      "voiceid": "20609930"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "肚子太饿，实在忍不住的话\\到时候我可不管不顾抓住就吃了.",
+      "char": "c361_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "voiceid": "20609940"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "　",
+      "char": "keep",
+      "speaker": "none",
+      "distance": "near",
+      "timeout_block_forced": "longest_3s",
+      "mvd_efx_cover": "effect/scenario/white_out_01/scenario_set.mvd",
+      "img_gradation": "hide"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back_white",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longer_1s",
+      "auto_dim": "off",
+      "img_gradation": "hide"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "卡杜修斯消失了.那家伙在的位置上\\就只留下了他的拐杖.",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "image": "raid_woundedwinnerpt1_wand",
+      "voiceid": "20609950",
+      "auto_dim": "off",
+      "img_gradation": "hide"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "我举起了拐杖.\\这时黑光忽闪忽闪地开始包围我.",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "image": "raid_woundedwinnerpt1_wand",
+      "voiceid": "20609960",
+      "auto_dim": "off",
+      "img_gradation": "hide"
+    },
+    "24": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longest_1.5s",
+      "wait": "longer_1s"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_3s",
+      "mvd_efx_cover": "effect/scenario/white_out_01/scenario_set.mvd"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "阿罗汉.",
+      "background": "bg385_f",
+      "bgm": "9",
+      "char": "c445_11",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "mvd": "ux/talk/efx_whiteout_scene_resume.mvd",
+      "voiceid": "20609970"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "拉拉, 主人…",
+      "char": "c252_12",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20609980"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "恶魔哇~!以后不会再疼了!",
+      "char": "c461_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sad",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20609990"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "努力看看.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "voiceid": "20610000"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "辛苦你了, 阿罗汉.\\还好主人神智清醒了.",
+      "char": "c442_10",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "voiceid": "20610010"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "阿罗汉.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "voiceid": "20610021"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "原来是卡杜修斯.\\说过《最初我是主人的》.",
+      "bgm": "100",
+      "char": "c252_12",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "angry",
+      "voiceid": "20610030"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "告诉我.我救了你有错么.如今的你\\完全是以你的精神而在这里.",
+      "bgm": "24",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "voiceid": "20610041"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "35": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "bg385_f",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/c339_davi_sommon_001/scenario_set.mvd"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "什么啊, 让我问好?\\大家都知道我并不乐意.",
+      "char": "c361_01",
+      "speaker": "caduceus",
+      "voiceid": "20610060"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "这家伙是卡杜修斯.",
+      "char": "keep",
+      "speaker": "hero",
+      "speaker_icon": "c444_01_ci_f",
+      "voiceid": "20610050"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610070"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "你好, 巴托丽酱.\\和我分开后很开心吧?",
+      "char": "c361_01",
+      "speaker": "caduceus",
+      "voiceid": "20610080"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_2s",
+      "mvd": "effect/scenario/c339_davi_sommon_001/scenario_set.mvd"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "巴托丽, 退到我后面.",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20610090"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "不要激动.\\我对垫脚石没兴趣.",
+      "char": "c361_01",
+      "speaker": "caduceus",
+      "facial": "irritation",
+      "voiceid": "20610100"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "哈啊… 别再进去了.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610111"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "什么话都不说什么时候才拿出来,\\太随便了.",
+      "char": "c361_01",
+      "speaker": "caduceus",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20610120"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "卡杜修斯.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "voiceid": "20610130"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "知道了, 我知道了啊.\\嘛, 那么女士们.日后再见.",
+      "char": "c361_01",
+      "speaker": "caduceus",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610140"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "　",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "longest_3s",
+      "mvd": "effect/scenario/buff_heal_001/scenario_set.mvd"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "反正不是给那家伙戴的吧?",
+      "char": "c445_11",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20610150"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "是啊.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20610161"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "算了.\\你没事就行.",
+      "char": "c252_12",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "voiceid": "20610170"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "但可以肯定还是未知的东西\\以后一定要注意.",
+      "char": "c442_10",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20610180"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "我会去监视.只要卡杜修斯\\想干一点坏事, 我都不会放过它.",
+      "char": "c461_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "one_ani": "attack",
+      "voiceid": "20610190"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "…谢谢.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "voiceid": "20610200"
+    },
+    "55": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "longer_1s"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "获得了卡杜修斯的力量.\\虽然不知道用这股力量是否能改变未来…",
+      "background": "raid_woundedwinnerpt1_03_08",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "dark",
+      "voiceid": "20610210",
+      "mvd_env_efx": "ux/page/homeedit/efx/tv.mvd"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "即使如此也不想被蒙在鼓里.",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "dark",
+      "voiceid": "20610220",
+      "mvd_env_efx": "keep"
+    },
+    "58": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "164",
+      "fade_out": "longest_1.5s",
+      "wait": "longer_1s"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "<color=808080>(卡杜修斯是在漫长岁月中\\<color=808080>在恶魔们手中进行世代相传的圣物.)",
+      "background": "bg222_f",
+      "char": "c252_12",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "normal",
+      "facial": "angry",
+      "screen_effect": "dark",
+      "voiceid": "20610230"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "<color=808080>(既然是圣物为何不在人间界\\<color=808080>而是在魔界…)",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "normal",
+      "facial": "angry",
+      "screen_effect": "dark",
+      "voiceid": "20610240"
+    },
+    "61": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "<color=808080>(还有那句什么最初主人是主人\\<color=808080>这句话是什么意思…)",
+      "background": "bg384_f",
+      "char": "c361_01",
+      "speaker": "arahant",
+      "pos": "center",
+      "distance": "normal",
+      "screen_effect": "dark",
+      "voiceid": "20610250",
+      "mvd_env_efx": "ux/page/homeedit/efx/tv.mvd"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "<color=808080>(作为驱魔师的我为什么至今也不知道\\<color=808080>卡杜修斯的存在…)",
+      "char": "keep",
+      "speaker": "arahant",
+      "pos": "center",
+      "distance": "normal",
+      "screen_effect": "dark",
+      "voiceid": "20610260",
+      "mvd_env_efx": "keep"
+    },
+    "64": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "<color=808080>(主人隐藏的秘密太多了.\\<color=808080>那个秘密每一个都隐藏的很深.)",
+      "background": "bg222_f",
+      "char": "c252_12",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dark",
+      "voiceid": "20610270"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "<color=808080>(主人.你也在不知不觉间背上了沉重的业.\\<color=808080>你真的能承受么?)",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dark",
+      "voiceid": "20610280"
+    },
+    "67": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "longer_1s"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "<b>《几日后.》",
+      "background": "bg195_f",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "我来给你解除契约.回到巴托丽身边.",
+      "bgm": "97",
+      "char": "c444_10",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20610291"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "不, 我是你的天子.\\您可以为我们牺牲…",
+      "char": "c295_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "voiceid": "20610300"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "不要说牺牲什么之类的话.",
+      "char": "c444_10",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20610310"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "用限定契约和我绑在一起,\\结果就和巴托丽的天子一样.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20610320"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "…既然如此, 就让我来守护\\巴托丽吧.",
+      "char": "c295_00",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "facial": "serious",
+      "voiceid": "20610330"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "我想用这种力量陪伴巴托丽到结束.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "facial": "serious",
+      "voiceid": "20610340"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "随你便吧.",
+      "char": "c444_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "voiceid": "20610350"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "谢谢.",
+      "char": "c295_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20610360"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "没必要低头.\\多亏与此我得到了卡杜修斯.",
+      "char": "c444_10",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20610370"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "我们也收获很大.\\在这所学校可以有所展望了.",
+      "char": "c442_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "voiceid": "20610380"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "但是一定要离开么?\\大家都说因为你们走了实在太伤心了.",
+      "char": "c461_10",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sigh",
+      "voiceid": "20610390"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "将学校交给阿罗汉的巴托丽\\决定与德蕾莎一起离开学校.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20610400"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "似乎是向学生以及教员们解释过\\由于身体不好要休息.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20610410"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "据说德蕾莎也是因为相同的理由\\而与巴托丽一起疗养.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20610420"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "道个别再走多好…\\你们难道不会伤心么?",
+      "char": "c461_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shock",
+      "voiceid": "20610430"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "你真的很喜欢学校呢.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shock",
+      "voiceid": "20610440"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "欺骗了朋友很久.\\不能到走还在欺骗.",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "voiceid": "20610450"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "当然… 虽然是真的很喜欢这里……\\但不能再贪心了吧.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "voiceid": "20610460"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "阿罗汉.我知道我没有资格说这种话,\\但希望你能保护学校到最后.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "facial": "serious",
+      "voiceid": "20610470"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "这里就是我们的学校.\\我会用生命守护.",
+      "char": "c252_12",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "idle",
+      "voiceid": "20610490"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "是的.愿你武运昌隆.",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20610540"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "有要去的地方么?",
+      "char": "c445_11",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20610550"
+    },
+    "91": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer_1s",
+      "wait": "normal_0.5s"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "有个没有参加争霸战的恶魔\\建造的休养地.",
+      "background": "bg344_f",
+      "char": "none",
+      "speaker": "elisabet",
+      "speaker_icon": "c294_00_ci_f",
+      "voiceid": "20610560",
+      "mvd_env_efx": "ux/page/homeedit/efx/tv.mvd"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "我打算到那里生活.\\虽然不知道这次会不会招待我们.",
+      "char": "none",
+      "speaker": "elisabet",
+      "speaker_icon": "c294_00_ci_f",
+      "voiceid": "20610570",
+      "mvd_env_efx": "keep"
+    },
+    "94": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_4s",
+      "wait": "longest_3s"
+    }
+  },
+  "phase2": {
+    "1": {
+      "type": "talk",
+      "dialogue": "《下一话》\\Wounded Winner Part.2",
+      "background": "back",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "none",
+      "dialogue_board": "center"
+    },
+    "2": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "伊芙阁下… 如果我想的没错… 我们要到达的地方\\距离这里还有 4km左右.",
+      "background": "bg116_f",
+      "bgm": "176",
+      "char": "c362_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20610630"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "嗯… 摔倒会碰到鼻子的地方.",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20610640"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "是的.是说如果我们是天上飞的鸟的话…",
+      "char": "c362_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "fury",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610650"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "哎呦… 步行者优先是指\\相对车来说步行会更加便利优先呗,",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "fury",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610660"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "我不是说过好多次嘛，并不是说步行者\\就应该领先车辆的意思哇~!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "fury",
+      "voiceid": "20610670"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "bgm": "100",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "angry"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "啊…!伊, 伊芙阁下… 心情很糟么?\\在路上走了太久连我都有些烦躁了…",
+      "bgm": "157",
+      "char": "c362_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sad",
+      "before_effect": "shake",
+      "voiceid": "20610680"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "不, 并不是对伊芙阁下生气的意思!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sad",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610690"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "对于没能好好辅佐伊芙阁下的自己\\我感到很恼火…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sad",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610700"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "塞墨勒…",
+      "bgm": "100",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "fury",
+      "voiceid": "20610710"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "伊芙?",
+      "bgm": "144",
+      "char": "c362_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20610720"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "塞墨勒!!",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "fury",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "20610730"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "c159_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shock",
+      "voiceid": "20610741"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "塞墨勒阁下?真的是塞墨勒阁下哇?",
+      "char": "c362_01",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610751"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "塞墨勒…",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "normal",
+      "facial": "sad",
+      "voiceid": "20610760"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "c159_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shock",
+      "voiceid": "20610771"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "你知道我找了你多久么… 哎, 不提了.\\有太多想听你说.",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610780"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "c159_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shock",
+      "voiceid": "20610791"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "喂, 伊芙阁下… 塞墨勒阁下怎么……",
+      "char": "c362_01",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610800"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "…传播.",
+      "background": "back_red",
+      "bgm": "174",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "voiceid": "20610811",
+      "mvd_env_efx": "effect/scenario/flame/scenario_set.mvd",
+      "auto_dim": "off"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "塞墨勒?",
+      "background": "bg116_f",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "fury",
+      "voiceid": "20610820"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "啊…….",
+      "char": "c159_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "face",
+      "facial": "shock",
+      "screen_effect": "dialog_shake",
+      "sound": "sfx_falldown",
+      "voiceid": "20610831"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "塞墨勒, 你还好么?",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "sad",
+      "voiceid": "20610840"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "<color=808080>(塞墨勒阁下昏倒了.难道受伤了?\\<color=808080>但从表面看起来…)",
+      "char": "none",
+      "speaker": "leo",
+      "screen_effect": "dark",
+      "voiceid": "20610850"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "难道, 不会是认不出我吧?",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "sad",
+      "voiceid": "20610860"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "传… 播…",
+      "char": "c159_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "shock",
+      "voiceid": "20610870"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "什么?",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "face",
+      "facial": "fury",
+      "voiceid": "20610881"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "…传播萨拉夫蠕虫.",
+      "background": "back_red",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "voiceid": "20610890",
+      "mvd_env_efx": "effect/scenario/flame/scenario_set.mvd",
+      "auto_dim": "off"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "萨拉夫蠕虫…",
+      "background": "bg116_f",
+      "char": "c159_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "shock",
+      "voiceid": "20610900"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "选一个中意的家伙来传播萨拉夫蠕虫.",
+      "background": "back_red",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20610910",
+      "mvd_env_efx": "effect/scenario/flame/scenario_set.mvd",
+      "auto_dim": "off"
+    },
+    "33": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "我爱你。",
+      "background": "raid_salvation_semele",
+      "char": "none",
+      "speaker": "semele",
+      "voiceid": "20610920",
+      "mvd_env_efx": "effect/scenario/flame/scenario_set.mvd"
+    },
+    "35": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "<b>─!?",
+      "background": "bg116_f",
+      "bgm": "175",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "surprise",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610930"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "keep",
+      "speaker": "none",
+      "pos": "center",
+      "distance": "face",
+      "facial": "surprise",
+      "timeout_forced": "longest_3s",
+      "mvd_efx_cover": "effect/scenario/white_out_01/scenario_set.mvd"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "raid_woundedwinnerpt1_02",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_3s",
+      "mvd": "ux/talk/efx_whiteout_scene_resume.mvd",
+      "img_gradation": "hide"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "伊芙!",
+      "char": "none",
+      "speaker": "leo",
+      "speaker_icon": "c362_01_ci_f",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20610940",
+      "img_gradation": "hide"
+    },
+    "40": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_4s",
+      "wait": "longest_1.5s",
+      "fade_in": "longest_2s"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "打算袖手旁观到什么时候?",
+      "background": "bg301_f",
+      "bgm": "66",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20610950"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "我不能判断.",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20610960"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "既使二哥把事情搞砸了\\你也会这么说嘛?",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "voiceid": "20610970"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "至少还没耽误吧.",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "voiceid": "20610980"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "马上就会那样.",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20610990"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "……是要我挑拨两姐妹打架么?",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20611000"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "就算是亲兄弟也要追究失败的责任.\\毁坏如意珠的瞬间就是他的失败.",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20611010"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "我们不是为了母亲而存在的人么?\\该我动身了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20611020"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "不要浪费时间, 姐姐.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20611030"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "…是的, 兄弟啊.\\我能为你做什么呢?",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "voiceid": "20611040"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "请将 <color=ff7480>朗吉努斯之枪</color>给我.",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "voiceid": "20611050"
+    },
+    "52": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_4s",
+      "wait": "longest_1.5s",
+      "fade_in": "longest_2s"
+    }
+  }
+}

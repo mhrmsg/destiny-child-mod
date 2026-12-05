@@ -1,0 +1,712 @@
+﻿// key	HECATE_BOOK_TITLE_SHELF_	HECATE_BOOK_TITLE_	HECATE_BOOK_TITLE_SUB_	HECATE_BOOK_DESC_
+100001	1-1\与莫娜的\初次见面	1-1 与莫娜的初次见面	Destiny Child Chapter I	享受着平凡人性生活的恶魔.\无意中参加了魔王争霸.
+100002	1-2\恶魔弗雷伊\登场	1-2 小恶魔弗雷伊登场	Destiny Child Chapter I	无法忍受莫娜的折磨主人开始寻找天子.\但是… 出现在他面前的恶魔是…
+100003	1-3\小恶魔弗雷伊\执着	1-3 小恶魔弗雷伊的执着	Destiny Child Chapter I	出现过一次的小恶魔弗雷伊每件事都会引发争吵.
+100004	1-4\讨厌的恶魔\再来杯圣水	1-4 讨厌的恶魔再来杯圣水	Destiny Child Chapter I	弗雷的持续攻击, 攻击!\主人是否能战胜弗雷成为强大的候补?
+100005	1-5\有能力的助手	1-5 有能力的助手	Destiny Child Chapter I	白热的魔王争霸战.\在直播 Evil中不断煽动出现的魔王候补生们战斗.
+100006	1-6\少女的庭院	1-6 少女的庭院	Destiny Child Chapter I	和平时没什么区别的某日下午, 门铃突然响了.\在打开的门外… 有一个非常可爱的妖女?
+100007	1-7\恶魔和\离开的少女	1-7 恶魔和离开的少女	Destiny Child Chapter I	窥伺恶魔的强大天子的挑战.\还有如彗星般出现的恶魔, 伊芙.
+100008	1-8\魔王的继承者	1-8 魔王的继承者	Destiny Child Chapter I	选择强大的候补生而在狩猎恶魔?\主人, 伊芙, 弗雷团结起来为了对抗强大的恶魔!
+100009	2-1\塞恩特米迦勒	2-1 塞恩特米迦勒	Destiny Child Chapter II	在塞恩特米迦勒学校发生的可疑失踪事件.\兰佩伊委托主人去调查失踪事件…
+100010	2-2\低语的黑暗和\圣地的影子	2-2 低语的黑暗和圣地的影子	Destiny Child Chapter II	仍未解决的塞恩特米迦勒学校的失踪事件.\为了破案主人再次前往了学校.
+100011	2-3\无法触及的\赞歌结束了	2-3 无法触及的赞歌结束了	Destiny Child Chapter II	失踪事件背后存在的恶魔, 巴贝尔.\巴托丽和主人假装合作开始挖掘情报.
+100012	2-4\平行线的两名少女	2-4 平行线的两名少女	Destiny Child Chapter II	在暗中控制塞恩特米迦勒学校的恶魔不是巴贝尔!\为了成为魔王的老将, 库巴巴将完全现身.
+100013	2-5\献给你的\安魂曲	2-5 献给你的安魂曲	Destiny Child Chapter II	总是莽撞, 冒失做事达菲的内心.\爆发的内心又创造出了另外一个达菲.
+100014	2-6\你和我的骄傲	2-6 你和我的骄傲	Destiny Child Chapter II	说好的狭路相逢勇者胜呢!\骄傲是我们的武器.两种骄傲在战场的碰撞!
+100015	3-1\对我的慈悲	3-1 对我们的慈悲	Destiny Child Chapter III	《溃败的驱魔师总部》和 《驱魔师协会的内部》.\两起案件中隐藏着难以捉摸的黑幕.
+100016	3-2\血之复仇者	3-2 血之复仇者	Destiny Child Chapter III	为查明真相，主人一行于是前往驱魔师总部.\在那里遇见了洛奇的手下气氛逐渐紧张.
+100017	3-3\没有神的位子	3-3 没有神的位子	Destiny Child Chapter III	洛奇终于出现在了主人一行人的面前.\目睹了所有事情元凶的主人朝洛奇扑了过去…
+100018	4-2\Reincarnation	4-2 Reincarnation	Destiny Child Chapter IV	尼勒提寻回了驱魔师的力量与记忆.\尼勒提为了重新起来前去寻找阿罗汉.
+100019	Midsummer\Night's Dream	Midsummer Night's Dream	Destiny Child Sub Stories	混乱的两颗心.\你所谓的爱情是什么?
+100023	Demonic\Interfering View	Demonic Interfering View	Destiny Child Sub Stories	在艾鲁知道前我们先自己干吧!
+100090	团队副本\商店	RAID 商店	Ragna:Break	欢迎光临客人!
+100091	圣诞的\淘气鬼	圣诞节的噩梦	Destiny Child Sub Stories	神圣的前夜,从圣诞节的火光之间一藏着无数个恶魔.
+100092	奥拜里斯科	奥拜里斯科	Destiny Child Sub Stories	敌对者的爪牙散步在四处,\是谁唤醒了法老的沉睡?
+100093	Intermission:\复苏花\争夺战	彼岸花争夺战	Destiny Child Chapter I : Intermission	彼岸花开,\沉睡在春眠中的恶魔, 从梦里醒来吧!
+100094	Intermission:\圣域	圣热	Destiny Child Chapter I : Intermission	引导可怜的灵魂.\往更深邃的黑暗山谷里,继续下去.
+100095	夏日绯闻	夏日绯闻	Destiny Child Sub Stories	《幻想岛的里维多在等着你!》
+100096	Intermission:\Cafe de petit	Cafe de petit	Destiny Child Chapter I : Intermission	欢迎光临Café de Petit!\是要红茶么?或者… 重·武·器?
+100097	Intermission:\NEXT DESTINY\DEVILIVE!	NEXT DESTINY DEVILIVE!	Destiny Child Chapter I : Intermission	一起去吧!梦想的舞台!
+100098	Santa is coming\to city	Santa is coming to city	Destiny Child Sub Stories	神圣之夜.红色圣诞老人来了!
+100099	Intermission:\Girl On Fire	Girl On Fire	Destiny Child Chapter II : Intermission	失去希望的你, 重新诞生为火花吧!
+100100	SECRET\BRIDE	SECRET BRIDE	Destiny Child Sub Stories	我会接受你的命运, 我的秘密新娘!
+100104	Summer\Shooters	Summer Shooters	Destiny Child Sub Stories	快过来, 傻孩子!\当作水枪的祭品!
+100105	凯瑟琳\全身	凯瑟琳的全身	Destiny Child Sub Stories	Story as K's another World
+100108	Endless\Valentine	Endless Valentine	Destiny Child Sub Stories	爱情是一种什么样的感情?\到底是什么样的感情才会使人忐忑不安?
+100109	4-1\Salvation	4-1 Salvation	Destiny Child Chapter IV	在塞恩特米迦勒学院有新的理事长上任了.\但是… 那家伙竟然是恶魔?!
+100110	世界BOSS\审判	世界boss trial	Tutorial : World Boss Trial	突然出现的巨大魔力波动 \《魔境现象》到底是什么?
+100111	雪中\遇见的客人	雪中遇见的客人	Destiny Child Sub Stories	在皑皑白雪中与雪初音的回忆.
+100112	Holy War	Holy War	Destiny Child Sub Stories	开天辟地夜幕降临.
+100113	新魔王登场	新魔王登场	Destiny Child Sub Stories	这里竟然有 3大魔王降临…
+100114	COLD\FLOWER	COLD FLOWER	Destiny Child Sub Stories	冰冷的花瓣, 紫色的恶意.
+100115	正义之名	正义之名	Destiny Child Sub Stories	每个人都有不可让步的信念.
+100117	Hyperlethal\L♥VE	Hyperlethal L♥VE	Destiny Child Sub Stories	在愉悦中绽放的红玫瑰之梦.
+100118	光与暗	光与暗	Destiny Child Sub Stories	光与暗.\在这之间我在哪儿?
+100119	Samhain\Party	Samhain Party	Destiny Child Sub Stories	《trick or treat!》 快乐的梦!
+100120	无尽的\灵魂誓约	无尽的灵魂誓约	Destiny Child Sub Stories	你的花, 我的灵魂永远不会凋谢
+100121	Dual\block\buster	Dual block buster	Destiny Child Sub Stories	舞台上不需要两个太阳!\期待吧~ 为了成为最棒的达菲来决斗吧!
+100122	My dear	My dear	Destiny Child Sub Stories	情人节发生的甜蜜事件?!
+100123	The revelation	The revelation	Destiny Child Sub Stories	大地浑浊空虚，黑岩渐渐露出…
+100124	Babel's\Elixir	Babel's Elixir	Destiny Child Sub Stories	永不疲倦的身体, 这就是我的全盛期么!\哈哈,天地在等着我!
+100125	Re:birth lab\HISTORIA	Re:birth lab HISTORIA	Destiny Child Sub Stories	恶魔式炼金术的全面理解与美丽
+100126	Lost Donut	Lost Donut	Destiny Child Sub Stories	嘤嘤嘤~ 我的爱消失了~!!\快给我找我的爱, 草莓甜甜圈~!!
+100127	BBCF合作	BBCF合作	Destiny Child Sub Stories	和“噢”这样的故事… 有些不同的故事.
+100128	夏夜奇谈\(夏夜奇談)	夏夜奇谈(夏夜奇談)	Destiny Child Sub Stories	神奇的奇妙故事.\那些是幻想, 还是现实.
+100129	No Paradise	No Paradise	Destiny Child Sub Stories	只属于我永远阳光灿烂的地方.\一起去吧.这世界上没有的乐园…
+100130	Secret\Halloween	Secret Halloween	Destiny Child Sub Stories	每个人, 都有不能说的秘密.\唔, 我也… 有那样的秘密.
+100131	Second\chance	Second chance	Narrative Dungeon	机会只有一次!不会再犹豫了!
+100132	All\you need\is love	All you need is love	Destiny Child Sub Stories	无边无际的雪原.滑翔之风.\还有再其中绽放的成人之爱.
+100133	Deja Vu	Deja Vu	Destiny Child Sub Stories	不尝尝可爱的帕克哈特制作的巧克力么?
+100134	Blind\for love	Blind for love	Destiny Child Sub Stories	我只想成为你最特别的.
+100135	Phantom\vs\Exorcist	Phantom vs Exorcist	Destiny Child Sub Stories	晚上来偷你的心.
+100136	守护神\蝉娥的\觉醒	守护神嫦娥的觉醒	Destiny Child Sub Stories	孤独的少女心中萌发的新愿望.\梅的愿望, 成为坚守她的力量.
+100137	歌姬降临!	歌姬降临!	Destiny Child Sub Stories	今天的直播 Evil是和平的传教士!
+100138	Venus\Vacation	Venus Vacation	Destiny Child Sub Stories	在夏日乐园 《维纳斯岛》开启的女神庆典!
+100139	凯莫诺\朋友们 2	凯莫诺朋友们 2	Destiny Child Sub Stories	新朋友们的故事现在开始了!
+100140	九尾狐的爱情故事	九尾狐的爱情故事	Destiny Child Sub Stories	埋在岁月里的记忆, 鲜为人知的故事.\你, 还记得我么?
+100141	The\Winter’s\Tale	The Winter’s Tale	Destiny Child Sub Stories	风雪交加的山间.安静的窝棚.\还有神秘的恶魔.
+100142	Intermission:\Run devil run	Run devil run	Destiny Child Chapter III : Intermission	恶魔, 跑起来.\转来转去回到了原处.
+100143	Recurring\dream	Recurring dream	Destiny Child Sub Stories	醒不来的梦.解不开的难题.女神希望的答案?
+100144	Tail of\Ouroboros	Tail of Ouroboros	Destiny Child Sub Stories	站在十字路口的恶魔.美丽就在这里.
+100145	Heaven\is near	Heaven is near	Destiny Child Sub Stories	祝好运, 穷苦的人们.\天堂属于你们.
+100146	莫娜	莫娜	Affection Scenario	辅佐恶魔的美丽秘书, 魅魔的人间领袖.\懒惰的恶魔调教专家.
+100147	丽莎	丽莎	Affection Scenario	以SS级潜力而自豪的工作狂魅魔.\有时会突然消失处于失联状态.
+100148	达菲	达菲	Affection Scenario	要跟着莫娜姐姐到魔界的尽头!\达菲, 来了!
+100149	处容	邻居处容	Affection Scenario	一直元气满满活泼快乐的异邦人少女.\向前奔跑时最快乐.
+100150	马尔斯	奔跑的马尔斯	Affection Scenario	帮助弱者向恶人复仇的正义女战士.
+100152	佩尼可斯	火热的佩尼可斯	Affection Scenario	为了生存战斗吧!\灰烬中诞生的狂战士,佩尼可斯.
+100153	普利卡	剑士普利卡	Affection Scenario	我的敌人由我打倒.\为了保护自己而举剑的女战士.
+100154	亥图勒	士兵亥图勒	Affection Scenario	只为了金钱而战斗的社会战士.
+100155	德米泰勒	虚伪的德米泰勒	Affection Scenario	厌倦无聊的护士造出了你的女王.
+100156	德努	侍奉的德努	Affection Scenario	来~来~信任我,躺下吧!\虽然实习是零分但信心是满分哦!
+100157	阿卡莫伦	决斗的阿卡莫伦	Affection Scenario	犹豫之人的正义没有人会认可的.\起来吧.和我一起战斗吧.
+100158	阿勒泰米斯	梦想的阿勒泰米斯	Affection Scenario	只要一会儿就好.声音小一点.\天才少女制作的安静天子
+100159	阿斯特莱雅	星星的阿斯特莱雅	Affection Scenario	成为正义之心照亮世界!
+100162	旺君	执事的王君	Affection Scenario	守卫已死主人幽灵的狗.\会将散发曾经主人味道的人当做主人.
+100163	可拉	小鬼可拉	Affection Scenario	能听见吗?\我朋友的声音…
+100164	艾丽斯	莽撞的艾丽斯	Affection Scenario	她力量的源泉是愤怒\用无尽愤怒打压敌人.
+100165	普勒多娜	危险的普勒多娜	Affection Scenario	人生就是冒险的延续.\所有决定都交给骰子. 
+100167	玛雅维尔	懒惰的玛雅维尔	Affection Scenario	懒惰的超级天才美少年\…这样自诩的游戏狂.
+100168	欧罗拉	开心的欧罗拉	Affection Scenario	毫无修饰的自由破坏少女.\讨厌束缚与接触,很少话.
+100169	甘迪亚	自觉地甘迪亚	Affection Scenario	恩?这个样子…\不是蝙蝠侠而是恶魔啊!
+100170	勒达	成功地勒达	Affection Scenario	我非常美丽,不这样想吗?\怎么样,你也想侍奉我吧?
+100171	塞勒涅	夜之塞勒涅	Affection Scenario	无法取胜,那就吞噬.\为了战胜黑夜而成为月亮的天子.
+100172	少女侦探	流浪的少女侦探	Affection Scenario	为了奶奶!\登场于混乱的魔王争夺战的少女侦探!
+100173	弗蕾亚	单纯的弗蕾亚	Affection Scenario	无论何时都在守护你的观测者.
+100174	阿雷图	忙碌的阿雷图	Affection Scenario	终极女佣!这才是我存在的意义.\无论是打扫, 还是做饭!要做的很完美!
+100175	戴亚娜	安静的戴亚娜	Affection Scenario	不要相信任何人.\能够爱的人只有我自己.
+100176	摩涅莫绪涅	懒惰的摩涅莫绪涅	Affection Scenario	一直相信因低阶恶魔失误而召唤出的异界大魔法师的天子.
+100177	佩勒瑟普涅	黎明的佩勒瑟普涅	Affection Scenario	穿梭于魔界与人间界的专门交涉人.\信任比什么都重要.
+100178	艾勒麦斯	浪费的艾勒麦斯	Affection Scenario	怪兴趣,怪力的怪少女.\梦想成为世界第一的收藏家.
+100179	尤达	尤达	Affection Scenario	越单纯的欲望越强力.\暗黑街的帝王,犹大.
+100180	卡利索	顽皮的卡利索	Affection Scenario	只爱我一个!\为爱情献上一切的纯情天子.
+100181	莫里尤	生气的莫里尤	Affection Scenario	只要一个人就足够.\会爱我的男人…
+100182	沙玛茜	规矩的沙玛茜	Affection Scenario	将这混乱扭曲的世界用严厉的法律来纠正!
+100183	提亚马特	夜之提亚马特	Affection Scenario	你想骗自己到什么时候?\现在露出你隐藏的愤怒吧.
+100185	海拉	骄傲的海拉	Affection Scenario	我又不是什么孩子,\有什么辛苦的事情就跟姐姐我说吧.
+100186	潘太温	不合群的潘太温	Affection Scenario	随风如云飘荡.\不管选择什么都只会剩下后悔….
+100187	亚里亚	唱歌的歌声	Affection Scenario	为梦想奔跑的努力派偶像.\为了达到顶点,现在也在留着汗水.
+100188	海瑟提亚	黑岩的海瑟提亚	Affection Scenario	想成为火花.\任何人都无法干涉的炽烈火花…
+100189	涅班	爱慕的涅班	Affection Scenario	high level Negative Girl.
+100190	玛阿特	诱人的玛阿特	Affection Scenario	寻找神明而流浪的悲惨圣职者.
+100191	弗雷泽	弗雷泽	Affection Scenario	魔界精英,在此登场! \小恶魔 普雷, 降临. 
+100192	贝利特	巧言的贝利特	Affection Scenario	口无遮拦,轻浮的祭司.\用嘴干活.
+100193	梅迪思	犹豫的梅迪思	Affection Scenario	能看见你的内心.\无法对我隐藏任何事.
+100194	雷查德	守护的雷查德	Affection Scenario	主君的影子也是夜的主人 传说.\真正洗礼名为 忍者.
+100195	密涅瓦	英杰密涅瓦	Affection Scenario	如果想和我比剑\就用更锋利的剑准备吧.
+100196	圣女贞德	牺牲的圣女贞德	Affection Scenario	恶魔退散! 我来全部退治掉!\用我的手为母亲报仇!
+100197	兰佩伊	兰佩伊	Affection Scenario	夜世界的主人, 溶于黑暗的可疑女人.
+100198	尼勒提	驱魔师尼勒提	Affection Scenario	你的第一支军队是欲望, 第二支军队是痛苦.\然后第三支… 则是自己.
+100199	提西波涅	逆袭的提西波涅	Affection Scenario	男人们总是想着猥琐的事情.\你也是吧? 要来试验一下吗?
+100200	塞壬	无名的塞伦	Affection Scenario	恶魔, 有空么?我带来了新曲!\≪疲惫的星期五, 遇到了塞伦♪≫
+100201	艾洛佩	香香的艾洛佩	Affection Scenario	艾洛佩是花.\恶魔种是绿叶…
+100202	普利吉娅	内心深处的普利吉娅	Affection Scenario	…这封信, 如果能… 交给你…
+100203	美杜莎	称霸的美杜莎	Affection Scenario	好好听清我的名字.\这将是以后指挥你的人的名字.
+100204	艾乐图	鼎盛的艾乐图	Affection Scenario	闻闻我的香气.\是不是被迷住了?
+100205	亚坦	唯我独尊亚坦	Affection Scenario	从建筑群中出现的黑色太阳.\唯我独尊的策略家亚坦.
+100206	塔纳图斯	未知的塔纳图斯	Affection Scenario	我在寻找我的死亡之地.\谁要与我同行?
+100207	安博露西亚	挑战者安博露西亚	Affection Scenario	你要不要尝尝我的料理?\虽然我把盐当成了糖,但应该会很好吃的.
+100208	普塔	汉迪曼普塔	Affection Scenario	世界上需要的是波特和诺特.还有力量!
+100209	由依	未来的由依	Affection Scenario	人类科学走到了这一步!\一直陪伴在身边的人工智能少女
+100211	潘莉	探索的潘莉	Affection Scenario	不会说话的战士.\一片丹心保护你.
+100212	咪咪	自嘲的咪咪	Affection Scenario	放弃的话会舒服.\失去生活意志的空虚天子, 咪咪.
+100213	奇里诺斯	努力的奇里诺斯	Affection Scenario	大家加油啊!\我会一直为你应援的!
+100217	忒弥斯	断线的忒弥斯	Affection Scenario	天上天下唯我独尊.她的规矩由她来订.
+100218	卡嘎瑟	努力的卡嘎瑟	Affection Scenario	总觉得会这样见面.\虽然是错觉.
+100219	内德	战场的内德	Affection Scenario	手持改良型 RPG-18出现的不良天子.
+100220	帕里斯	刻薄的帕里斯	Affection Scenario	我是公正的批评家.可以为你评价任何东西.\当然心灵受伤我可不管.
+100221	葛嘉	调味的高价	Affection Scenario	料理任何东西,能吃任何东西的少女.\虽然清纯又开朗,但是个味痴.
+100225	普卡诺斯	复苏的普卡诺斯	Affection Scenario	梦想着征服世界的傲慢公子.
+100226	玛依拉	守护的玛依拉	Affection Scenario	忠诚的军人.主人的意志就是她的意志.
+100230	贝斯塔	热血贝斯塔	Affection Scenario	不要犹豫!\把惧怕全部烧掉!
+100232	梅尔普麦	无聊的梅尔普麦	Affection Scenario	Rockandroll!\充满摇滚精神的天子.
+100234	西林克斯	纯真的西林克斯	Affection Scenario	看,看着我.请微笑吧.\我一直会站在你这边.加油.
+100235	梅德依雅	魔法师梅德依雅	Affection Scenario	你看,人偶是不是特别漂亮?\你也想…成为我的人偶吗?
+100236	阿波罗	耀眼的阿波罗	Affection Scenario	向日葵的花语是<崇拜》…
+100237	阿雷图斯	清音的阿雷图斯	Affection Scenario	想成为无人所知的花.\世界上最美丽的花…
+100238	普林斯	执著的弗林斯	Affection Scenario	不要怕.\敌人使你害怕!
+100239	艾里奥斯	求道者艾里奥斯	Affection Scenario	寻找真理的孤独炼金术士.
+100241	索内特	悲伤的索内特	Affection Scenario	在大街上演奏送葬曲的厌世幽灵提琴手.
+100243	雅佳	诚实的雅佳	Affection Scenario	黑暗的操纵者.\使用恶魔之力引发奇迹. 
+100244	普罗拉	田野的普罗拉	Affection Scenario	花会使人感到幸福.
+100245	缪斯	夜之缪斯	Affection Scenario	撕裂黑暗而歌唱.\唱诵人生的孤独音乐家女神.
+100247	巴蒲麦	创造的巴蒲麦	Affection Scenario	我说! 造个可爱又凶狠黑暗又光明的东西吧!\设计图? 那是你要想的啊!
+100248	伊芙	禁断的伊芙	Affection Scenario	不会停下.不会归来.\永远流浪人界的伊芙.
+100250	萨玛吉斯	纯情的萨玛吉斯	Affection Scenario	梦想着命运的王子之爱的妖精.
+100251	巴斯泰特	凶猛的巴斯泰特	Affection Scenario	藏有匕首的猫女神.她的住处有敌人的影子.
+100254	凯尼乌丝	名将凯尼乌丝	Affection Scenario	不满足的刻薄天才作曲家.
+100256	弥达斯	悠闲的弥达斯	Affection Scenario	最讨厌严肃的东西了.\只要能享受今天就够了.
+100257	提塔尼亚	决战的提塔尼亚	Affection Scenario	想成为耀眼的妖精让所有人都知道.\这样….就会深深留在大家的记忆中.
+100258	曼特斯	指教者曼特斯	Affection Scenario	巫师出身的国家情报院的职员.\遇到充满野心的政治家, 被卷入世界的漩涡中.
+100259	巴凯丽	战士巴凯丽	Affection Scenario	守护需要的不是力量而是意志.\充满对哥哥纯粹执着的天子.
+100262	普莫纳	花园的普莫纳	Affection Scenario	不会变的.\我希望你也是.
+100264	阿莫勒	喃喃自语的阿莫勒	Affection Scenario	单恋也要看志气.\为了孤单的人今天也拉动弓弦.
+100265	希普诺斯	做梦的希普诺斯	Affection Scenario	被困在幻想世界做梦的夜之公主
+100266	梅迪亚	黑夜梅迪亚	Affection Scenario	唤醒黑夜的笑声.\准备好狂欢了吗?
+100267	巴尔	疯狂的狂乱 疯狂	Affection Scenario	不是有什么大义正义, 梦, 勇气之类的话吗!\我最讨厌这话了.啊哈哈!
+100268	伊南娜	小丑伊南娜	Affection Scenario	善良的天子太无聊!\我要成为名震世界的大恶人!
+100269	卢萨卡	犹豫的卢萨卡	Affection Scenario	心怀羞涩的告白歌唱始终如一爱情的天子.
+100270	亥佩	夏日的亥佩	Affection Scenario	炎炎烈日, 凉爽的鸡尾酒.还有只要自由就够了!
+100271	艾普娜	冒险家艾普娜	Affection Scenario	梦想未知世界的勇敢开拓者.
+100272	图特	严厉的图特	Affection Scenario	所有罪的重量都是相同的\没什么辩解的余地. 
+100273	艾克	唱歌的艾克	Affection Scenario	梦想成为明星的偶像.\她掌控舞台的武器就是歌声.
+100274	艾尔泽贝特	统治者艾尔泽贝特	Affection Scenario	不知从什么时候开始存在的淑女.\好像在隐瞒不为人知的秘密…?
+100275	纳伊尔斯	睡眠的纳伊尔斯	Affection Scenario	帅气的王子大人.请看这边.看到这条河了吗.\如果和你对上眼,就会把你带到水里.
+100276	塞梅莱	曙光塞墨勒	Affection Scenario	这就叫魔王!又是这么无聊的梦?\所有东西,都是那个人的呗.
+100277	莎拉	善良的莎拉	Affection Scenario	人类的科学,达到了这里!\为了见你而来的人工少女.
+100280	伊修塔勒	束缚的伊修塔勒	Affection Scenario	束缚自己的天子.\可能有一天会露出真心…
+100283	嫦娥	阳光的蝉娥	Affection Scenario	人类的春天已经远去，现在只剩下恶魔的春天…
+100284	塔利亚	助威团塔利亚	Affection Scenario	为疲惫的人带来希望!\就算他是恶魔…
+100285	艾乌洛丝	开心的艾乌洛丝	Affection Scenario	虽然遗失了记忆但还留着心.\我内心的巧克力….要吃吗?
+100288	尤娜	闪耀的尤娜	Affection Scenario	我会成为你的小小光芒.
+100289	迪娜希	幼小的迪娜希	Affection Scenario	粗粗糙糙, 马马虎虎随意生活的小鬼天子.
+100290	A.I	A.I	Affection Scenario	哈~喽☆ 深夜搭档 A.I 登场~☆\在你身边,由频道Evil 提供格斗实况!
+100291	红色克鲁斯	守望者红色克鲁斯	Affection Scenario	只为弱者战斗.\用骑士道精神武装的正义天子.
+100292	艾休	配合者艾休	Affection Scenario	成交! 开始这无尽的游戏吧.\放弃就输了!
+100294	摩尔迦娜	幻想摩尔迦娜	Affection Scenario	如现实般靠近又如幻像般消失的神秘天子.
+100296	玛门	野心的玛蒙	Affection Scenario	只为崇拜而诞生的天子.\契约者的贪欲制造出的野心家.
+100298	达娜	说教的达娜	Affection Scenario	为了坐到荣誉位置而成为女神的天子.
+100299	艾丽希恩	流浪儿艾丽希恩	Affection Scenario	寻找无人知晓的乐园,\说走就走的自由航海家.
+100300	赫尔莫德	万用的赫尔莫德	Affection Scenario	人生有什么?\只要痛痛快快打一架就好了!
+100301	埃雷博斯	统治的埃雷博斯	Affection Scenario	让它变成我的最好办法\就是跪下.
+100302	特迪斯	悲叹的特迪斯	Affection Scenario	沉浸在悲伤中的悲叹女神.
+100303	阿塔兰特	突击阿塔兰特	Affection Scenario	用巨型锤子横扫犯罪者冷酷无情的少女.
+100304	克拉图斯	束缚的克拉图斯	Affection Scenario	哈哈哈! 你这是犯规了吗?!\很~好! 也送你份手铐!
+100305	伊西丝	模仿的模仿	Affection Scenario	带着千之面具的少女.\我会成为你想见的那个人.
+100306	瑟格麦特	破坏的瑟格麦特	Affection Scenario	不必多说!\你和我之间只需要拳头!
+100308	比卢法	驱魔师比卢法	Affection Scenario	南无卟卟杰里加力达里达阿塔亚!\邪恶的恶魔快滚开!
+100309	阿修图莱斯	白衣阿修托雷斯	Affection Scenario	穿着可以盖过黑暗的纯白之衣的坏天子.
+100310	西布莉	小公主西布莉	Affection Scenario	从束缚的一切中脱离吧.\前往只属于我们的乐园.
+100311	伊顿	花园的伊顿	Affection Scenario	只有美丽能够战胜我吗?
+100313	杰罗斯	沉默的杰罗斯	Affection Scenario	我怀中的短刀, 将成为最锋利的武器.
+100314	欧莱雅	西侧的欧莱雅	Affection Scenario	欧莱雅对所爱之人透着如晨光害羞般的心境.
+100315	塞丝哈特	奔跑的塞丝哈特	Affection Scenario	真实就像碎片化的拼图.\现在开始我要拼凑这破碎的真实.
+100316	比特丽丝	镜子中的比特丽丝	Affection Scenario	要打赌吗? 就是挑战命运.\结果谁都不知道.
+100317	哈尔莫尼亚	守护者哈尔莫尼亚	Affection Scenario	欺负懦弱的存在，一定会受到处决.\纵然那是恶魔…
+100319	梅林	异界的梅林	Affection Scenario	受到无聊恶魔的召唤而到来的小魔法师梅林, 出现在了现实世界!
+100322	裴罗	脸红的裴罗	Affection Scenario	吾身的华丽出道!\好好看着吧!
+100323	黑卡蒂	想象中的赫卡特	Affection Scenario	有些傲娇的, 梦想中恋人.
+100324	塔尔塔洛斯	深渊的塔尔塔洛斯	Affection Scenario	曾沉睡于深渊中的王, 降临于世!
+100327	娜迦	武神娜迦	Affection Scenario	请证明你比少女还强.\那样的话, 我会以情人的身份迎接你.
+100328	朱庇特	试验的朱庇特	Affection Scenario	王冠只有一个.\你和我,要试试谁更适合吗?
+100330	奥尔夫	月夜的奥尔夫	Affection Scenario	满月升起了.\是时候跑一波儿了.
+100333	伊米勒	忘却的伊米勒	Affection Scenario	没有想要记忆的,也没有什么渴望.\在冰块中诞生的冷酷天子,依米儿.
+100334	阿特洛波斯	奔跑的阿特洛波斯	Affection Scenario	不要回头向前跑!\热义的挑战者,阿特尔普斯.
+100335	亚娜	满月亚娜	Affection Scenario	我的名字叫─, 亚娜.\《撕裂逆鬼煞的黑色蝴蝶》─
+100336	埃尔多拉多	令人着迷的埃尔多拉多	Affection Scenario	想要的话就把我的黄金分给你.\虽然不知道会不会搭配.
+100337	艾尔	瓢泼的艾尔	Affection Scenario	人如流水,总有一天会抵达.\虽然不知道那个地方是哪里…
+100338	圣诞驯鹿	不速之客鲁道夫	Affection Scenario	贪心的小鬼~\礼物要分着拿~
+100340	玛弗德特	正义的玛弗黛特	Affection Scenario	离开枪口的子弹不会回来.
+100341	薇薇安	缠绕的薇薇安	Affection Scenario	在温暖的阳光下喝茶怎么样?\我会把你的话都放在心上.
+100342	布朗尼	消息通布朗尼	Affection Scenario	任何情报都不能逃过我的耳朵!\史上最可爱的情报通,布劳尼.
+100343	斯库德	诅咒的斯库德	Affection Scenario	我的名字是斯库尔德.担起世界命运的人.\准备好接受命运的诅咒了吗?
+100344	利亚西尔维亚	赞美的利亚西尔维亚	Affection Scenario	想要你.是的, 就是你.\请让我成为伟大的母亲吧.
+100345	达芙妮	幻想达芙妮	Affection Scenario	不要移开视线.\我们的理想乡可能会从眼皮底下溜走.
+100346	阿勒盖瑟	电光阿勒盖瑟	Affection Scenario	啊呀,失误了~\会原谅我的吧,主人~?
+100347	赫拉克勒斯	斗志赫拉克勒斯	Affection Scenario	用自己的力量证明自己的存在!\不停歇的不屈挑战者,赫尔克里士.
+100348	达努	千钧一发达努	Affection Scenario	是不是好人由我来决定!\独断的英雄,达奴
+100350	笛梵	夜之庆典笛梵	Affection Scenario	Trick or treat!\啊, 不惊讶么…
+100351	媚舞	和谐的梅芙	Affection Scenario	Trick or treat!\要惩罚下善良的恶魔么~?
+100352	迪亚努斯	夜晚的迪亚努斯	Affection Scenario	睁大眼睛好好看!\爽快的给你爆了!
+100355	奥利尔	幻术师奥利尔	Affection Scenario	Trick or treat!\给你讲个有趣的故事?
+100357	春丽	长筒袜春丽	Affection Scenario	犯罪者是不可能被原谅的!!\街头女警春丽,降临!
+100358	凯米	德尔塔莱凯米	Affection Scenario	将你除掉!\街头女警倩咪,降临!
+100359	克朗普斯	机敏的克朗普斯	Affection Scenario	那里,孤单的你~\为你送来了圣诞妖精~!
+100360	米丽娜	光荣的米丽娜	Affection Scenario	女王的品格不是从王冠上显露出的.\你能承受这王冠吗?
+100364	亚拉汉	驱魔师阿罗汉	Affection Scenario	指手画脚之人.有因必有果(果報)你的报应定会到.
+100365	妮可	霍莉妮可	Affection Scenario	圣诞节不能哭吧?\圣诞老人无法忍受哭泣.
+100366	皮可西	想象中的皮可西	Affection Scenario	随处可见的妖精.\她们之中事情最多的红色皮可西.
+100369	达佛涅斯	骑士达佛涅斯	Affection Scenario	向前走吧!\你的背后由我来保护!
+100372	荷鲁斯	沙漠的荷鲁斯	Affection Scenario	啊,不用在意我! \跟着喜欢的女人就来了~
+100373	克里奥帕特拉	轮回克里奥帕特拉	Affection Scenario	敌对者的爪牙散布在各处.\是谁唤醒了法老的沉睡?
+100375	皮可西	混沌的皮可西	Affection Scenario	随处可见的妖精.\她们之中最骄傲的黑色皮可西.
+100376	皮可西	光之皮可西	Affection Scenario	随处可见的妖精.\她们之中话最多的光之皮可西.
+100377	皮可西	水之皮可西	Affection Scenario	随处可见的妖精.\她们之中最善良的蓝色皮可西.
+100378	皮可西	树叶皮可西	Affection Scenario	随处可见的妖精.\她们之中最快乐的绿色皮可西.
+100379	巴斯特	唱歌的巴斯特	Affection Scenario	是死是活~\那跟巴斯特没关系~♪
+100380	哈菲	逃跑者哈菲	Affection Scenario	不要烦脑!规则就是用来打破的!
+100382	莱乌切	次级仙女莱乌切	Affection Scenario	膜拜王中之王玛蒙~!\…我可是按报酬干活.
+100383	赫拉	使役魔赫拉	Affection Scenario	尽量想着不要去见你…\真无奈.你好呀, 我是使魔赫拉.
+100384	劳菲	限量劳菲	Affection Scenario	你好, 我是洛基姐姐的使役魔劳菲.\请多多关照.
+100385	迪克	开心的迪克	Affection Scenario	为你祈祷幸运.\虽然不知道有没有效果~
+100386	提斯伯	闪避的提斯伯	Affection Scenario	请将我送到乐园.\那里有为我发出的光...
+100388	摩根	女佣摩根	Affection Scenario	你是我们的新主人?\不会吧坑姐吧…
+100389	纳塔利斯	悔改的纳塔利斯	Affection Scenario	《生动的快乐!比频道Evil还刺激!》\新生邪恶的花, 纳塔利斯来了~
+100390	贝尔德莱	等待的贝尔德莱	Affection Scenario	自古以来… 优秀的助手可不需要主人.
+100391	萨洛梅	飞跃的的萨洛梅	Affection Scenario	让我看看什么是最好的.\朝顶峰跃进的舞姬, 萨洛梅.
+100392	毒镰刀	幻影杜兰达	Affection Scenario	只要一击便能坠入地狱的底层.\成为您永不折断的剑吧.
+100393	普利基德	诱惑普利基德	Affection Scenario	你能让我开心吗?\我不需要爱情或信赖, 友情之类的东西.
+100394	洛尹	盲从洛尹	Affection Scenario	只依照你的命令.\谨遵王命.
+100395	巴托丽	女郎巴托丽	Affection Scenario	少女之花, 也是你的花.\你好, 我是巴托丽.
+100396	Un Known	做梦的安努恩	Affection Scenario	寂静的夜晚,伟大的夜晚…\恶魔和天子都没有的…
+100397	希尔德	枪手希尔德	Affection Scenario	客人~ 可没有出去的门呦~
+100398	红色女王	慈爱的红色女王	Affection Scenario	脚下踩过的地方都变成红色.\唯一的女王, 红色女王.
+100400	圣诞老人	追忆的圣诞老人	Affection Scenario	看到我的驯鹿了吗?\等下,你不是乖孩子啊?
+100401	比艾塔斯	敬爱的比艾塔斯	Affection Scenario	无论怎样的委托都交给我吧.\我会很完美的做给你看.
+100402	自请妃	旷世的自清妃	Affection Scenario	警告你最好现在跑路!\斗争的英雄,自请妃.
+100404	内博拉	流浪的内博拉	Affection Scenario	从远处朝你走来!\我从银河对面来~!
+100405	丽塔	洗礼者丽塔	Affection Scenario	幼小的孩子拥有着可以看到秘密的眼睛.
+100407	库巴巴	骑士库巴巴	Affection Scenario	我是来和你一起旅行的, 小鬼们!\今天的天气是《晴转多云》呀!
+100408	贝斯	春日的贝斯	Affection Scenario	肯定会来的，恶魔的春天！
+100409	凯普利	黑光凯普利	Affection Scenario	狩猎恶魔的恶魔.苍白的死神凯普利.
+100410	提尔锋	冷笑的提尔锋	Affection Scenario	不管再怎么甜，但不吃掉就没意义.
+100412	姆杜塞拉	炼金术士莫图瑟拉	Affection Scenario	说说你想要的样子!\不管何时都会实现的…
+100413	波坦	炼金术士波坦	Affection Scenario	说出你想要的样子!\除了不可能全都会实现.
+100414	巴贝尔	伪装者巴贝尔	Affection Scenario	世界很美好吧?\祝今天平安.
+100415	巴里	祈愿的巴里	Affection Scenario	想要获得就要付出代价.\少爷能给我什么?
+100416	文道令	转生柳树公子	Affection Scenario	死亡是无法避免的真理.\但活下去的机会都在各自的手心.
+100417	炎狄修卡	炎狄修卡	Affection Scenario	使用图尔帝国的守护者 耶尼切里的最强剑.\光剑<吉哈德>
+100418	露娜	对抗的露娜	Affection Scenario	你好! 我是露娜,照耀你的月光.\终于等到了今天…♬
+100419	沙拉丁	沙拉丁	Affection Scenario	在潘德雷根出生却成为敌国图尔英雄的悲运王子.\必杀技为天地破裂舞.
+100421	莫娜	菜鸟莫娜	Affection Scenario	初心者的幸运总是可怕的!\起始者 莫娜,出击的说~!
+100422	达菲	赛车手达菲	Affection Scenario	前往魔界尽头!\冲向莫娜结界怀里~!
+100423	卡内莎	驱魔师卡内莎	Affection Scenario	你好你好~!哈哈哈哈~!好开心~!\无论是钱还是名誉, 还是什么闪耀的东西都能用金钱购买~!
+100424	黛博拉	驱魔师博拉	Affection Scenario	能听到的人给我听好了!\啊, 你们这帮恶魔是没资格的，知道不?
+100425	哈托尔	力量的哈托尔	Affection Scenario	力量驱魔师.12使徒最强的历史.
+100426	潘	阳光的潘	Affection Scenario	和平是从最宁静的地方开始.\静谧的田园精灵, 潘.
+100427	普莫纳	纯白色的普莫纳	Affection Scenario	我会让你幸福的.\嫁给我吧!
+100428	达菲	贝立德达菲	Affection Scenario	跟着莫娜姐姐来到魔界…\达菲在这里.
+100430	提亚马特	古剑提亚马特	Affection Scenario	我给你机会辩解.\最好能长一点.
+100431	伊索德	白手的伊索德	Affection Scenario	用99%的努力和1%的勇气!\想与你共度盛夏!
+100432	阿内莫内	夏天的阿内莫内	Affection Scenario	高风险高回报!\哼,要来局么?
+100433	特里斯丹	阻拦的特里斯丹	Affection Scenario	我会发送信号.\这次不会错过了!
+100434	达娜	启示者达娜	Affection Scenario	我是世界的根, 最高处的星.\我是你的神.
+100435	玛斯	舞台的玛斯	Affection Scenario	甜美 邪恶的公主, 玛斯登场~!\呐喊!甜蜜 邪恶 性感~☆
+100436	塞顿	偶像塞顿	Affection Scenario	现在这一瞬间,感觉活下来了.\我会用最精彩的表演来报答你.
+100437	尼普顿	努力者尼普顿	Affection Scenario	为了努力的你!\为你歌唱, 用心歌唱…
+100438	维纳斯	纵横的维纳斯	Affection Scenario	今天, 明天, 也会一直一直登上舞台!\天上天下 YOUR 女神!
+100439	夏尔	铁窗的夏尔	Affection Scenario	我骄傲!成为射穿长空的枪吧!
+100440	德米泰勒	懒虫德米泰勒	Affection Scenario	实现梦想是我的意志, 还有你的温柔.
+100441	嫦娥	守护神蝉娥	Affection Scenario	为你重新复活的能量.\为了守护你的微笑而回来.
+100442	奥卡希奥	不公平的奥卡希奥	Affection Scenario	机会本来就是不公平的.
+100443	哈兹奈米库	哈兹奈米库	Affection Scenario	为你而来初音未来降临!\连恶魔都能治愈的奇迹歌声♪
+100444	雪初音	雪初音	Affection Scenario	在白色的雪景中相遇, 美丽少女的幻想.
+100445	玛阿特	解放者玛阿特	Affection Scenario	临天之祈祷，化作比光还亮的黑暗，降临在地面…
+100446	雷奥	多情的莱奥	Affection Scenario	啊, 你好啊!\伊芙阁下的女仆莱奥, 拜拜!
+100447	雷萍	怪盗雷萍	Affection Scenario	哪里有宝贝哪里就有怪盗!\哎呀, 这次的口号不咋样啊?
+100448	凯特莱	甜美的凯特莱	Affection Scenario	不要欺骗你的心.\去感受.你那甜蜜的爱…
+100449	丽莎	黑暗骑士丽莎	Affection Scenario	使用太阳能的未来指向型环保产品.\魔鬼赛德丽莎 1号出击.
+100450	德努	努力的德努	Affection Scenario	不完美也没关系.\只要一直努力就可以了.
+100452	莫娜	泳装的莫娜	Affection Scenario	阻挡紫外线OK!\烈日下和莫娜一起的两人…
+100453	丽莎	海军服丽莎	Affection Scenario	不会游泳也能尽享夏天.\嘿嘿… 什么啊, 那个表情?
+100454	达菲	海军服达菲	Affection Scenario	发现了新才能!\不怕晒的达菲之夏天.
+100455	希尔德	白色婚纱希尔德	Affection Scenario	和小主人的婚礼进行曲.\终于到今天了呀~?
+100456	伊皮斯	迎宾的伊皮斯	Affection Scenario	我会等你的.我的太阳, 我的灵魂.\我会接受你的命运.
+100457	帕拉斯	影子帕拉斯	Affection Scenario	希望就是绝望和破坏.\一切都将归于无.
+100458	雅典娜	完美的雅典娜	Affection Scenario	这巨大的盾牌才是我的化身.\我要成为主人的盾牌.
+100459	凯特莱	噼噼啪啪凯特莱	Affection Scenario	这次才能打开你的心吧~?
+100460	涅班	猫眼涅班	Affection Scenario	弗雷伊这家伙, 总是这么烦人…!\什么啊, 这礼服~?!
+100463	玛丽罗兹	玛丽罗兹	Affection Scenario	小恶魔仆人.会享受大人们的假期!
+100464	香澄	香澄	Affection Scenario	现在对我来说需要的是……\什么呢……
+100465	穗花	穗花	Affection Scenario	绝对保密的学院女孩.和我好好放松一下吧!
+100466	克乌卡	克乌卡	Affection Scenario	引诱人类的残暴特里克斯德.
+100467	奥哈德	魔术师奥哈德	Affection Scenario	Trick or treat!\为您准备了惊喜礼物哦!
+100468	媚舞	万圣节明星梅芙	Affection Scenario	魔力开放最大值!\梅芙姐姐的战斗力是这个样子的♪
+100469	达菲	原型达菲	Affection Scenario	二就是一, 一就是二.\你好, 莫娜姐姐.真正的达菲来了.
+100470	莫娜	白光莫娜	Affection Scenario	渡过黑暗的时间朝着心愿之光…!
+100471	巴托丽	诱惑的巴托丽	Affection Scenario	从今天开始你就是我的新娘.\守护着你,发誓…
+100472	伊芙	校园的伊芙	Affection Scenario	…啊,这又是哪?\依旧在漂泊的人间的伊芙.
+100473	奥尔夫	神楽奥尔夫	Affection Scenario	来看看今年的运势吧~?\不是生就是死!
+100474	勒达	圣诞节勒达	Affection Scenario	啊~ 要给所有人礼物呢~\拿好咯!
+100475	自请妃	说唱者自清妃	Affection Scenario	要不要听一曲来自优秀歌手自请妃的歌?\不要吓住咯因为我也不晓得~
+100476	潘西	悲泣的潘西	Affection Scenario	在蝴蝶的翅膀注入了声音.\听见了吗?我在这里.
+100477	SNOW MIKU	SNOW MIKU	Affection Scenario	与纯白之雪一起从天而降的公主.
+100478	诺尔	诺尔	Affection Scenario	《死神》肯定会被我们限制区域抓到的.
+100479	马科托	马科托	Affection Scenario	丑话说前面我不会让你的!
+100480	纳音	纳音	Affection Scenario	你《迫切的愿望》由我来实现吧!
+100481	洛尹	贯穿的洛尹	Affection Scenario	王的名誉既是我的名誉.\鲁伯斯阁下.为你献上王冠.
+100482	西伯	西伯	Affection Scenario	你好啊, 我是西伯.\萨巴纳是我的地盘!
+100483	拉昆	拉昆	Affection Scenario	打算交给拉昆保存~!
+100484	沙漠之狐	沙漠之狐	Affection Scenario	你, 果然最好了~
+100485	里默斯	饿肚子的里默斯	Affection Scenario	未知的甜蜜带给的幸福你是多么的可怜.
+100486	贝尔诺特	骄傲的贝尔诺特	Affection Scenario	我的箭绝对不会停止.\在饮到你这家伙的血液之前...
+100487	卡因	驱魔师凯恩	Affection Scenario	主人, 说吧.\听的到八.
+100488	比利	神枪手比利	Affection Scenario	枪手孤独的方法.\神枪手的枪口在疯狂的咆哮!
+100489	安妮	胜负师安妮	Affection Scenario	拿起枪.\我们的战斗才刚刚开始.
+100490	惠郎	魔障惠郎	Affection Scenario	夜晚是个未知的时刻.\如果比闭上眼睛，也许会看见另一个世界...
+100491	九尾狐	魅惑的九尾狐	Affection Scenario	等会儿！她，现在就会跟她相遇.\让我献出肉.
+100492	玛弗德特	潜伏搜索玛弗黛特	Affection Scenario	我是绝对不会原谅她的.
+100493	凯瑟琳	花心凯瑟琳	Affection Scenario	一定要结婚吗?\我可不想被别人管束…
+100494	凯瑟琳	挚爱凯瑟琳	Affection Scenario	我的眼里与心里，从始至终只有主人一人哦♡
+100495	琳	琳	Affection Scenario	别担心，我永远都会陪在你身边的…
+100496	赫克特	诱惑的赫克特	Affection Scenario	人口减少问题可是非常严重的问题.\可是…我们还是一起克服这个危机吧.
+100497	拉玛	迅捷的拉玛	Affection Scenario	你就是我生命中的男人… 我没什么想要的.\知识你穿过的… 啊，没什么!
+100500	欧宝	领先的欧宝	Affection Scenario	人生没有 1秒钟可以荒废.所以啊!\先跟我写结婚申请书吧.
+100502	三	代理人塞瑟	Affection Scenario	我的上帝, 我的上帝啊.\您是怎么舍弃我的?
+100503	千叶	温暖的千叶	Affection Scenario	严寒的动态开始了.\请不要担心.春风即将吹来.
+100504	吉蒂内	雪原的吉蒂内	Affection Scenario	既然被我发现了, 你的命就属于我的了.
+100505	艾休	滑翔的艾休	Affection Scenario	要么坚持, 要么退缩.\二者取其一.
+100506	阿勒泰米斯	月光的阿勒泰米斯	Affection Scenario	月亮是疯狂的女神.\恶魔, 唤醒我内心的愤怒.
+100507	帕克哈特	傲慢的帕克哈特	Affection Scenario	前辈真的好幸福.为什么?\因为可爱的我的眼中只有你呀.嗯哼~
+100508	勒达	甜美的勒达	Affection Scenario	谁说情人节只能给女人送礼了?\我也要巧克力.你是不是该夸夸我.
+100509	凯特莱	幻想的凯特莱	Affection Scenario	今天是甜苦味~\为Sweetie准备的新活动~
+100510	塞尔凯特	好奇的塞尔凯特	Affection Scenario	我想知道爱情是什么…\你能教我爱吗?
+100511	艾乌洛丝	可爱的艾乌洛丝	Affection Scenario	巧克力是爱情的味道…\所以主人~ 感受下我的爱吧…
+100512	塞梅莱	伴侣塞墨勒	Affection Scenario	神圣的仪式即将举行.\是起誓永恒之爱的仪式...
+100513	莱佛士	怪盗莱佛士	Affection Scenario	无声, 无息的城市幽灵.\无情的夜晚夜晚将会夺走最美的星星.
+100514	炎龙	愤怒炎龙	Affection Scenario	观察到表皮摇曳着红色火花
+100515	炎龙	冷酷的炎龙	Affection Scenario	观察到表皮摇曳着蓝色火花.
+100516	泰迪	小小的泰迪	Affection Scenario	梦想成真.\纯粹的噩梦,泰迪.
+100517	传播者	低声传播者	Affection Scenario	如果不集中可能会错过重要信息. 
+100518	追逐者	夜晚的追踪者	Affection Scenario	坏家伙们要小心夜路!
+100519	狄亚波	白翅狄亚波	Affection Scenario	欲望最深处也最纯粹.\从人类深渊诞生的本能天子.
+100520	丽友佳	破坏的丽友佳	Affection Scenario	库鲁鲁…粉碎…\如果做不到…就杀掉!
+100521	链锯杀手	补给型链锯杀手	Affection Scenario	人生的结局只有空虚的死亡.\你还渴望着吗?
+100522	精灵	孤独的精灵	Affection Scenario	拥有或遗弃…\为生存执着的天子.
+100523	标本	古老的标本	Affection Scenario	用仅剩的一个记忆活着吧.\用执着之力生存的天子.
+100524	断头台	凌晨的断头台	Affection Scenario	想要个痛快的死法吗?\如果想,我可以斩下你的头颅.
+100525	哈迪斯	恼火的哈迪斯	Affection Scenario	地狱火在燃烧.\全部烧掉.一点灰烬也不留…
+100526	巴西里	沙漠巴西里	Affection Scenario	无声的伙伴.\虽然看起来温顺，但据说她拥有着剧毒…
+100527	锡德拉	混沌的锡德拉	Affection Scenario	守护…所有…弱小的家伙们…\阻碍我的家伙们…全部杀掉…
+100528	哥莫拉	审判的锡德拉	Affection Scenario	我的身体里充满了痛苦,绝望的回忆.\我是罪恶都市,古墨拉.总有一天会灭亡的都市.
+100530	阿巴顿	恶人阿巴顿	Affection Scenario	吃掉,还是被吃掉.选择两者之一吧.\当然,我是吃的一方. 
+100531	乐雅	蓝色乐雅	Affection Scenario	映在云彩上的奇妙影子.\藏在哪之后的孤独都市的龙.
+100532	巴祖卡	安全帽巴祖卡	Affection Scenario	Positive.瞄准目标.\排除目标 
+100533	安博	普伊茨安博	Affection Scenario	欢迎光临,客人.\今天脸色非常不好啊….
+100534	莫亚	方块莫亚	Affection Scenario	你好,我是主人亲切的天子 墨雅.\请稍等.还有其他墨雅留下来…
+100536	注视者	燃烧的注视者	Affection Scenario	正在关注.\感受到炽热视线的话，就悄悄地逃走吧.
+100537	注视者	冰冷的注视	Affection Scenario	正在关注.\如果感受到后背发凉就赶紧跑吧.
+100538	注视者	黑色注视者	Affection Scenario	正在关注.\若从黑暗中感受到什么闪烁的东西就赶紧悄悄地逃走吧.
+100539	注视者	森林注视者	Affection Scenario	正在关注.\如果从森林里听到风声的话就边吹口哨边逃吧.
+100540	注视者	光的注视者	Affection Scenario	正在关注.\若感受到后脑勺发烫用手捂着你的良心找个老鼠洞跑吧.
+100541	女士	拘留区女士	Affection Scenario	从狂气中保护自己!\自我束缚的拘束器 雷迪.
+100542	贝博	领结贝博	Affection Scenario	大家好,ladies and gentlemen… \是在互换深夜的委托人,贝尔宝吗…
+100543	万圣节	梦幻万圣节	Affection Scenario	不要过来!\穿着怪兽服的胆小鬼天子,万圣.
+100544	丽雯扎格	丽雯扎格红色	Affection Scenario	就算跟到地狱的尽头也不会忘了复仇.\被愤怒燃烧的丽雯扎格.
+100545	丽雯扎格	丽雯扎格蓝色	Affection Scenario	受到的责难必定三倍奉还.\冰冷的蓝色丽雯扎格.
+100546	丽雯扎格	丽雯扎格绿色	Affection Scenario	你的罪用你的命来偿还.\就连心灵都被束缚的绿色丽雯扎格.
+100547	丽雯扎格	丽雯扎格白色	Affection Scenario	在这愤怒消失之前, 逃吧.\永不熄灭的光之丽雯扎格.
+100548	丽雯扎格	丽雯扎格紫色	Affection Scenario	随你便吧.全都要抢回来的.\悲惨归还的黑色丽雯扎格.
+100549	源	噪音源	Affection Scenario	是在为楼层噪音而苦恼么?\想要快点修复么?
+100550	赫兹	减震器赫兹	Affection Scenario	…恶魔的圣歌一定是金属乐!
+100551	帽子戏法	佩特帽子戏法	Affection Scenario	弱点就在这儿!\告诉你弱点后给你个大的惊喜~!
+100552	阿穆兹	疯狂兔子阿穆兹	Affection Scenario	复活节兔子常常是这个状态!记好了!
+100553	斗士	窃密者斗士	Affection Scenario	凌晨两点, 如虚幻般出现的夜市斗士.
+100554	螳螂	凶猛的螳螂	Affection Scenario	从撕裂记忆中出现的小小噩梦…
+100555	龚宁	黑暗龚宁	Affection Scenario	除我以外的存在都是罪恶.\还有罪恶的结局都是接受裁判.
+100556	宝箱	惊喜宝箱	Affection Scenario	… \为了守护重要的东西许愿要了虎牙!
+100557	博西	热血的博西	Affection Scenario	… \为了得到重要的东西许愿要了胳膊!
+100558	奇美拉	沉默的奇美拉	Affection Scenario	看起来一副很幸福的表情啊?\我想看比这更有趣的表情啊…
+100559	血龙	赤王血龙	Affection Scenario	安静燃烧的红色火花是疯狂的颜色.\藏起气息的红色花火, 赤王血龙.
+100560	毛球	哗啦哗啦的毛球	Affection Scenario	给它泼水会变得很凶.\不能对卷毛泼水的说!
+100561	达伦	草叶毛达伦	Affection Scenario	如果听到唰唰唰的草声，那就是草叶毛达伦靠近的信号.
+100562	达伦	亮羽达伦	Affection Scenario	如果看到淡淡的光晕，那就是亮羽达伦靠近的信号.
+100563	达伦	红羽达伦	Affection Scenario	如果听到噼啪的火声，那就是红玉达伦靠近的信号.
+100564	达伦	浅蓝毛色达伦	Affection Scenario	如果听到哗哗的水声，那就是浅蓝毛色达伦靠近的信号.
+100565	达伦	黑色羽毛达伦	Affection Scenario	如果听到轰隆轰隆的声音，那就是黑色羽毛达伦靠近的信号.
+100566	水龙	青炎水龙	Affection Scenario	安静燃烧的蓝色火焰是复仇的色彩.\隐藏气息的蓝色火花, 青炎水龙.
+100567	昂科	守护官昂科	Affection Scenario	起来吧,朋友.\属于你的战斗已经开始了.
+100568	巴祖卡战士	武装巴祖卡战士	Affection Scenario	战争还没有结束.\回归的败残兵,火箭筒.
+100569	霸主兰波	轰炸霸主兰波	Affection Scenario	遇到大将是我的幸运!\你的忠实永明,火箭蓝波.
+100570	不莱梅	微微笑着的不莱梅	Affection Scenario	你好~亲爱的朋友~我是舞蹈的人偶~\等了你好长时间~
+100572	巴尔芙	被追赶的巴尔芙	Affection Scenario	愚蠢可怜的灵魂!\欢迎来到黑暗的世界~
+100573	蒲公英	无情的蒲公英	Affection Scenario	我喜欢善良的家伙.\善良的家伙都弱爆了!
+100576	天使洛	弓手天使洛	Affection Scenario	我来倾听你的心愿~\假装天使的恶魔天使罗特
+100577	伦	翡翠的伦	Affection Scenario	过去的回忆被沙漠燕麦…\2千年前爱情留下的痕迹,怪物 伦.
+100578	奥罗拉米基	拥挤的欧罗拉	Affection Scenario	邪恶的恶魔们, 接受正义的审判吧~!!
+100579	小仙子	安静的小仙子	Affection Scenario	圣诞才是恶魔的派对!\那么,让我们开始派对吧!
+100580	红色诺兹	安静的红色诺兹	Affection Scenario	可怜的恶魔雪橇人.\成为了孤零零一个.
+100581	礼物包	好孩子的礼物包	Affection Scenario	好奇我带了什么礼物吧?\要偷看一下吗? 只有一次哦. 
+100582	阿佩普	守门人阿佩普	Affection Scenario	这里是秘密之门.\想跨过这道门的人, 都要向阿佩普献祭自己的生命.
+100584	格力其	掉队的克里奇	Affection Scenario	虽然曾存在于某个地方但现在已经不在了,\被造物者遗弃的创造品.
+100585	安博	猛毒安博	Affection Scenario	你好, 客人.\今天给您开一个绝望的处方.
+100586	莫亚	私下的莫亚	Affection Scenario	羊们浑然不觉.\有狼潜伏在其中…
+100587	Workaholic	Workaholic	Unit Episode	不能一味的只是委托!\现在 要自己直接行动才可以!
+100588	灵魂伴侣	灵魂伴侣	Unit Episode	<<不足的主人会有有能力的助手帮助!>>\我收到了把魔界最弱体弄成魔王的使命.
+100589	狗与猫的\时间	狗与猫的时间	Unit Episode	首尔郊区, 某个租房…\月色在朦胧的黑暗中苏醒的野性…?
+100590	眼睛传送带G	眼睛传送带G	Unit Episode	红色眼睛火热召集中!
+100591	天子末日\歌剧	天子中的歌剧	Unit Episode	Sing for me!!
+100592	姐妹演员	姐妹演员	Unit Episode	神圣的姐妹们聚集在了一起!
+100593	乌托邦	乌托邦	Unit Episode	创造的世界\少女, 恶魔还有, 灵魂伴侣…
+100594	Girl on Fire	Girl on Fire	Unit Episode	以牙还牙,以枪还枪
+100595	花的战争	花的战争	Unit Episode	真正的话的战争,开幕
+100596	HOT PINK	HOT PINK	Unit Episode	粉色是无敌,\法典上也写着.
+100597	Masquerade	Masquerade	Unit Episode	遇见假面格杀勿论…
+100598	巫婆沙芭特	巫婆沙芭特	Unit Episode	邪恶的夜晚.\被恶魔召唤的魔女们聚集在了一起.
+100599	夏日时光	夏日时光	Unit Episode	我是我的灵魂的船长!\我们走!去夏日的海边~!
+100600	Beard	Beard	Unit Episode	孩子们走吧~孩子们都走开!
+100601	亚麻乔岬	亚麻乔岬	Unit Episode	现在战士需要的\是剑和傲娇,还有感性
+100602	Band of\Brothers	Band of Brothers	Unit Episode	火箭筒,火箭筒人,火箭炮兰博!\目标调准完毕!开始射击!
+100603	Deadly\poison	Deadly poison	Unit Episode	怀着致命蒙都的,快要粉碎的危险之心.
+100604	比深海还要深的	比深海还要深的	Unit Episode	那也是没有腮…
+100605	Made in Hell	Made in Hell	Unit Episode	用各自的方法,快来啊主人~♡
+100606	着装规范	着装规范	Unit Episode	属于两个人的庭院,\无声无息的密会.
+100607	图勒帝国的力量	图勒帝国的力量	Unit Episode	石斑施密特的队长,图勒帝国的守护者.\从小开始维持的友情的力量,但永远无法眷属的爱情.
+100608	Rock of Ages	Rock of Ages	Unit Episode	硬核金属和童声的大碰撞!
+100609	人偶的梦	人偶的梦	Unit Episode	不是人偶是我的朋友~!!
+100610	双马尾\联盟	双马尾联盟	Unit Episode	双马尾大募集!侧面提升, 乡村风格全部 OK!\男女老少无论是谁全部欢迎!
+100611	女神在\看着	女神在看着	Unit Episode	对敬拜的人来说女神的祝福.
+100612	德比斯魂	德比斯魂	Unit Episode	错误的天子屁股, 哦不发怒了!
+100613	圣诞节的\骚动	圣诞节的骚动	Special Unit Episode	无尽的所有权纷争.\最后的胜者会是谁…!?
+100614	纳尔的亡灵	纳尔的亡灵	Special Unit Episode	很久和牛之前，隐藏在沙尘暴里的\无法回顾的故事....
+100615	西天花园的\幻想	西天花园的幻想	Special Unit Episode	生与死是两条路，\其中最好的路是胜者之路.
+100616	你的信任救了\你自己	你的信任救了你自己	Special Unit Episode	那位是这么说的.\女儿，你的信任救了你自己，一路走好。
+100617	在夏天的尽头\你的声音	挂在夏日末梢的你的声音	Special Unit Episode	虽然夏天已经结束了\但是我们要活下去.
+100618	Bonjours,\monsieur	Bonjours, monsieur	Special Unit Episode	欢迎光临, 主人♪\大恶魔格斗专家女仆咖啡, Cafe de Petit!
+100619	Back stage	Back stage	Special Unit Episode	幻象烂花预报!
+100620	Blast\furnace	Blast furnace	Special Unit Episode	火花内感受到新的力量.
+100621	Something\Four	Something Four	Special Unit Episode	这纯洁的盟誓.\我的爱只交给你.
+100622	你是我.\我是你.	你的我.我的你.	Special Unit Episode	并不是分开.\而是我们有各自的世界.
+100624	夜世界的\居民们	夜世界的居民们	Side Episode	离开华丽的欲望城市夜世界
+100625	兰佩伊的\魔界商店	兰佩伊的魔界商店	Side Episode	融入夜世界的可疑女人, 兰佩伊出现
+100626	转生馆	转生馆	Side Episode	想要新的生活么?
+100627	地狱式\魔界温泉♨	地狱式魔界温泉♨	Side Episode	彻底清洗灵魂的疲劳!\地狱式魔界温泉开业!
+100628	直播\EVIL	直播 EVIL	Side Episode	和深夜搭档 A.I一起~
+100629	Re:birth\Labyrinth	Re:birth Labyrinth	Side Episode	追求终极的美丽神秘主义者的遗迹.
+100630	华丽的开幕\无限对决	华丽的开幕无限对决	Side Episode	总之要比直播 Evil更加耀眼!\在地狱竟然能看到天使?!
+100631	和艾普娜\前往魔界尽头	和艾普娜前往魔界尽头	Side Episode	位置 : 人间界和魔界的交界
+100632	BAR\REPLAY	BAR REPLAY	Side Episode	有什么想回忆的?
+100633	地狱的\火花	地狱的火花	Side Episode	欢迎光临, 舒卡蕾藏品.在最炽热的地方等着你.
+100634	隐藏的\电子商家	隐藏的电子商家	Side Episode	欢迎光临, 这是第一次做秘密商家吧!
+100635	Hephaestus's\forge	Hephaestus's forge	Side Episode	锤声, 燃烧的火焰, 还有暗血的造物主.
+100636	地下铁的\邀请券	地下铁的邀请券	Underground	欢迎光临, 幼小的黑暗之种!
+100637	地下铁\地下层	地下铁地下层	Underground	令人心动的地下层打开了.
+100638	地下铁\HARD	地下铁 HARD	Underground	时间仿佛静止的地下殖民地最上层
+100639	地下铁\EXPERT	地下铁 EXPERT	Underground	然后前往深渊…
+100640	Intermission:\纯白恋曲	纯白恋曲	Destiny Child Chapter I : Intermission	沉睡在秘密之中的爱情.\请聆听你的歌声.
+100641	Girls Be\Ambitious!	Girls Be Ambitious!	Narrative Dungeon	全都属于少女!无论是名誉, 荣誉, 还是你!
+100642	Lupin, lady\cambrioleuse	Lupin, lady-cambrioleuse	Destiny Child Sub Stories	先得成为一方主人!感到委屈的话就拼吧!
+100643	罗宾	礼剑罗宾	Affection Scenario	在正义消逝的这个世界上，会成为一缕灿烂的光芒.
+100644	劳拉	执着的罗拉	Affection Scenario	到底藏哪儿去了?现在不是该出现了么…\想你.无语.
+100645	米尔卡拉	狡猾的米尔卡拉	Affection Scenario	啊啊, 香甜的气味.\你的血… 可以让我喝一口么?
+100646	Vampire\Hunter	Vampire Hunter	Destiny Child Sub Stories	难怪... 你很怪异?吸血鬼!对吧?!
+100647	短篇\潘多拉魔盒	短篇集 : 潘多拉魔盒	Destiny Child Sub Stories	在其他地方难以解释的故事.
+100648	阿提斯	喜剧阿提斯	Affection Scenario	期望着你, 只想对你发誓.
+100649	卢萨卡	悲剧的卢萨卡	Affection Scenario	我的玫瑰.不管你叫什么，你都会散发出玫瑰的香气.
+100650	塞顿	前进的塞顿	Affection Scenario	勇气给了我希望, 希望是给你爱…
+100651	尼勒提	灭责尼勒提	Affection Scenario	吃遍苦头, 消除痛苦.
+100652	卡拉特里	黑夜卡拉特里	Affection Scenario	我是女神的影子.\如果你想见我，就进入到没有光的黑暗中.
+100653	阿尔戈斯	猛烈的阿尔戈斯	Affection Scenario	请不要烦恼.\我没有不能做的事情.
+100654	墨丘利	温暖的墨丘利	Affection Scenario	我是你的翅膀, 影子, 伴随你身边的微风.\我会永远在身边守护你.
+100655	Taken	Taken	Destiny Child Sub Stories	从神秘的南国之岛发来的请柬.
+100656	奥德修斯	旁观者奥德修斯	Affection Scenario	别妄想了.\无论合适都退一步考虑吧.
+100657	蒂瓦兹	蒂瓦兹女士	Affection Scenario	内心似乎很随意.\也不知道我心的方向…
+100658	尤诺	洛德尤诺	Affection Scenario	爱情比地狱之火更加灼热.\有蒂瓦兹在, 我的爱情之火就不会熄灭.
+100659	杰斐罗斯	疾走的杰斐罗斯	Affection Scenario	真有意思.\他那要战胜我发狂的样子.
+100660	克洛托	吉祥物克洛托	Affection Scenario	你好,您是要… 选择,您的命运吗?
+100661	Devil Formula	Devil Formula	Destiny Child Sub Stories	阿莫斯岛最厉害的赛车手是谁?!
+100662	Catch me,\if you can	Catch me, if you can	Destiny Child Sub Stories	想抓就抓吧.我是说在你先被抓到前.
+100663	卡卡	追逐的卡卡	Affection Scenario	不管多么狡猾的小偷\也会有露出尾巴的一天.
+100664	卡库斯	掠夺者卡库斯	Affection Scenario	好好关上门比较好.\马上黑夜就开始了.
+100666	短篇集\需要朋友	短篇集 : 需要朋友	Destiny Child Sub Stories	孤零零的拉玛寻找朋友的故事.
+100668	欧莱雅	记忆中的欧莱雅	Affection Scenario	如果你是我的开始\那我也希望成为你的结束…
+100669	螺旋桨	贪吃的普卢戈	Affection Scenario	我会吃掉所有活着的东西.\因为这里是地狱.
+100670	4-3\Restoration	4-3 Restoration	Destiny Child Chapter IV	在欧莱雅的陪伴下主人唤醒了深层力量.\主人率领众天子与驱魔师少女们携手同行.
+100673	Fantasy island	Fantasy island	Destiny Child Sub Stories	在梦幻之岛上邂逅的奇缘.\也不知能否成为不错的拍档…?
+100674	凌音	蝴蝶青瓷 绫音	Affection Scenario	嗯, 看起来好闲…\那么, 能跟我在一起么?
+100675	雷芳	凤凰飞翔 雷芳	Affection Scenario	打算尽情地玩玩再走♪
+100681	提塔尼亚	逆战的提塔尼亚	Affection Scenario	现在是光芒照耀的时间.\大家, 好哇!很高兴再次见面!
+100682	赫菲斯托斯	铁匠赫菲斯托斯	Affection Scenario	下击的锤子声, 燃烧的火花.\除了这些还要什么?
+100684	4-4\Inferno	4-4 Inferno	Destiny Child Chapter IV	主人在众天子的陪伴下进入了圣米迦勒学院.\然后在那里遇到了意料之外的恶魔…
+100685	环绕迷宫	环绕迷宫	Side Episode	虽然不知道是什么, 但好像在重复着同样的事情…\怎么像是被迷宫困住一样.
+100686	Blooming	Blooming	Destiny Child Sub Stories	你的无知和狂妄会使你死亡.
+100687	哪吒	自由的拉比	Affection Scenario	我最厉害了!\这个世界上没有能阻止我的家伙好么?
+100688	仙娥	贞节的善雅	Affection Scenario	比我更重要的是主人的安全.
+100690	4-5\Knight of Rose	4-5 Knight of Rose	Destiny Child Chapter IV	我向你起誓与你签订契约.\然后你就成为了我的人.
+100691	米利安	驱魔师米利安	Affection Scenario	我已经付出了罪孽的代价.\我站的地方就是地狱…
+100692	德蕾莎	发誓的德蕾莎	Affection Scenario	即使你与全世界为敌\我也会站在身边守护你.
+100695	Dreaming\Vacation	Dreaming Vacation	Destiny Child Sub Stories	一塌糊涂, 杂乱无章的幻想世界!\在梦里她们失去的是?
+100698	莫娜	锦上添花莫娜	Affection Scenario	人生既然是一场梦的话…\莫娜到底在做什么梦?
+100699	丽莎	幻梦的丽莎	Affection Scenario	既然是为了主人就算是献出生命.\当然他们应该是具有这种价值的主人.
+100701	Intermission:\Nostalgia	Nostalgia	Destiny Child Chapter II : Intermission	把不舍与回忆全部抛弃, 勇敢向前走吧!
+100702	4-6\Wounded Winner\part. 1	4-6 Wounded Winner part. 1	Destiny Child Chapter IV	各族人民\都被你的魔术欺骗了.
+100704	亚拉汉	庄严阿罗汉	Affection Scenario	无论过去, 还是未来连一抹灰尘都不如.\朋友呦, 我们一起活到现在吧.
+100705	卡杜修斯	贪婪的卡杜修斯	Affection Scenario	你好, 愚蠢的朋友.\你知道你让我多么的高兴?
+100706	约娜	驱魔师约娜	Affection Scenario	为了主人干杯.为了迷路的羊羔们干杯.\哐~ 今夜也要醉了~
+100707	玛斯	闪耀的玛斯	Affection Scenario	漂亮, 甜美魔鬼般的性感~☆\将公主玛斯最完美的舞台送给你~
+100708	塞顿	黎明塞顿	Affection Scenario	不要忘记悲伤的过去望向耀眼的天空吧.\那就是你明亮的未来.
+100709	亚里亚	辉煌亚里亚	Affection Scenario	只要不放弃梦想继续努力\就没有我们登不上的舞台!
+100711	尼普顿	闪亮尼普顿	Affection Scenario	希望这首歌\能够给你带来一点点力量…
+100712	维纳斯	耀眼维纳斯	Affection Scenario	大家都准备好能令我开心的助威了吗?\现在开始就是维纳斯的舞台~!
+100713	A DOG'S PURPOSE	A DOG'S PURPOSE	Destiny Child Sub Stories	最优秀的偶像就是向梦想更进一步的尼普顿.\…可是为什么不幸福呢?
+100714	4-7\Wounded Winner\part. 2	4-7 Wounded Winner part. 2	Destiny Child Chapter IV	恶魔沉睡, 朝圣者践踏坟墓.
+100716	洛奇	洛奇	Affection Scenario	盲人依旧眼盲…\可怜的小羔羊啊.我会指引你.
+100717	伊芙	失乐园的伊芙	Affection Scenario	把没有意义的东西都消灭.\在世界尽头游荡的人间伊芙.
+100718	千叶	狠毒千叶	Affection Scenario	踏入女王庭院的人啊.\快点跪下吧.
+100721	短篇集\Destiny Diary	短篇集 : Destiny Diary	Destiny Child Sub Stories	主人公莽撞的大学生活故事.
+100722	Heart to heart	Heart to heart	Destiny Child Sub Stories	不要害怕.\内心会引导你的.
+100723	梅迪思	私语的梅迪思	Affection Scenario	我听到了你的心意.\现在你来听下我的吧?
+100724	内普蒂斯 	开朗的内普蒂斯	Affection Scenario	不要忧郁!\光是笑时间太短了.
+100725	阿尔夫	充盈的阿尔夫	Affection Scenario	我们都会幸福的~!\要抱有希望!
+100726	莫萍	坚韧的莫萍	Affection Scenario	低谷期?不要自作多情.\那只是自我合理化而已.
+100727	布拉达曼特	爱情的布拉达曼特	Affection Scenario	怎么能不喜欢像我这样漂亮\完美的女人呢?♡
+100728	Allez!	Allez!	Destiny Child Sub Stories	对彼此的误会积累，错综复杂的两个人.这就是命运么?
+100730	VERITAS\LUX MEA	VERITAS LUX MEA	Destiny Child Sub Stories	放马过来, 苦难和磨难!\闪耀吧, 真理之光!
+100732	怀亚特	格雷内德怀亚特	Affection Scenario	战斗中需要的是, 我后背可托付的战友以及\轰轰烈烈的火力!
+100733	泰奥法诺	纯真的泰奥法诺	Affection Scenario	有点奇怪也没关系.\我会一直为你加油.
+100735	4-8\Wounded Winner\part. 3	4-8 Wounded Winner part. 3	Destiny Child Chapter IV	所玛.钉十字架的地方.
+100736	库巴巴	盖洛普库巴巴	Affection Scenario	告诉你谁是你的王.
+100737	尤娜	日影的尤娜	Affection Scenario	我是你的黑暗.\是守护你的光明影子.
+100738	La Dolce Vita	La Dolce Vita	Destiny Child Sub Stories	把藏在内心深处的甜蜜回忆\给拿出来吧.
+100739	阿尔特米西亚	战场的阿尔特米西亚	Affection Scenario	在逆境中争取胜利的人\才是战场的主人!
+100740	德里亚德斯	悠闲的德里亚德斯	Affcetion Scenario	嘴巴好闲啊~\炸鸡, 汉堡, 比萨… 哪个好呢?
+100742	Starry Night	Starry Night	Destiny Child Sub Stories	星星闪耀的夜晚,\我们想念那个地方.
+100744	短篇\潘多拉魔盒 2	短篇 : 潘多拉魔盒 2	Destiny Child Sub Stories	在其他地方难以解释的故事.
+100745	梅西耶	荣誉的梅西耶	Affection Scenario	普泰纳的公主梅西耶, 拯救陷入水深火热的市民\来建立新帝国!
+100746	洛桑娜	慈爱的洛桑娜	Affection Scenario	每天唱歌跳舞… 如果能回到\那个时代… 该多好啊?
+100748	波坦	还原的波坦	Affection Scenario	真理对于存在是虚无的,\因为不存在才有价值.
+100749	三	刑罚的赛特	Affection Scenario	我是理念之刀,\这是迎接刑罚日的神圣诅咒.
+100750	5-1\HEN TO PAN	5-1 HEN TO PAN	Destiny Child Chapter V	杀了我,救救我.
+100752	Cat, Dog\and\Devil	Cat, Dog and Devil	Destiny Child Sub Stories	猫狗逃亡!\一起走到世界尽头吧!
+100753	库西	浪漫的库西	Affection Scenario	无论何时请呼唤我的名字.\无论在何地都会找到主人的!
+100754	卡特西	惹祸精凯特西	Affection Scenario	想成为我的朋友吗?\不简单哦~
+100755	SOUL	SOUL	Destiny Child Sub Stories	怎么能拒绝命运呢。
+100756	巴里	服从的巴里	Affection Scenario	少女,会对主人忠诚.
+100757	玛尔杜克	欲望的玛尔杜克	Affection Scenario	你们好, 朋友们?看起来精神很好啊.\聊聊天吧~?
+100759	5-2\Close to Nirvana	5-2 Close to Nirvana	Destiny Child Chapter V	怨恨终将止息.
+100761	拉加拉扎	火炎拉加拉扎	Affection Scenario	热爱产生悲伤,悲伤产生恐惧的方法.\愚蠢的众生啊.就那样活着吧.
+100762	杜鹃花	将神杜鹃花	Affection Scenario	不管命运如何出生都无所谓.\因为选择取决于我.
+100763	博雷亚斯	逆袭的波雷亚斯	Affection Scenario	谁~要和我赛跑吗?\当然我会赢!
+100764	诺托斯	独奏的诺托斯	Affection Scenario	比赛没有规定的结局.\如果不坚持到底就不知道了.
+100765	On The Road	On The Road	Destiny Child Sub Stories	我们之间不需要说话.\只要有自行车!
+100767	福尔基斯	代替的福尔基斯	Affection Scenario	喂,无聊了能和我做个话友吗?
+100768	赞德拉甘塔	太阳的赞德拉甘塔	Affection Scenario	再也不能让他出现了.
+100769	BEER, CHEERS!	BEER, CHEERS!	Destiny Child Sub Stories	恶魔来到了地角海边的村庄?!\守护危机村庄的人是谁?
+100770	克雷斯尼克	对敌者克雷斯尼克	Affection Scenario	有味道的地狱种子们啊.\说好话的时候就是坏话吧?
+100771	斯特里戈	红血的斯特里戈伊	Affection Scenario	我的朋友,我的兄弟,我的救援者.\在消失的时间里依然在等待你.
+100772	5-3\Lifeblood	5-3 Lifeblood	Destiny Child Chapter V	你忘记我了吗.
+100773	Daydream	Daydream	Destiny Child Sub Stories	像梦一样的事情会发生在我们身上.
+100774	菲洛特斯	优柔寡断的菲洛特斯	Affection Scenario	虽然无法理解你对那个人的心意,\但如果你能幸福的话…
+100775	图兰	确信的图兰	Affection Scenario	我真心爱那个人.\我不会后悔我的选择.
+100778	5-4\Angel of Light	5-4 Angel of Light	Destiny Child Chapter V	说谎者的国家
+100779	阿克拉西亚	偶像阿克拉西亚	Affection Scenario	傻羊们啊.请留在我的篱笆上.\纵使这里是地狱, 但对大家来说也是天堂.
+100780	杜特莎	骗子杜埃莎	Affection Scenario	不要东张西望要忠于我.\我带你去乐园~
+100781	How to tame \a dog	How to tame a dog	Destiny Child Sub Stories	你们没有资格跟我们一起生活.
+100783	格伦德尔	反击的格伦德尔	Affection Scenario	为你准备了特制子弹~\无法讨厌的萨迪斯特,格伦德尔.
+100784	Rogue's March	Rogue's March	Destiny Child Sub Stories	反派派对开始了!\最佳反派究竟是谁?
+100786	红莲	帮手红莲	Affection Scenario	不要为别人着想.只想着我自己.
+100787	蔷薇	哀悼的蔷薇	Affection Scenario	不想报仇什么的.\剩下的只有为死者的追悼…
+100788	My Sister's Keeper	My Sister's Keeper	Destiny Child Sub Stories	为他人出生的两姐妹寻找自我的故事.
+100793	5-5\FATE	5-5 FATE	Destiny Child Chapter V	命运
+100794	萨拉修	西天的萨拉修	Affection Scenario	为了复苏花盛开而活的\西天的守护者
+100795	易希米	异龙易希米	Affection Scenario	为了复仇而活的恶魔
+100797	Within\Temptation	Within Temptation	Destiny Child Sub Stories	今天和谁玩呢?
+100798	亚米	绽放的亚米	Affection Scenario	我是亚米.从深渊爬上来的 \十分可怕的死亡之花.…哎呦?你害怕了?
+100800	萨尼	不幸的萨尼	Affection Scenario	在我头顶升起的黑星.\那究竟是我的不幸, 还是我的幸运.
+100801	奥力文	友人奥力文	Affection Scenario	好好藏起来吧,\越是这样狩猎才越有意思.
+100802	Hide and Seek	Hide and Seek	Destiny Child Sub Stories	不幸的是选择了我, 那我选择不幸的事物是什么呢?
+100804	A Christmas\Blessing	A Christmas Blessing	Destiny Child Sub Stories	圣诞节的季节, 寻找命运的孤独恶魔.\她的命运在哪里?
+100805	杰格提	抵抗的杰格提	Affection Scenario	不要插手我的事.\我人生的主人是我自己.
+100806	达利亚	固执的达利亚	Affection Scenario	我要亲手创造命运.\所以你的命运也由我来创造!
+100807	Doppelgänger	Doppelgänger	Destiny Child Sub Stories	与达菲一模一样的杰格提的出场.和已经揭晓的梦魔的故事.
+100808	妮可	埃菲帕尼 妮可	Affection Scenario	我告诉你一个秘密吧?\其实我也讨厌圣诞节.
+100809	佩菲塔	极地的佩菲塔	Affection Scenario	极地的风谁也无法理解.\那就是神的旨意.
+100810	格里拉	捕食者格里拉	Affection Scenario	冒着凛冽的暴风雪\圣诞节的噩梦来找你们了!
+100811	拉尼	严肃的拉尼	Affection Scenario	不要无视我!我可是非常可怕的恶魔?
+100812	勒纳尔	奸诈的勒纳尔	Affection Scenario	看着恶魔可怕的表情……\总是想反抗~?
+100814	Assemble!	Assemble!	Destiny Child Sub Stories	毫无预兆的离别.为重逢而奔波的亚里亚.\还有出现在她面前的引导者.
+100815	Intermission:\Wish	Wish	Destiny Child Chapter VI : Intermission	你真正想要的愿望是什么
+100817	What is love?	What is love?	Destiny Child Sub Stories	温柔拥抱着所有人的薇薇安, 她告诉我爱情是?
+100818	杰米娜	自然的杰米娜	Affection Scenario	为了守护自然 科学消失也没关系.
+100819	埃里希顿	中毒的埃里希顿	Affection Scenario	想吃很多甜食!♡
+100820	雷查德	约定的雷贞德	Affection Scenario	人类与天子的混合.\为了主君的忠诚爆发的内心黑炎龙.
+100821	Love is so sugary!	Love is so sugary!	Destiny Child Sub Stories	爱情是甜蜜的.但是也会写那么多.
+100822	Once upon a time	Once upon a time	Destiny Child Sub Stories	高洁的独自生活的恶魔, 和追求高洁的天子的相遇
+100826	Glorious Oath	Glorious Oath	Destiny Child Sub Stories	两兄弟的命运和高洁的誓言.
+100827	6-1\Demigod	6-1 Demigod	Destiny Child Chapter VI	虽然德米迦特是神与人之间的子孙,\超越存在的恶魔与孕育生命的人类之间的子孙.
+100828	6-2\Abnormal Phenomenon	6-2 Abnormal Phenomenon	Destiny Child Chapter VI	发生奇怪现象的世界.\直视自己内心的唯一之主.\还有阿修兰的变化.
+100830	Delinquent Behavior	Delinquent Behavior	Destiny Child Sub Stories	逆反的驱魔师野蛮行径.点击量突破 500万!
+100831	卡纳罗亚	伸缩卡纳罗亚	Affection Scenario	野生的王女.动物的朋友.	
+100832	阿努比斯	解决师阿努比斯	Affection Scenario	一次负责的任务是坚持到底的解决师.\那后面好像有什么故事…
+100833	6-3\The Devil Executor	6-3 The Devil Executor	Destiny Child Chapter VI	从魔界来的不速之客.魔界No.3的执行官贝利亚尔.
+100834	贝利亚尔	混沌的贝利亚	Affection Scenario	辅佐魔王的魔界最高权力者 3名执政官之一,\魔界唯一的执行官.
+100835	库贝拉	北方的库贝拉	Affection Scenario	寻找大魔法师梅林行踪的能干智慧的驱魔师.
+100836	The Tracer	The Tracer	Destiny Child Sub Stories	靠近的追击步伐.\追捕者和被追捕者的故事.
+100838	阿尔米德	一击的阿尔米德	Affection Scenario	一刀切掉一切的完美剑士.\除了血液恐惧症这唯一的缺点…
+100839	地下铁\HellBound	地下铁 HellBound	Underground	通往地狱的邀请函. 隐藏在未知中的威胁.
+100840	萨马尔	物欲的萨马尔	Affection Scenario	被物质万能主义支配的恶魔
+100841	珍妮	水中的珍妮	Affection Scenario	以水为体质的水鬼般的恶魔.
+100842	艾丽希恩	船长艾丽希恩	Affection Scenario	追求自由和浪漫的船长
+100843	6-4\On Cloud Nine\part. 1	6-4 On Cloud Nine part. 1	Destiny Child Chapter VI	无法区分是梦境还是现实的幸福日子.\纵然是梦, 我也不想在这里醒来.
+100844	Where is Elysion?	Where is Elysion?	Destiny Child Sub Stories	在茫茫大海中孤岛发生的故事.
+100849	Summer Trouble	Summer Trouble	Destiny Child Sub Stories	盛夏举行的夏季活动.\里面发生的事故.
+100850	6-5\On Cloud Nine\part. 2	6-5 On Cloud Nine part. 2	Destiny Child Chapter VI	幸福的梦想, 背后的真相.
+100851	萨洛斯	贤明的萨洛斯	Affection Scenario	在时光倒流的时间盾牌的里面\生活着一个非常明智, 欲求不满的守护灵
+100852	弗蕾亚	吉祥物弗蕾亚	Affection Scenario	纯真的猫咪天子, 开始寻找主人.
+100853	Eclipse	Eclipse	Destiny Child Sub Stories	即便不发光也无所谓.\只要把你派到乐园里...
+100857	6-6 Nothing ventured, Nothing gained.	6-6 Nothing ventured, Nothing gained.	Destiny Child Chapter VI	若想争取想要的东西, 有时就要敢冒风险.
+100858	奥内罗伊	八方的奥内罗伊	Affection Scenario	可以进入别人梦境的恶魔.\会多管闲事, 超越窥视进行商谈, 给予信息, 指教.
+100859	麦盖拉	处决者麦盖拉	Affection Scenario	信任的最终, 就是灵魂的救赎.\承接那位的意志实行惩罚.
+100860	6-7\Breaking Bad	6-7 Breaking Bad	Destiny Child Chapter VI	搞得乱七八糟吧. 反正人生仅此一次.
+100861	何仙姑	烫发的何仙姑	Affection Scenario	惩处和恶魔相关的一切的坚持原则型驱魔师.
+100862	贝利塔	憧憬的贝利塔	Affection Scenario	我一定要揭开真相!
+100863	City of Joy	City of Joy	Destiny Child Sub Stories	有人沉醉于欢乐中, 有人正在追逐欢乐.
+100866	索尔	索尔	Affection Scenario	真是麻烦. 都一起来吧.
+100867	拉姆·里瑟尔	拉姆·里瑟尔	Affection Scenario	真不知道来到这个世界有什么意义.\不知道, 为了弄清楚得积极行动.
+100868	米莉亚	米莉亚	Affection Scenario	你… 还真不错…\你来这个世界时, 我会把力量借给你.
+100869	Battle Royale	Battle Royale	Destiny Child Sub Stories	新圣骑士团选拔开始了...!?
+100870	比卢法	西方比卢法	Affection Scenario	软弱爱哭的见习驱魔师\经历过苦难后达到了使徒的境地.
+100871	鲁伯斯	鲁伯斯	Affection Scenario	罗西费雷的 3个王子中的小王子.\有着最强战斗力和高洁的自尊心的白衣恶魔.
+100872	6-8\Annihilation	6-8 Annihilation	Destiny Child Chapter VI	漫长的破局之日突然来临了.
+100876	Time Between\Dog and Wolf	Time Between Dog and Wolf	Destiny Child Sub Stories	盯着人的脖子即将要过来的是狗, 还是狼.
+100877	达努	正义达努	Affection Scenario	我的目的只有一个.\抓住并惩处罪犯!
+100878	德米泰勒	等待的德米泰勒	Affection Scenario	比任何人都在乎主人的德米泰勒.\她的心意终于得到回报.
+100879	6-9\Soulmate	6-9 Soulmate	Destiny Child Chapter VI	主人领悟了破除卡杜修斯诅咒的纯爱契约之法, 佳约(佳約).\另外, 欧莱雅守护着陈美雅, 结果却被绑架了…
+100880	Christmas’ Carol	Christmas’ Carol	Destiny Child Sub Stories	凯尔的圣诞节故事. 你也听一下呀?
+100881	斯克鲁奇	祝福斯克鲁奇	Affection Scenario	圣诞节快乐~!\你想得到什么礼物?
+100882	The Invitations	The Invitations	Destiny Child Sub Stories	尤诺和蒂瓦兹的第二次婚礼. 尤诺还给蒂瓦兹的\请柬中附上了设计独特的时装券…
+100883	欧宝	黑猫奥福伊斯	Affection Scenario	人生不是最好就是最坏吧?\我相信我的命运!
+100884	Intermission:\Omen	Ariel Affection Story: Omen	Destiny Child Chapter IV : Intermission	变化或是结局. 希望还是绝望.\世界尽头还是新的开始.
+100885	阿里尔	注视者阿里尔	Affection Scenario	一直隐藏自己身份的天界代理人, 天使阿里尔.
+100887	6-10\Rendez-vous	6-10 Rendez-vous	Destiny Child Chapter VI	所谓缘分, 就是兜兜转转后再次相遇.
+100888	尤达	暗鬼尤达	Affection Scenario	自由灵魂之尤达.\结下不期而遇的缘分.
+100889	内德	暴烈内德	Affection Scenario	不知道什么愿望也没关系.\因为我有比愿望更重要的东西.
+100890	Eclosion	Eclosion	Destiny Child Sub Stories	不知道什么愿望也没关系.\因为我有比愿望更重要的东西.
+100892	What made\the girls maids?	What made the girls maids?	Destiny Child Sub Stories	组成女孩的是糖和香料, 还有…
+100893	Puellae Magicae	Puellae Magicae	Destiny Child Sub Stories	我的梦想是什么? 我啊, 我希望你幸福.\那我们来念一下咒语吧?
+100894	Intermission:\Atonement	Arhat Affection Story: Atonement	Destiny Child Chapter VI : Intermission	Mea Culpa, Mea Culpa,\Mea Maxima Culpa.
+100895	摩根	独一无二摩根	Affection Scenario	这次… 我会保护你的.
+100896	萨玛吉斯	魔女萨玛吉斯	Affection Scenario	让伤痛离开. 让记忆消失.\那我们来念一下咒语吧?
+100897	薄荷	苹果薄荷	Affection Scenario	你想成为魔法少女吗?\来~ 跟我一起念咒语!
+100898	亚拉汉	卡里阿罗汉	Affection Scenario	阿罗汉守护主人的深情与迫切心意产生了致命的选择.
+100903	6-11\Missing cat\misses you	6-11 Missing cat misses you	Destiny Child Chapter VI	我不会忘记和你第一次见面的日子.
+100904	弗蕾亚	害羞的弗蕾亚	Affection Scenario	就因为弗雷喵的主人是猫咪,\所以就一直陪在主人身边吗!
+100905	迪克	冷酷的迪克	Affection Scenario	我会按照我的信念消灭邪恶.
+100906	Eclogue	Eclogue	Destiny Child Sub Stories	迷途的羔羊, 不要难过.
+100907	The Sytry	The Sytry	Destiny Child Sub Stories	希特希特希特希特, 希特, 希特希特!
+100909	6-12\Far away	6-12 Far away	Destiny Child Chapter VI	对于沉浸在悲痛中的她来说, 悲伤是甜美的香气.
+100910	短篇集\Aria [Official]	短篇集 : Aria [Official]	Destiny Child Sub Stories	#fabulous+ #亚里亚 Official 油管 频道.
+100911	艾洛佩	庇佑的艾洛佩	Affection Scenario	恶魔先生是花.\艾洛佩是支撑花的花托.
+100912	里奥	自由的里奥	Affection Scenario	我的路我自己定!
+100913	Bring It On	Bring It On	Destiny Child Sub Stories	世界上有着无数个岔路和墙壁.\你能踹开鸟笼的门走出来吗?
+100914	7-1\You are\not alone	7-1 You are not alone	Destiny Child Chapter VII	珍贵的东西为什么总是远走高飞?
+100917	戴亚娜	纯洁的戴亚娜	Affection Scenario	我相信你.\只有你能写出努力得到回报的故事.
+100918	短篇集\Profiler Aria	短篇集 : Profiler Aria	Destiny Child Sub Stories	#fabulous+ #亚里亚 Official 油管 频道.
+100919	Wizard OZ	Wizard OZ	Destiny Child Sub Stories	寻找伟大魔法师奥兹的胆小鬼恶魔格林达.
+100920	格林达	胆小的格林达	Affection Scenario	听说过奥兹的魔法师的故事吗?
+100923	Physical, Magical,\Show Time!	Physical, Magical, Show Time!	Destiny Child Sub Stories	既定的路并不是正确答案.
+100924	吉尼亚	出乎意料的吉尼亚	Affection Scenario	从现在起 请 关注这里!\Let's show time!
+100925	黑卡蒂	记录的赫卡特	Affection Scenario	图书馆要肃静, 肃静!\挨个指点会很烦的说.
+100926	Da Capo:\Lunar Eclipse	Da Capo: Lunar Eclipse	Destiny Child Sub Stories	想起与你接吻的夜晚, 静静醒来的她的本性.
+100927	For the glory\of Putena!	For the glory of Putena!	Destiny Child Sub Stories	为了普泰纳的荣耀!
+100928	Bleak day	Bleak day	Destiny Child Sub Stories	月亮开始落山了.
+100931	7-2\Fraternité	7-2 Fraternité	Destiny Child Chapter VII	不想失去所有人的心意不会有错.
+100932	Life is\but a dream	Life is but a dream	Destiny Child Sub Stories	梦寐以求的自由就在梦里.
+100933	亚娜	张翼亚娜	Affection Scenario	我─, 亚娜.\《永远在一起的你的蓝蝴蝶》─
+100934	索内特	悲惨的索内特	Affection Scenario	这充满悲伤的旋律永远不会结束.
+100935	Perpetua\Requiem	Perpetua Requiem	Destiny Child Sub Stories	谁来为沉浸在悲伤中的乐师演奏送葬曲.
+100936	夏日\物语	夏日物语	Destiny Child 支线故事	很久很久以前，在梅芙奶奶还正值全盛期的年代……
+100937	无尽\失眠夜	无尽失眠夜	Destiny Child 支线故事	令人无所畏惧的夜晚算不上真正的黑夜。\月光之下，没有任何事物能被照亮。
+100938	仲夏夜的回忆	仲夏夜的回忆	Destiny Child 支线故事	闷热的夏夜，孤独的恶魔编织着回忆。
+100939	凯洛妮	忍者凯洛妮	羁绊剧场	伟大、勇敢、优雅、敏捷、美丽、可爱又超有人气的——\忍者乌龟「凯洛妮」登场！忍忍！
+100940	塞勒涅	鬼角塞勒涅	羁绊剧场	以为早已忘却的过去，\吞噬了现在。

@@ -1,0 +1,312 @@
+﻿{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "你好呀阿佩普~ \\远道而来还好吧?",
+      "background": "bg095_f",
+      "bgm": "9",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "克莱奥帕特拉今儿不在~ \\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "和霍鲁斯大吵大闹的, \\即使《和解后来!》也依然被主人赶出来了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "你说的什么话?\\",
+      "char": "none",
+      "speaker": "hero",
+      "screen_effect": "dialog_shake"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "不是被赶走的, 因为经常吵架  \\和解然后又吵架就这样了!恩!",
+      "char": "none",
+      "speaker": "hero"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "反正吵完后就什么都不剩了.",
+      "char": "none",
+      "speaker": "hero"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "就是这样说的~ 嘿嘿嘿!\\主人也就是这样的吧?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "霍鲁斯那家伙, 依然看不起帕拉奥… \\",
+      "char": "m224_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "叫做《依然如此》?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "霍鲁斯… 称帕拉奥为 <b>落日的女王</b>这样叫的说.\\",
+      "char": "m224_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "太阳的代言者永恒不灭.\\那么将不灭的太阳称为落日的女王 \\是不是有点小瞧的意思.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "霍鲁斯从很久很久前 \\就知道帕拉奥讨厌这个称呼 \\但依然如此这么称呼帕拉奥.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "虽说自己错认为那就是深深的爱意, \\但事实上距离真正的爱情还是很远.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "哇塞~ 貌似阿佩普将 <b>深深的爱</b> \\形容成了已知的东西呀?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "…帕拉奥的守门将一句掏心窝的话都不会说.",
+      "char": "m224_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "go_to_left_slow"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "就那样走了~ 下了很大的决心 \\好像是要去见克莱奥帕特拉.",
+      "bgm": "keep",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "17": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "那么看来阿佩普在克莱奥帕特拉的据点 \\几乎没动过咯?",
+      "background": "bg089_f",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "enter_from_left_fast"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "直到这里是第一次来.\\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "太阳的影子怎么可能会大过太阳的说….\\貌似有什么内情到现在还是不想见 \\克莱奥帕特拉的说~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "…这是什么意思呢?\\",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "这是单恋到极致的说法.\\那么大概是什么原因呢?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "好像双姝恋曲的命运故事么?\\",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "嘿嘿嘿~ 我们的小主人挺单纯呦~ \\认为这真的没有其他意思也能会是其他的契机?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "看来还得再教你些关于恋爱的东西了~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "normal",
+      "facial": "smile"
+    },
+    "26": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "哈哈哈.我的新绰号是魔女么?\\魔女啊… 随便你怎么喜欢叫吧.",
+      "background": "bg218_f",
+      "bgm": "25",
+      "char": "c267_00",
+      "speaker": "same",
+      "screen_effect": "gray"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "好吧, 随你喜欢咯.\\无论何时都能让我解恨对吧.",
+      "char": "keep",
+      "speaker": "same",
+      "screen_effect": "gray"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "...嗯?感受到了目光… \\",
+      "char": "keep",
+      "speaker": "same",
+      "after_effect": "shake_weak",
+      "screen_effect": "gray",
+      "one_ani": "attack"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "啊哈！研究用的蛇跑掉了?\\虽说不久前把毒腺给提取了应该也不会有什么大问题.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "gray"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "不过既然这样估计也跑远了就这样算了吧?\\",
+      "char": "keep",
+      "speaker": "same",
+      "screen_effect": "gray"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "或许说,是来向我报仇的么?\\哈哈哈… 什么都做了然而还是失败了.你是,我也是.",
+      "char": "keep",
+      "speaker": "same",
+      "screen_effect": "gray"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "额, 非常抱歉… \\不管怎么说, 还是找到了我 \\要重新返回饲养场了.",
+      "char": "keep",
+      "speaker": "same",
+      "screen_effect": "gray"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "尼罗河的魔女可是很无情的.\\很遗憾的说.",
+      "char": "keep",
+      "speaker": "same",
+      "screen_effect": "gray"
+    },
+    "35": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "将灵魂献给恶魔霍鲁斯, 由于他的教条 \\在《最安全的地方》封印着克莱奥帕特拉.",
+      "background": "bg185_f",
+      "bgm": "41",
+      "char": "m224_01",
+      "speaker": "same",
+      "distance": "near"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "目前在奥拜里斯克中间放着的稀有书籍\\等待的是不可分离的 《安全之日》 \\我的太阳.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "我并不记得你这微小的家伙, \\换句话说无法离开你身边的影子.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "属于你的天下即将到来.\\我是为守护你而生的黑暗之神.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "总之… 就是没啥可担心的!",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "法老的看门人是不会动摇的.\\所以真的很可靠.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "42": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "keep",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}
