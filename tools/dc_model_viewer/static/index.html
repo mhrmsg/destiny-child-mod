@@ -157,6 +157,16 @@
       </div>
     </div>
 
+    <div class="card" id="voiceCard" style="display:none">
+      <h3>🔊 角色语音试听 (原文本语调女声 vs 原版备份)</h3>
+      <div class="kv" id="voiceMeta">正在查询角色语音...</div>
+      <audio id="voicePlayer" controls style="width:100%;height:30px"></audio>
+      <div id="voiceList" style="max-height:145px;overflow-y:auto;display:flex;flex-direction:column;gap:4px"></div>
+      <div class="row">
+        <button class="btn danger" id="btnRevertVoice" style="display:none;font-size:11px;padding:4px 8px" onclick="revertCharVoices()">↩️ 恢复该角色原版语音</button>
+      </div>
+    </div>
+
     <div class="card" id="camCard" style="display:none">
       <h3>站姿比例与人偶/大厅镜头校准 (model_info.json)</h3>
       <div class="row">
@@ -171,19 +181,22 @@
     </div>
 
     <div class="card">
-      <h3>Al2d-DC21 多部件替换与一键恢复原版</h3>
-      <div style="font-size:11px;color:var(--muted)">1. 上传本地立绘（自动执行 Al2d 分层补全 + 多部件眨眼/呼吸/摆发/手臂骨骼绑定）：</div>
+      <h3>Al2d-DC21 v2 零切割动态替换与一键恢复原版</h3>
+      <div style="font-size:11px;color:var(--muted)">1. 上传本地立绘（自动执行去白边抠孔 + 289顶点零切割连续蒙皮 + 5阶眨眼 + 原版动作迁移）：</div>
       <input type="file" id="fileUp" accept="image/*" onchange="uploadLocalPng(this)" style="font-size:12px">
 
-      <div style="font-size:11px;color:var(--muted);margin-top:4px">2. 或调用 GPT-Image-2.6 原生赛璐璐重绘并自动生成多部件动态候选包：</div>
-      <textarea id="promptBox">基于原版角色构图、服饰特征与剪影比例，将其重绘为《天命之子 Destiny Child》（金亨泰/Shift-Up）官方原版风格的魅力女性角色全身立绘，纯白背景(#FFFFFF)。严格使用干净利落的赛璐璐轮廓线、清晰大色块与平滑柔和的喷枪渐变阴影；四肢、发束、五官结构清晰分明以便多部件 Live2D 拆层绑定。</textarea>
-      <button class="btn primary" id="btnGpt" onclick="runGptRedraw()">✨ 调用 GPT 生成多部件动态候选</button>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">2. 或调用 GPT-Image-2.6 原生赛璐璐重绘并生成动态候选包：</div>
+      <textarea id="promptBox">保留原图角色的代表性武器、元素配色与核心装饰特征，将其重绘为《天命之子 Destiny Child》（金亨泰/Shift-Up 官方画风）独一无二的魅力女性全身立绘，纯白背景(#FFFFFF)。严格使用干净利落的深色赛璐璐外轮廓线、通透大色块与柔和喷枪阴影，严禁假纹理与边缘白雾。</textarea>
+      <button class="btn primary" id="btnGpt" onclick="runGptRedraw()">✨ 调用 GPT 生成零切割动态候选</button>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:4px 0">
       <div class="row">
-        <button class="btn success" onclick="applyCandidate(false)">💾 确认写入客户端</button>
+        <button class="btn success" onclick="applyCandidate(false)">💾 确认写入当前项</button>
         <button class="btn success" onclick="applyCandidate(true)">📱 写入并推模拟器</button>
         <button class="btn" id="btnDiscardCand" style="display:none" onclick="discardCand()">🗑️ 丢弃候选</button>
+      </div>
+      <div class="row" id="batchCandRow" style="display:none">
+        <button class="btn primary" style="width:100%" onclick="applyAllCandidates()">🚀 一键写入全部待审候选 (<span id="candCntBtn">0</span> 项)</button>
       </div>
       <div class="row">
         <button class="btn danger" onclick="revertOrig(false)">↩️ 恢复原版 (彻底清除已改标记)</button>
@@ -223,6 +236,11 @@ async function loadCatalog(keepSelection=true) {
     `<span>待审候选: <b style="color:#5ce1e6">${s.candidates}</b></span>` +
     `<span>已确认: <b style="color:#42d392">${s.approved}</b></span>` +
     `<span>待重制: <b style="color:#ffb84d">${s.todo}</b></span>`;
+  const bRow = document.getElementById('batchCandRow');
+  if (bRow) {
+    bRow.style.display = s.candidates > 0 ? 'flex' : 'none';
+    document.getElementById('candCntBtn').textContent = s.candidates;
+  }
   renderList();
   if (!keepSelection && ALL_ITEMS.length) {
     const first = ALL_ITEMS.find(x => x.vid === 'c000_10') || ALL_ITEMS.find(x => x.vid === 'xc051_10') || ALL_ITEMS[0];
@@ -342,10 +360,74 @@ async function selectItem(id, forceCand=null) {
       document.getElementById('camScale').value = hm.scale ?? 1.0;
       document.getElementById('camX').value = (hm.position && hm.position.x) ?? 0;
       document.getElementById('camY').value = (hm.position && hm.position.y) ?? 0;
+      loadVoices(it.vid);
     } else {
       camCard.style.display = 'none';
+      document.getElementById('voiceCard').style.display = 'none';
     }
   }
+}
+
+async function loadVoices(vid) {
+  const vc = document.getElementById('voiceCard');
+  const vmeta = document.getElementById('voiceMeta');
+  const vlist = document.getElementById('voiceList');
+  const btnRev = document.getElementById('btnRevertVoice');
+  vc.style.display = 'flex';
+  const r = await fetch(`/api/voices?vid=${encodeURIComponent(vid)}`).then(x => x.json());
+  if (!r.ok || !r.clips || !r.clips.length) {
+    vmeta.innerHTML = `当前模型 <span>${vid}</span> 无独立绑定语音条目`;
+    vlist.innerHTML = '';
+    btnRev.style.display = 'none';
+    return;
+  }
+  if (r.is_mc) {
+    vmeta.innerHTML = `<b style="color:#5ce1e6">唯一男主程肖宇专属保护</b> · 共 <span>${r.clips.length}</span> 条男主原声`;
+    btnRev.style.display = 'none';
+  } else if (r.converted_count > 0) {
+    const sampleVa = (r.clips.find(c => c.orig_va) || {}).orig_va || '男声优';
+    vmeta.innerHTML = `<b style="color:#42d392">✓ 已转换 ${r.converted_count}/${r.clips.length} 条为自然女声</b> (原CV: <span>${sampleVa}</span> · 100%保留原台词与语调)`;
+    btnRev.style.display = 'inline-block';
+  } else {
+    vmeta.innerHTML = `<b style="color:#42d392">✓ 原生女声优配音</b> · 共 <span>${r.clips.length}</span> 条原版台词语音`;
+    btnRev.style.display = 'none';
+  }
+  vlist.innerHTML = r.clips.map(c => `
+    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg);padding:4px 7px;border-radius:5px;font-size:11px;gap:5px">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${c.fn}">${c.label} ${c.orig_f0 ? '<i style="color:var(--muted)">('+c.orig_f0+'Hz→女)</i>' : ''}</span>
+      <span style="display:inline-flex;gap:4px;flex-shrink:0">
+        <button class="btn" style="padding:2px 6px;font-size:11px;border-color:#42d392;color:#42d392" onclick="playVoice('${c.fn}','cur')">▶ 当前</button>
+        ${c.has_backup ? `<button class="btn" style="padding:2px 6px;font-size:11px" onclick="playVoice('${c.fn}','orig')">▶ 原声</button>` : ''}
+      </span>
+    </div>`).join('');
+}
+
+function playVoice(fn, ver) {
+  const pl = document.getElementById('voicePlayer');
+  pl.src = `/api/voice_play?fn=${encodeURIComponent(fn)}&ver=${ver}&_=${Date.now()}`;
+  pl.play().catch(() => {});
+}
+
+async function revertCharVoices() {
+  if (!CUR_ITEM) return;
+  if (!confirm(`确定将 [${CUR_ITEM.vid}] 的语音恢复为原版男声备份吗？`)) return;
+  const r = await fetch('/api/revert_voices', {method:'POST', body:JSON.stringify({vid: CUR_ITEM.vid})}).then(x => x.json());
+  if (r.ok) {
+    toast(r.msg);
+    loadVoices(CUR_ITEM.vid);
+  }
+}
+
+async function applyAllCandidates() {
+  const cnt = document.getElementById('candCntBtn').textContent;
+  if (!confirm(`确定将当前暂存的全部 ${cnt} 个 Al2d-DC21 v2 动态候选模型正式写入客户端吗？（每个文件均会自动保留 .orig 原版备份）`)) return;
+  toast('⏳ 正在批量写入全部待审候选模型...');
+  const r = await fetch('/api/apply_all_candidates', {method:'POST', body:JSON.stringify({push_adb:false})}).then(x => x.json());
+  if (r.ok) {
+    toast(r.msg);
+    await loadCatalog(true);
+    if (CUR_ITEM) selectItem(CUR_ITEM.id, false);
+  } else toast('批量写入失败: ' + r.error);
 }
 
 function refreshViewportImages(useCand=false) {

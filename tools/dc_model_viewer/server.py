@@ -656,6 +656,103 @@ def revert_single_item(item_id):
     return written_rels
 
 
+_VOICE_MANIFEST_CACHE = {"mtime": 0, "data": {}}
+
+
+def _get_voice_manifest():
+    bak_dir = os.path.join(CLIENT_FILES, "asset", "sound", "voice_orig_backup")
+    mp = os.path.join(bak_dir, "converted_manifest.json")
+    if not os.path.exists(mp):
+        return {}
+    st = os.stat(mp)
+    if st.st_mtime_ns != _VOICE_MANIFEST_CACHE["mtime"]:
+        try:
+            _VOICE_MANIFEST_CACHE["data"] = json.load(open(mp, "r", encoding="utf-8")).get("files", {})
+            _VOICE_MANIFEST_CACHE["mtime"] = st.st_mtime_ns
+        except Exception:
+            pass
+    return _VOICE_MANIFEST_CACHE["data"]
+
+
+def list_character_voices(vid):
+    voice_dir = os.path.join(CLIENT_FILES, "asset", "sound", "voice")
+    bak_dir = os.path.join(CLIENT_FILES, "asset", "sound", "voice_orig_backup")
+    if not vid or not os.path.exists(voice_dir):
+        return {"ok": True, "vid": vid, "clips": []}
+
+    clean_vid = vid[1:] if vid.startswith(("xc", "xm", "sc")) else vid
+    base = clean_vid.split("_")[0]
+    manifest = _get_voice_manifest()
+
+    matched = []
+    for fn in os.listdir(voice_dir):
+        if not fn.endswith(".ogg"):
+            continue
+        if fn.startswith(clean_vid + "_"):
+            matched.append((0, fn))
+        elif fn.startswith(base + "_"):
+            rest = fn[len(base) + 1 :]
+            # Exclude other skin-specific prefixes like c051_12_ when viewing c051_01
+            if len(rest) > 3 and rest[:2].isdigit() and rest[2] == "_":
+                continue
+            matched.append((1, fn))
+
+    prio_keys = ("story1", "story2", "story3", "true1", "true2", "startbt", "skill", "drive", "victory", "boss_long", "spa", "hit_1")
+    def _sort_key(pair):
+        tier, fn = pair
+        pk = next((i for i, k in enumerate(prio_keys) if k in fn), 99)
+        return (tier, pk, fn)
+
+    matched.sort(key=_sort_key)
+    clips = []
+    seen = set()
+    for _, fn in matched:
+        if fn in seen:
+            continue
+        seen.add(fn)
+        bak_p = os.path.join(bak_dir, fn)
+        cur_p = os.path.join(voice_dir, fn)
+        has_bak = os.path.exists(bak_p)
+        diff_from_bak = has_bak and (os.path.getsize(bak_p) != os.path.getsize(cur_p))
+        minfo = manifest.get(fn, {})
+        clips.append({
+            "fn": fn,
+            "label": fn[:-4],
+            "has_backup": has_bak,
+            "converted": bool(minfo) or diff_from_bak,
+            "orig_va": minfo.get("orig_va", ""),
+            "orig_f0": minfo.get("orig_f0"),
+        })
+        if len(clips) >= 24:
+            break
+
+    is_mc = base in ("c000", "c444")
+    return {
+        "ok": True,
+        "vid": vid,
+        "is_mc": is_mc,
+        "converted_count": sum(1 for c in clips if c["converted"]),
+        "clips": clips,
+    }
+
+
+def revert_character_voices(vid):
+    voice_dir = os.path.join(CLIENT_FILES, "asset", "sound", "voice")
+    bak_dir = os.path.join(CLIENT_FILES, "asset", "sound", "voice_orig_backup")
+    info = list_character_voices(vid)
+    clean_vid = vid[1:] if vid.startswith(("xc", "xm", "sc")) else vid
+    base = clean_vid.split("_")[0]
+    restored = 0
+    if os.path.exists(bak_dir):
+        for fn in os.listdir(bak_dir):
+            if not fn.endswith(".ogg"):
+                continue
+            if fn.startswith(clean_vid + "_") or (fn.startswith(base + "_") and not (len(fn) > len(base) + 4 and fn[len(base)+1:len(base)+3].isdigit() and fn[len(base)+3] == "_")):
+                shutil.copy2(os.path.join(bak_dir, fn), os.path.join(voice_dir, fn))
+                restored += 1
+    return restored
+
+
 class StudioHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
@@ -757,6 +854,21 @@ class StudioHandler(BaseHTTPRequestHandler):
                     return self._send_bytes(pngs[t_idx], "image/png")
             return self._send_json({"error": "Not found"}, 404)
 
+        if path == "/api/voices":
+            vid = qs.get("vid", [""])[0]
+            return self._send_json(list_character_voices(vid))
+
+        if path == "/api/voice_play":
+            fn = os.path.basename(qs.get("fn", [""])[0])
+            ver = qs.get("ver", ["cur"])[0]
+            if not fn.endswith(".ogg"):
+                return self.send_error(400)
+            vdir = os.path.join(CLIENT_FILES, "asset", "sound", "voice_orig_backup" if ver == "orig" else "voice")
+            fp = os.path.join(vdir, fn)
+            if not os.path.exists(fp):
+                return self.send_error(404)
+            return self._send_bytes(open(fp, "rb").read(), "audio/ogg")
+
         self.send_error(404)
 
     def do_POST(self):
@@ -841,6 +953,36 @@ class StudioHandler(BaseHTTPRequestHandler):
                 return self._send_json({"ok": True, "files": rel_written, "msg": f"已成功写入客户端 {rel_written}{adb_msg}"})
             except Exception as e:
                 return self._send_json({"ok": False, "error": str(e)}, 500)
+
+        if path == "/api/apply_all_candidates":
+            req = json.loads(body.decode("utf-8"))
+            push_adb = bool(req.get("push_adb", False))
+            try:
+                cand_ids = []
+                for fn in sorted(os.listdir(CAND_DIR)):
+                    if fn.startswith("char_") and fn.endswith(".pck"):
+                        cand_ids.append(f"char:{fn[5:-4]}")
+                    elif (fn.startswith("puppet_") or fn.startswith("carta_")) and fn.endswith(".png"):
+                        sp = fn[:-4].split("_")
+                        if len(sp) >= 3:
+                            cand_ids.append(f"{sp[0]}:{sp[1]}:{sp[2]}")
+                all_written = []
+                for cid in cand_ids:
+                    all_written.extend(self._apply_candidate(cid))
+                adb_msg = self._sync_adb(all_written) if push_adb else ""
+                return self._send_json({
+                    "ok": True,
+                    "applied_count": len(cand_ids),
+                    "msg": f"🚀 已将全部 {len(cand_ids)} 个待审候选模型正式写入客户端！{adb_msg}",
+                })
+            except Exception as e:
+                return self._send_json({"ok": False, "error": str(e)}, 500)
+
+        if path == "/api/revert_voices":
+            req = json.loads(body.decode("utf-8"))
+            vid = req.get("vid", "")
+            cnt = revert_character_voices(vid)
+            return self._send_json({"ok": True, "count": cnt, "msg": f"已恢复 {vid} 的 {cnt} 条原版语音备份！"})
 
         if path == "/api/discard_candidate":
             req = json.loads(body.decode("utf-8"))
