@@ -202,70 +202,80 @@ def decompose_character_layers(crop_rgba_im, is_chibi=False):
         skin_rgb = np.array([246, 222, 210], dtype=np.uint8)
         lash_rgb = np.array([34, 24, 34], dtype=np.uint8)
 
-    # Measure FULL Left & Right Eye Apertures (sclera + iris + lashes = pixels differing from skin_rgb inside eye band!)
-    eband = arr[eye_y0:max(eye_y0 + 4, eye_y1), fx0:fx1]
-    def _measure_half_eye(sub_rgba, x_base, default_cx):
-        if sub_rgba.size == 0 or sub_rgba.shape[1] < 6:
-            dw = max(8, int(head_w * (0.14 if is_chibi else 0.09)))
-            dh = max(6, int(dw * (0.85 if is_chibi else 0.55)))
-            cy = (eye_y0 + eye_y1) // 2
-            return (default_cx - dw // 2, cy - dh // 2, default_cx + dw // 2, cy + dh // 2)
-        diff_skin = np.linalg.norm(sub_rgba[:, :, :3].astype(np.float32) - skin_rgb.astype(np.float32), axis=2)
-        is_eye_px = (sub_rgba[:, :, 3] > 210) & (diff_skin > 34.0)
-        # Keep core horizontal & vertical eye cluster (trimming outer hair strands at far edge)
-        w_s = sub_rgba.shape[1]
-        margin_trim = int(w_s * 0.10)
-        is_eye_px[:, :max(0, margin_trim if x_base == fx0 else 1)] = False
-        if x_base > fx0:
-            is_eye_px[:, max(1, w_s - margin_trim):] = False
-        ys_e, xs_e = np.nonzero(is_eye_px)
-        if len(xs_e) >= 12:
-            x0_e = x_base + int(np.percentile(xs_e, 5)) - 3
-            x1_e = x_base + int(np.percentile(xs_e, 95)) + 4
-            y0_e = eye_y0 + int(np.percentile(ys_e, 5)) - 2
-            y1_e = eye_y0 + int(np.percentile(ys_e, 96)) + 3
-            return (x0_e, y0_e, max(x0_e + 8, x1_e), max(y0_e + 6, y1_e))
-        dw = max(8, int(head_w * (0.15 if is_chibi else 0.09)))
-        dh = max(6, int(dw * (0.85 if is_chibi else 0.55)))
-        cy = (eye_y0 + eye_y1) // 2
-        return (default_cx - dw // 2, cy - dh // 2, default_cx + dw // 2, cy + dh // 2)
+    # Sample crown hair color so front bangs never get painted over by eyelids AND layer in front in D_PSD.05!
+    crown_patch = arr[y_top : max(y_top + 4, int(y_top + (y_head_end - y_top) * 0.22)), int(hx0 + head_w * 0.2) : int(hx1 - head_w * 0.2)]
+    crown_solid = crown_patch[:, :, 3] > 220 if crown_patch.size > 0 else np.zeros((1, 1), bool)
+    hair_rgb = np.median(crown_patch[:, :, :3][crown_solid], axis=0).astype(np.float32) if np.sum(crown_solid) >= 10 else np.array([45.0, 42.0, 52.0])
 
-    mid_f = max(1, (fx1 - fx0) // 2)
-    rect_er = _measure_half_eye(eband[:, :mid_f], fx0, int(head_cx - head_w * 0.13))
-    rect_el = _measure_half_eye(eband[:, mid_f:], fx0 + mid_f, int(head_cx + head_w * 0.13))
+    # Measure compact Left & Right Eye Apertures strictly within anatomical eye sockets (prevents wide rectangular forehead bands!)
+    def _measure_compact_eye(sign_lr):
+        # sign_lr = -1 for screen-left eye (character's right), +1 for screen-right eye (character's left)
+        ecx_nom = head_cx + sign_lr * head_w * (0.145 if is_chibi else 0.115)
+        ecy_nom = 0.5 * (eye_y0 + eye_y1)
+        max_rx = max(6, int(head_w * (0.135 if is_chibi else 0.082)))
+        max_ry = max(5, int(max_rx * (0.82 if is_chibi else 0.52)))
+        sx0, sx1 = max(0, int(ecx_nom - max_rx)), min(W, int(ecx_nom + max_rx))
+        sy0, sy1 = max(0, int(ecy_nom - max_ry)), min(H, int(ecy_nom + max_ry))
+        sub = arr[sy0:sy1, sx0:sx1]
+        if sub.size > 0 and sub.shape[0] >= 4 and sub.shape[1] >= 6:
+            rgb_s = sub[:, :, :3].astype(np.float32)
+            d_skin = np.linalg.norm(rgb_s - skin_rgb.astype(np.float32), axis=2)
+            d_hair = np.linalg.norm(rgb_s - hair_rgb, axis=2)
+            # Sclera (bright white) or vibrant/contrasting iris inside socket
+            is_sclera = (sub[:, :, 3] > 210) & (rgb_s.min(axis=2) > 215) & (d_skin > 18.0)
+            is_iris = (sub[:, :, 3] > 210) & (d_skin > 36.0) & ((d_hair > 26.0) | is_sclera)
+            eye_px = is_sclera | is_iris
+            ys_e, xs_e = np.nonzero(eye_px)
+            if len(xs_e) >= 6:
+                cx_e = sx0 + float(np.median(xs_e))
+                cy_e = sy0 + float(np.median(ys_e))
+                rx_e = min(max_rx, max(5, int((np.percentile(xs_e, 92) - np.percentile(xs_e, 8)) * 0.62) + 2))
+                ry_e = min(max_ry, max(4, int((np.percentile(ys_e, 94) - np.percentile(ys_e, 6)) * 0.65) + 2))
+                return (int(cx_e - rx_e), int(cy_e - ry_e), int(cx_e + rx_e), int(cy_e + ry_e))
+        return (int(ecx_nom - max_rx * 0.78), int(ecy_nom - max_ry * 0.75), int(ecx_nom + max_rx * 0.78), int(ecy_nom + max_ry * 0.75))
+
+    rect_er = _measure_compact_eye(-1)
+    rect_el = _measure_compact_eye(+1)
 
     def make_eyelid_layer_from_rect(erect):
-        """Synthesizes a full-aperture skin-matched upper eyelid + curved closed eyelash stroke."""
+        """Synthesizes a soft almond-shaped skin eyelid + curved sleeping eyelash, excluding hair bang pixels!"""
         x0_e, y0_e, x1_e, y1_e = erect
-        px0 = max(0, x0_e - 2)
-        py0 = max(0, y0_e - 2)
-        px1 = min(W, x1_e + 2)
-        py1 = min(H, y1_e + 2)
-        bw, bh = max(8, px1 - px0), max(6, py1 - py0)
+        px0, py0 = max(0, x0_e), max(0, y0_e)
+        px1, py1 = min(W, max(px0 + 6, x1_e)), min(H, max(py0 + 5, y1_e))
+        bw, bh = px1 - px0, py1 - py0
         scale = 4
         cv = Image.new("RGBA", (bw * scale, bh * scale), (0, 0, 0, 0))
         dr = ImageDraw.Draw(cv)
         sc_col = (int(skin_rgb[0]), int(skin_rgb[1]), int(skin_rgb[2]), 255)
-        sh_col = (max(0, int(skin_rgb[0]) - 18), max(0, int(skin_rgb[1]) - 16), max(0, int(skin_rgb[2]) - 12), 190)
         ls_col = (int(lash_rgb[0]), int(lash_rgb[1]), int(lash_rgb[2]), 255)
-        # Fill full eyelid skin block from top down to subtle downward-curved closed lash line near bottom!
-        xs = np.linspace(1 * scale, (bw - 1) * scale, 45)
-        u_norm = (xs - 0.5 * bw * scale) / (0.48 * bw * scale + 1e-5)
-        arch_top = 0.5 * scale + 0.8 * scale * (u_norm ** 2)
-        closed_bot = (bh - 1.2) * scale - (1.6 * scale) * (u_norm ** 2)
-        poly = list(zip(xs, arch_top)) + list(zip(xs[::-1], closed_bot[::-1]))
+        # Soft almond polygon (tapered at inner & outer eye corners — NEVER boxy!)
+        xs = np.linspace(0.5 * scale, (bw - 0.5) * scale, 41)
+        u_n = np.clip((xs - 0.5 * bw * scale) / (0.5 * bw * scale + 1e-5), -1.0, 1.0)
+        almond_half = np.sqrt(np.maximum(0.0, 1.0 - u_n ** 2))
+        mid_y = 0.50 * bh * scale
+        top_curve = mid_y - 0.48 * bh * scale * (almond_half ** 0.85)
+        bot_curve = mid_y + 0.46 * bh * scale * (almond_half ** 0.90)
+        poly = list(zip(xs, top_curve)) + list(zip(xs[::-1], bot_curve[::-1]))
         dr.polygon(poly, fill=sc_col)
-        crease_pts = [(x, y + 2.2 * scale) for x, y in zip(xs[5:-5], arch_top[5:-5])]
-        if len(crease_pts) >= 2:
-            dr.line(crease_pts, fill=sh_col, width=max(2, scale))
-        dr.line(list(zip(xs[1:-1], closed_bot[1:-1])), fill=ls_col, width=max(3, int(scale * (2.0 if is_chibi else 1.5))))
+        # Gentle downward sleeping lash arc along lower almond curve
+        lash_pts = list(zip(xs[3:-3], bot_curve[3:-3] - 0.6 * scale))
+        if len(lash_pts) >= 2:
+            dr.line(lash_pts, fill=ls_col, width=max(2, int(scale * (1.7 if is_chibi else 1.25))))
         small = cv.resize((bw, bh), Image.Resampling.LANCZOS)
-        layer = np.zeros((H, W, 4), dtype=np.uint8)
         patch_np = np.array(small, dtype=np.uint8)
-        face_mask_local = (arr[py0:py0 + bh, px0:px0 + bw, 3] > 180)
-        patch_np[:, :, 3] = patch_np[:, :, 3] * face_mask_local
-        layer[py0:py0 + bh, px0:px0 + bw] = bleed_rgb_into_alpha(patch_np, radius=3)
-        return layer, (px0, py0, px0 + bw, py0 + bh), bh
+        # Soft feather on upper lid rim + mask out dark/colored hair bangs hanging from forehead!
+        local_rgb = arr[py0:py1, px0:px1, :3].astype(np.float32)
+        d_hair_loc = np.linalg.norm(local_rgb - hair_rgb, axis=2)
+        d_skin_loc = np.linalg.norm(local_rgb - skin_rgb.astype(np.float32), axis=2)
+        # Keep lid opaque on eye/skin, fade smoothly if pixel strongly matches crown hair bang in upper 45% of socket!
+        ly_grid = np.linspace(0.0, 1.0, bh)[:, None]
+        is_bang_overlap = (ly_grid < 0.55) & (d_hair_loc < 28.0) & (d_skin_loc > 38.0)
+        keep_f = _blur_float01((~is_bang_overlap).astype(np.float32), sigma=0.9)
+        face_a = (arr[py0:py1, px0:px1, 3] > 180).astype(np.float32)
+        patch_np[:, :, 3] = np.clip(patch_np[:, :, 3].astype(np.float32) * keep_f * face_a, 0, 255).astype(np.uint8)
+        layer = np.zeros((H, W, 4), dtype=np.uint8)
+        layer[py0:py1, px0:px1] = bleed_rgb_into_alpha(patch_np, radius=3)
+        return layer, (px0, py0, px1, py1), bh
 
     eyelid_r_np, box_er, eh_r = make_eyelid_layer_from_rect(rect_er)
     eyelid_l_np, box_el, eh_l = make_eyelid_layer_from_rect(rect_el)
