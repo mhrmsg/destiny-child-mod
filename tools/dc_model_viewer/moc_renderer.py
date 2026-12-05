@@ -177,6 +177,16 @@ def parse_moc_drawables(moc_bytes, num_textures):
                     pts_rest[0::2] = [wx0 + u * (wx1 - wx0) for u in pts_rest[0::2]]
                     pts_rest[1::2] = [wy0 + v * (wy1 - wy0) for v in pts_rest[1::2]]
 
+        # Apply parent B_CENTER.02 Warp transform for Al2d-DC21 v2 Continuous 289v rigs (c040_01, len==56992)!
+        elif len(moc_bytes) == 56992 and mesh_name in ("D_BODY3", "D_HEAD3"):
+            if mesh_name == "D_HEAD3":
+                # Rest pose for PARAM_HAIR_WAVE=[0..60] is kf[0] (open eyes!), not kfs[n_kf//2]!
+                pts_rest = list(kfs[0])
+            wx0, wy0 = struct.unpack_from(">2f", moc_bytes, 373)
+            wx1, wy1 = struct.unpack_from(">2f", moc_bytes, 373 + 48 * 4)
+            pts_rest[0::2] = [wx0 + u * (wx1 - wx0) for u in pts_rest[0::2]]
+            pts_rest[1::2] = [wy0 + v * (wy1 - wy0) for v in pts_rest[1::2]]
+
         # Also check if bespoke v006 root bone B_PSD.00 has an offset (480, 800) vs local coords
         drawables.append({
             "index": len(drawables),
