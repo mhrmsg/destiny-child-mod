@@ -1,0 +1,975 @@
+{
+  "c007": {
+    "ref_pfx": "c003",
+    "ref_fn": "c003_story1.ogg",
+    "va": "李智贤",
+    "donor_name": "达菲",
+    "size": 103918
+  },
+  "c009": {
+    "ref_pfx": "c008",
+    "ref_fn": "c008_story1.ogg",
+    "va": "赵贤静",
+    "donor_name": "剑客_普利卡",
+    "size": 89765
+  },
+  "c024": {
+    "ref_pfx": "c242",
+    "ref_fn": "c242_story1.ogg",
+    "va": "金佳玲",
+    "donor_name": "幻术师_奥利尔",
+    "size": 41919
+  },
+  "c037": {
+    "ref_pfx": "c280",
+    "ref_fn": "c280_story1.ogg",
+    "va": "金河露",
+    "donor_name": "愉快的_蒂克",
+    "size": 40863
+  },
+  "c044": {
+    "ref_pfx": "c040",
+    "ref_fn": "c040_story1.ogg",
+    "va": "金彩河",
+    "donor_name": "秩序的_沙玛茜",
+    "size": 50837
+  },
+  "c051": {
+    "ref_pfx": "c294",
+    "ref_fn": "c294_story1.ogg",
+    "va": "白正民",
+    "donor_name": "女士_巴托里",
+    "size": 108028
+  },
+  "c067": {
+    "ref_pfx": "c099",
+    "ref_fn": "c099_story1.ogg",
+    "va": "文南淑",
+    "donor_name": "无聊的_墨尔波墨涅",
+    "size": 40472
+  },
+  "c107": {
+    "ref_pfx": "c001",
+    "ref_fn": "c001_story1.ogg",
+    "va": "宴会",
+    "donor_name": "莫娜",
+    "size": 53053
+  },
+  "c121": {
+    "ref_pfx": "c033",
+    "ref_fn": "c033_true1.ogg",
+    "va": "吕敏静",
+    "donor_name": "沉默的_戴亚娜",
+    "size": 47163
+  },
+  "c132": {
+    "ref_pfx": "c002",
+    "ref_fn": "c002_story1.ogg",
+    "va": "朴信熙",
+    "donor_name": "莉萨",
+    "size": 60182
+  },
+  "c175": {
+    "ref_pfx": "c028",
+    "ref_fn": "c028_story1.ogg",
+    "va": "吴静信",
+    "donor_name": "成功的_勒达",
+    "size": 53432
+  },
+  "c180": {
+    "ref_pfx": "c180_10",
+    "ref_fn": "c180_10_boss_long.ogg",
+    "va": "刘仁善",
+    "donor_name": "花花大小姐_玛蒙",
+    "size": 34936
+  },
+  "c214": {
+    "ref_pfx": "c214_10",
+    "ref_fn": "c214_10_true1.ogg",
+    "va": "郑素英",
+    "donor_name": "赌博_朱庇特",
+    "size": 31628
+  },
+  "c224": {
+    "ref_pfx": "c167",
+    "ref_fn": "c167_story1.ogg",
+    "va": "金河英",
+    "donor_name": "向阳的_嫦娥",
+    "size": 84698
+  },
+  "c234": {
+    "ref_pfx": "c223",
+    "ref_fn": "c223_story1.ogg",
+    "va": "金延宇",
+    "donor_name": "漂流的_艾雅",
+    "size": 45801
+  },
+  "c266": {
+    "ref_pfx": "c060",
+    "ref_fn": "c060_story1.ogg",
+    "va": "安贤淑",
+    "donor_name": "逆袭_提西波涅",
+    "size": 53366
+  },
+  "c286": {
+    "ref_pfx": "c053",
+    "ref_fn": "c053_story1.ogg",
+    "va": "金英恩",
+    "donor_name": "犹豫的_梅迪斯",
+    "size": 82101
+  },
+  "c289": {
+    "ref_pfx": "c010",
+    "ref_fn": "c010_boss_long.ogg",
+    "va": "赵贤静",
+    "donor_name": "虚张声势的_德米泰勒",
+    "size": 71047
+  },
+  "c317": {
+    "ref_pfx": "c047",
+    "ref_fn": "c047_story1.ogg",
+    "va": "金贤欣",
+    "donor_name": "黑焰的_赫斯提亚",
+    "size": 53418
+  },
+  "c322": {
+    "ref_pfx": "c278",
+    "ref_fn": "c278_true1.ogg",
+    "va": "郭圭秘",
+    "donor_name": "使役魔_赫拉",
+    "size": 82888
+  },
+  "c390": {
+    "ref_pfx": "c058",
+    "ref_fn": "c058_story1.ogg",
+    "va": "方研智",
+    "donor_name": "驱魔师_尼尔提",
+    "size": 112349
+  },
+  "c412": {
+    "ref_pfx": "c148",
+    "ref_fn": "c148_story1.ogg",
+    "va": "金贤欣",
+    "donor_name": "小丑_伊南娜",
+    "size": 56142
+  },
+  "c425": {
+    "ref_pfx": "c063",
+    "ref_fn": "c063_true1.ogg",
+    "va": "韩信静",
+    "donor_name": "内心的_普利吉娅",
+    "size": 41371
+  },
+  "c454": {
+    "ref_pfx": "c013",
+    "ref_fn": "c013_true1.ogg",
+    "va": "金河英",
+    "donor_name": "做梦的_阿提密斯",
+    "size": 35156
+  },
+  "c489": {
+    "ref_pfx": "c124",
+    "ref_fn": "c124_true1.ogg",
+    "va": "吕敏静",
+    "donor_name": "禁断的_伊芙",
+    "size": 47319
+  },
+  "c498": {
+    "ref_pfx": "c005",
+    "ref_fn": "c005_story1.ogg",
+    "va": "金贤智",
+    "donor_name": "疾跑的_玛尔斯",
+    "size": 35169
+  },
+  "c532": {
+    "ref_pfx": "c133",
+    "ref_fn": "c133_story1.ogg",
+    "va": "尹女真",
+    "donor_name": "决战的_提塔尼亚",
+    "size": 63836
+  },
+  "c538": {
+    "ref_pfx": "c073",
+    "ref_fn": "c073_story1.ogg",
+    "va": "文宥静",
+    "donor_name": "自嘲的_咪咪",
+    "size": 120520
+  },
+  "c548": {
+    "ref_pfx": "c285",
+    "ref_fn": "c285_story1.ogg",
+    "va": "林润善",
+    "donor_name": "开战_纳塔利斯",
+    "size": 117089
+  },
+  "c557": {
+    "ref_pfx": "c253",
+    "ref_fn": "c253_story1.ogg",
+    "va": "江时贤",
+    "donor_name": "荣耀_妮可",
+    "size": 106395
+  },
+  "c012": {
+    "ref_pfx": "c462",
+    "ref_fn": "c462_true1.ogg",
+    "va": "朴丽娜",
+    "donor_name": "盟誓的_德蕾莎",
+    "size": 102245
+  },
+  "c017": {
+    "ref_pfx": "c452",
+    "ref_fn": "c452_story1.ogg",
+    "va": "Yumi Touma",
+    "donor_name": "凤凰飞翔_雷芳",
+    "size": 79368
+  },
+  "c022": {
+    "ref_pfx": "c390",
+    "ref_fn": "c390_story1.ogg",
+    "va": "李世毕",
+    "donor_name": "魔术师_奥哈德",
+    "size": 48595
+  },
+  "c052": {
+    "ref_pfx": "c566",
+    "ref_fn": "c566_story1.ogg",
+    "va": "朴静慧",
+    "donor_name": "庇佑的_艾洛佩",
+    "size": 76084
+  },
+  "c066": {
+    "ref_pfx": "c343",
+    "ref_fn": "c343_story1.ogg",
+    "va": "金宝英",
+    "donor_name": "古剑_提亚马特",
+    "size": 83994
+  },
+  "c069": {
+    "ref_pfx": "c430",
+    "ref_fn": "c430_story1.ogg",
+    "va": "李多恩",
+    "donor_name": "雪原的_吉蒂内",
+    "size": 116392
+  },
+  "c072": {
+    "ref_pfx": "c562_88",
+    "ref_fn": "c562_88_boss_long.ogg",
+    "va": "朴善英",
+    "donor_name": "你的_萨玛吉斯",
+    "size": 52436
+  },
+  "c082": {
+    "ref_pfx": "c493",
+    "ref_fn": "c493_story1.ogg",
+    "va": "游泳",
+    "donor_name": "荣誉的_梅西耶",
+    "size": 74849
+  },
+  "c085": {
+    "ref_pfx": "c030",
+    "ref_fn": "c030_story1.ogg",
+    "va": "蔡义晨",
+    "donor_name": "流浪的_少女侦探",
+    "size": 82084
+  },
+  "c090": {
+    "ref_pfx": "c558",
+    "ref_fn": "c558_story1.ogg",
+    "va": "千颂伊",
+    "donor_name": "谨慎的_格林达",
+    "size": 96298
+  },
+  "c110": {
+    "ref_pfx": "c379",
+    "ref_fn": "c379_story1.ogg",
+    "va": "郑慧媛",
+    "donor_name": "完美_雅典娜",
+    "size": 88374
+  },
+  "c112": {
+    "ref_pfx": "c318",
+    "ref_fn": "c318_story1.ogg",
+    "va": "金成研",
+    "donor_name": "祈愿的_巴里",
+    "size": 93264
+  },
+  "c125": {
+    "ref_pfx": "c495_00",
+    "ref_fn": "c495_00_story1.ogg",
+    "va": "金宝民",
+    "donor_name": "菲丹",
+    "size": 45869
+  },
+  "c141": {
+    "ref_pfx": "c417_87",
+    "ref_fn": "c417_87_boss_long.ogg",
+    "va": "李赛亚",
+    "donor_name": "夏日的_九尾狐",
+    "size": 44326
+  },
+  "c147": {
+    "ref_pfx": "c530_89",
+    "ref_fn": "c530_89_boss_long.ogg",
+    "va": "金允彩",
+    "donor_name": "伸缩_卡纳罗亚",
+    "size": 29511
+  },
+  "c154": {
+    "ref_pfx": "c134_88",
+    "ref_fn": "c134_88_boss_long.ogg",
+    "va": "许誉恩",
+    "donor_name": "参谋_曼特斯",
+    "size": 37535
+  },
+  "c185": {
+    "ref_pfx": "c011",
+    "ref_fn": "c011_story1.ogg",
+    "va": "金善慧",
+    "donor_name": "侍奉的_德努",
+    "size": 60954
+  },
+  "c191": {
+    "ref_pfx": "c476_88",
+    "ref_fn": "c476_88_boss_long.ogg",
+    "va": "郑友敬",
+    "donor_name": "平和的_内普蒂斯",
+    "size": 54192
+  },
+  "c198": {
+    "ref_pfx": "c320",
+    "ref_fn": "c320_story1.ogg",
+    "va": "崔德熙",
+    "donor_name": "雅安.琪修卡",
+    "size": 102438
+  },
+  "c206": {
+    "ref_pfx": "c443",
+    "ref_fn": "c443_story1.ogg",
+    "va": "一个接一个",
+    "donor_name": "怪盗_莱佛士",
+    "size": 72310
+  },
+  "c208": {
+    "ref_pfx": "c283_89",
+    "ref_fn": "c283_89_boss_long.ogg",
+    "va": "司文英",
+    "donor_name": "皇家侍者_摩根",
+    "size": 31484
+  },
+  "c210": {
+    "ref_pfx": "c035",
+    "ref_fn": "c035_story1.ogg",
+    "va": "金恩雅",
+    "donor_name": "黎明_普洛塞庇娜",
+    "size": 36898
+  },
+  "c218": {
+    "ref_pfx": "c394",
+    "ref_fn": "c394_boss_long.ogg",
+    "va": "金静雅",
+    "donor_name": "诱惑_巴托丽",
+    "size": 44658
+  },
+  "c219": {
+    "ref_pfx": "c404",
+    "ref_fn": "c404_story1.ogg",
+    "va": "Ayumi Fujimura",
+    "donor_name": "拏音",
+    "size": 48771
+  },
+  "c225": {
+    "ref_pfx": "c451",
+    "ref_fn": "c451_story1.ogg",
+    "va": "Wakana Yamazaki",
+    "donor_name": "蝴蝶青瓷_绫音",
+    "size": 78895
+  },
+  "c237": {
+    "ref_pfx": "c526_88",
+    "ref_fn": "c526_88_boss_long.ogg",
+    "va": "李恩祖",
+    "donor_name": "黑法_拉尼",
+    "size": 33901
+  },
+  "c257": {
+    "ref_pfx": "c359",
+    "ref_fn": "c359_story1.ogg",
+    "va": "SNOW MIKU",
+    "donor_name": "雪初音",
+    "size": 36259
+  },
+  "c299": {
+    "ref_pfx": "c342_11",
+    "ref_fn": "c342_11_story1.ogg",
+    "va": "善恩惠",
+    "donor_name": "暗香_亚米",
+    "size": 35712
+  },
+  "c315": {
+    "ref_pfx": "c194_88",
+    "ref_fn": "c194_88_boss_long.ogg",
+    "va": "李英兰",
+    "donor_name": "纯白_阿修托雷斯",
+    "size": 52173
+  },
+  "c316": {
+    "ref_pfx": "c019_00",
+    "ref_fn": "c019_00_story1.ogg",
+    "va": "全淑静",
+    "donor_name": "未发育的_艾丽斯",
+    "size": 90279
+  },
+  "c319": {
+    "ref_pfx": "c038",
+    "ref_fn": "c038_story1.ogg",
+    "va": "李概润",
+    "donor_name": "烦人的_卡莉索",
+    "size": 33175
+  },
+  "c336": {
+    "ref_pfx": "c092",
+    "ref_fn": "c092_story1.ogg",
+    "va": "李达莱",
+    "donor_name": "一击的_阿尔米德",
+    "size": 93335
+  },
+  "c346": {
+    "ref_pfx": "c231",
+    "ref_fn": "c231_story1.ogg",
+    "va": "朴高云",
+    "donor_name": "赞美的_利亚西尔维亚",
+    "size": 46643
+  },
+  "c361": {
+    "ref_pfx": "c563",
+    "ref_fn": "c563_story1.ogg",
+    "va": "金彩林",
+    "donor_name": "苹果_薄荷",
+    "size": 41006
+  },
+  "c362": {
+    "ref_pfx": "c209",
+    "ref_fn": "c209_story1.ogg",
+    "va": "金娜律",
+    "donor_name": "想象的_黑卡蒂",
+    "size": 48854
+  },
+  "c377": {
+    "ref_pfx": "c494",
+    "ref_fn": "c494_story1.ogg",
+    "va": "郑美罗",
+    "donor_name": "慈爱的_洛桑娜",
+    "size": 118512
+  },
+  "c389": {
+    "ref_pfx": "c186",
+    "ref_fn": "c186_story1.ogg",
+    "va": "金亚龙",
+    "donor_name": "统治的_埃雷博斯",
+    "size": 60835
+  },
+  "c416": {
+    "ref_pfx": "c246",
+    "ref_fn": "c246_story1.ogg",
+    "va": "吕润美",
+    "donor_name": "欺骗的_克兰布斯",
+    "size": 41210
+  },
+  "c422": {
+    "ref_pfx": "c550",
+    "ref_fn": "c550_story1.ogg",
+    "va": "辛纳里",
+    "donor_name": "祝福_斯克鲁奇",
+    "size": 68090
+  },
+  "c428": {
+    "ref_pfx": "c539",
+    "ref_fn": "c539_story1.ogg",
+    "va": "姜恩爱",
+    "donor_name": "混沌的_贝利亚尔",
+    "size": 114328
+  },
+  "c446": {
+    "ref_pfx": "c057_87",
+    "ref_fn": "c057_87_boss_long.ogg",
+    "va": "李少恩",
+    "donor_name": "长夜之音_兰佩伊",
+    "size": 43683
+  },
+  "c457": {
+    "ref_pfx": "c524",
+    "ref_fn": "c524_story1.ogg",
+    "va": "惠园",
+    "donor_name": "极地的_佩菲塔",
+    "size": 81527
+  },
+  "c460": {
+    "ref_pfx": "c448_10",
+    "ref_fn": "c448_10_story1.ogg",
+    "va": "宋河林",
+    "donor_name": "蜜月_米尔卡拉",
+    "size": 117175
+  },
+  "c474": {
+    "ref_pfx": "c193",
+    "ref_fn": "c193_boss_long.ogg",
+    "va": "金宝拉",
+    "donor_name": "驱魔师_比卢法",
+    "size": 59653
+  },
+  "c481": {
+    "ref_pfx": "c333_88",
+    "ref_fn": "c333_88_boss_long.ogg",
+    "va": "孙善英",
+    "donor_name": "沦陷的_博拉",
+    "size": 40946
+  },
+  "c482": {
+    "ref_pfx": "c480_20",
+    "ref_fn": "c480_20_boss_long.ogg",
+    "va": "林熙珍",
+    "donor_name": "大学生_金爱情",
+    "size": 48779
+  },
+  "c488": {
+    "ref_pfx": "c311",
+    "ref_fn": "c311_story1.ogg",
+    "va": "金道英",
+    "donor_name": "黑矿_凯布利",
+    "size": 97183
+  },
+  "c497": {
+    "ref_pfx": "c115",
+    "ref_fn": "c115_story1.ogg",
+    "va": "韩彩言",
+    "donor_name": "悲伤的_苏内特",
+    "size": 50713
+  },
+  "c510": {
+    "ref_pfx": "c513",
+    "ref_fn": "c513_story1.ogg",
+    "va": "韩美里",
+    "donor_name": "偶像_阿克拉西亚",
+    "size": 82278
+  },
+  "c527": {
+    "ref_pfx": "c386",
+    "ref_fn": "c386_story1.ogg",
+    "va": "Houko Kuwashima",
+    "donor_name": "香澄",
+    "size": 87229
+  },
+  "c564": {
+    "ref_pfx": "c525",
+    "ref_fn": "c525_story1.ogg",
+    "va": "金艺安",
+    "donor_name": "捕食者_格里拉",
+    "size": 82647
+  },
+  "m003": {
+    "ref_pfx": "c435",
+    "ref_fn": "c435_story1.ogg",
+    "va": "尹亚英",
+    "donor_name": "幻想_凯特莱",
+    "size": 94275
+  },
+  "m004": {
+    "ref_pfx": "c500",
+    "ref_fn": "c500_story1.ogg",
+    "va": "Yuko Sumitomo",
+    "donor_name": "米莉亚",
+    "size": 39641
+  },
+  "m036": {
+    "ref_pfx": "c502_10",
+    "ref_fn": "c502_10_story1.ogg",
+    "va": "张艺娜",
+    "donor_name": "鬼化_杜鹃花",
+    "size": 72944
+  },
+  "m037": {
+    "ref_pfx": "c020_00",
+    "ref_fn": "c020_00_story1.ogg",
+    "va": "郑善慧",
+    "donor_name": "未发育的_普普勒多娜",
+    "size": 46682
+  },
+  "m038": {
+    "ref_pfx": "c338",
+    "ref_fn": "c338_boss_long.ogg",
+    "va": "李龙新",
+    "donor_name": "纯白色_普莫纳",
+    "size": 36659
+  },
+  "m039": {
+    "ref_pfx": "c483_00",
+    "ref_fn": "c483_00_story1.ogg",
+    "va": "裴镇弘",
+    "donor_name": "李蕙兰",
+    "size": 116979
+  },
+  "m040": {
+    "ref_pfx": "c492",
+    "ref_fn": "c492_story1.ogg",
+    "va": "全真亚",
+    "donor_name": "烫发的_何仙姑",
+    "size": 120957
+  },
+  "m049": {
+    "ref_pfx": "c429_00",
+    "ref_fn": "c429_00_story1.ogg",
+    "va": "露水",
+    "donor_name": "未发育的_千叶",
+    "size": 99196
+  },
+  "m050": {
+    "ref_pfx": "c560",
+    "ref_fn": "c560_story1.ogg",
+    "va": "金世河",
+    "donor_name": "暴烈_内德",
+    "size": 91196
+  },
+  "m051": {
+    "ref_pfx": "c203",
+    "ref_fn": "c203_story1.ogg",
+    "va": "李宝勇",
+    "donor_name": "守护者_哈尔莫尼亚",
+    "size": 85585
+  },
+  "m052": {
+    "ref_pfx": "c533",
+    "ref_fn": "c533_story1.ogg",
+    "va": "朴以瑞",
+    "donor_name": "八方的_奥内罗伊",
+    "size": 113018
+  },
+  "m053": {
+    "ref_pfx": "c491",
+    "ref_fn": "c491_story1.ogg",
+    "va": "金宥林",
+    "donor_name": "哀悼的_蔷薇",
+    "size": 50336
+  },
+  "m054": {
+    "ref_pfx": "c507_10",
+    "ref_fn": "c507_10_story1.ogg",
+    "va": "金成熙",
+    "donor_name": "万神_福尔基斯",
+    "size": 75390
+  },
+  "m056": {
+    "ref_pfx": "c534_10",
+    "ref_fn": "c534_10_story1.ogg",
+    "va": "安英美",
+    "donor_name": "结义的_雷贞德",
+    "size": 51814
+  },
+  "m057": {
+    "ref_pfx": "c296",
+    "ref_fn": "c296_story1.ogg",
+    "va": "韩秀林",
+    "donor_name": "枪手_希尔德",
+    "size": 88129
+  },
+  "m059": {
+    "ref_pfx": "c449",
+    "ref_fn": "c449_story1.ogg",
+    "va": "金淑英",
+    "donor_name": "执着的_罗拉",
+    "size": 71093
+  },
+  "m063": {
+    "ref_pfx": "c528_88",
+    "ref_fn": "c528_88_boss_long.ogg",
+    "va": "于成恩",
+    "donor_name": "保护的_杰米娜",
+    "size": 71110
+  },
+  "m077": {
+    "ref_pfx": "c239",
+    "ref_fn": "c239_story1.ogg",
+    "va": "李紫英",
+    "donor_name": "夜晚的_迪亚努斯",
+    "size": 63202
+  },
+  "m124": {
+    "ref_pfx": "c506_00",
+    "ref_fn": "c506_00_story1.ogg",
+    "va": "李智善",
+    "donor_name": "李智英",
+    "size": 86901
+  },
+  "m125": {
+    "ref_pfx": "c403",
+    "ref_fn": "c403_true1.ogg",
+    "va": "Tomomi Isomura",
+    "donor_name": "马科托",
+    "size": 91727
+  },
+  "m126": {
+    "ref_pfx": "c213_89",
+    "ref_fn": "c213_89_boss_long.ogg",
+    "va": "李明华",
+    "donor_name": "武神_娜迦",
+    "size": 41124
+  },
+  "m127": {
+    "ref_pfx": "c228_87",
+    "ref_fn": "c228_87_boss_long.ogg",
+    "va": "罗仁爱",
+    "donor_name": "恩爱的_薇薇安",
+    "size": 42877
+  },
+  "m128": {
+    "ref_pfx": "c061_00",
+    "ref_fn": "c061_00_story1.ogg",
+    "va": "尹美娜",
+    "donor_name": "未发育的_赛莲",
+    "size": 75387
+  },
+  "m136": {
+    "ref_pfx": "c504",
+    "ref_fn": "c504_story1.ogg",
+    "va": "金道熙",
+    "donor_name": "欲望的_玛尔杜克",
+    "size": 87843
+  },
+  "m137": {
+    "ref_pfx": "c206_10",
+    "ref_fn": "c206_10_true1.ogg",
+    "va": "朴河珍",
+    "donor_name": "逆反的_约娜",
+    "size": 42123
+  },
+  "m141": {
+    "ref_pfx": "c419",
+    "ref_fn": "c419_story1.ogg",
+    "va": "Miyuki Sawashiro",
+    "donor_name": "纯情小恶魔_凯瑟琳",
+    "size": 72456
+  },
+  "m148": {
+    "ref_pfx": "c490",
+    "ref_fn": "c490_story1.ogg",
+    "va": "佳宾",
+    "donor_name": "帮手_红莲",
+    "size": 77268
+  },
+  "m149": {
+    "ref_pfx": "c540",
+    "ref_fn": "c540_story1.ogg",
+    "va": "金春",
+    "donor_name": "憧憬的_贝利塔",
+    "size": 54636
+  },
+  "m151": {
+    "ref_pfx": "c421",
+    "ref_fn": "c421_story1.ogg",
+    "va": "Aya Hirano",
+    "donor_name": "琳",
+    "size": 133549
+  },
+  "m152": {
+    "ref_pfx": "c522",
+    "ref_fn": "c522_story1.ogg",
+    "va": "蔡姬熙",
+    "donor_name": "固执的_达利亚",
+    "size": 78247
+  },
+  "m153": {
+    "ref_pfx": "c290",
+    "ref_fn": "c290_story1.ogg",
+    "va": "赵静义",
+    "donor_name": "迷惑_普利基德",
+    "size": 93026
+  },
+  "m154": {
+    "ref_pfx": "c426",
+    "ref_fn": "c426_story1.ogg",
+    "va": "徐多慧",
+    "donor_name": "前卫的_乌铂斯",
+    "size": 67871
+  },
+  "m190": {
+    "ref_pfx": "c308",
+    "ref_fn": "c308_true1.ogg",
+    "va": "李素英",
+    "donor_name": "骑士_库巴巴",
+    "size": 70386
+  },
+  "m191": {
+    "ref_pfx": "c091",
+    "ref_fn": "c091_story1.ogg",
+    "va": "全英秀",
+    "donor_name": "守护_玛依拉",
+    "size": 48711
+  },
+  "m192": {
+    "ref_pfx": "c577",
+    "ref_fn": "c577_story1.ogg",
+    "va": "鬼角_塞勒涅",
+    "donor_name": "鬼角_塞勒涅",
+    "size": 46189
+  },
+  "m199": {
+    "ref_pfx": "c122",
+    "ref_fn": "c122_story1.ogg",
+    "va": "刘慧智",
+    "donor_name": "物欲的_萨马尔",
+    "size": 90279
+  },
+  "m200": {
+    "ref_pfx": "c518",
+    "ref_fn": "c518_story1.ogg",
+    "va": "尤宝拉",
+    "donor_name": "不幸的_萨尼",
+    "size": 133063
+  },
+  "m201": {
+    "ref_pfx": "c250_88",
+    "ref_fn": "c250_88_boss_long.ogg",
+    "va": "彩琳",
+    "donor_name": "水鬼_珍妮",
+    "size": 42945
+  },
+  "m202": {
+    "ref_pfx": "c479",
+    "ref_fn": "c479_story1.ogg",
+    "va": "李韩松",
+    "donor_name": "坚韧的_莫萍",
+    "size": 113417
+  },
+  "m203": {
+    "ref_pfx": "c385",
+    "ref_fn": "c385_boss_long.ogg",
+    "va": "Mai Aizawa",
+    "donor_name": "玛丽罗斯",
+    "size": 34459
+  },
+  "m205": {
+    "ref_pfx": "c274",
+    "ref_fn": "c274_story1.ogg",
+    "va": "李载贤",
+    "donor_name": "唱歌的_巴斯特",
+    "size": 79236
+  },
+  "m206": {
+    "ref_pfx": "c441",
+    "ref_fn": "c441_story1.ogg",
+    "va": "卞惠淑",
+    "donor_name": "野剑_罗宾",
+    "size": 117679
+  },
+  "m212": {
+    "ref_pfx": "c236",
+    "ref_fn": "c236_story1.ogg",
+    "va": "金艺玲",
+    "donor_name": "出乎意料的_吉尼亚",
+    "size": 95828
+  },
+  "m215": {
+    "ref_pfx": "c508",
+    "ref_fn": "c508_story1.ogg",
+    "va": "非主语",
+    "donor_name": "太阳的_赞德拉甘塔",
+    "size": 33026
+  },
+  "m216": {
+    "ref_pfx": "c408",
+    "ref_fn": "c408_story1.ogg",
+    "va": "Kana Motomiya",
+    "donor_name": "沙狐",
+    "size": 118712
+  },
+  "m217": {
+    "ref_pfx": "c499",
+    "ref_fn": "c499_true1.ogg",
+    "va": "Megumi Han",
+    "donor_name": "拉姆·里瑟尔",
+    "size": 40153
+  },
+  "m223": {
+    "ref_pfx": "c358",
+    "ref_fn": "c358_story1.ogg",
+    "va": "HATSUNE MIKU",
+    "donor_name": "初音未来",
+    "size": 46852
+  },
+  "m224": {
+    "ref_pfx": "c431",
+    "ref_fn": "c431_story1.ogg",
+    "va": "张景熙",
+    "donor_name": "滑翔_埃什",
+    "size": 102733
+  },
+  "m236": {
+    "ref_pfx": "c281",
+    "ref_fn": "c281_story1.ogg",
+    "va": "崔正允",
+    "donor_name": "逃跑的_提斯伯",
+    "size": 105185
+  },
+  "m237": {
+    "ref_pfx": "c420_10",
+    "ref_fn": "c420_10_story1.ogg",
+    "va": "Kotono Mitsuishi",
+    "donor_name": "暴走女王_凯瑟琳",
+    "size": 32103
+  },
+  "m238": {
+    "ref_pfx": "c229",
+    "ref_fn": "c229_story1.ogg",
+    "va": "洪素英",
+    "donor_name": "信使_布朗尼",
+    "size": 39977
+  },
+  "m239": {
+    "ref_pfx": "c543",
+    "ref_fn": "c543_story1.ogg",
+    "va": "车英姬",
+    "donor_name": "处决者_麦盖拉",
+    "size": 80394
+  },
+  "m245": {
+    "ref_pfx": "c496_00",
+    "ref_fn": "c496_00_story1.ogg",
+    "va": "申温流",
+    "donor_name": "小狗",
+    "size": 116273
+  },
+  "m254": {
+    "ref_pfx": "c532_10",
+    "ref_fn": "c532_10_story1.ogg",
+    "va": "金艺林",
+    "donor_name": "王者之剑_阿努比斯",
+    "size": 52375
+  },
+  "m256": {
+    "ref_pfx": "c505_10",
+    "ref_fn": "c505_10_story1.ogg",
+    "va": "姜赛春",
+    "donor_name": "休息的_波雷亚斯",
+    "size": 81622
+  },
+  "m261": {
+    "ref_pfx": "c261",
+    "ref_fn": "c261_story1.ogg",
+    "va": "方时宇",
+    "donor_name": "温泉的_萨拉修",
+    "size": 33468
+  },
+  "m262": {
+    "ref_pfx": "c456",
+    "ref_fn": "c456_story1.ogg",
+    "va": "姜桂丽",
+    "donor_name": "吉祥物_克洛托",
+    "size": 103813
+  },
+  "m264": {
+    "ref_pfx": "c357",
+    "ref_fn": "c357_story1.ogg",
+    "va": "尹恩书",
+    "donor_name": "不公平的_奥卡希奥",
+    "size": 63834
+  }
+}
