@@ -186,7 +186,11 @@
       <input type="file" id="fileUp" accept="image/*" onchange="uploadLocalPng(this)" style="font-size:12px">
 
       <div style="font-size:11px;color:var(--muted);margin-top:4px">2. 或调用 GPT-Image-2.6 原生赛璐璐重绘并生成动态候选包：</div>
-      <textarea id="promptBox">保留原图角色的代表性武器、元素配色与核心装饰特征，将其重绘为《天命之子 Destiny Child》（金亨泰/Shift-Up 官方画风）独一无二的魅力女性全身立绘，纯白背景(#FFFFFF)。严格使用干净利落的深色赛璐璐外轮廓线、通透大色块与柔和喷枪阴影，严禁假纹理与边缘白雾。</textarea>
+      <div class="row" style="gap:4px">
+        <button class="btn" style="font-size:11px;padding:3px 7px;border-color:var(--cyan);color:var(--cyan)" onclick="setPromptPreset('pose')">🎯 预设: 锁定原姿势+复用原版武器星星</button>
+        <button class="btn" style="font-size:11px;padding:3px 7px" onclick="setPromptPreset('bespoke')">💎 预设: 独立新造型</button>
+      </div>
+      <textarea id="promptBox">严格100%锁定原图的人物动作姿势、镜头高低比例以及原版所有的武器、星星、圆环、悬浮道具位置与画风完全不变！仅将角色本体的五官、发型与身体按《天命之子 Destiny Child》（金亨泰干净赛璐璐大色块画风）自然修改为女性模样，纯白背景(#FFFFFF)，严禁改变原有姿势，减少假细节纹理。</textarea>
       <button class="btn primary" id="btnGpt" onclick="runGptRedraw()">✨ 调用 GPT 生成零切割动态候选</button>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:4px 0">
@@ -519,6 +523,15 @@ function uploadLocalPng(inp) {
     } else toast('失败: ' + r.error);
   };
   reader.readAsDataURL(inp.files[0]);
+}
+
+function setPromptPreset(mode) {
+  const box = document.getElementById('promptBox');
+  if (mode === 'pose') {
+    box.value = '严格100%锁定原图的人物动作姿势、镜头高低比例以及原版所有的武器、星星、圆环、悬浮道具位置与画风完全不变！仅将角色本体的五官、发型与身体按《天命之子 Destiny Child》（金亨泰干净赛璐璐大色块画风）自然修改为女性模样，纯白背景(#FFFFFF)，严禁改变原有姿势，减少假细节纹理。';
+  } else {
+    box.value = '保留原图角色的代表性武器、元素配色与核心装饰特征，将其重绘为《天命之子 Destiny Child》（金亨泰/Shift-Up 官方画风）独一无二的魅力女性全身立绘，纯白背景(#FFFFFF)。严格使用干净利落的深色赛璐璐外轮廓线、通透大色块与柔和喷枪阴影，严禁假纹理与边缘白雾。';
+  }
 }
 
 async function runGptRedraw() {
