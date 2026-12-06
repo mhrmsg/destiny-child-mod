@@ -276,6 +276,11 @@ def init_catalog_metadata():
                 CARTA_SLOT_NAMES[ckey] = f"{cinfo['name_cn']} ({cinfo['carta_vid']})"
             for bc, ch in CHAR_CROSSREF.items():
                 base_cn = ch.get("name_cn", bc).lstrip("_")
+                for sk in ch.get("skins", []):
+                    svid = sk.get("vid")
+                    scn = sk.get("name_cn", "").lstrip("_")
+                    if svid and scn:
+                        NAMES_MAP[svid] = scn
                 for sp in ch.get("spa", []):
                     sv = sp.get("spa_vid")
                     if sv:

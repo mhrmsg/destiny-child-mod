@@ -351,13 +351,155 @@ def inverse_bake_world_to_atlas(
     return Image.fromarray(out_rgba, mode="RGBA")
 
 
-def build_nativerig_pck_bytes(orig_pck_path, new_textures_pil, clear_mesh_uv_rects=()):
+def expand_mesh_cages_in_moc(moc_bytes, rig, expansions):
+    """
+    Zero-byte-delta `.moc` vertex & UV cage expander!
+    Allows newly added feminine side-bangs / cheek contours / cloth hems that extend slightly
+    outside the original shaved male mesh boundary to render 100% unclipped while preserving
+    100% of original `.moc` deformers, keyframe motions (`n_kf`), and `physics.json`!
+
+    `expansions`: dict mapping `mesh_id` -> `(delta_world_fn, uv_safe_rect_px)`
+      - `delta_world_fn(wpts_Nx2)` returns `d_world_Nx2` in `(cw, ch)` world pixel space.
+      - `uv_safe_rect_px = (u0_px, v0_px, u1_px, v1_px)` in top-down 1024x1024 PNG coordinates:
+        re-packs the mesh's UVs proportionally to its new expanded world shape inside `uv_safe_rect_px`
+        so expanded vertices NEVER clip at `u < 0` or bleed into neighboring UV islands!
+    Returns `(new_moc_bytes, updated_rig_dict)`.
+    """
+    from moc_renderer import _read_varint
+    moc_ba = bytearray(moc_bytes)
+    rig_out = json.loads(json.dumps(rig))
+    mesh_by_id = {m["id"]: m for m in rig_out["meshes"] if m["id"] in expansions}
+    if not mesh_by_id:
+        return bytes(moc_ba), rig_out
+
+    pat = re.compile(rb"\x00\x00([\x00-\x07][\x00-\xff])\x00\x00([\x00-\x07][\x00-\xff])\x19")
+    for m_re in pat.finditer(moc_bytes):
+        nv = struct.unpack(">H", m_re.group(1))[0]
+        nt = struct.unpack(">H", m_re.group(2))[0]
+        if nv < 3 or nt < 1 or nv > 2500 or nt > 5000:
+            continue
+        nv_off = m_re.start()
+        tex_no = struct.unpack_from(">i", moc_bytes, nv_off - 4)[0]
+        p = m_re.end()
+        try:
+            n_idx, p = _read_varint(moc_bytes, p)
+            if n_idx != nt * 3:
+                continue
+            p += n_idx * 4
+            if moc_bytes[p] != 0x0F:
+                continue
+            p += 1
+            n_kf, p = _read_varint(moc_bytes, p)
+            kf_offs = []
+            kfs = []
+            ok = True
+            for _ in range(n_kf):
+                if moc_bytes[p] not in (0x15, 0x1A, 0x1B):
+                    ok = False; break
+                p += 1
+                flen, p = _read_varint(moc_bytes, p)
+                if flen != nv * 2:
+                    ok = False; break
+                kf_offs.append(p)
+                kfs.append(np.array(struct.unpack_from(f">{nv*2}f", moc_bytes, p), dtype=np.float64).reshape(nv, 2))
+                p += nv * 2 * 4
+            if not ok or moc_bytes[p] not in (0x15, 0x1A, 0x1B):
+                continue
+            p += 1
+            ulen, p = _read_varint(moc_bytes, p)
+            if ulen != nv * 2:
+                continue
+            uv_off = p
+            uvs_moc = np.array(struct.unpack_from(f">{nv*2}f", moc_bytes, p), dtype=np.float64).reshape(nv, 2)
+        except Exception:
+            continue
+
+        # Match against target meshes in `mesh_by_id` via exact (nv, nt) & UV similarity (`v_moc == 1.0 - v_gl`)!
+        matched_m = None
+        for cand_m in mesh_by_id.values():
+            if cand_m["nv"] == nv and len(cand_m["tris"]) == nt * 3 and cand_m["tex_no"] == tex_no:
+                c_uv = np.array(cand_m["uvs"], dtype=np.float64).reshape(nv, 2)
+                c_uv[:, 1] = 1.0 - c_uv[:, 1]
+                if np.max(np.abs(c_uv - uvs_moc)) < 2e-3:
+                    matched_m = cand_m
+                    break
+        if matched_m is None:
+            continue
+
+        mid = matched_m["id"]
+        delta_fn, uv_rect = expansions[mid]
+        wpts = np.array(matched_m["world_pts"], dtype=np.float64).reshape(nv, 2)
+        d_world = np.asarray(delta_fn(wpts), dtype=np.float64).reshape(nv, 2)
+        new_wpts = wpts + d_world
+
+        # Fit linear 2x2 Jacobian + translation: world_xy -> local_xy on center rest keyframe!
+        pts_mid = kfs[len(kfs) // 2]
+        A = np.column_stack([wpts, np.ones(nv, dtype=np.float64)])
+        M_w2l, _, _, _ = np.linalg.lstsq(A, pts_mid, rcond=None)  # 3x2: [J_2x2; t_1x2]
+        d_local = d_world @ M_w2l[:2, :]
+
+        for ki, koff in enumerate(kf_offs):
+            updated_kf = (kfs[ki] + d_local).astype(np.float32).ravel().tolist()
+            struct.pack_into(f">{nv*2}f", moc_ba, koff, *updated_kf)
+
+        # Compute new UVs via the mesh's OWN original World -> UV affine transform (preserving its L-shape / angled layout!)
+        # and only gently clamp/rescale inside `uv_rect` if expanded vertices cross `u < u0_p` or `v > v1_p`!
+        uvs_orig_px = uvs_moc * 1024.0
+        M_w2uv, _, _, _ = np.linalg.lstsq(A, uvs_orig_px, rcond=None)  # 3x2 affine World -> UV_px
+        A_new = np.column_stack([new_wpts, np.ones(nv, dtype=np.float64)])
+        proj_uv_px = A_new @ M_w2uv
+
+        u0_p, v0_p, u1_p, v1_p = uv_rect
+        # Only if proj_uv_px overflows [u0_p..u1_p] x [v0_p..v1_p], pull overflowing side inward while keeping anchor side fixed!
+        pu_min, pu_max = proj_uv_px[:, 0].min(), proj_uv_px[:, 0].max()
+        pv_min, pv_max = proj_uv_px[:, 1].min(), proj_uv_px[:, 1].max()
+        if pu_min < u0_p and pu_max > u0_p + 4:
+            anchor_u = min(pu_max, u1_p)
+            proj_uv_px[:, 0] = anchor_u - (anchor_u - proj_uv_px[:, 0]) * ((anchor_u - u0_p) / max(1.0, anchor_u - pu_min))
+        if pv_max > v1_p and pv_min < v1_p - 4:
+            anchor_v = max(pv_min, v0_p)
+            proj_uv_px[:, 1] = anchor_v + (proj_uv_px[:, 1] - anchor_v) * ((v1_p - anchor_v) / max(1.0, pv_max - anchor_v))
+        new_u = np.clip(proj_uv_px[:, 0], u0_p, u1_p) / 1024.0
+        new_v = np.clip(proj_uv_px[:, 1], v0_p, v1_p) / 1024.0
+        new_uv_moc = np.column_stack([new_u, new_v]).astype(np.float32)
+        struct.pack_into(f">{nv*2}f", moc_ba, uv_off, *new_uv_moc.ravel().tolist())
+
+        # Update `rig_out` so Python inverse-baker uses the exact expanded world_pts & new WebGL-flipped UVs!
+        new_uv_gl = np.column_stack([new_u, 1.0 - new_v]).astype(np.float32)
+        matched_m["world_pts"] = new_wpts.astype(np.float32).ravel().tolist()
+        matched_m["uvs"] = new_uv_gl.ravel().tolist()
+
+    return bytes(moc_ba), rig_out
+
+
+def clear_mesh_uv_triangles(tex_pil, rig_orig, mesh_ids, dilate_px=3):
+    """Clears ONLY the exact UV triangle polygons of `mesh_ids` (never touching neighboring islands like shoes/mouth!)."""
+    arr = np.array(tex_pil.convert("RGBA"))
+    TH, TW, _ = arr.shape
+    mask = Image.new("L", (TW, TH), 0)
+    dr = ImageDraw.Draw(mask)
+    for m in rig_orig["meshes"]:
+        if m["id"] not in mesh_ids or len(m["tris"]) < 3 or len(m["uvs"]) != m["nv"] * 2:
+            continue
+        uvs = np.array(m["uvs"], dtype=np.float32).reshape(-1, 2)
+        uvs[:, 1] = 1.0 - uvs[:, 1]
+        pts = [(float(u * (TW - 1)), float(v * (TH - 1))) for u, v in uvs]
+        tris = m["tris"]
+        for t in range(0, len(tris), 3):
+            dr.polygon([pts[tris[t]], pts[tris[t + 1]], pts[tris[t + 2]]], fill=255)
+    if dilate_px > 0:
+        mask = mask.filter(ImageFilter.MaxFilter(dilate_px * 2 + 1))
+    arr[np.array(mask) > 0] = 0
+    return Image.fromarray(arr, mode="RGBA")
+
+
+def build_nativerig_pck_bytes(orig_pck_path, new_textures_pil, clear_mesh_uv_rects=(), custom_moc_bytes=None):
     """
     Packs a 100% NativeRig v3 `.pck`:
-    - `character.dat` (.moc): 0 bytes modified!
+    - `character.dat` (.moc): `orig` or zero-byte-delta cage-expanded `custom_moc_bytes`!
     - `*.mtn`: 0 bytes modified!
     - `physics.json` & `model.json`: 0 bytes modified!
-    - `texture_00.png` (and `texture_01.png` if present): replaced with UV-baked RGBA PNGs!
+    - `texture_00.png`: replaced with UV-baked RGBA PNG!
     """
     head8, ents = read_pck_entries(orig_pck_path)
     png_idx = 0
@@ -365,7 +507,9 @@ def build_nativerig_pck_bytes(orig_pck_path, new_textures_pil, clear_mesh_uv_rec
     for e in ents:
         d = e["data"]
         hb = e["hash_bytes"]
-        if d[:4] == b"\x89PNG" and png_idx < len(new_textures_pil):
+        if d[:3] == b"moc" and custom_moc_bytes is not None:
+            new_ents.append({"hash_bytes": hb, "data": custom_moc_bytes})
+        elif d[:4] == b"\x89PNG" and png_idx < len(new_textures_pil):
             tim = new_textures_pil[png_idx].convert("RGBA")
             if png_idx == 0 and clear_mesh_uv_rects:
                 arr = np.array(tim)
