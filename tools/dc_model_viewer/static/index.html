@@ -158,7 +158,7 @@
     </div>
 
     <div class="card" id="voiceCard" style="display:none">
-      <h3>🔊 角色语音试听 (原文本语调女声 vs 原版备份)</h3>
+      <h3>🔊 角色语音试听 (真人感韩语女声 vs 原版男声备份)</h3>
       <div class="kv" id="voiceMeta">正在查询角色语音...</div>
       <audio id="voicePlayer" controls style="width:100%;height:30px"></audio>
       <div id="voiceList" style="max-height:145px;overflow-y:auto;display:flex;flex-direction:column;gap:4px"></div>
@@ -385,21 +385,26 @@ async function loadVoices(vid) {
     vmeta.innerHTML = `<b style="color:#5ce1e6">唯一男主程肖宇专属保护</b> · 共 <span>${r.clips.length}</span> 条男主原声`;
     btnRev.style.display = 'none';
   } else if (r.converted_count > 0) {
-    const sampleVa = (r.clips.find(c => c.orig_va) || {}).orig_va || '男声优';
-    vmeta.innerHTML = `<b style="color:#42d392">✓ 已转换 ${r.converted_count}/${r.clips.length} 条为自然女声</b> (原CV: <span>${sampleVa}</span> · 100%保留原台词与语调)`;
+    const sampleC = r.clips.find(c => c.converted) || {};
+    const sampleVa = sampleC.orig_va || '原男声优';
+    const femPersona = sampleC.female_voice || '真人感韩语女声';
+    vmeta.innerHTML = `<b style="color:#42d392">✓ 已重配 ${r.converted_count}/${r.clips.length} 条真人感韩语女声</b><br>新声线: <span style="color:#5ce1e6">${femPersona}</span> (原CV: <span>${sampleVa}</span>)`;
     btnRev.style.display = 'inline-block';
   } else {
     vmeta.innerHTML = `<b style="color:#42d392">✓ 原生女声优配音</b> · 共 <span>${r.clips.length}</span> 条原版台词语音`;
     btnRev.style.display = 'none';
   }
-  vlist.innerHTML = r.clips.map(c => `
-    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg);padding:4px 7px;border-radius:5px;font-size:11px;gap:5px">
-      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${c.fn}">${c.label} ${c.orig_f0 ? '<i style="color:var(--muted)">('+c.orig_f0+'Hz→女)</i>' : ''}</span>
+  vlist.innerHTML = r.clips.map(c => {
+    const subTip = (c.ko_text || c.zh_text) ? `${c.ko_text || ''}\n${c.zh_text || ''}`.replace(/"/g, '&quot;') : c.fn;
+    return `
+    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg);padding:4px 7px;border-radius:5px;font-size:11px;gap:5px" title="${subTip}">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.label} ${c.zh_text ? '<i style="color:var(--muted)">· '+c.zh_text+'</i>' : ''}</span>
       <span style="display:inline-flex;gap:4px;flex-shrink:0">
-        <button class="btn" style="padding:2px 6px;font-size:11px;border-color:#42d392;color:#42d392" onclick="playVoice('${c.fn}','cur')">▶ 当前</button>
+        <button class="btn" style="padding:2px 6px;font-size:11px;border-color:#42d392;color:#42d392" onclick="playVoice('${c.fn}','cur')">▶ 女声</button>
         ${c.has_backup ? `<button class="btn" style="padding:2px 6px;font-size:11px" onclick="playVoice('${c.fn}','orig')">▶ 原声</button>` : ''}
       </span>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 
 function playVoice(fn, ver) {

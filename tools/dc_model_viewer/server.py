@@ -722,6 +722,9 @@ def list_character_voices(vid):
             "converted": bool(minfo) or diff_from_bak,
             "orig_va": minfo.get("orig_va", ""),
             "orig_f0": minfo.get("orig_f0"),
+            "female_voice": minfo.get("female_voice", ""),
+            "ko_text": minfo.get("ko_text", ""),
+            "zh_text": minfo.get("zh_text", ""),
         })
         if len(clips) >= 24:
             break
