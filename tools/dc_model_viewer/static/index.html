@@ -102,6 +102,7 @@
       <div class="flt-row">
         <select id="rigSelect" onchange="renderList()">
           <option value="all">骨骼品质: 全部</option>
+          <option value="nativerig_v3">🔥 NativeRig v3 (100%原版骨骼与特效)</option>
           <option value="al2d_dc21">★ Al2d-DC21 真多部件动态</option>
           <option value="multipart">原生多部件骨骼 (4+层)</option>
           <option value="legacy_single">⚠️ 旧单图微动 (待升级多部件)</option>
@@ -159,9 +160,10 @@
     </div>
 
     <div class="card" id="relatedCard" style="display:none">
-      <h3>🔗 同角色关联资产一键跳转 (皮肤 / ♨️温泉 / 🧸人偶)</h3>
+      <h3>🔗 同角色关联资产 (立绘 / 头像 / ♨️温泉 / 🧸人偶)</h3>
       <div class="kv" id="relatedHdr"></div>
       <div id="relatedChips" style="display:flex;flex-wrap:wrap;gap:5px"></div>
+      <div id="relatedIcons" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:flex-end"></div>
     </div>
 
     <div class="card" id="voiceCard" style="display:none">
@@ -339,7 +341,8 @@ function renderList() {
     let b = '';
     if (it.has_candidate) b += `<span class="badge b-cand">候选</span>`;
     if (it.modified) b += `<span class="badge b-mod">已改</span>`;
-    if (it.rig_tier === 'al2d_dc21') b += `<span class="badge b-al2d">Al2d多部件</span>`;
+    if (it.rig_tier === 'nativerig_v3') b += `<span class="badge b-al2d" style="border-color:#ffb84d;color:#ffd280;background:rgba(255,184,77,0.18)">🔥原版骨骼动态</span>`;
+    else if (it.rig_tier === 'al2d_dc21') b += `<span class="badge b-al2d">Al2d多部件</span>`;
     else if (it.modified && it.rig_tier === 'multipart') b += `<span class="badge b-al2d">${it.vis_meshes}层动态</span>`;
     if (it.dup_chars > 1) b += `<span class="badge b-dup">重${it.dup_chars}</span>`;
     if (it.review_status === 'approved') b += `<span class="badge b-ok">✓</span>`;
@@ -375,6 +378,7 @@ async function selectItem(id, forceCand=null) {
   if (det.ok) {
     const m = det.meta || {};
     const tierTxt = {
+      'nativerig_v3': '<b style="color:#ffd280">🔥 NativeRig v3 (100% 原版 .moc 骨骼 + 原版武器/特效图层 + 原版 .mtn 物理动态)</b>',
       'al2d_dc21': '<b style="color:#42d392">★ Al2d-DC21 真多部件可动骨骼 (独立头/眨眼/发束/躯干/四肢)</b>',
       'multipart': '<b style="color:#5ce1e6">原生多部件骨骼 Live2D</b>',
       'legacy_single': '<b style="color:#ffb84d">旧版单层网格微动 (可升级 Al2d-DC21 多部件)</b>',
@@ -402,6 +406,15 @@ async function selectItem(id, forceCand=null) {
         const st = x.has_candidate ? ' ★候选' : (x.modified ? ' ✓已改' : '');
         return `<button class="btn" style="font-size:11px;padding:3px 7px;${border}" onclick="jumpRelated('${x.id}')">${x.badge} · ${x.label}${st}</button>`;
       }).join('');
+      const tsI = Date.now();
+      let icHtml = '';
+      for (const sv of (r.skin_vids || []).slice(0, 4)) {
+        icHtml += `<div style="text-align:center;font-size:10px;color:var(--muted)"><img src="/api/char_icon?kind=portrait&vid=${sv}&_=${tsI}" style="width:46px;height:46px;border-radius:6px;display:block;border:1px solid var(--border)" onerror="this.parentNode.style.display='none'">${sv}脸</div>`;
+      }
+      for (const spv of (r.spa_vids || []).slice(0, 2)) {
+        icHtml += `<div style="text-align:center;font-size:10px;color:#ffd280"><img src="/api/char_icon?kind=spa&vid=${spv}&_=${tsI}" style="width:46px;height:46px;border-radius:6px;display:block;border:1px solid rgba(255,184,77,0.5)" onerror="this.parentNode.style.display='none'">♨️头像</div>`;
+      }
+      document.getElementById('relatedIcons').innerHTML = icHtml;
     } else {
       relCard.style.display = 'none';
     }

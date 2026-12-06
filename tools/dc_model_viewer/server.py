@@ -127,7 +127,24 @@ def _inspect_char_pck_fast(fp, is_modified=False):
             h.update(moc_b[:1024])
             h.update(pngs[0][:8192])
             diag["vis_hash"] = h.hexdigest()[:12]
-            if len(moc_b) == 14816 and b"B_PSD.08\x33\x08" in moc_b and not has_al2d_tag:
+
+            # Check if 100% NativeRig v3 (byte-identical original .moc skeleton + native .mtn!)
+            is_native_moc = False
+            orig_fp = fp + ".orig"
+            if os.path.exists(orig_fp):
+                try:
+                    _, oents = read_pck_entries(orig_fp)
+                    omocs = [oe["data"] for oe in oents if oe["data"][:3] == b"moc"]
+                    if omocs and len(omocs[0]) == len(moc_b) and omocs[0][:512] == moc_b[:512]:
+                        is_native_moc = True
+                except Exception:
+                    pass
+
+            if is_native_moc:
+                dr = parse_moc_drawables(moc_b, len(pngs))
+                diag["vis_meshes"] = max(len(dr), 1)
+                diag["rig_tier"] = "nativerig_v3"
+            elif len(moc_b) == 14816 and b"B_PSD.08\x33\x08" in moc_b and not has_al2d_tag:
                 diag["rig_tier"] = "legacy_single"
                 diag["vis_meshes"] = 1
             else:
@@ -379,8 +396,61 @@ def get_related_assets(item_id):
         "role_tag": ch.get("role_tag", ""),
         "has_spa": any(x["group"] == "spa" for x in rel),
         "has_puppet": any(x["group"].startswith("puppet") for x in rel),
+        "skin_vids": [sk["vid"] for sk in ch.get("skins", [])],
+        "spa_vids": [sp["spa_vid"] for sp in ch.get("spa", []) if sp.get("pck_exists")],
         "items": rel,
     }
+
+
+_PORTRAIT_SLOT_CACHE = {}  # "c0" -> {vid: slot_idx}
+
+
+def get_character_icon_png(kind, vid, ver="cur"):
+    if kind == "spa":
+        # sc007_01 -> sc0
+        pfx = vid[:3]
+        if pfx not in _PORTRAIT_SLOT_CACHE:
+            vids = set()
+            for ch in CHAR_CROSSREF.values():
+                for sp in ch.get("spa", []):
+                    sv = sp.get("spa_vid", "")
+                    if sv.startswith(pfx):
+                        vids.add(sv)
+            _PORTRAIT_SLOT_CACHE[pfx] = {v: i for i, v in enumerate(sorted(vids))}
+        sl = _PORTRAIT_SLOT_CACHE[pfx].get(vid)
+        if sl is None:
+            return None
+        p = os.path.join(CLIENT_FILES, "asset", "icon", "spa", f"{pfx}.pck")
+    else:
+        # c007_01 -> c0
+        pfx = vid[:2]
+        ckey = f"port_{pfx}"
+        if ckey not in _PORTRAIT_SLOT_CACHE:
+            vids = set()
+            cdir = os.path.join(CLIENT_FILES, "asset", "character")
+            for fn in os.listdir(cdir):
+                if fn.startswith(pfx) and fn.endswith(".pck") and re.match(r"^[cm]\d{3}_\d{2}\.pck$", fn):
+                    vids.add(fn[:-4])
+            for tbl_name in ("store_character_skin_data.sav", "store_character_costume_data.sav"):
+                tbl = _load_sav_json(tbl_name)
+                txt = json.dumps(tbl)
+                for m in re.finditer(rf'"{pfx}\d{{2}}_\d{{2}}"', txt):
+                    vids.add(m.group(0).strip('"'))
+            _PORTRAIT_SLOT_CACHE[ckey] = {v: i for i, v in enumerate(sorted(vids))}
+        sl = _PORTRAIT_SLOT_CACHE[ckey].get(vid)
+        if sl is None:
+            return None
+        sub = "portrait_battle" if kind == "battle" else "portrait"
+        p = os.path.join(CLIENT_FILES, "asset", "icon", sub, f"{pfx}.pck")
+
+    if ver == "orig" and os.path.exists(p + ".orig"):
+        p = p + ".orig"
+    if not os.path.exists(p):
+        return None
+    _, ents = read_pck_entries(p)
+    if 0 <= sl < len(ents):
+        return ents[sl]["data"]
+    return None
 
 
 def _classify_char_sub(vid):
@@ -949,7 +1019,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                 "total": len(items),
                 "modified": sum(1 for x in items if x["modified"]),
                 "candidates": sum(1 for x in items if x["has_candidate"]),
-                "multipart_mod": sum(1 for x in items if x["modified"] and x["rig_tier"] in ("al2d_dc21", "multipart")),
+                "multipart_mod": sum(1 for x in items if x["modified"] and x["rig_tier"] in ("nativerig_v3", "al2d_dc21", "multipart")),
                 "approved": sum(1 for x in items if x["review_status"] == "approved"),
                 "todo": sum(1 for x in items if x["review_status"] == "todo"),
                 "ai_configured": bool(get_cfg("DC_AI_KEY")),
@@ -999,6 +1069,18 @@ class StudioHandler(BaseHTTPRequestHandler):
                 if 0 <= t_idx < len(pngs):
                     return self._send_bytes(pngs[t_idx], "image/png")
             return self._send_json({"error": "Not found"}, 404)
+
+        if path == "/api/char_icon":
+            kind = qs.get("kind", ["portrait"])[0]
+            vid = qs.get("vid", [""])[0]
+            ver = qs.get("ver", ["cur"])[0]
+            try:
+                raw_png = get_character_icon_png(kind, vid, ver=ver)
+                if raw_png:
+                    return self._send_bytes(raw_png, "image/png")
+            except Exception:
+                pass
+            return self.send_error(404)
 
         if path == "/api/voices":
             vid = qs.get("vid", [""])[0]
@@ -1173,11 +1255,22 @@ class StudioHandler(BaseHTTPRequestHandler):
         if not os.path.exists(ADB_EXE) or not rel_list:
             return ""
         try:
+            import tarfile, tempfile
             subprocess.run([ADB_EXE, "connect", "127.0.0.1:16384"], capture_output=True, timeout=5)
-            for rel in rel_list:
-                lp = os.path.join(CLIENT_FILES, rel.replace("/", os.sep))
-                rp = f"{ANDROID_FILES}/{rel}"
-                subprocess.run([ADB_EXE, "-s", "127.0.0.1:16384", "push", lp, rp], capture_output=True, timeout=15)
+            tmp_tar = os.path.join(tempfile.gettempdir(), f"dc_studio_sync_{os.getpid()}.tar")
+            with tarfile.open(tmp_tar, "w") as tf:
+                for rel in rel_list:
+                    lp = os.path.join(CLIENT_FILES, rel.replace("/", os.sep))
+                    if os.path.exists(lp):
+                        tf.add(lp, arcname=rel.replace("\\", "/"))
+            subprocess.run([ADB_EXE, "-s", "127.0.0.1:16384", "push", tmp_tar, "/data/local/tmp/_studio_sync.tar"], capture_output=True, timeout=20)
+            subprocess.run(
+                [ADB_EXE, "-s", "127.0.0.1:16384", "shell", f"tar --no-same-owner -xf /data/local/tmp/_studio_sync.tar -C {ANDROID_FILES} && rm -f /data/local/tmp/_studio_sync.tar"],
+                capture_output=True,
+                timeout=25,
+            )
+            if os.path.exists(tmp_tar):
+                os.remove(tmp_tar)
             return "（已同步至模拟器）"
         except Exception:
             return ""
