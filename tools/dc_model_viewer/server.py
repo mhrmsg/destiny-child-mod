@@ -60,7 +60,9 @@ NAMES_MAP = {}          # vid -> Chinese display name
 CHAR_OWNER_MAP = {}     # vid -> Base character Chinese name
 PUPPET_L2D_MAP = {}     # live2d_vid (xc051_10) -> {"item_idx": ..., "name": ...}
 PUPPET_SLOT_NAMES = {}  # "yc0:5" -> Chinese name if mapped
+PUPPET_SLOT_META = {}   # "yc0:5" -> full puppet crossref dict
 CARTA_SLOT_NAMES = {}   # "pc0:28" -> Chinese name if mapped
+CHAR_CROSSREF = {}      # "c051" -> full character/spa/puppet crossref dict
 MODEL_INFO = {}
 
 _FILE_SHA_CACHE = {}    # path -> (mtime_ns, size, sha256)
@@ -192,7 +194,7 @@ def init_catalog_metadata():
         except Exception as e:
             print("[WARN] locale.pck parse:", e)
 
-    char_data = _load_sav_json("store_character_data.sav")
+    char_data = _load_sav_json("store_char_data.sav")
     skin_data = _load_sav_json("store_character_skin_data.sav")
     costume_data = _load_sav_json("store_character_costume_data.sav")
     item_data = _load_sav_json("store_item_data.sav")
@@ -239,6 +241,146 @@ def init_catalog_metadata():
             nm = loc_kv.get(str(iidx)) or row.get("name", vid)
             if vid.startswith("ig"):
                 NAMES_MAP[vid] = nm
+
+    # Load full Character <-> Spa <-> Puppet <-> Carta cross-reference table
+    crossref_p = os.path.abspath(
+        os.path.join(VIEWER_DIR, "..", "dc_bespoke_workshop", "06_全角色对应温泉与人偶全追踪映射表.json")
+    )
+    if os.path.exists(crossref_p):
+        try:
+            xref = json.load(open(crossref_p, "r", encoding="utf-8"))
+            CHAR_CROSSREF.clear()
+            CHAR_CROSSREF.update(xref.get("characters", {}))
+            PUPPET_SLOT_META.clear()
+            PUPPET_SLOT_META.update(xref.get("puppet_slots", {}))
+            for skey, pinfo in PUPPET_SLOT_META.items():
+                PUPPET_SLOT_NAMES[skey] = f"{pinfo['name_cn']} ({pinfo['static_vid']} · {pinfo['base_char']})"
+            for ckey, cinfo in xref.get("carta_slots", {}).items():
+                CARTA_SLOT_NAMES[ckey] = f"{cinfo['name_cn']} ({cinfo['carta_vid']})"
+            for bc, ch in CHAR_CROSSREF.items():
+                base_cn = ch.get("name_cn", bc).lstrip("_")
+                for sp in ch.get("spa", []):
+                    sv = sp.get("spa_vid")
+                    if sv:
+                        NAMES_MAP[sv] = f"♨️ 温泉_{base_cn} ({sv})"
+                for cb in ch.get("battle_chibis", []):
+                    cv = cb.get("vid")
+                    if cv and cv not in NAMES_MAP:
+                        NAMES_MAP[cv] = f"战斗小人_{base_cn} ({cv})"
+        except Exception as e:
+            print("[WARN] crossref load failed:", e)
+
+
+def get_related_assets(item_id):
+    base_char = None
+    if item_id.startswith("puppet:"):
+        skey = ":".join(item_id.split(":")[1:])
+        base_char = PUPPET_SLOT_META.get(skey, {}).get("base_char")
+    elif item_id.startswith("char:"):
+        vid = item_id.split(":", 1)[1]
+        if re.match(r"^[sx][cm]\d{3}_", vid):
+            base_char = vid[1:].split("_")[0]
+        elif re.match(r"^[cm]\d{3}_", vid):
+            base_char = vid.split("_")[0]
+
+    if not base_char or base_char not in CHAR_CROSSREF:
+        return None
+
+    ch = CHAR_CROSSREF[base_char]
+    rel = []
+
+    def _pck_mod(v):
+        fp = os.path.join(CLIENT_FILES, "asset", "character", f"{v}.pck")
+        op = fp + ".orig"
+        if not os.path.exists(fp):
+            return None, False, False
+        mod = os.path.exists(op) and ((os.path.getsize(fp) != os.path.getsize(op)) or (_fast_sha256(fp) != _fast_sha256(op)))
+        cand = os.path.exists(os.path.join(CAND_DIR, f"char_{v}.pck"))
+        return fp, mod, cand
+
+    for sk in ch.get("skins", []):
+        v = sk["vid"]
+        fp, mod, cand = _pck_mod(v)
+        if fp:
+            rel.append({
+                "id": f"char:{v}",
+                "group": "skin",
+                "badge": "立绘皮肤",
+                "label": f"{v} {sk.get('name_cn','').lstrip('_')}".strip(),
+                "modified": mod,
+                "has_candidate": cand,
+            })
+
+    for sp in ch.get("spa", []):
+        sv = sp["spa_vid"]
+        fp, mod, cand = _pck_mod(sv)
+        if fp:
+            rel.append({
+                "id": f"char:{sv}",
+                "group": "spa",
+                "badge": "♨️温泉",
+                "label": f"{sv} ({sp.get('spa_icon_slot','').split('/')[-1] or '温泉'})",
+                "modified": mod,
+                "has_candidate": cand,
+            })
+
+    for p in ch.get("puppets", []):
+        lv = p.get("live2d_vid")
+        if lv:
+            fp, mod, cand = _pck_mod(lv)
+            if fp:
+                rel.append({
+                    "id": f"char:{lv}",
+                    "group": "puppet_l2d",
+                    "badge": "🧸动态人偶",
+                    "label": f"{lv} {p['name_cn']}",
+                    "modified": mod,
+                    "has_candidate": cand,
+                })
+        skey = p["slot_key"]
+        pfx, si_s = skey.split(":")
+        si = int(si_s)
+        pfp = os.path.join(CLIENT_FILES, "asset", "image_puppet", f"{pfx}.pck")
+        pop = pfp + ".orig"
+        pmod = p.get("static_modified", False)
+        if os.path.exists(pfp) and os.path.exists(pop):
+            try:
+                _, ce = read_pck_entries(pfp)
+                _, oe = read_pck_entries(pop)
+                if si < len(ce) and si < len(oe):
+                    pmod = ce[si]["data"] != oe[si]["data"]
+            except Exception:
+                pass
+        rel.append({
+            "id": f"puppet:{skey}",
+            "group": "puppet_png",
+            "badge": "🖼️图鉴人偶",
+            "label": f"{pfx}[{si}] {p['name_cn']} ({p['static_vid']})",
+            "modified": pmod,
+            "has_candidate": os.path.exists(os.path.join(CAND_DIR, f"puppet_{pfx}_{si}.png")),
+        })
+
+    for cb in ch.get("battle_chibis", []):
+        cv = cb["vid"]
+        fp, mod, cand = _pck_mod(cv)
+        if fp:
+            rel.append({
+                "id": f"char:{cv}",
+                "group": "chibi",
+                "badge": "⚔️战斗小人",
+                "label": cv,
+                "modified": mod,
+                "has_candidate": cand,
+            })
+
+    return {
+        "base_char": base_char,
+        "name_cn": ch.get("name_cn", base_char).lstrip("_"),
+        "role_tag": ch.get("role_tag", ""),
+        "has_spa": any(x["group"] == "spa" for x in rel),
+        "has_puppet": any(x["group"].startswith("puppet") for x in rel),
+        "items": rel,
+    }
 
 
 def _classify_char_sub(vid):
@@ -834,7 +976,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 vid = item_id.split(":")[1]
                 mi = MODEL_INFO.get(vid, {}) if item_id.startswith("char:") else {}
                 tr = load_tracker().get(item_id, {})
-                return self._send_json({"ok": True, "meta": meta_cur, "model_info": mi, "tracker": tr})
+                related = get_related_assets(item_id)
+                return self._send_json({"ok": True, "meta": meta_cur, "model_info": mi, "tracker": tr, "related": related})
             except Exception as e:
                 return self._send_json({"ok": False, "error": str(e)}, 500)
 

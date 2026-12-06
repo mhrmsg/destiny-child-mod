@@ -84,8 +84,9 @@
         <div class="pill" data-cat="child_base" onclick="setCat('child_base')">天子原皮</div>
         <div class="pill" data-cat="pactmaker" onclick="setCat('pactmaker')">契约者_00</div>
         <div class="pill" data-cat="skin_custom" onclick="setCat('skin_custom')">专属皮_10+</div>
-        <div class="pill" data-cat="puppet_l2d" onclick="setCat('puppet_l2d')">动态人偶(xc)</div>
-        <div class="pill" data-cat="puppet_png" onclick="setCat('puppet_png')">图鉴人偶(yc)</div>
+        <div class="pill" data-cat="puppet_l2d" onclick="setCat('puppet_l2d')">🧸动态人偶(xc)</div>
+        <div class="pill" data-cat="puppet_png" onclick="setCat('puppet_png')">🖼️图鉴人偶(yc)</div>
+        <div class="pill" data-cat="spa" onclick="setCat('spa')">♨️温泉(sc)</div>
         <div class="pill" data-cat="npc" onclick="setCat('npc')">剧情NPC</div>
         <div class="pill" data-cat="chibi" onclick="setCat('chibi')">战斗小人</div>
         <div class="pill" data-cat="carta" onclick="setCat('carta')">宪章</div>
@@ -155,6 +156,12 @@
         <button class="btn danger" onclick="markStatus('todo')">🔄 标记待重制</button>
         <button class="btn" onclick="markStatus('unreviewed')">清除标记</button>
       </div>
+    </div>
+
+    <div class="card" id="relatedCard" style="display:none">
+      <h3>🔗 同角色关联资产一键跳转 (皮肤 / ♨️温泉 / 🧸人偶)</h3>
+      <div class="kv" id="relatedHdr"></div>
+      <div id="relatedChips" style="display:flex;flex-wrap:wrap;gap:5px"></div>
     </div>
 
     <div class="card" id="voiceCard" style="display:none">
@@ -261,6 +268,25 @@ function setCat(c) {
   renderList();
 }
 
+function jumpRelated(targetId) {
+  const exists = ALL_ITEMS.find(x => x.id === targetId);
+  if (!exists) {
+    toast('未找到该关联资产: ' + targetId);
+    return;
+  }
+  // Reset filters to 'all' if current filter hides the target asset so sidebar highlights it cleanly
+  if (CUR_CAT !== 'all' || CUR_FLT !== 'all' || document.getElementById('qInput').value.trim() !== '') {
+    CUR_CAT = 'all';
+    CUR_FLT = 'all';
+    document.getElementById('qInput').value = '';
+    document.getElementById('rigSelect').value = 'all';
+    document.getElementById('dupSelect').value = 'all';
+    document.querySelectorAll('#catTabs .pill').forEach(el => el.classList.toggle('active', el.dataset.cat === 'all'));
+    document.querySelectorAll('#modFilters .pill').forEach(el => el.classList.toggle('active', el.dataset.flt === 'all'));
+  }
+  selectItem(targetId);
+}
+
 function setFlt(f) {
   CUR_FLT = f;
   document.querySelectorAll('#modFilters .pill').forEach(el => el.classList.toggle('active', el.dataset.flt === f));
@@ -286,8 +312,10 @@ function renderList() {
     if (CUR_CAT !== 'all') {
       if (CUR_CAT === 'carta') {
         if (it.category !== 'carta') return false;
+      } else if (CUR_CAT === 'spa') {
+        if (it.sub_cat !== 'spa') return false;
       } else if (CUR_CAT === 'chibi') {
-        if (it.sub_cat !== 'chibi' && it.sub_cat !== 'spa') return false;
+        if (it.sub_cat !== 'chibi') return false;
       } else if (it.sub_cat !== CUR_CAT) {
         return false;
       }
@@ -357,6 +385,27 @@ async function selectItem(id, forceCand=null) {
       `<div>分类: <span>${it.sub_tag}</span> · 跨角色复用: <span>${it.dup_chars > 1 ? '<b style="color:#ffb84d">共 '+it.dup_chars+' 名角色共用此模型</b>' : '独立唯一模型'}</span></div>` +
       `<div>骨骼品质: ${tierTxt}</div>` +
       (m.mesh_count !== undefined ? `<div>可见部件层: <span>${m.visible_meshes || m.mesh_count}/${m.mesh_count} 层</span> · 贴图: <span>${m.tex_count} 张 ${JSON.stringify(m.tex_sizes||[])}</span> · 动作槽: <span>${m.mtn_count} 个</span></div>` : '');
+
+    const relCard = document.getElementById('relatedCard');
+    if (det.related && det.related.items && det.related.items.length) {
+      relCard.style.display = 'flex';
+      const r = det.related;
+      document.getElementById('relatedHdr').innerHTML =
+        `归属角色: <b style="color:var(--gold)">${r.base_char} · ${r.name_cn}</b>` +
+        ` · 温泉: <span>${r.has_spa ? '<b style="color:#42d392">有</b>' : '无'}</span>` +
+        ` · 人偶: <span>${r.has_puppet ? '<b style="color:#5ce1e6">有</b>' : '无'}</span>`;
+      document.getElementById('relatedChips').innerHTML = r.items.map(x => {
+        const cur = x.id === id;
+        const border = cur ? 'border-color:var(--gold);background:#2e263b;color:var(--gold);font-weight:700' :
+          (x.group === 'spa' ? 'border-color:rgba(255,184,77,0.55);color:#ffd280' :
+           x.group.startsWith('puppet') ? 'border-color:rgba(92,225,230,0.55);color:#8cf0f5' : '');
+        const st = x.has_candidate ? ' ★候选' : (x.modified ? ' ✓已改' : '');
+        return `<button class="btn" style="font-size:11px;padding:3px 7px;${border}" onclick="jumpRelated('${x.id}')">${x.badge} · ${x.label}${st}</button>`;
+      }).join('');
+    } else {
+      relCard.style.display = 'none';
+    }
+
     const camCard = document.getElementById('camCard');
     if (id.startsWith('char:')) {
       camCard.style.display = 'flex';
