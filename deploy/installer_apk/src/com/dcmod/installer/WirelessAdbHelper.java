@@ -305,17 +305,19 @@ public class WirelessAdbHelper {
         if (!isConnected()) {
             throw new IOException("无线调试连接已断开，请先点绿色「一键重连」按钮");
         }
-        // Fast path: native on-device C unzip (zero stdin writes!)
-        try {
-            int nativeCnt = extractRemoteZipDirectly(zipFile.getAbsolutePath(), gamePkg, cb);
-            if (nativeCnt > 0) {
-                return nativeCnt;
-            }
-        } catch (Exception ignored) {
-            // Fall through cleanly to Java ZipFile -> exec:tar (handles any ZIP64 edge case)
-            if (cb != null && cb.isCancelled()) return 0;
-            if (!isConnected()) {
-                try { connectAndVerify("127.0.0.1", -1, gamePkg); } catch (Exception ignored2) {}
+        // Fast path: native on-device C unzip ONLY for < 3.8 GB standard ZIP32 archives!
+        // Android toybox unzip truncates > 4 GB ZIP64 archives (leaving ux/ files past 4 GB missing).
+        if (zipFile.length() < 3_800_000_000L) {
+            try {
+                int nativeCnt = extractRemoteZipDirectly(zipFile.getAbsolutePath(), gamePkg, cb);
+                if (nativeCnt > 0) {
+                    return nativeCnt;
+                }
+            } catch (Exception ignored) {
+                if (cb != null && cb.isCancelled()) return 0;
+                if (!isConnected()) {
+                    try { connectAndVerify("127.0.0.1", -1, gamePkg); } catch (Exception ignored2) {}
+                }
             }
         }
 
@@ -323,10 +325,11 @@ public class WirelessAdbHelper {
         runExec("mkdir -p '" + dstDir + "'");
 
         int extracted = 0;
-        final StringBuilder errBuf = new StringBuilder();
+        final StringBuilder outBuf = new StringBuilder();
         try (ZipFile zf = new ZipFile(zipFile)) {
             final int totalEntries = zf.size();
-            try (AdbStream stream = mgr.openStream("exec:tar -xf - -C " + dstDir)) {
+            String tarCmd = "sh -c " + shQuote("tar -xf - -C '" + dstDir + "' 2>&1 && echo DC_TAR_DONE");
+            try (AdbStream stream = mgr.openStream("exec:" + tarCmd)) {
                 final InputStream is = stream.openInputStream();
                 Thread drainer = new Thread(new Runnable() {
                     @Override
@@ -335,8 +338,8 @@ public class WirelessAdbHelper {
                             byte[] b = new byte[4096];
                             int n;
                             while ((n = is.read(b)) != -1) {
-                                if (errBuf.length() < 2000) {
-                                    errBuf.append(new String(b, 0, n, StandardCharsets.UTF_8));
+                                if (outBuf.length() < 2000) {
+                                    outBuf.append(new String(b, 0, n, StandardCharsets.UTF_8));
                                 }
                             }
                         } catch (Exception ignored) {}
@@ -344,9 +347,9 @@ public class WirelessAdbHelper {
                 }, "dc-adb-tar-drain");
                 drainer.start();
 
-                int safeChunk = 32768;
-                try { safeChunk = Math.max(4096, Math.min(32768, mgr.getAdbConnection().getMaxData())); } catch (Exception ignored) {}
-                byte[] copyBuf = new byte[safeChunk];
+                int safeChunk = 65536;
+                try { safeChunk = Math.max(4096, Math.min(262144, mgr.getAdbConnection().getMaxData())); } catch (Exception ignored) {}
+                byte[] copyBuf = new byte[Math.min(65536, safeChunk)];
                 byte[] padBuf = new byte[512];
                 try (OutputStream bos = new BufferedOutputStream(new SafeAdbOutputStream(stream, safeChunk), safeChunk)) {
                     Enumeration<? extends ZipEntry> en = zf.entries();
@@ -380,20 +383,29 @@ public class WirelessAdbHelper {
                         if (rem512 != 0) bos.write(padBuf, 0, 512 - rem512);
 
                         extracted++;
-                        if (cb != null && (extracted % 30 == 0 || extracted == totalEntries)) {
+                        if (cb != null && (extracted % 50 == 0 || extracted == totalEntries)) {
                             cb.onProgress(extracted, totalEntries, name);
                         }
                     }
+                    // Two 512-byte zero blocks signal clean tar EOF so `tar` flushes and exits with DC_TAR_DONE
                     bos.write(padBuf, 0, 512);
                     bos.write(padBuf, 0, 512);
                     bos.flush();
                 }
-                try { drainer.join(15000); } catch (InterruptedException ignored) {}
+                // Wait up to 60s for tar to finish flushing all files to flash storage!
+                try { drainer.join(60000); } catch (InterruptedException ignored) {}
             }
         }
 
-        if (extracted == 0 && errBuf.length() > 0) {
-            throw new IOException("解压管道报错: " + errBuf.toString().trim());
+        if (extracted == 0 && outBuf.length() > 0) {
+            throw new IOException("解压管道报错: " + outBuf.toString().trim());
+        }
+        // For full single-archive bundle (> 5 GB), strictly verify late-archive UI file landed on disk!
+        if (zipFile.length() > 5_000_000_000L && (cb == null || !cb.isCancelled())) {
+            String chk = runExec("[ -f '" + dstDir + "/pack.pck' ] && [ -f '" + dstDir + "/ux/default/login_agreement.mvd' ] && echo DC_FULL_OK || echo DC_FULL_MISSING");
+            if (chk == null || !chk.contains("DC_FULL_OK")) {
+                throw new IOException("完整包校验未通过（缺少 ux/default/login_agreement.mvd），请保持前台重新点一次安装");
+            }
         }
         return extracted;
     }
