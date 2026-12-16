@@ -68,7 +68,30 @@ public class WirelessAdbHelper {
     private volatile int discoveredPairPort = -1;
     private volatile String discoveredConnHost = "127.0.0.1";
     private volatile int discoveredConnPort = -1;
+    public static class GameDataStatus {
+        public final int fileCount;
+        public final boolean hasPack;
+        public final boolean hasLoginAgreement;
+        public final boolean permsOk;
+        public final String summary;
+
+        public GameDataStatus(int fileCount, boolean hasPack, boolean hasLoginAgreement, boolean permsOk, String summary) {
+            this.fileCount = fileCount;
+            this.hasPack = hasPack;
+            this.hasLoginAgreement = hasLoginAgreement;
+            this.permsOk = permsOk;
+            this.summary = summary;
+        }
+
+        public boolean isCompleteAndReadable() {
+            return hasPack && hasLoginAgreement && permsOk && fileCount >= 80000;
+        }
+    }
+
+    private volatile GameDataStatus lastDataStatus = null;
     private volatile boolean verifiedWritable = false;
+
+    public GameDataStatus getLastDataStatus() { return lastDataStatus; }
 
     public static synchronized WirelessAdbHelper get(Context ctx) {
         if (INSTANCE == null) {
@@ -81,7 +104,7 @@ public class WirelessAdbHelper {
         this.appCtx = ctx;
         this.mgr = new InternalManager(ctx);
         this.mgr.setApi(Build.VERSION.SDK_INT);
-        this.mgr.setTimeout(20, TimeUnit.SECONDS);
+        this.mgr.setTimeout(120, TimeUnit.SECONDS);
     }
 
     public String getDiscoveredPairHost() { return discoveredPairHost; }
@@ -170,11 +193,18 @@ public class WirelessAdbHelper {
                 }
                 if (ok) {
                     String probe = runExec("mkdir -p /sdcard/Android/data/" + gamePkg
-                            + "/files && touch /sdcard/Android/data/" + gamePkg
+                            + "/files && chmod 777 /sdcard/Android/data/" + gamePkg
+                            + " /sdcard/Android/data/" + gamePkg
+                            + "/files 2>/dev/null || true; touch /sdcard/Android/data/" + gamePkg
                             + "/files/.dc_adb_ok && rm -f /sdcard/Android/data/" + gamePkg
                             + "/files/.dc_adb_ok && echo DC_ADB_READY");
                     if (probe != null && probe.contains("DC_ADB_READY")) {
                         verifiedWritable = true;
+                        // Automatically repair Android 11-16 shell-created subdir permissions (2770 -> 0777)
+                        // if game resources already exist on disk!
+                        try {
+                            lastDataStatus = repairAndVerifyGameData(gamePkg);
+                        } catch (Exception ignored) {}
                         return true;
                     }
                 }
@@ -220,13 +250,97 @@ public class WirelessAdbHelper {
     }
 
     /**
+     * Fix Android 11-16 shell-created subdirectory permissions!
+     * When ADB UID 2000 (shell) creates subdirs inside /sdcard/Android/data/<pkg>/files,
+     * Android sets mode 2770 (drwxrws--- shell:ext_data_rw), which denies EACCES to the game app
+     * (u0_aXXX is NOT in ext_data_rw!). Making dirs 0777 and files 0666 guarantees full read/write.
+     */
+    public void fixGameDirPermissions(String gamePkg) throws Exception {
+        if (!isConnected()) throw new IOException("无线调试未连接");
+        final String pkgDir = "/sdcard/Android/data/" + gamePkg;
+        final String dstDir = pkgDir + "/files";
+        String cmd = "chmod 777 '" + pkgDir + "' '" + dstDir + "' 2>/dev/null || true; "
+                + "find '" + dstDir + "' -type d -exec chmod 777 {} + 2>/dev/null || true; "
+                + "find '" + dstDir + "' -type f -exec chmod 666 {} + 2>/dev/null || true; "
+                + "echo DC_PERMS_FIXED";
+        runExec(cmd);
+    }
+
+    /**
+     * Verify core files exist AND core subdirectories are world-traversable (other +rx) so the
+     * game app UID (u0_aXXX) can actually read ux/default/login_agreement.mvd and all assets!
+     */
+    public GameDataStatus verifyGameDataReadable(String gamePkg) throws Exception {
+        if (!isConnected()) throw new IOException("无线调试未连接");
+        final String dstDir = "/sdcard/Android/data/" + gamePkg + "/files";
+        String cmd = "DST='" + dstDir + "'; "
+                + "HP=0; [ -s \"$DST/pack.pck\" ] && HP=1; "
+                + "HL=0; [ -s \"$DST/ux/default/login_agreement.mvd\" ] && HL=1; "
+                + "PO=1; "
+                + "for d in ux ux/default asset bgm effect sound stage ui ux_default; do "
+                + "  if [ -d \"$DST/$d\" ]; then "
+                + "    m=$(ls -ld \"$DST/$d\" | cut -c 8-10); "
+                + "    case \"$m\" in r*x) ;; *) PO=0 ;; esac; "
+                + "  fi; "
+                + "done; "
+                + "FC=0; [ -d \"$DST\" ] && FC=$(find \"$DST\" -type f 2>/dev/null | wc -l); "
+                + "echo \"DC_STAT pack=$HP login=$HL perms=$PO files=$FC\"";
+        String out = runExec(cmd);
+        int fileCount = 0;
+        boolean hasPack = false, hasLogin = false, permsOk = false;
+        if (out != null) {
+            for (String ln : out.split("\\r?\\n")) {
+                if (ln.contains("DC_STAT ")) {
+                    for (String tok : ln.trim().split("\\s+")) {
+                        if (tok.startsWith("pack=")) hasPack = "1".equals(tok.substring(5));
+                        else if (tok.startsWith("login=")) hasLogin = "1".equals(tok.substring(6));
+                        else if (tok.startsWith("perms=")) permsOk = "1".equals(tok.substring(6));
+                        else if (tok.startsWith("files=")) {
+                            try { fileCount = Integer.parseInt(tok.substring(6).trim()); } catch (Exception ignored) {}
+                        }
+                    }
+                }
+            }
+        }
+        String summary = "files=" + fileCount + " pack=" + hasPack + " login=" + hasLogin + " perms=" + permsOk;
+        GameDataStatus st = new GameDataStatus(fileCount, hasPack, hasLogin, permsOk, summary);
+        lastDataStatus = st;
+        return st;
+    }
+
+    /** Repair permissions if game files already exist, then return verified readability status. */
+    public GameDataStatus repairAndVerifyGameData(String gamePkg) throws Exception {
+        if (!isConnected()) throw new IOException("无线调试未连接");
+        final String dstDir = "/sdcard/Android/data/" + gamePkg + "/files";
+        String hasAny = runExec("[ -f '" + dstDir + "/pack.pck' ] || [ -d '" + dstDir + "/ux' ] && echo HAS_DATA || echo NO_DATA");
+        if (hasAny != null && hasAny.contains("HAS_DATA")) {
+            fixGameDirPermissions(gamePkg);
+        }
+        return verifyGameDataReadable(gamePkg);
+    }
+
+    /**
      * Extract a ZIP directly on-device via ADB UID 2000 when Java File API cannot read it
      * (e.g. inside /sdcard/Android/data/com.baidu.netdisk/files/...).
      */
     public int extractRemoteZipDirectly(String remoteZipPath, String gamePkg, ExtractCallback cb) throws Exception {
         if (!isConnected()) throw new IOException("无线调试未连接");
+        // Refuse Android toybox unzip on >= 3.8 GB ZIP64 archives because toybox truncates past 4 GB!
+        String szOut = runExec("stat -c %s " + shQuote(remoteZipPath) + " 2>/dev/null || echo 0");
+        long remoteLen = 0L;
+        if (szOut != null) {
+            try { remoteLen = Long.parseLong(szOut.trim().split("\\s+")[0]); } catch (Exception ignored) {}
+        }
+        if (remoteLen >= 3_800_000_000L) {
+            File localFile = new File(remoteZipPath);
+            if (localFile.isFile() && localFile.canRead()) {
+                return extractZipFile(localFile, gamePkg, cb);
+            }
+            throw new IOException("检测到 9.1 GB 大压缩包位于网盘私有目录，请先点顶部「允许访问手机文件」，或用「直接挑选文件」选中该压缩包安装！");
+        }
+
         final String dstDir = "/sdcard/Android/data/" + gamePkg + "/files";
-        runExec("mkdir -p '" + dstDir + "'");
+        runExec("mkdir -p '" + dstDir + "' && chmod 777 '/sdcard/Android/data/" + gamePkg + "' '" + dstDir + "' 2>/dev/null || true");
         String cmd = "unzip -o " + shQuote(remoteZipPath) + " -d " + shQuote(dstDir) + " 2>&1";
         int count = 0;
         StringBuilder tailErr = new StringBuilder();
@@ -254,6 +368,7 @@ public class WirelessAdbHelper {
         }
         // If archive had a top-level files/ directory, move its contents up cleanly
         runExec("if [ -d '" + dstDir + "/files' ] && [ -f '" + dstDir + "/files/pack.pck' ]; then cp -af '" + dstDir + "/files/.' '" + dstDir + "/' && rm -rf '" + dstDir + "/files'; fi");
+        fixGameDirPermissions(gamePkg);
         if (count == 0 && tailErr.length() > 0) {
             throw new IOException("解压未成功：" + tailErr.toString().trim());
         }
@@ -288,9 +403,12 @@ public class WirelessAdbHelper {
     public void writeConfigTxt(String gamePkg, String serverAddr, String patchHost) throws Exception {
         String safeAddr = serverAddr.replace("'", "");
         String safePatch = patchHost.replace("'", "");
-        String dir = "/sdcard/Android/data/" + gamePkg + "/files";
-        String cmd = "mkdir -p '" + dir + "' && printf '{\\n\"server_addr\":\"" + safeAddr
-                + "\",\\n\"patch_addr\":\"" + safePatch + "\"\\n}\\n' > '" + dir + "/config.txt'";
+        String pkgDir = "/sdcard/Android/data/" + gamePkg;
+        String dir = pkgDir + "/files";
+        String cmd = "mkdir -p '" + dir + "' && chmod 777 '" + pkgDir + "' '" + dir
+                + "' 2>/dev/null || true; printf '{\\n\"server_addr\":\"" + safeAddr
+                + "\",\\n\"patch_addr\":\"" + safePatch + "\"\\n}\\n' > '" + dir
+                + "/config.txt' && chmod 666 '" + dir + "/config.txt' 2>/dev/null || true";
         runExec(cmd);
     }
 
@@ -322,13 +440,13 @@ public class WirelessAdbHelper {
         }
 
         final String dstDir = "/sdcard/Android/data/" + gamePkg + "/files";
-        runExec("mkdir -p '" + dstDir + "'");
+        runExec("mkdir -p '" + dstDir + "' && chmod 777 '/sdcard/Android/data/" + gamePkg + "' '" + dstDir + "' 2>/dev/null || true");
 
         int extracted = 0;
         final StringBuilder outBuf = new StringBuilder();
         try (ZipFile zf = new ZipFile(zipFile)) {
             final int totalEntries = zf.size();
-            String tarCmd = "sh -c " + shQuote("tar -xf - -C '" + dstDir + "' 2>&1 && echo DC_TAR_DONE");
+            String tarCmd = "sh -c " + shQuote("umask 0000; tar -xf - -C '" + dstDir + "' 2>&1 && echo DC_TAR_DONE");
             try (AdbStream stream = mgr.openStream("exec:" + tarCmd)) {
                 final InputStream is = stream.openInputStream();
                 Thread drainer = new Thread(new Runnable() {
@@ -351,6 +469,7 @@ public class WirelessAdbHelper {
                 try { safeChunk = Math.max(4096, Math.min(262144, mgr.getAdbConnection().getMaxData())); } catch (Exception ignored) {}
                 byte[] copyBuf = new byte[Math.min(65536, safeChunk)];
                 byte[] padBuf = new byte[512];
+                java.util.HashSet<String> emittedDirs = new java.util.HashSet<>();
                 try (OutputStream bos = new BufferedOutputStream(new SafeAdbOutputStream(stream, safeChunk), safeChunk)) {
                     Enumeration<? extends ZipEntry> en = zf.entries();
                     while (en.hasMoreElements()) {
@@ -364,7 +483,8 @@ public class WirelessAdbHelper {
                         long size = entry.getSize();
                         if (size < 0) continue;
 
-                        writeTarEntryHeader(bos, name, size);
+                        emitTarParentDirs(bos, emittedDirs, name);
+                        writeTarEntryHeader(bos, name, size, (byte) '0', 0666L);
                         long remaining = size;
                         try (InputStream eis = zf.getInputStream(entry)) {
                             while (remaining > 0) {
@@ -392,19 +512,23 @@ public class WirelessAdbHelper {
                     bos.write(padBuf, 0, 512);
                     bos.flush();
                 }
-                // Wait up to 60s for tar to finish flushing all files to flash storage!
-                try { drainer.join(60000); } catch (InterruptedException ignored) {}
+                // Wait up to 120s for tar to finish flushing all files to flash storage!
+                try { drainer.join(120000); } catch (InterruptedException ignored) {}
             }
         }
 
         if (extracted == 0 && outBuf.length() > 0) {
             throw new IOException("解压管道报错: " + outBuf.toString().trim());
         }
-        // For full single-archive bundle (> 5 GB), strictly verify late-archive UI file landed on disk!
+        // ALWAYS fix all directory/file permissions (2770 -> 0777/0666) so game UID can traverse every subdir!
+        if (cb == null || !cb.isCancelled()) {
+            fixGameDirPermissions(gamePkg);
+        }
+        // For full single-archive bundle (> 5 GB), strictly verify late-archive UI file AND world-readable perms!
         if (zipFile.length() > 5_000_000_000L && (cb == null || !cb.isCancelled())) {
-            String chk = runExec("[ -f '" + dstDir + "/pack.pck' ] && [ -f '" + dstDir + "/ux/default/login_agreement.mvd' ] && echo DC_FULL_OK || echo DC_FULL_MISSING");
-            if (chk == null || !chk.contains("DC_FULL_OK")) {
-                throw new IOException("完整包校验未通过（缺少 ux/default/login_agreement.mvd），请保持前台重新点一次安装");
+            GameDataStatus st = verifyGameDataReadable(gamePkg);
+            if (!st.hasPack || !st.hasLoginAgreement || !st.permsOk) {
+                throw new IOException("完整包校验未通过（" + st.summary + "），请保持前台重新点一次安装");
             }
         }
         return extracted;
@@ -419,12 +543,13 @@ public class WirelessAdbHelper {
             throw new IOException("无线调试连接已断开，请先点绿色「一键重连」按钮");
         }
         final String dstDir = "/sdcard/Android/data/" + gamePkg + "/files";
-        runExec("mkdir -p '" + dstDir + "'");
+        runExec("mkdir -p '" + dstDir + "' && chmod 777 '/sdcard/Android/data/" + gamePkg + "' '" + dstDir + "' 2>/dev/null || true");
 
         int extracted = 0;
         final StringBuilder errBuf = new StringBuilder();
         File spillFile = new File(appCtx.getCacheDir(), ".dc_tar_spill.tmp");
-        try (AdbStream stream = mgr.openStream("exec:tar -xf - -C " + dstDir)) {
+        String tarCmd = "sh -c " + shQuote("umask 0000; tar -xf - -C '" + dstDir + "' 2>&1 && echo DC_TAR_DONE");
+        try (AdbStream stream = mgr.openStream("exec:" + tarCmd)) {
             final InputStream is = stream.openInputStream();
             Thread drainer = new Thread(new Runnable() {
                 @Override
@@ -442,10 +567,11 @@ public class WirelessAdbHelper {
             }, "dc-adb-tar-drain");
             drainer.start();
 
-            int safeChunk = 32768;
-            try { safeChunk = Math.max(4096, Math.min(32768, mgr.getAdbConnection().getMaxData())); } catch (Exception ignored) {}
-            byte[] copyBuf = new byte[safeChunk];
+            int safeChunk = 65536;
+            try { safeChunk = Math.max(4096, Math.min(262144, mgr.getAdbConnection().getMaxData())); } catch (Exception ignored) {}
+            byte[] copyBuf = new byte[Math.min(65536, safeChunk)];
             byte[] padBuf = new byte[512];
+            java.util.HashSet<String> emittedDirs = new java.util.HashSet<>();
             try (OutputStream bos = new BufferedOutputStream(new SafeAdbOutputStream(stream, safeChunk), safeChunk);
                  ZipInputStream zis = new ZipInputStream(rawZipIs)) {
                 ZipEntry entry;
@@ -455,9 +581,10 @@ public class WirelessAdbHelper {
                     String name = normalizeZipPath(entry.getName());
                     if (name == null) { zis.closeEntry(); continue; }
 
+                    emitTarParentDirs(bos, emittedDirs, name);
                     long size = entry.getSize();
                     if (size >= 0) {
-                        writeTarEntryHeader(bos, name, size);
+                        writeTarEntryHeader(bos, name, size, (byte) '0', 0666L);
                         long remaining = size;
                         while (remaining > 0) {
                             int n = zis.read(copyBuf, 0, (int) Math.min(copyBuf.length, remaining));
@@ -481,7 +608,7 @@ public class WirelessAdbHelper {
                                 actualLen += n;
                             }
                         }
-                        writeTarEntryHeader(bos, name, actualLen);
+                        writeTarEntryHeader(bos, name, actualLen, (byte) '0', 0666L);
                         try (BufferedInputStream sfIn = new BufferedInputStream(new FileInputStream(spillFile), 65536)) {
                             int n;
                             while ((n = sfIn.read(copyBuf)) != -1) {
@@ -493,7 +620,7 @@ public class WirelessAdbHelper {
                     }
 
                     extracted++;
-                    if (cb != null && (extracted % 30 == 0)) {
+                    if (cb != null && (extracted % 50 == 0)) {
                         cb.onProgress(extracted, 0, name);
                     }
                     zis.closeEntry();
@@ -504,11 +631,14 @@ public class WirelessAdbHelper {
             } finally {
                 spillFile.delete();
             }
-            try { drainer.join(15000); } catch (InterruptedException ignored) {}
+            try { drainer.join(120000); } catch (InterruptedException ignored) {}
         }
 
         if (extracted == 0 && errBuf.length() > 0) {
             throw new IOException("解压管道报错: " + errBuf.toString().trim());
+        }
+        if (cb == null || !cb.isCancelled()) {
+            fixGameDirPermissions(gamePkg);
         }
         return extracted;
     }
@@ -562,28 +692,40 @@ public class WirelessAdbHelper {
         return "'" + s.replace("'", "'\"'\"'") + "'";
     }
 
-    private static void writeTarEntryHeader(OutputStream out, String path, long size) throws IOException {
+    /** Emit explicit 0777 directory headers so toybox tar never leaves implicit 2770 shell-only subdirs. */
+    private static void emitTarParentDirs(OutputStream out, java.util.Set<String> created, String entryPath) throws IOException {
+        int slash = entryPath.indexOf('/');
+        while (slash > 0) {
+            String dir = entryPath.substring(0, slash + 1);
+            if (created.add(dir)) {
+                writeTarEntryHeader(out, dir, 0L, (byte) '5', 0777L);
+            }
+            slash = entryPath.indexOf('/', slash + 1);
+        }
+    }
+
+    private static void writeTarEntryHeader(OutputStream out, String path, long size, byte typeFlag, long mode) throws IOException {
         byte[] pathBytes = path.getBytes(StandardCharsets.UTF_8);
         if (pathBytes.length > 100) {
             byte[] longPayload = new byte[pathBytes.length + 1];
             System.arraycopy(pathBytes, 0, longPayload, 0, pathBytes.length);
-            byte[] lhdr = buildTarHeaderBlock("././@LongLink".getBytes(StandardCharsets.US_ASCII), longPayload.length, (byte) 'L');
+            byte[] lhdr = buildTarHeaderBlock("././@LongLink".getBytes(StandardCharsets.US_ASCII), longPayload.length, (byte) 'L', 0644L);
             out.write(lhdr);
             out.write(longPayload);
             int rem = longPayload.length % 512;
             if (rem != 0) out.write(new byte[512 - rem]);
             byte[] truncated = new byte[100];
             System.arraycopy(pathBytes, 0, truncated, 0, 100);
-            out.write(buildTarHeaderBlock(truncated, size, (byte) '0'));
+            out.write(buildTarHeaderBlock(truncated, size, typeFlag, mode));
         } else {
-            out.write(buildTarHeaderBlock(pathBytes, size, (byte) '0'));
+            out.write(buildTarHeaderBlock(pathBytes, size, typeFlag, mode));
         }
     }
 
-    private static byte[] buildTarHeaderBlock(byte[] nameBytes, long size, byte typeFlag) {
+    private static byte[] buildTarHeaderBlock(byte[] nameBytes, long size, byte typeFlag, long mode) {
         byte[] hdr = new byte[512];
         System.arraycopy(nameBytes, 0, hdr, 0, Math.min(100, nameBytes.length));
-        putOctal(hdr, 100, 8, 0666L);
+        putOctal(hdr, 100, 8, mode);
         putOctal(hdr, 108, 8, 0L);
         putOctal(hdr, 116, 8, 0L);
         putOctal(hdr, 124, 12, size);

@@ -145,7 +145,12 @@ public class InstallerActivity extends Activity {
                 toast(msg);
             }
             if (ok) {
-                setUi("✅ 全自动安装已开启！", "现在直接点下方金色按钮，下载完会自动帮你装进游戏！", 1000);
+                WirelessAdbHelper.GameDataStatus st = adbHelper != null ? adbHelper.getLastDataStatus() : null;
+                if (st != null && st.isCompleteAndReadable()) {
+                    setUi("🎉 已自动修复游戏目录权限！", "检测到 " + st.fileCount + " 个游戏文件完整可读，无需重新解压，直接点绿色按钮启动游戏！", 1000);
+                } else {
+                    setUi("✅ 全自动安装已开启！", "现在直接点下方金色按钮，下载完会自动帮你装进游戏！", 1000);
+                }
             }
             refreshState();
         }
@@ -610,7 +615,7 @@ public class InstallerActivity extends Activity {
         btnMt.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openFileManagerHelper(); }
         });
-        Button btnCfg = makeBtn("修复服务器连接", "#2A3348", "#D7E3F8", dp);
+        Button btnCfg = makeBtn("修复权限与连接", "#2A3348", "#D7E3F8", dp);
         btnCfg.setTextSize(11.5f);
         btnCfg.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { writeConfigTxtAction(); }
@@ -633,7 +638,7 @@ public class InstallerActivity extends Activity {
         logTv.setTypeface(Typeface.MONOSPACE);
         logTv.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
         logTv.setBackground(roundRect("#0A0D15", "#1C2438", 8 * dp, 1));
-        logTv.setText("[Ready] 安装器 v2.1 已就绪\n");
+        logTv.setText("[Ready] 安装器 v2.2.0 已就绪（已内置 Android 11-16 目录权限自动修复）\n");
         card.addView(logTv, marginLp(dp, 2, 0));
 
         root.addView(card, new LinearLayout.LayoutParams(
@@ -752,12 +757,21 @@ public class InstallerActivity extends Activity {
                         if (!cs.isEmpty()) cPort = Integer.parseInt(cs);
                     } catch (Exception ignored) {}
                     boolean ok = adbHelper.connectAndVerify("127.0.0.1", cPort, GAME_PKG);
-                    final String msg = ok
-                            ? "✅ 配对并连接成功！现在直接点下方金色按钮就会全自动装好游戏！"
-                            : "✅ 配对成功！请再点一下绿色「一键重连」按钮即可开始自动安装";
+                    WirelessAdbHelper.GameDataStatus st = ok ? adbHelper.getLastDataStatus() : null;
+                    if (ok && st != null && st.isCompleteAndReadable()) {
+                        try { adbHelper.writeConfigTxt(GAME_PKG, DEFAULT_SERVER_ADDR, DEFAULT_PATCH_HOST); } catch (Exception ignored) {}
+                    }
+                    final String msg = !ok
+                            ? "✅ 配对成功！请再点一下绿色「一键重连」按钮即可开始自动安装"
+                            : (st != null && st.isCompleteAndReadable()
+                                ? "🎉 连接成功并已自动修复游戏权限（" + st.fileCount + " 个文件完整可读）！直接点绿色按钮启动游戏！"
+                                : "✅ 配对并连接成功！现在直接点下方金色按钮就会全自动装好游戏！");
                     ui.post(new Runnable() {
                         @Override public void run() {
                             tvAutoWriteStatus.setText(msg);
+                            if (ok && st != null && st.isCompleteAndReadable()) {
+                                setUi("🎉 已自动修复游戏目录权限！", "无需重新解压，直接点下方绿色「启动《天命之子》」开玩！", 1000);
+                            }
                             toast(msg);
                             refreshState();
                         }
@@ -789,13 +803,22 @@ public class InstallerActivity extends Activity {
             public void run() {
                 try {
                     boolean ok = adbHelper.connectAndVerify("127.0.0.1", targetPort, GAME_PKG);
-                    final String msg = ok
-                            ? "✅ 连接成功！现在点金色按钮，下载完会自动帮你装进游戏！"
-                            : "❌ 没连上：请先确认手机「无线调试」开关已打开，或先点蓝色按钮配对一次";
-                    appendLog("[自动安装] " + msg);
+                    final WirelessAdbHelper.GameDataStatus st = ok ? adbHelper.getLastDataStatus() : null;
+                    if (ok && st != null && st.isCompleteAndReadable()) {
+                        try { adbHelper.writeConfigTxt(GAME_PKG, DEFAULT_SERVER_ADDR, DEFAULT_PATCH_HOST); } catch (Exception ignored) {}
+                    }
+                    final String msg = !ok
+                            ? "❌ 没连上：请先确认手机「无线调试」开关已打开，或先点蓝色按钮配对一次"
+                            : (st != null && st.isCompleteAndReadable()
+                                ? "🎉 连接成功并已自动修复权限（" + st.fileCount + " 个文件可读）！直接点绿色按钮启动游戏！"
+                                : "✅ 连接成功！现在点金色按钮，下载完会自动帮你装进游戏！");
+                    appendLog("[自动安装] " + msg + (st != null ? " [" + st.summary + "]" : ""));
                     ui.post(new Runnable() {
                         @Override public void run() {
                             tvAutoWriteStatus.setText(msg);
+                            if (ok && st != null && st.isCompleteAndReadable()) {
+                                setUi("🎉 已自动修复游戏目录权限！", "检测到完整资源并已修好权限，直接点绿色按钮启动游戏！", 1000);
+                            }
                             toast(msg);
                             refreshState();
                         }
@@ -1057,8 +1080,18 @@ public class InstallerActivity extends Activity {
                         writeConfigTxt(getGameFilesDir(), DEFAULT_SERVER_ADDR);
                         toast("✅ 已修复服务器连接配置！");
                     } else if (isAdbReady()) {
+                        setUi("正在修复游戏目录权限与服务器配置...", "约 2 秒完成（解决卡漫画/文件无法读取）", -1);
+                        adbHelper.fixGameDirPermissions(GAME_PKG);
                         adbHelper.writeConfigTxt(GAME_PKG, DEFAULT_SERVER_ADDR, DEFAULT_PATCH_HOST);
-                        toast("✅ 已自动修复服务器连接配置！");
+                        WirelessAdbHelper.GameDataStatus st = adbHelper.verifyGameDataReadable(GAME_PKG);
+                        appendLog("[修复] " + st.summary);
+                        if (st.isCompleteAndReadable()) {
+                            setUi("🎉 权限与配置修复成功！", "已校验 " + st.fileCount + " 个文件全部可读，现在直接点绿色按钮启动游戏！", 1000);
+                            toast("✅ 权限与服务器配置已修复，直接进游戏！");
+                        } else {
+                            setUi("已修复服务器配置，但游戏数据还不完整", "当前检测到 " + st.fileCount + " 个文件，请点金色按钮安装完整资源包", 500);
+                            toast("配置已修复，但检测到资源不完整（" + st.fileCount + " 文件）");
+                        }
                     } else if (hasWorkingSafWrite()) {
                         String content = "{\n\"server_addr\":\"" + DEFAULT_SERVER_ADDR + "\",\n\"patch_addr\":\"" + DEFAULT_PATCH_HOST + "\"\n}\n";
                         new SafExtractor(getContentResolver(), safTreeUri).writeTextFile("config.txt", content);
@@ -1083,7 +1116,9 @@ public class InstallerActivity extends Activity {
         boolean adbOk = !directOk && isAdbReady();
         boolean safOk = !directOk && !adbOk && hasWorkingSafWrite();
         boolean autoReady = directOk || adbOk || safOk;
-        boolean hasPack = new File(getGameFilesDir(), "pack.pck").exists();
+        WirelessAdbHelper.GameDataStatus adbSt = adbOk ? adbHelper.getLastDataStatus() : null;
+        boolean hasPack = new File(getGameFilesDir(), "pack.pck").exists()
+                || (adbSt != null && adbSt.isCompleteAndReadable());
 
         StringBuilder sb = new StringBuilder();
         sb.append("① 游戏本体：").append(gameOk ? "✅ 已安装" : "⬜ 点下面蓝色按钮先装本体").append('\n');
@@ -1465,6 +1500,19 @@ public class InstallerActivity extends Activity {
                                 "请先点上面的「第 2 步：点我开启自动安装」输一次 6 位数字，再点金色按钮就能自动装进游戏！",
                                 1000);
                         return;
+                    }
+
+                    // Fast repair path: if Android 11-16 ADB already has all 80k+ files on disk
+                    // and only had broken 2770 subdir permissions from an older installer, repair in 2 seconds!
+                    if (adbOk && zips.size() == 1 && remoteOnlyPaths.isEmpty() && zips.get(0).length() > 5_000_000_000L) {
+                        setUi("正在检查已有游戏数据与目录权限...", "若已完整解压将 2 秒自动修复，免重复等待", -1);
+                        WirelessAdbHelper.GameDataStatus existing = adbHelper.repairAndVerifyGameData(GAME_PKG);
+                        appendLog("[检查] 现有数据状态: " + existing.summary);
+                        if (existing.isCompleteAndReadable()) {
+                            writeConfigAllModes(false, true, null, targetDir, DEFAULT_SERVER_ADDR);
+                            setUi("🎉 游戏数据已完整并修复权限！", "检测到 " + existing.fileCount + " 个文件全部可读，直接点绿色按钮「启动《天命之子》」开玩！", 1000);
+                            return;
+                        }
                     }
 
                     int stepIdx = 0;
