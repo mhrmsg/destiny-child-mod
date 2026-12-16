@@ -2,10 +2,12 @@ package com.dcmod.installer;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.BroadcastReceiver;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
@@ -69,6 +71,7 @@ public class InstallerActivity extends Activity {
     private static final int REQ_PERM = 1001;
     private static final int REQ_SAF_GAME_DIR = 1002;
     private static final int REQ_PICK_LOCAL_ZIP = 1003;
+    private static final int REQ_NOTIF_PERM = 1004;
 
     private static final int MODE_CLOUD = 0;
     private static final int MODE_PAN = 1;
@@ -83,6 +86,7 @@ public class InstallerActivity extends Activity {
 
     private SharedPreferences prefs;
     private Handler ui;
+    private WirelessAdbHelper adbHelper;
 
     private TextView envBadge;
     private TextView statusTv;
@@ -92,40 +96,33 @@ public class InstallerActivity extends Activity {
 
     private Button btnPerm;
     private Button btnInstallGame;
+    private LinearLayout cardStepAutoWrite;
+    private TextView tvAutoWriteStatus;
     private Button btnPrimaryAction;
     private Button btnCancel;
     private Button btnLaunch;
 
-    // Mode tabs & panels
     private final Button[] tabBtns = new Button[4];
     private LinearLayout panelCloud;
     private LinearLayout panelPan;
     private LinearLayout panelLocal;
     private LinearLayout panelLan;
-    private LinearLayout panelAdvanced;
-    private Button btnToggleAdvanced;
+    private LinearLayout panelMore;
+    private Button btnToggleMore;
+    private Button btnToggleLog;
 
-    // Cloud controls
-    private TextView tvThreadInfo;
-    private final Button[] threadBtns = new Button[4];
-    private final int[] threadChoices = new int[]{4, 8, 12, 16};
+    private Button btnSpeedNormal;
+    private Button btnSpeedFast;
 
-    // Pan controls
     private TextView tvPanHint;
-    private Button btnOpenQuark;
-    private Button btnOpenBaidu;
-    private Button btnPanScan;
-
-    // Local controls
     private EditText etLocalDir;
     private TextView tvLocalScanResult;
-
-    // LAN / custom mirror controls
     private EditText etCustomBase;
 
-    // Advanced write mode controls
     private Button btnSafGrant;
-    private TextView tvAdvWriteHint;
+    private EditText etPairPort;
+    private EditText etPairCode;
+    private EditText etConnPort;
 
     private int currentMode = MODE_CLOUD;
     private int dlThreads = 12;
@@ -135,6 +132,24 @@ public class InstallerActivity extends Activity {
     private volatile boolean working = false;
     private volatile boolean cancelled = false;
     private final StringBuilder logBuf = new StringBuilder();
+
+    private final BroadcastReceiver adbStateReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent == null) return;
+            String msg = intent.getStringExtra(AdbPairReceiver.EXTRA_MSG);
+            boolean ok = intent.getBooleanExtra(AdbPairReceiver.EXTRA_OK, false);
+            if (msg != null && !msg.isEmpty()) {
+                appendLog("[自动安装] " + msg);
+                if (tvAutoWriteStatus != null) tvAutoWriteStatus.setText(msg);
+                toast(msg);
+            }
+            if (ok) {
+                setUi("✅ 全自动安装已开启！", "现在直接点下方金色按钮，下载完会自动帮你装进游戏！", 1000);
+            }
+            refreshState();
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -147,6 +162,19 @@ public class InstallerActivity extends Activity {
             try { safTreeUri = Uri.parse(savedSaf); } catch (Exception ignored) {}
         }
         ui = new Handler(Looper.getMainLooper());
+        try {
+            adbHelper = WirelessAdbHelper.get(this);
+        } catch (Throwable t) {
+            appendLog("[WARN] 无线调试组件初始化异常: " + t.getMessage());
+        }
+
+        IntentFilter flt = new IntentFilter(AdbPairReceiver.ACTION_ADB_STATE_CHANGED);
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(adbStateReceiver, flt, Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            registerReceiver(adbStateReceiver, flt);
+        }
+
         buildUi();
         requestBasicPermsIfNeeded();
         refreshState();
@@ -156,15 +184,22 @@ public class InstallerActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (!working) {
-            refreshState();
-        }
+        if (!working) refreshState();
     }
 
     @Override
     protected void onDestroy() {
         cancelled = true;
+        try { unregisterReceiver(adbStateReceiver); } catch (Exception ignored) {}
         super.onDestroy();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_NOTIF_PERM) {
+            launchWirelessPairingWizard();
+        }
     }
 
     @Override
@@ -179,11 +214,9 @@ public class InstallerActivity extends Activity {
                 getContentResolver().takePersistableUriPermission(uri, flags);
                 safTreeUri = uri;
                 prefs.edit().putString(PREF_SAF_URI, uri.toString()).apply();
-                appendLog("[SAF] 已保存目录直写授权: " + uri.getLastPathSegment());
-                toast("已获取目录直写授权！");
+                toast("✅ 授权成功！现在可以自动装进游戏了");
             } catch (Exception e) {
-                appendLog("[SAF] 授权失败: " + e.getMessage());
-                toast("目录授权失败：" + e.getMessage());
+                toast("授权未成功：" + e.getMessage());
             }
             refreshState();
         } else if (requestCode == REQ_PICK_LOCAL_ZIP) {
@@ -201,7 +234,7 @@ public class InstallerActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER_HORIZONTAL);
         int pad = (int) (14 * dp);
-        root.setPadding(pad, (int) (26 * dp), pad, (int) (24 * dp));
+        root.setPadding(pad, (int) (24 * dp), pad, (int) (24 * dp));
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -209,58 +242,94 @@ public class InstallerActivity extends Activity {
         card.setPadding(cpad, cpad, cpad, cpad);
         card.setBackground(roundRect("#151A28", "#4A3D24", 14 * dp, Math.max(1, (int) (1.5f * dp))));
 
-        // Header
+        // Title
         TextView title = new TextView(this);
-        title.setText("天命之子 修改版 · 安装器 v2.0");
+        title.setText("天命之子 · 一键安装器");
         title.setTextColor(Color.parseColor("#F5C451"));
-        title.setTextSize(19.5f);
+        title.setTextSize(20.5f);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setGravity(Gravity.CENTER);
         card.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("内置纯净 2.9.5 游戏本体 · 多线程云端 / 网盘 / 本地 / 局域网全方式支持");
+        sub.setText("照着下面 1 → 2 → 3 点完就能直接玩（装完可卸载本安装器）");
         sub.setTextColor(Color.parseColor("#9AA7C0"));
-        sub.setTextSize(11.8f);
+        sub.setTextSize(12f);
         sub.setGravity(Gravity.CENTER);
-        card.addView(sub, marginLp(dp, 5, 12));
+        card.addView(sub, marginLp(dp, 4, 12));
 
-        // Status badge
+        // Clean 3-line status checklist
         envBadge = new TextView(this);
-        envBadge.setTextColor(Color.parseColor("#D8E2F4"));
-        envBadge.setTextSize(12.2f);
-        envBadge.setLineSpacing(2 * dp, 1.0f);
-        envBadge.setPadding((int) (12 * dp), (int) (10 * dp), (int) (12 * dp), (int) (10 * dp));
+        envBadge.setTextColor(Color.parseColor("#E2EAF8"));
+        envBadge.setTextSize(13f);
+        envBadge.setLineSpacing(4 * dp, 1.0f);
+        envBadge.setPadding((int) (13 * dp), (int) (11 * dp), (int) (13 * dp), (int) (11 * dp));
         envBadge.setBackground(roundRect("#0F1320", "#2A334A", 10 * dp, 1));
         card.addView(envBadge, marginLp(dp, 0, 12));
 
-        // Permission & Step 1 (Install embedded APK)
-        btnPerm = makeBtn("授予「所有文件访问权限」（建议先点）", "#374466", "#EEF2FF", dp);
+        // Optional File Permission button (only shown when needed)
+        btnPerm = makeBtn("先点这里：允许访问手机文件", "#37486B", "#FFFFFF", dp);
         btnPerm.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openAllFilesPermission(); }
         });
         card.addView(btnPerm, marginLp(dp, 0, 8));
 
-        btnInstallGame = makeBtn("步骤 1：一键安装内置《天命之子》游戏本体（50MB 免下载）", "#3B5EA8", "#FFFFFF", dp);
+        // STEP 1: Install embedded game APK
+        btnInstallGame = makeBtn("第 1 步：点我安装《天命之子》游戏本体（免下载）", "#3B65B8", "#FFFFFF", dp);
         btnInstallGame.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { if (!working) startInstallGameApk(); }
         });
         card.addView(btnInstallGame, marginLp(dp, 0, 10));
 
-        // Section title: Step 2 Mode Selector
-        TextView sec2 = new TextView(this);
-        sec2.setText("步骤 2：选择游戏资源获取方式（约 9.1 GB）");
-        sec2.setTextColor(Color.parseColor("#E6ECF8"));
-        sec2.setTextSize(13.5f);
-        sec2.setTypeface(Typeface.DEFAULT_BOLD);
-        card.addView(sec2, marginLp(dp, 4, 8));
+        // STEP 2 (Optional, auto-hidden on devices that already support direct write): Foolproof Wireless Auto-Install Card
+        cardStepAutoWrite = makeSubPanel(dp);
+        cardStepAutoWrite.setBackground(roundRect("#121A2D", "#4A5E8A", 11 * dp, Math.max(1, (int) (1.2f * dp))));
 
-        // 4 Mode Tabs in 2x2 grid for clean readability on any phone width
+        TextView step2Title = new TextView(this);
+        step2Title.setText("第 2 步（可选）：开启自动装进游戏，免手动解压");
+        step2Title.setTextColor(Color.parseColor("#F5C451"));
+        step2Title.setTextSize(13.5f);
+        step2Title.setTypeface(Typeface.DEFAULT_BOLD);
+        cardStepAutoWrite.addView(step2Title);
+
+        tvAutoWriteStatus = new TextView(this);
+        tvAutoWriteStatus.setText("点下方蓝色按钮后，只需 3 秒小步骤：\n"
+                + "① 打开「无线调试」开关 → 点「使用配对码配对设备」\n"
+                + "② 看到屏幕上的 6 位数字 → 下拉手机顶部通知栏填入这 6 位数字\n"
+                + "③ 提示成功后回到本页面，以后下载完自动帮你装好！");
+        tvAutoWriteStatus.setTextColor(Color.parseColor("#CED9EE"));
+        tvAutoWriteStatus.setTextSize(12f);
+        tvAutoWriteStatus.setLineSpacing(3 * dp, 1.0f);
+        cardStepAutoWrite.addView(tvAutoWriteStatus, marginLp(dp, 6, 8));
+
+        Button btnPairWizard = makeBtn("⚡ 点我开启自动安装（填一次 6 位数字）", "#2B62B0", "#FFFFFF", dp);
+        btnPairWizard.setTextSize(13f);
+        btnPairWizard.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { requestNotifAndStartPairingWizard(); }
+        });
+        cardStepAutoWrite.addView(btnPairWizard, marginLp(dp, 0, 6));
+
+        Button btnAutoConnAdb = makeBtn("🔌 之前填过数字？点这里一键重连", "#246B53", "#FFFFFF", dp);
+        btnAutoConnAdb.setTextSize(12.5f);
+        btnAutoConnAdb.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startManualOrAutoConnectAdb(); }
+        });
+        cardStepAutoWrite.addView(btnAutoConnAdb, marginLp(dp, 0, 2));
+        card.addView(cardStepAutoWrite, marginLp(dp, 0, 12));
+
+        // STEP 3: Choose How to Get Game Data
+        TextView sec3 = new TextView(this);
+        sec3.setText("最后一步：选一种方式装入游戏数据（约 9.1 GB）");
+        sec3.setTextColor(Color.parseColor("#ECF1FC"));
+        sec3.setTextSize(13.8f);
+        sec3.setTypeface(Typeface.DEFAULT_BOLD);
+        card.addView(sec3, marginLp(dp, 2, 8));
+
         String[] tabLabels = new String[]{
-                "🚀 云端多线程",
+                "🚀 直接高速下载",
                 "☁️ 夸克/百度网盘",
-                "📂 本地资源导入",
-                "📡 局域网/镜像"
+                "📂 我已下好压缩包",
+                "📡 电脑局域网传"
         };
         for (int row = 0; row < 2; row++) {
             LinearLayout tabRow = new LinearLayout(this);
@@ -269,11 +338,11 @@ public class InstallerActivity extends Activity {
                 final int modeIdx = row * 2 + col;
                 Button tb = new Button(this);
                 tb.setText(tabLabels[modeIdx]);
-                tb.setTextSize(12.5f);
+                tb.setTextSize(12.8f);
                 tb.setTypeface(Typeface.DEFAULT_BOLD);
                 tb.setAllCaps(false);
                 tb.setPadding((int) (6 * dp), (int) (8 * dp), (int) (6 * dp), (int) (8 * dp));
-                tb.setMinimumHeight((int) (40 * dp));
+                tb.setMinimumHeight((int) (42 * dp));
                 tb.setOnClickListener(new View.OnClickListener() {
                     @Override public void onClick(View v) { selectMode(modeIdx); }
                 });
@@ -285,94 +354,90 @@ public class InstallerActivity extends Activity {
             card.addView(tabRow, marginLp(dp, 0, 6));
         }
 
-        // --- Mode 0: Cloud Multi-thread Panel ---
+        // Mode 0: Direct Fast Download (Simple 2-option speed toggle!)
         panelCloud = makeSubPanel(dp);
-        tvThreadInfo = new TextView(this);
-        tvThreadInfo.setTextColor(Color.parseColor("#C5D1E8"));
-        tvThreadInfo.setTextSize(12f);
-        panelCloud.addView(tvThreadInfo);
+        TextView tvCloudTip = new TextView(this);
+        tvCloudTip.setText("直接点下面金色按钮即可自动下载，断网或切后台会自动记住进度，下次接着下。建议连 Wi-Fi！");
+        tvCloudTip.setTextColor(Color.parseColor("#C7D3EA"));
+        tvCloudTip.setTextSize(12.2f);
+        tvCloudTip.setLineSpacing(2 * dp, 1.0f);
+        panelCloud.addView(tvCloudTip);
 
-        LinearLayout thRow = new LinearLayout(this);
-        thRow.setOrientation(LinearLayout.HORIZONTAL);
-        for (int i = 0; i < threadChoices.length; i++) {
-            final int tVal = threadChoices[i];
-            Button b = new Button(this);
-            b.setText(tVal + " 线程");
-            b.setTextSize(12f);
-            b.setAllCaps(false);
-            b.setMinimumHeight((int) (34 * dp));
-            b.setPadding((int) (4 * dp), (int) (4 * dp), (int) (4 * dp), (int) (4 * dp));
-            b.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    dlThreads = tVal;
-                    prefs.edit().putInt(PREF_THREADS, dlThreads).apply();
-                    updateThreadButtons();
-                }
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
-            if (i < threadChoices.length - 1) lp.rightMargin = (int) (6 * dp);
-            thRow.addView(b, lp);
-            threadBtns[i] = b;
-        }
-        panelCloud.addView(thRow, marginLp(dp, 8, 2));
+        LinearLayout spRow = new LinearLayout(this);
+        spRow.setOrientation(LinearLayout.HORIZONTAL);
+        btnSpeedFast = makeBtn("⚡ 极速模式（推荐）", "#F5C451", "#181208", dp);
+        btnSpeedFast.setTextSize(12.5f);
+        btnSpeedFast.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { setSpeedPreset(12); }
+        });
+        btnSpeedNormal = makeBtn("📶 稳定模式（弱网用）", "#1A2236", "#C4D0E8", dp);
+        btnSpeedNormal.setTextSize(12.5f);
+        btnSpeedNormal.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { setSpeedPreset(6); }
+        });
+        LinearLayout.LayoutParams lpS1 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
+        lpS1.rightMargin = (int) (6 * dp);
+        spRow.addView(btnSpeedFast, lpS1);
+        spRow.addView(btnSpeedNormal, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
+        panelCloud.addView(spRow, marginLp(dp, 8, 2));
         card.addView(panelCloud, marginLp(dp, 2, 10));
 
-        // --- Mode 1: Quark / Baidu Netdisk Panel ---
+        // Mode 1: Quark / Baidu Pan
         panelPan = makeSubPanel(dp);
         tvPanHint = new TextView(this);
-        tvPanHint.setText("通过夸克网盘 / 百度网盘满速下载完整资源压缩包（约 9.1 GB）到手机后，点下方「扫描网盘下载目录并导入」即可免外网安装，后续小补丁仍支持云端增量更新。");
-        tvPanHint.setTextColor(Color.parseColor("#C5D1E8"));
-        tvPanHint.setTextSize(12f);
-        tvPanHint.setLineSpacing(2 * dp, 1.0f);
+        tvPanHint.setText("国内最快的办法：\n① 点下方按钮去网盘下载「完整资源包.zip」到手机\n② 下完回到这里，点下面金色按钮自动找到并装进游戏！");
+        tvPanHint.setTextColor(Color.parseColor("#C7D3EA"));
+        tvPanHint.setTextSize(12.2f);
+        tvPanHint.setLineSpacing(2.5f * dp, 1.0f);
         panelPan.addView(tvPanHint);
 
-        LinearLayout panBtnRow = new LinearLayout(this);
-        panBtnRow.setOrientation(LinearLayout.HORIZONTAL);
-        btnOpenQuark = makeBtn("打开夸克网盘下载", "#2F66D0", "#FFFFFF", dp);
-        btnOpenQuark.setTextSize(12.5f);
-        btnOpenQuark.setOnClickListener(new View.OnClickListener() {
+        LinearLayout panRow = new LinearLayout(this);
+        panRow.setOrientation(LinearLayout.HORIZONTAL);
+        Button btnQ = makeBtn("去夸克网盘下载", "#2F66D0", "#FFFFFF", dp);
+        btnQ.setTextSize(12.5f);
+        btnQ.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openExternalPan(panQuarkUrl, "夸克网盘"); }
         });
-        btnOpenBaidu = makeBtn("打开百度网盘下载", "#2579C7", "#FFFFFF", dp);
-        btnOpenBaidu.setTextSize(12.5f);
-        btnOpenBaidu.setOnClickListener(new View.OnClickListener() {
+        Button btnB = makeBtn("去百度网盘下载", "#2579C7", "#FFFFFF", dp);
+        btnB.setTextSize(12.5f);
+        btnB.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openExternalPan(panBaiduUrl, "百度网盘"); }
         });
         LinearLayout.LayoutParams lpP1 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
         lpP1.rightMargin = (int) (6 * dp);
-        panBtnRow.addView(btnOpenQuark, lpP1);
-        panBtnRow.addView(btnOpenBaidu, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
-        panelPan.addView(panBtnRow, marginLp(dp, 8, 6));
+        panRow.addView(btnQ, lpP1);
+        panRow.addView(btnB, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
+        panelPan.addView(panRow, marginLp(dp, 8, 6));
 
-        btnPanScan = makeBtn("手动选择网盘已下好的 ZIP 压缩包导入", "#34425E", "#EEF2FF", dp);
-        btnPanScan.setTextSize(12.5f);
-        btnPanScan.setOnClickListener(new View.OnClickListener() {
+        Button btnPickPan = makeBtn("我下好了，点这里手动选压缩包直接装", "#324160", "#EEF2FF", dp);
+        btnPickPan.setTextSize(12.5f);
+        btnPickPan.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { if (!working) pickLocalZipFile(); }
         });
-        panelPan.addView(btnPanScan, marginLp(dp, 0, 2));
+        panelPan.addView(btnPickPan, marginLp(dp, 0, 2));
         card.addView(panelPan, marginLp(dp, 2, 10));
 
-        // --- Mode 2: Local Scan & Import Panel ---
+        // Mode 2: Local ZIP Import
         panelLocal = makeSubPanel(dp);
         TextView tvLocalDesc = new TextView(this);
-        tvLocalDesc.setText("自动扫描手机 Download、夸克下载、百度网盘及下方自定义目录中的完整资源包或 7 个分包 ZIP（支持单整合包直接解压，也支持缺包自动云端补全）：");
-        tvLocalDesc.setTextColor(Color.parseColor("#C5D1E8"));
-        tvLocalDesc.setTextSize(12f);
+        tvLocalDesc.setText("会自动在手机下载目录、夸克、百度网盘文件夹里帮你找下好的游戏压缩包，直接点金色按钮就能装！");
+        tvLocalDesc.setTextColor(Color.parseColor("#C7D3EA"));
+        tvLocalDesc.setTextSize(12.2f);
         panelLocal.addView(tvLocalDesc);
 
         etLocalDir = makeEditText(dp,
-                prefs.getString(PREF_LOCAL_DIR, new File(getFallbackDownloadDir().getAbsolutePath()).getAbsolutePath()),
-                "本地资源目录路径（默认 Download/DestinyChildMod）");
+                prefs.getString(PREF_LOCAL_DIR, getFallbackDownloadDir().getAbsolutePath()),
+                "也可以粘贴你的文件夹路径");
         panelLocal.addView(etLocalDir, marginLp(dp, 8, 6));
 
         LinearLayout locRow = new LinearLayout(this);
         locRow.setOrientation(LinearLayout.HORIZONTAL);
-        Button btnScanNow = makeBtn("扫描目录", "#354463", "#EEF2FF", dp);
+        Button btnScanNow = makeBtn("重新查找压缩包", "#354463", "#EEF2FF", dp);
         btnScanNow.setTextSize(12.5f);
         btnScanNow.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { scanLocalSourcesUi(); }
         });
-        Button btnPickZip = makeBtn("选择单个 ZIP 包", "#354463", "#EEF2FF", dp);
+        Button btnPickZip = makeBtn("直接挑选文件", "#354463", "#EEF2FF", dp);
         btnPickZip.setTextSize(12.5f);
         btnPickZip.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { if (!working) pickLocalZipFile(); }
@@ -384,46 +449,35 @@ public class InstallerActivity extends Activity {
         panelLocal.addView(locRow, marginLp(dp, 0, 6));
 
         tvLocalScanResult = new TextView(this);
-        tvLocalScanResult.setText("点击「扫描目录」检测本地已下载的资源包");
+        tvLocalScanResult.setText("正在准备查找本地压缩包...");
         tvLocalScanResult.setTextColor(Color.parseColor("#98A7C2"));
-        tvLocalScanResult.setTextSize(11.5f);
+        tvLocalScanResult.setTextSize(11.8f);
         panelLocal.addView(tvLocalScanResult);
         card.addView(panelLocal, marginLp(dp, 2, 10));
 
-        // --- Mode 3: LAN / Custom Mirror Panel ---
+        // Mode 3: LAN / Custom URL
         panelLan = makeSubPanel(dp);
         TextView tvLanDesc = new TextView(this);
-        tvLanDesc.setText("填写电脑局域网资源站地址（如 http://192.168.5.10:8899）或自建国内高速镜像（如魔搭/对象存储根地址），将优先从该地址 12 线程并发拉取，失败自动回退 R2：");
-        tvLanDesc.setTextColor(Color.parseColor("#C5D1E8"));
-        tvLanDesc.setTextSize(12f);
+        tvLanDesc.setText("家里手机和电脑连同一个 Wi-Fi 时：在电脑上双击「启动局域网高速资源站.bat」，把窗口里显示的绿色网址填下面，2 分钟满速装完！");
+        tvLanDesc.setTextColor(Color.parseColor("#C7D3EA"));
+        tvLanDesc.setTextSize(12.2f);
         panelLan.addView(tvLanDesc);
 
-        etCustomBase = makeEditText(dp, prefs.getString(PREF_CUSTOM_BASE, ""), "例如：http://192.168.1.100:8899");
+        etCustomBase = makeEditText(dp, prefs.getString(PREF_CUSTOM_BASE, ""), "填入网址，例如 http://192.168.1.100:8899");
         etCustomBase.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
-        panelLan.addView(etCustomBase, marginLp(dp, 8, 6));
-
-        Button btnResetBase = makeBtn("恢复默认官方 R2 地址", "#354463", "#D8E2F4", dp);
-        btnResetBase.setTextSize(12f);
-        btnResetBase.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                etCustomBase.setText(DEFAULT_R2_BASE);
-                prefs.edit().putString(PREF_CUSTOM_BASE, "").apply();
-                toast("已恢复默认 R2 地址");
-            }
-        });
-        panelLan.addView(btnResetBase, marginLp(dp, 0, 2));
+        panelLan.addView(etCustomBase, marginLp(dp, 8, 2));
         card.addView(panelLan, marginLp(dp, 2, 10));
 
-        // Progress Bar + Status
+        // Progress Bar + Big Readable Status
         progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progressBar.setMax(1000);
         progressBar.setProgress(0);
-        card.addView(progressBar, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (int) (12 * dp)));
+        card.addView(progressBar, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (int) (13 * dp)));
 
         statusTv = new TextView(this);
-        statusTv.setText("准备就绪");
+        statusTv.setText("准备就绪，按上面步骤点按钮即可");
         statusTv.setTextColor(Color.parseColor("#F1F5FF"));
-        statusTv.setTextSize(13.8f);
+        statusTv.setTextSize(14f);
         statusTv.setTypeface(Typeface.DEFAULT_BOLD);
         statusTv.setGravity(Gravity.CENTER);
         card.addView(statusTv, marginLp(dp, 6, 2));
@@ -431,107 +485,155 @@ public class InstallerActivity extends Activity {
         detailTv = new TextView(this);
         detailTv.setText("");
         detailTv.setTextColor(Color.parseColor("#92A1BC"));
-        detailTv.setTextSize(11.8f);
+        detailTv.setTextSize(12f);
         detailTv.setGravity(Gravity.CENTER);
         card.addView(detailTv, marginLp(dp, 0, 10));
 
-        // Primary Action + Cancel + Launch
-        btnPrimaryAction = makeBtn("开始下载并安装全部游戏资源（12线程加速）", "#F5C451", "#181208", dp);
+        // Big Gold Primary Action Button
+        btnPrimaryAction = makeBtn("🚀 开始自动高速下载并安装", "#F5C451", "#181208", dp);
+        btnPrimaryAction.setTextSize(15f);
+        btnPrimaryAction.setMinimumHeight((int) (50 * dp));
         btnPrimaryAction.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (!working) handlePrimaryAction();
-            }
+            @Override public void onClick(View v) { if (!working) handlePrimaryAction(); }
         });
         card.addView(btnPrimaryAction, marginLp(dp, 0, 8));
 
-        btnCancel = makeBtn("暂停 / 取消当前任务（支持断点续传）", "#6E2E36", "#FFE8EC", dp);
+        btnCancel = makeBtn("⏸ 暂停下载（进度会自动保留）", "#6E2E36", "#FFE8EC", dp);
         btnCancel.setVisibility(View.GONE);
         btnCancel.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 cancelled = true;
-                appendLog("[INFO] 已请求暂停，当前已完成分片将自动保留...");
+                toast("正在暂停，已下载的进度不会丢失");
             }
         });
         card.addView(btnCancel, marginLp(dp, 0, 8));
 
-        btnLaunch = makeBtn("启动《天命之子》", "#26965D", "#FFFFFF", dp);
+        // Big Green Launch Game Button
+        btnLaunch = makeBtn("🎮 启动《天命之子》", "#26965D", "#FFFFFF", dp);
+        btnLaunch.setTextSize(15f);
+        btnLaunch.setMinimumHeight((int) (48 * dp));
         btnLaunch.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { launchGame(); }
         });
         card.addView(btnLaunch, marginLp(dp, 0, 10));
 
-        // Collapsible Optional Advanced & Write Modes Panel
-        btnToggleAdvanced = makeBtn("⚙️ 可选高级写入方式（无线调试 / SAF / 文件工具） ▾", "#1D2436", "#B7C5DF", dp);
-        btnToggleAdvanced.setTextSize(12.2f);
-        btnToggleAdvanced.setOnClickListener(new View.OnClickListener() {
+        // Collapsible "More Tools" (keeps manual pairing fallback, SAF, MT/ZA, logs neatly tucked away!)
+        LinearLayout footRow = new LinearLayout(this);
+        footRow.setOrientation(LinearLayout.HORIZONTAL);
+        btnToggleMore = makeBtn("更多工具 / 手动配对 ▾", "#1A2030", "#95A4C0", dp);
+        btnToggleMore.setTextSize(11.8f);
+        btnToggleMore.setMinimumHeight((int) (36 * dp));
+        btnToggleMore.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                boolean show = panelAdvanced.getVisibility() != View.VISIBLE;
-                panelAdvanced.setVisibility(show ? View.VISIBLE : View.GONE);
-                btnToggleAdvanced.setText(show
-                        ? "⚙️ 收起可选高级写入方式 ▴"
-                        : "⚙️ 可选高级写入方式（无线调试 / SAF / 文件工具） ▾");
+                boolean show = panelMore.getVisibility() != View.VISIBLE;
+                panelMore.setVisibility(show ? View.VISIBLE : View.GONE);
+                btnToggleMore.setText(show ? "收起更多工具 ▴" : "更多工具 / 手动配对 ▾");
             }
         });
-        card.addView(btnToggleAdvanced, marginLp(dp, 2, 6));
+        btnToggleLog = makeBtn("查看详细日志 ▾", "#1A2030", "#95A4C0", dp);
+        btnToggleLog.setTextSize(11.8f);
+        btnToggleLog.setMinimumHeight((int) (36 * dp));
+        btnToggleLog.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                boolean show = logTv.getVisibility() != View.VISIBLE;
+                logTv.setVisibility(show ? View.VISIBLE : View.GONE);
+                btnToggleLog.setText(show ? "隐藏详细日志 ▴" : "查看详细日志 ▾");
+            }
+        });
+        LinearLayout.LayoutParams lpF1 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.2f);
+        lpF1.rightMargin = (int) (6 * dp);
+        footRow.addView(btnToggleMore, lpF1);
+        footRow.addView(btnToggleLog, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
+        card.addView(footRow, marginLp(dp, 2, 6));
 
-        panelAdvanced = makeSubPanel(dp);
-        panelAdvanced.setVisibility(View.GONE);
+        // Collapsible More Tools Panel
+        panelMore = makeSubPanel(dp);
+        panelMore.setVisibility(View.GONE);
 
-        tvAdvWriteHint = new TextView(this);
-        tvAdvWriteHint.setTextColor(Color.parseColor("#B6C4DE"));
-        tvAdvWriteHint.setTextSize(11.6f);
-        tvAdvWriteHint.setLineSpacing(2 * dp, 1.0f);
-        panelAdvanced.addView(tvAdvWriteHint, marginLp(dp, 0, 8));
+        TextView tvManTip = new TextView(this);
+        tvManTip.setText("如果手机没弹出通知栏输入框，可以把「无线调试」弹窗里的 5 位端口和 6 位配对码直接填这里：");
+        tvManTip.setTextColor(Color.parseColor("#9BA9C4"));
+        tvManTip.setTextSize(11.5f);
+        panelMore.addView(tvManTip, marginLp(dp, 0, 6));
 
-        btnSafGrant = makeBtn("🔓 可选：授权 Android/data 目录直写（Android 11~13）", "#2D4C7C", "#FFFFFF", dp);
-        btnSafGrant.setTextSize(12.2f);
+        LinearLayout pairRow = new LinearLayout(this);
+        pairRow.setOrientation(LinearLayout.HORIZONTAL);
+        etPairPort = makeEditText(dp, "", "5位端口");
+        etPairPort.setInputType(InputType.TYPE_CLASS_NUMBER);
+        etPairCode = makeEditText(dp, "", "6位配对码");
+        etPairCode.setInputType(InputType.TYPE_CLASS_NUMBER);
+        Button btnDoPair = makeBtn("配对", "#34528A", "#FFFFFF", dp);
+        btnDoPair.setTextSize(12f);
+        btnDoPair.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startManualPairAdb(); }
+        });
+        LinearLayout.LayoutParams lpPP = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
+        lpPP.rightMargin = (int) (5 * dp);
+        LinearLayout.LayoutParams lpPC = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.1f);
+        lpPC.rightMargin = (int) (5 * dp);
+        pairRow.addView(etPairPort, lpPP);
+        pairRow.addView(etPairCode, lpPC);
+        pairRow.addView(btnDoPair, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f));
+        panelMore.addView(pairRow, marginLp(dp, 0, 6));
+
+        LinearLayout connRow = new LinearLayout(this);
+        connRow.setOrientation(LinearLayout.HORIZONTAL);
+        etConnPort = makeEditText(dp, "", "无线调试主端口（留空自动找）");
+        etConnPort.setInputType(InputType.TYPE_CLASS_NUMBER);
+        Button btnDoConn = makeBtn("连接", "#2A6B52", "#FFFFFF", dp);
+        btnDoConn.setTextSize(12f);
+        btnDoConn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { startManualOrAutoConnectAdb(); }
+        });
+        LinearLayout.LayoutParams lpCP = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.8f);
+        lpCP.rightMargin = (int) (5 * dp);
+        connRow.addView(etConnPort, lpCP);
+        connRow.addView(btnDoConn, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f));
+        panelMore.addView(connRow, marginLp(dp, 0, 8));
+
+        btnSafGrant = makeBtn("🔓 旧版安卓(11~13)免配对一键授权文件夹", "#2D4C7C", "#FFFFFF", dp);
+        btnSafGrant.setTextSize(12f);
         btnSafGrant.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { requestSafGameDir(); }
         });
-        panelAdvanced.addView(btnSafGrant, marginLp(dp, 0, 6));
+        panelMore.addView(btnSafGrant, marginLp(dp, 0, 6));
 
-        Button btnWirelessDbg = makeBtn("⚡ 可选：前往系统「开发者选项 / 无线调试」（Android 11~16）", "#2B3C5E", "#E6EEFF", dp);
-        btnWirelessDbg.setTextSize(12.2f);
-        btnWirelessDbg.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { openDeveloperWirelessSettings(); }
-        });
-        panelAdvanced.addView(btnWirelessDbg, marginLp(dp, 0, 6));
-
-        Button btnCopyShell = makeBtn("📋 复制一键解压写入命令（供 Shizuku/无线ADB/电脑终端执行）", "#2B3C5E", "#E6EEFF", dp);
-        btnCopyShell.setTextSize(12f);
-        btnCopyShell.setOnClickListener(new View.OnClickListener() {
+        LinearLayout extRow = new LinearLayout(this);
+        extRow.setOrientation(LinearLayout.HORIZONTAL);
+        Button btnCopyCmd = makeBtn("复制电脑/终端命令", "#2A3348", "#D7E3F8", dp);
+        btnCopyCmd.setTextSize(11.5f);
+        btnCopyCmd.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { copyAdbExtractCommand(); }
         });
-        panelAdvanced.addView(btnCopyShell, marginLp(dp, 0, 6));
-
-        LinearLayout extAppsRow = new LinearLayout(this);
-        extAppsRow.setOrientation(LinearLayout.HORIZONTAL);
-        Button btnOpenMt = makeBtn("打开 MT/ZA 解压", "#2A3348", "#D7E3F8", dp);
-        btnOpenMt.setTextSize(12f);
-        btnOpenMt.setOnClickListener(new View.OnClickListener() {
+        Button btnMt = makeBtn("打开解压软件", "#2A3348", "#D7E3F8", dp);
+        btnMt.setTextSize(11.5f);
+        btnMt.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openFileManagerHelper(); }
         });
-        Button btnWriteCfg = makeBtn("仅修复 config.txt", "#2A3348", "#D7E3F8", dp);
-        btnWriteCfg.setTextSize(12f);
-        btnWriteCfg.setOnClickListener(new View.OnClickListener() {
+        Button btnCfg = makeBtn("修复服务器连接", "#2A3348", "#D7E3F8", dp);
+        btnCfg.setTextSize(11.5f);
+        btnCfg.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { writeConfigTxtAction(); }
         });
-        LinearLayout.LayoutParams lpA1 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
-        lpA1.rightMargin = (int) (6 * dp);
-        extAppsRow.addView(btnOpenMt, lpA1);
-        extAppsRow.addView(btnWriteCfg, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
-        panelAdvanced.addView(extAppsRow, marginLp(dp, 0, 2));
+        LinearLayout.LayoutParams lpE1 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.1f);
+        lpE1.rightMargin = (int) (5 * dp);
+        LinearLayout.LayoutParams lpE2 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
+        lpE2.rightMargin = (int) (5 * dp);
+        extRow.addView(btnCopyCmd, lpE1);
+        extRow.addView(btnMt, lpE2);
+        extRow.addView(btnCfg, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
+        panelMore.addView(extRow, marginLp(dp, 0, 2));
+        card.addView(panelMore, marginLp(dp, 0, 6));
 
-        card.addView(panelAdvanced, marginLp(dp, 0, 10));
-
-        // Log area
+        // Collapsible Log View (hidden by default for super clean UI!)
         logTv = new TextView(this);
+        logTv.setVisibility(View.GONE);
         logTv.setTextColor(Color.parseColor("#7D8BA5"));
         logTv.setTextSize(10.8f);
         logTv.setTypeface(Typeface.MONOSPACE);
         logTv.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
         logTv.setBackground(roundRect("#0A0D15", "#1C2438", 8 * dp, 1));
-        logTv.setText("[Ready] 天命之子安装器 v2.0 已就绪\n");
+        logTv.setText("[Ready] 安装器 v2.1 已就绪\n");
         card.addView(logTv, marginLp(dp, 2, 0));
 
         root.addView(card, new LinearLayout.LayoutParams(
@@ -539,9 +641,179 @@ public class InstallerActivity extends Activity {
         sv.addView(root);
         setContentView(sv);
 
-        updateThreadButtons();
+        setSpeedPreset(dlThreads >= 10 ? 12 : 6);
         selectMode(MODE_CLOUD);
     }
+
+    private void setSpeedPreset(int threads) {
+        dlThreads = threads;
+        prefs.edit().putInt(PREF_THREADS, dlThreads).apply();
+        float dp = getResources().getDisplayMetrics().density;
+        boolean fast = (dlThreads >= 10);
+        btnSpeedFast.setBackground(roundRect(fast ? "#F5C451" : "#182033", fast ? "#F5C451" : "#303D5A", 8 * dp, 1));
+        btnSpeedFast.setTextColor(Color.parseColor(fast ? "#181208" : "#C4D0E8"));
+        btnSpeedNormal.setBackground(roundRect(!fast ? "#F5C451" : "#182033", !fast ? "#F5C451" : "#303D5A", 8 * dp, 1));
+        btnSpeedNormal.setTextColor(Color.parseColor(!fast ? "#181208" : "#C4D0E8"));
+    }
+
+    // --- Built-in Wireless Debugging Pairing & Connection Flow ---
+
+    private void requestNotifAndStartPairingWizard() {
+        if (adbHelper == null) {
+            toast("当前设备不支持内置无线调试，请用电脑一键脚本或解压软件");
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERM);
+                return;
+            }
+        }
+        launchWirelessPairingWizard();
+    }
+
+    private void launchWirelessPairingWizard() {
+        if (adbHelper == null) return;
+        appendLog("[自动安装] 启动无线调试配对监听并发送通知栏...");
+        tvAutoWriteStatus.setText("⏳ 正在等待你输入 6 位配对码：\n"
+                + "① 在刚打开的系统界面找到并开启「无线调试」\n"
+                + "② 点「使用配对码配对设备」\n"
+                + "③ 下拉顶部通知栏 → 点「输入 6 位配对码」填进去即可！");
+        AdbPairReceiver.showPairingNotification(
+                this,
+                "天命之子：点我输入 6 位数字开启自动安装",
+                "先在系统里打开「无线调试」→ 点「使用配对码配对设备」，看到 6 位数字后点下方按钮填进去！",
+                true
+        );
+
+        adbHelper.startMdnsDiscovery(new WirelessAdbHelper.MdnsCallback() {
+            @Override
+            public void onPairingPort(final String host, final int port) {
+                ui.post(new Runnable() {
+                    @Override public void run() {
+                        etPairPort.setText(String.valueOf(port));
+                        tvAutoWriteStatus.setText("✅ 已自动找到配对端口（" + port + "）！现在下拉手机通知栏输入 6 位数字就完成了！");
+                        appendLog("[mDNS] 发现配对端口: " + host + ":" + port);
+                    }
+                });
+                AdbPairReceiver.showPairingNotification(
+                        InstallerActivity.this,
+                        "✅ 已找到配对窗口！点下方填入 6 位数字",
+                        "点「输入 6 位配对码」填入屏幕上的 6 位数字，填完即可自动安装游戏！",
+                        true
+                );
+            }
+
+            @Override
+            public void onConnectPort(final String host, final int port) {
+                ui.post(new Runnable() {
+                    @Override public void run() {
+                        etConnPort.setText(String.valueOf(port));
+                        appendLog("[mDNS] 发现连接端口: " + host + ":" + port);
+                    }
+                });
+            }
+        });
+
+        try {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
+            toast("已发送顶部通知！请打开「无线调试」→「使用配对码配对设备」，再下拉通知栏填 6 位数字");
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Settings.ACTION_DEVICE_INFO_SETTINGS));
+                toast("请先连续点击「版本号」7 次开启开发者选项，再进入「无线调试」");
+            } catch (Exception ignored) {
+                toast("请前往系统设置打开「开发者选项 → 无线调试」");
+            }
+        }
+    }
+
+    private void startManualPairAdb() {
+        if (adbHelper == null) return;
+        final String portStr = etPairPort.getText().toString().trim();
+        final String codeStr = etPairCode.getText().toString().trim();
+        if (portStr.isEmpty() || codeStr.isEmpty()) {
+            toast("请填入弹窗里的 5 位端口和 6 位数字");
+            return;
+        }
+        final int port;
+        try { port = Integer.parseInt(portStr); } catch (Exception e) { toast("端口必须是数字"); return; }
+        tvAutoWriteStatus.setText("⏳ 正在配对，请稍候 2 秒...");
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    boolean paired = adbHelper.pair("127.0.0.1", port, codeStr);
+                    if (!paired) throw new IOException("配对码不对或已过期，请重新打开弹窗查看");
+                    try { Thread.sleep(700); } catch (InterruptedException ignored) {}
+                    int cPort = -1;
+                    try {
+                        String cs = etConnPort.getText().toString().trim();
+                        if (!cs.isEmpty()) cPort = Integer.parseInt(cs);
+                    } catch (Exception ignored) {}
+                    boolean ok = adbHelper.connectAndVerify("127.0.0.1", cPort, GAME_PKG);
+                    final String msg = ok
+                            ? "✅ 配对并连接成功！现在直接点下方金色按钮就会全自动装好游戏！"
+                            : "✅ 配对成功！请再点一下绿色「一键重连」按钮即可开始自动安装";
+                    ui.post(new Runnable() {
+                        @Override public void run() {
+                            tvAutoWriteStatus.setText(msg);
+                            toast(msg);
+                            refreshState();
+                        }
+                    });
+                } catch (final Exception e) {
+                    appendLog("[ERR] " + e.getMessage());
+                    ui.post(new Runnable() {
+                        @Override public void run() {
+                            tvAutoWriteStatus.setText("❌ 配对未成功：" + e.getMessage());
+                            toast("配对未成功：" + e.getMessage());
+                        }
+                    });
+                }
+            }
+        }, "dc-adb-pair-manual").start();
+    }
+
+    private void startManualOrAutoConnectAdb() {
+        if (adbHelper == null) return;
+        int cPort = -1;
+        try {
+            String cs = etConnPort.getText().toString().trim();
+            if (!cs.isEmpty()) cPort = Integer.parseInt(cs);
+        } catch (Exception ignored) {}
+        final int targetPort = cPort;
+        tvAutoWriteStatus.setText("⏳ 正在自动连接无线调试...");
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    boolean ok = adbHelper.connectAndVerify("127.0.0.1", targetPort, GAME_PKG);
+                    final String msg = ok
+                            ? "✅ 连接成功！现在点金色按钮，下载完会自动帮你装进游戏！"
+                            : "❌ 没连上：请先确认手机「无线调试」开关已打开，或先点蓝色按钮配对一次";
+                    appendLog("[自动安装] " + msg);
+                    ui.post(new Runnable() {
+                        @Override public void run() {
+                            tvAutoWriteStatus.setText(msg);
+                            toast(msg);
+                            refreshState();
+                        }
+                    });
+                } catch (final Exception e) {
+                    appendLog("[ERR] " + e.getMessage());
+                    ui.post(new Runnable() {
+                        @Override public void run() {
+                            tvAutoWriteStatus.setText("❌ 没连上：" + e.getMessage());
+                            toast("没连上，请先确认已开启「无线调试」");
+                        }
+                    });
+                }
+            }
+        }, "dc-adb-connect").start();
+    }
+
+    // --- UI Helpers ---
 
     private LinearLayout makeSubPanel(float dp) {
         LinearLayout ll = new LinearLayout(this);
@@ -558,7 +830,7 @@ public class InstallerActivity extends Activity {
         et.setHint(hint);
         et.setTextColor(Color.parseColor("#EEF3FF"));
         et.setHintTextColor(Color.parseColor("#6D7B96"));
-        et.setTextSize(12.5f);
+        et.setTextSize(12.2f);
         et.setSingleLine(true);
         et.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
         et.setBackground(roundRect("#0A0E17", "#344260", 8 * dp, 1));
@@ -569,9 +841,7 @@ public class InstallerActivity extends Activity {
         GradientDrawable d = new GradientDrawable();
         d.setColor(Color.parseColor(fillHex));
         d.setCornerRadius(radiusPx);
-        if (strokeHex != null && strokePx > 0) {
-            d.setStroke(strokePx, Color.parseColor(strokeHex));
-        }
+        if (strokeHex != null && strokePx > 0) d.setStroke(strokePx, Color.parseColor(strokeHex));
         return d;
     }
 
@@ -582,8 +852,8 @@ public class InstallerActivity extends Activity {
         b.setTextSize(13.5f);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setAllCaps(false);
-        b.setMinimumHeight((int) (44 * dp));
-        b.setPadding((int) (12 * dp), (int) (9 * dp), (int) (12 * dp), (int) (9 * dp));
+        b.setMinimumHeight((int) (42 * dp));
+        b.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
         b.setBackground(roundRect(bgHex, null, 9 * dp, 0));
         return b;
     }
@@ -613,37 +883,19 @@ public class InstallerActivity extends Activity {
         panelPan.setVisibility(mode == MODE_PAN ? View.VISIBLE : View.GONE);
         panelLocal.setVisibility(mode == MODE_LOCAL ? View.VISIBLE : View.GONE);
         panelLan.setVisibility(mode == MODE_LAN ? View.VISIBLE : View.GONE);
-
-        if (mode == MODE_LOCAL) {
-            scanLocalSourcesUi();
-        }
-        updatePrimaryActionLabel();
-    }
-
-    private void updateThreadButtons() {
-        float dp = getResources().getDisplayMetrics().density;
-        for (int i = 0; i < threadChoices.length; i++) {
-            boolean sel = (threadChoices[i] == dlThreads);
-            threadBtns[i].setBackground(roundRect(
-                    sel ? "#F5C451" : "#182033",
-                    sel ? "#F5C451" : "#303D5A",
-                    7 * dp, 1
-            ));
-            threadBtns[i].setTextColor(Color.parseColor(sel ? "#181208" : "#C4D0E8"));
-        }
-        tvThreadInfo.setText("并发线程数（默认 12 线程，直连 Cloudflare R2 提速 5~6 倍；支持 4MB 分片断点续传与多源自动兜底）：");
+        if (mode == MODE_LOCAL) scanLocalSourcesUi();
         updatePrimaryActionLabel();
     }
 
     private void updatePrimaryActionLabel() {
         if (currentMode == MODE_CLOUD) {
-            btnPrimaryAction.setText("步骤 2：一键云端高速下载并安装（" + dlThreads + " 线程并发）");
+            btnPrimaryAction.setText("🚀 开始自动下载并安装游戏数据");
         } else if (currentMode == MODE_PAN) {
-            btnPrimaryAction.setText("步骤 2：自动扫描网盘下载目录并安装资源");
+            btnPrimaryAction.setText("☁️ 我已从网盘下完，自动扫描安装");
         } else if (currentMode == MODE_LOCAL) {
-            btnPrimaryAction.setText("步骤 2：扫描本地目录并导入安装（缺包可云端补齐）");
+            btnPrimaryAction.setText("📂 自动找到本地压缩包并安装");
         } else {
-            btnPrimaryAction.setText("步骤 2：从局域网 / 自定义高速镜像拉取安装");
+            btnPrimaryAction.setText("📡 从电脑局域网高速拉取安装");
         }
     }
 
@@ -659,15 +911,13 @@ public class InstallerActivity extends Activity {
                         panBaiduUrl = pan.optString("baidu", "").trim();
                     }
                     ui.post(new Runnable() {
-                        @Override
-                        public void run() {
+                        @Override public void run() {
                             if (!panQuarkUrl.isEmpty() || !panBaiduUrl.isEmpty()) {
-                                tvPanHint.setText("✅ 已从云端同步最新网盘分享地址！点击下方按钮满速下载完整包到手机后，直接点金色按钮一键扫描导入即可。");
+                                tvPanHint.setText("✅ 网盘高速通道已就绪！\n① 点下方按钮去网盘高速下载「完整资源包.zip」\n② 下完回来点金色按钮，全自动装进游戏！");
                             }
                         }
                     });
-                } catch (Exception ignored) {
-                }
+                } catch (Exception ignored) {}
             }
         }, "dc-meta-prefetch").start();
     }
@@ -684,12 +934,8 @@ public class InstallerActivity extends Activity {
     }
 
     private boolean hasAllFilesAccess() {
-        if (Build.VERSION.SDK_INT >= 30) {
-            return Environment.isExternalStorageManager();
-        }
-        if (Build.VERSION.SDK_INT >= 23) {
-            return checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
-        }
+        if (Build.VERSION.SDK_INT >= 30) return Environment.isExternalStorageManager();
+        if (Build.VERSION.SDK_INT >= 23) return checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
         return true;
     }
 
@@ -708,12 +954,8 @@ public class InstallerActivity extends Activity {
     }
 
     private boolean isGameInstalled() {
-        try {
-            getPackageManager().getPackageInfo(GAME_PKG, 0);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
+        try { getPackageManager().getPackageInfo(GAME_PKG, 0); return true; }
+        catch (Exception e) { return false; }
     }
 
     private File getGameFilesDir() {
@@ -730,53 +972,34 @@ public class InstallerActivity extends Activity {
             if (!dir.exists()) dir.mkdirs();
             if (!dir.isDirectory()) return false;
             File probe = new File(dir, ".dc_write_probe");
-            try (FileOutputStream fos = new FileOutputStream(probe)) {
-                fos.write('1');
-            }
+            try (FileOutputStream fos = new FileOutputStream(probe)) { fos.write('1'); }
             probe.delete();
             return true;
-        } catch (Exception e) {
-            return false;
-        }
+        } catch (Exception e) { return false; }
+    }
+
+    private boolean isAdbReady() {
+        return adbHelper != null && adbHelper.isConnected();
     }
 
     private boolean hasWorkingSafWrite() {
         if (safTreeUri == null) return false;
-        try {
-            return new SafExtractor(getContentResolver(), safTreeUri).probeWrite();
-        } catch (Exception e) {
-            return false;
-        }
+        try { return new SafExtractor(getContentResolver(), safTreeUri).probeWrite(); }
+        catch (Exception e) { return false; }
     }
 
     private void requestSafGameDir() {
         try {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
-            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
-                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                    | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
-                    | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                    | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
             if (Build.VERSION.SDK_INT >= 26) {
                 Uri initial = Uri.parse("content://com.android.externalstorage.documents/document/primary%3AAndroid%2Fdata%2F" + GAME_PKG + "%2Ffiles");
                 intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, initial);
             }
             startActivityForResult(intent, REQ_SAF_GAME_DIR);
         } catch (Exception e) {
-            toast("当前系统不支持目录授权（Android 14+ 系统已禁止第三方 SAF 访问 Android/data），可改用无线调试/电脑脚本。");
-        }
-    }
-
-    private void openDeveloperWirelessSettings() {
-        try {
-            startActivity(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
-            toast("请打开「无线调试」，或连接电脑后开启「USB 调试」");
-        } catch (Exception e) {
-            try {
-                startActivity(new Intent(Settings.ACTION_DEVICE_INFO_SETTINGS));
-                toast("请先连续点击「版本号」7 次开启开发者选项");
-            } catch (Exception ignored) {
-                toast("请前往系统设置手动打开开发者选项");
-            }
+            toast("你的安卓版本较新，请直接用上面的「第 2 步：开启自动安装」！");
         }
     }
 
@@ -789,39 +1012,25 @@ public class InstallerActivity extends Activity {
         ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
         if (cm != null) {
             cm.setPrimaryClip(ClipData.newPlainText("dc_install_cmd", cmd));
-            toast("已复制一键解压写入命令！可粘贴到 Shizuku 终端或电脑 adb shell 执行");
-            appendLog("[CMD] 已复制一键解压命令到剪贴板");
+            toast("已复制一键安装命令！");
         }
     }
 
     private void openFileManagerHelper() {
         for (String pkg : new String[]{"bin.mt.plus", "ru.zdevs.zarchiver"}) {
             Intent i = getPackageManager().getLaunchIntentForPackage(pkg);
-            if (i != null) {
-                startActivity(i);
-                toast("请将 Download/DestinyChildMod 内的 ZIP 解压至 Android/data/" + GAME_PKG + "/files/");
-                return;
-            }
+            if (i != null) { startActivity(i); return; }
         }
-        try {
-            Intent i = new Intent(Intent.ACTION_VIEW);
-            i.setDataAndType(Uri.fromFile(getFallbackDownloadDir()), "resource/folder");
-            startActivity(i);
-        } catch (Exception e) {
-            toast("未检测到 MT 管理器 / ZArchiver，请手动打开系统文件管理查看 Download/DestinyChildMod/");
-        }
+        toast("手机里没装 MT 管理器 / ZArchiver，建议直接点上面「第 2 步：开启自动安装」！");
     }
 
     private void openExternalPan(String url, String name) {
         if (url == null || url.isEmpty()) {
-            toast("管理员尚未在云端配置" + name + "分享链接；若已自行从网盘下载，请直接点下方按钮导入！");
+            toast("网盘链接即将更新；如果你已经从网盘下好了压缩包，直接点下面「手动选压缩包」或金色大按钮就能装！");
             return;
         }
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-        } catch (Exception e) {
-            toast("无法打开链接：" + e.getMessage());
-        }
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+        catch (Exception e) { toast("无法打开链接：" + e.getMessage()); }
     }
 
     private void pickLocalZipFile() {
@@ -835,65 +1044,58 @@ public class InstallerActivity extends Activity {
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.setType("*/*");
                 startActivityForResult(i, REQ_PICK_LOCAL_ZIP);
-            } catch (Exception ex) {
-                toast("无法打开文件选择器：" + ex.getMessage());
-            }
+            } catch (Exception ex) { toast("打不开文件选择器：" + ex.getMessage()); }
         }
     }
 
     private void writeConfigTxtAction() {
-        if (canWriteDirectlyToGameDir()) {
-            writeConfigTxt(getGameFilesDir(), DEFAULT_SERVER_ADDR);
-            toast("已直写 config.txt -> " + DEFAULT_SERVER_ADDR);
-            appendLog("[CFG] 已直写游戏目录 config.txt");
-        } else if (hasWorkingSafWrite()) {
-            try {
-                String content = "{\n\"server_addr\":\"" + DEFAULT_SERVER_ADDR + "\",\n\"patch_addr\":\"" + DEFAULT_PATCH_HOST + "\"\n}\n";
-                new SafExtractor(getContentResolver(), safTreeUri).writeTextFile("config.txt", content);
-                toast("已通过 SAF 写入 config.txt");
-            } catch (Exception e) {
-                toast("SAF 写入失败：" + e.getMessage());
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (canWriteDirectlyToGameDir()) {
+                        writeConfigTxt(getGameFilesDir(), DEFAULT_SERVER_ADDR);
+                        toast("✅ 已修复服务器连接配置！");
+                    } else if (isAdbReady()) {
+                        adbHelper.writeConfigTxt(GAME_PKG, DEFAULT_SERVER_ADDR, DEFAULT_PATCH_HOST);
+                        toast("✅ 已自动修复服务器连接配置！");
+                    } else if (hasWorkingSafWrite()) {
+                        String content = "{\n\"server_addr\":\"" + DEFAULT_SERVER_ADDR + "\",\n\"patch_addr\":\"" + DEFAULT_PATCH_HOST + "\"\n}\n";
+                        new SafExtractor(getContentResolver(), safTreeUri).writeTextFile("config.txt", content);
+                        toast("✅ 已修复服务器连接配置！");
+                    } else {
+                        File dir = getFallbackDownloadDir();
+                        dir.mkdirs();
+                        writeConfigTxt(dir, DEFAULT_SERVER_ADDR);
+                        toast("请先完成「第 2 步」开启自动安装后再点修复");
+                    }
+                } catch (Exception e) {
+                    toast("修复失败：" + e.getMessage());
+                }
             }
-        } else {
-            File dir = getFallbackDownloadDir();
-            dir.mkdirs();
-            writeConfigTxt(dir, DEFAULT_SERVER_ADDR);
-            toast("受系统限制，已生成到 Download/DestinyChildMod/config.txt");
-        }
+        }, "dc-cfg").start();
     }
 
     private void refreshState() {
         boolean gameOk = isGameInstalled();
         boolean permOk = hasAllFilesAccess();
         boolean directOk = canWriteDirectlyToGameDir();
-        boolean safOk = !directOk && hasWorkingSafWrite();
+        boolean adbOk = !directOk && isAdbReady();
+        boolean safOk = !directOk && !adbOk && hasWorkingSafWrite();
+        boolean autoReady = directOk || adbOk || safOk;
         boolean hasPack = new File(getGameFilesDir(), "pack.pck").exists();
 
         StringBuilder sb = new StringBuilder();
-        sb.append("• 系统环境：Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
-        sb.append("• 游戏本体 (2.9.5)：").append(gameOk ? "✅ 已安装" : "⬜ 待安装（已内置 50.4MB 离线包）").append('\n');
-        sb.append("• 文件权限：").append(permOk ? "✅ 已授予" : "⚠️ 建议先点下方按钮授权").append('\n');
-        if (directOk) {
-            sb.append("• 写入模式：✅ 原生直写游戏目录（100% 全自动解压直进）\n");
-        } else if (safOk) {
-            sb.append("• 写入模式：✅ SAF 授权直写游戏目录（全自动解压直进）\n");
-        } else {
-            sb.append("• 写入模式：📦 保存至 Download/DestinyChildMod（Android ").append(Build.VERSION.RELEASE)
-                    .append(" 限制跨应用直写 Android/data，可在下方可选高级项开启直写或用电脑/解压工具同步）\n");
-        }
-        sb.append("• 本地核心包：").append(hasPack ? "✅ 已检测到 pack.pck" : "⬜ 待写入完整资源");
+        sb.append("① 游戏本体：").append(gameOk ? "✅ 已安装" : "⬜ 点下面蓝色按钮先装本体").append('\n');
+        sb.append("② 自动装入：").append(autoReady ? "✅ 已就绪（下完自动装进游戏）" : "⚡ 可点第 2 步开启自动装入（免手动解压）").append('\n');
+        sb.append("③ 游戏数据：").append(hasPack ? "✅ 已装好，直接点绿色按钮开玩！" : "⬜ 选一种方式装完就能玩");
 
         envBadge.setText(sb.toString());
         btnPerm.setVisibility((!directOk && !permOk) ? View.VISIBLE : View.GONE);
         btnInstallGame.setVisibility(gameOk ? View.GONE : View.VISIBLE);
+        cardStepAutoWrite.setVisibility(autoReady ? View.GONE : View.VISIBLE);
         btnLaunch.setVisibility(gameOk ? View.VISIBLE : View.GONE);
-
         btnSafGrant.setVisibility((!directOk && Build.VERSION.SDK_INT >= 30 && Build.VERSION.SDK_INT <= 33) ? View.VISIBLE : View.GONE);
-        tvAdvWriteHint.setText(directOk
-                ? "当前设备已支持原生直写 Android/data，无需任何额外设置即可全自动安装。"
-                : "Android 11~16 系统默认隔离其他软件的 Android/data 目录。以下方式均为【完全可选】：\n"
-                + "• Android 11~13：可点下方 SAF 授权实现全自动直写；\n"
-                + "• Android 14~16：可通过无线调试 / Shizuku 终端粘贴一键命令，或手机插电脑运行一键脚本直推。");
     }
 
     private void handlePrimaryAction() {
@@ -904,11 +1106,11 @@ public class InstallerActivity extends Activity {
             while (custom.endsWith("/")) custom = custom.substring(0, custom.length() - 1);
             prefs.edit().putString(PREF_CUSTOM_BASE, custom).apply();
             if (custom.isEmpty()) {
-                toast("请先输入局域网或自定义镜像地址（如 http://192.168.1.100:8899）");
+                toast("请先填入电脑上显示的局域网网址（例如 http://192.168.1.100:8899）");
                 return;
             }
             startCloudOrLanDownload(custom);
-        } else if (currentMode == MODE_PAN || currentMode == MODE_LOCAL) {
+        } else {
             startLocalOrPanImport();
         }
     }
@@ -935,10 +1137,7 @@ public class InstallerActivity extends Activity {
     }
 
     private void addIfDir(List<File> list, Set<String> seen, File f) {
-        if (f != null && f.isDirectory()) {
-            String k = f.getAbsolutePath();
-            if (seen.add(k)) list.add(f);
-        }
+        if (f != null && f.isDirectory() && seen.add(f.getAbsolutePath())) list.add(f);
     }
 
     private Map<String, File> scanLocalZips() {
@@ -951,8 +1150,7 @@ public class InstallerActivity extends Activity {
                 if (!f.isFile()) continue;
                 String name = f.getName();
                 String low = name.toLowerCase(Locale.US);
-                if (!low.endsWith(".zip")) continue;
-                if (low.startsWith(".tmp_")) continue;
+                if (!low.endsWith(".zip") || low.startsWith(".tmp_")) continue;
                 if (low.startsWith("dc_base_") || low.startsWith("dc_mod_patch_")
                         || low.contains("天命之子") || low.contains("destiny-child") || low.contains("destinychild")) {
                     if (!found.containsKey(name) || f.length() > found.get(name).length()) {
@@ -967,18 +1165,18 @@ public class InstallerActivity extends Activity {
     private void scanLocalSourcesUi() {
         Map<String, File> found = scanLocalZips();
         if (found.isEmpty()) {
-            tvLocalScanResult.setText("暂未在常见目录（Download / 夸克 / 百度网盘）发现资源 ZIP；你也可以点上方「选择单个 ZIP 包」手动指定。");
+            tvLocalScanResult.setText("还没在下载/网盘目录里找到游戏压缩包；如果存到了别的位置，点上面「直接挑选文件」选中它就行！");
             return;
         }
         long tot = 0L;
         StringBuilder sb = new StringBuilder();
-        sb.append("✅ 发现 ").append(found.size()).append(" 个本地资源压缩包：\n");
+        sb.append("✅ 已自动找到 ").append(found.size()).append(" 个压缩包：\n");
         for (File f : found.values()) {
             tot += f.length();
             sb.append("  • ").append(f.getName())
                     .append(String.format(Locale.US, " (%.1f MB)\n", f.length() / 1048576.0));
         }
-        sb.append(String.format(Locale.US, "合计 %.2f GB，点击下方金色按钮即可一键导入安装！", tot / 1073741824.0));
+        sb.append(String.format(Locale.US, "共 %.2f GB，点下方金色按钮马上装进游戏！", tot / 1073741824.0));
         tvLocalScanResult.setText(sb.toString());
     }
 
@@ -997,8 +1195,7 @@ public class InstallerActivity extends Activity {
 
                     boolean extractedFromAssets = false;
                     try (InputStream is = getAssets().open("destiny-child-2.9.5.apk")) {
-                        setUi("正在释放内置游戏本体...", "离线释放中（50.4 MB），无需等待下载", -1);
-                        appendLog("[APK] 释放内置纯净 destiny-child-2.9.5.apk...");
+                        setUi("正在准备《天命之子》游戏本体...", "离线准备中（约 2 秒）", -1);
                         File tmp = new File(cacheDir, "destiny-child-2.9.5.apk.tmp");
                         try (BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(tmp), 131072)) {
                             byte[] buf = new byte[131072];
@@ -1011,24 +1208,19 @@ public class InstallerActivity extends Activity {
                         if (apkFile.exists()) apkFile.delete();
                         tmp.renameTo(apkFile);
                         extractedFromAssets = apkFile.exists() && apkFile.length() > 50000000L;
-                        appendLog(String.format(Locale.US, "[APK] 内置本体释放完成 (%.2f MB)", apkFile.length() / 1048576.0));
-                    } catch (Exception ignored) {
-                        appendLog("[APK] 回退从 R2 多线程下载游戏本体...");
-                    }
+                    } catch (Exception ignored) {}
 
                     if (!extractedFromAssets) {
                         ParallelDownloader.download(
                                 Collections.singletonList(GAME_APK_URL),
                                 apkFile, 0, "", dlThreads,
-                                makeDlListener(1, 1, "destiny-child-2.9.5.apk", 0, 52800000L)
+                                makeDlListener(1, 1, "游戏本体", 0, 52800000L)
                         );
                     }
                     if (cancelled) return;
-                    appendLog("[APK] 呼起系统安装界面...");
-                    setUi("请在系统弹窗中点击「安装」游戏本体", "安装完成后返回本应用，执行步骤 2", 1000);
+                    setUi("请在弹出的窗口里点「安装」", "装完后点返回回到这里，继续下一步", 1000);
                     ui.post(new Runnable() {
-                        @Override
-                        public void run() {
+                        @Override public void run() {
                             Uri uri = Uri.parse("content://" + ApkFileProvider.AUTHORITY + "/destiny-child-2.9.5.apk");
                             Intent intent = new Intent(Intent.ACTION_VIEW);
                             intent.setDataAndType(uri, "application/vnd.android.package-archive");
@@ -1037,7 +1229,7 @@ public class InstallerActivity extends Activity {
                         }
                     });
                 } catch (Exception e) {
-                    setUi("游戏本体准备失败", String.valueOf(e.getMessage()), 0);
+                    setUi("准备游戏本体失败", String.valueOf(e.getMessage()), 0);
                     appendLog("[ERR] " + e.getMessage());
                 } finally {
                     working = false;
@@ -1057,21 +1249,20 @@ public class InstallerActivity extends Activity {
             public void run() {
                 try {
                     boolean directOk = canWriteDirectlyToGameDir();
-                    boolean safOk = !directOk && hasWorkingSafWrite();
+                    boolean adbOk = !directOk && isAdbReady();
+                    boolean safOk = !directOk && !adbOk && hasWorkingSafWrite();
                     SafExtractor saf = safOk ? new SafExtractor(getContentResolver(), safTreeUri) : null;
+                    boolean canExtract = directOk || adbOk || safOk;
 
                     File targetDir = directOk ? getGameFilesDir() : getFallbackDownloadDir();
                     if (!targetDir.exists()) targetDir.mkdirs();
 
-                    setUi("正在获取资源清单...", customBase != null ? customBase : "连接云端服务器", -1);
+                    setUi("正在连接服务器获取最新资源...", "请稍候几秒", -1);
                     JSONObject manifest = fetchManifest(customBase);
                     String serverAddr = manifest.optString("server_addr", DEFAULT_SERVER_ADDR);
                     JSONArray parts = manifest.optJSONArray("parts");
-                    if (parts == null || parts.length() == 0) {
-                        throw new IOException("资源清单为空，请检查网络或镜像地址");
-                    }
+                    if (parts == null || parts.length() == 0) throw new IOException("未能获取到下载清单，请检查网络");
 
-                    // Also scan local folders so any already-downloaded parts (e.g. from Netdisk) are reused automatically!
                     Map<String, File> localCache = scanLocalZips();
                     JSONObject installed = loadState(targetDir);
                     List<JSONObject> todo = new ArrayList<>();
@@ -1081,12 +1272,11 @@ public class InstallerActivity extends Activity {
                         String pid = p.getString("id");
                         String sha = p.optString("sha256", "");
                         long sz = p.optLong("size", 0L);
-                        String curSha = installed.optString(pid, "");
-                        if (!sha.isEmpty() && sha.equalsIgnoreCase(curSha)) {
-                            if (!directOk && !safOk && !new File(targetDir, p.getString("filename")).exists()) {
-                                // zip removed in fallback folder
+                        if (!sha.isEmpty() && sha.equalsIgnoreCase(installed.optString(pid, ""))) {
+                            if (!canExtract && !new File(targetDir, p.getString("filename")).exists()) {
+                                // missing
                             } else if (directOk && pid.contains("patch") && !new File(targetDir, "pack.pck").exists()) {
-                                // patch missing
+                                // missing
                             } else {
                                 continue;
                             }
@@ -1096,88 +1286,64 @@ public class InstallerActivity extends Activity {
                     }
 
                     if (todo.isEmpty()) {
-                        writeConfigAllModes(directOk, saf, targetDir, serverAddr);
-                        setUi("✅ 全部资源已是最新版本！",
-                                (directOk || safOk) ? "点击绿色按钮「启动《天命之子》」即可开玩" : "全部分包已在 Download/DestinyChildMod",
-                                1000);
-                        appendLog("[OK] 全部资源分包已校验最新。");
+                        writeConfigAllModes(directOk, adbOk, saf, targetDir, serverAddr);
+                        setUi("✅ 全部资源已经是最新啦！", canExtract ? "直接点下面绿色按钮「启动《天命之子》」开玩！" : "已保存到 Download/DestinyChildMod", 1000);
                         return;
                     }
-
-                    long freeBytes = targetDir.getUsableSpace();
-                    long maxPart = 0L;
-                    for (JSONObject p : todo) maxPart = Math.max(maxPart, p.optLong("size", 0L));
-                    long minNeed = (directOk || safOk)
-                            ? Math.max(maxPart + 512L * 1024L * 1024L, totalTodo + 300L * 1024L * 1024L)
-                            : totalTodo + 300L * 1024L * 1024L;
-                    if (freeBytes > 0 && freeBytes < minNeed) {
-                        throw new IOException(String.format(Locale.US,
-                                "剩余存储空间不足：当前 %.2f GB，预计至少需 %.2f GB",
-                                freeBytes / 1073741824.0, minNeed / 1073741824.0));
-                    }
-
-                    appendLog(String.format(Locale.US, "[Plan] 待处理 %d/%d 分包 (%.1f MB) · %d 线程 · %s",
-                            todo.size(), parts.length(), totalTodo / 1048576.0, dlThreads,
-                            directOk ? "原生直写" : (safOk ? "SAF直写" : "保存至Download")));
 
                     long doneBefore = 0L;
                     for (int idx = 0; idx < todo.size(); idx++) {
                         if (cancelled) return;
                         JSONObject p = todo.get(idx);
                         String pid = p.getString("id");
-                        String fn = p.getString("filename");
+                        final String fn = p.getString("filename");
                         long sz = p.optLong("size", 0L);
                         String sha = p.optString("sha256", "");
+                        final int pNum = idx + 1, pTot = todo.size();
 
                         List<String> urls = buildPartUrls(p, customBase);
-                        File zipFile = (directOk || safOk) ? new File(getDownloadTempDir(targetDir), ".tmp_" + fn) : new File(targetDir, fn);
+                        File zipFile = canExtract ? new File(getDownloadTempDir(targetDir), ".tmp_" + fn) : new File(targetDir, fn);
 
-                        // Reuse verified local file if user already downloaded it via Netdisk!
                         boolean reusedLocal = false;
                         File pre = localCache.get(fn);
                         if (pre != null && pre.isFile() && (sz <= 0 || pre.length() == sz)) {
-                            setUi(String.format(Locale.US, "复用本地分包 %d/%d (%s)...", idx + 1, todo.size(), fn),
-                                    "正在校验本地已有压缩包 SHA-256...", -1);
-                            if (ParallelDownloader.verifySha256(pre, sha, makeDlListener(idx + 1, todo.size(), fn, doneBefore, totalTodo))) {
+                            setUi(String.format(Locale.US, "发现本地已有第 %d/%d 个包，正在核对...", pNum, pTot), "核对完可免下载直接装", -1);
+                            if (ParallelDownloader.verifySha256(pre, sha, makeDlListener(pNum, pTot, fn, doneBefore, totalTodo))) {
                                 zipFile = pre;
                                 reusedLocal = true;
-                                appendLog(String.format(Locale.US, "[%d/%d] 免下载复用本地包: %s", idx + 1, todo.size(), pre.getAbsolutePath()));
                             }
                         }
 
                         if (!reusedLocal) {
-                            appendLog(String.format(Locale.US, "[%d/%d] %d线程下载 %s (%.1f MB)...",
-                                    idx + 1, todo.size(), dlThreads, fn, sz / 1048576.0));
-                            ParallelDownloader.download(
-                                    urls, zipFile, sz, sha, dlThreads,
-                                    makeDlListener(idx + 1, todo.size(), fn, doneBefore, totalTodo)
-                            );
+                            ParallelDownloader.download(urls, zipFile, sz, sha, dlThreads, makeDlListener(pNum, pTot, fn, doneBefore, totalTodo));
                             if (cancelled) return;
                         }
 
                         if (directOk) {
-                            setUi(String.format(Locale.US, "正在解压 %d/%d (%s)...", idx + 1, todo.size(), fn),
-                                    "写入游戏目录中，请保持前台", -1);
-                            int extracted = extractZipDirect(zipFile, targetDir, idx + 1, todo.size(), fn);
+                            setUi(String.format(Locale.US, "正在自动装入第 %d/%d 个包...", pNum, pTot), "请保持在本界面不要关闭", -1);
+                            extractZipDirect(zipFile, targetDir, pNum, pTot, fn);
                             writeConfigTxt(targetDir, serverAddr);
                             if (!reusedLocal) zipFile.delete();
-                            appendLog(String.format(Locale.US, "[%d/%d] 解压完成 (%d 文件)", idx + 1, todo.size(), extracted));
-                        } else if (safOk && saf != null) {
-                            setUi(String.format(Locale.US, "正在 SAF 直写解压 %d/%d (%s)...", idx + 1, todo.size(), fn),
-                                    "直写 Android/data 中，请保持前台", -1);
-                            final int pNum = idx + 1, pTot = todo.size();
-                            int extracted = saf.extractZip(zipFile, new SafExtractor.Callback() {
-                                @Override public void onFileExtracted(int count) {
-                                    setUi(String.format(Locale.US, "SAF 直写解压 %d/%d (%s)...", pNum, pTot, fn),
-                                            "已直写 " + count + " 个文件...", -1);
+                        } else if (adbOk) {
+                            setUi(String.format(Locale.US, "正在自动写入游戏第 %d/%d 个包...", pNum, pTot), "请保持在本界面不要关闭", -1);
+                            adbHelper.extractZipFile(zipFile, GAME_PKG, new WirelessAdbHelper.ExtractCallback() {
+                                @Override public void onProgress(int count, String lastFile) {
+                                    setUi(String.format(Locale.US, "正在自动写入游戏第 %d/%d 个包...", pNum, pTot), "已装入 " + count + " 个文件...", -1);
                                 }
                                 @Override public boolean isCancelled() { return cancelled; }
                             });
-                            writeConfigAllModes(false, saf, targetDir, serverAddr);
+                            adbHelper.writeConfigTxt(GAME_PKG, serverAddr, DEFAULT_PATCH_HOST);
                             if (!reusedLocal) zipFile.delete();
-                            appendLog(String.format(Locale.US, "[%d/%d] SAF 直写完成 (%d 文件)", idx + 1, todo.size(), extracted));
-                        } else {
-                            appendLog(String.format(Locale.US, "[%d/%d] 校验通过 -> %s", idx + 1, todo.size(), zipFile.getAbsolutePath()));
+                        } else if (safOk && saf != null) {
+                            setUi(String.format(Locale.US, "正在自动写入游戏第 %d/%d 个包...", pNum, pTot), "请保持在本界面不要关闭", -1);
+                            saf.extractZip(zipFile, new SafExtractor.Callback() {
+                                @Override public void onFileExtracted(int count) {
+                                    setUi(String.format(Locale.US, "正在自动写入游戏第 %d/%d 个包...", pNum, pTot), "已装入 " + count + " 个文件...", -1);
+                                }
+                                @Override public boolean isCancelled() { return cancelled; }
+                            });
+                            writeConfigAllModes(false, false, saf, targetDir, serverAddr);
+                            if (!reusedLocal) zipFile.delete();
                         }
 
                         installed.put(pid, sha);
@@ -1185,21 +1351,17 @@ public class InstallerActivity extends Activity {
                         doneBefore += Math.max(1L, sz);
                     }
 
-                    writeConfigAllModes(directOk, saf, targetDir, serverAddr);
-                    if (directOk || safOk) {
-                        setUi("✅ 全部资源安装完成！", "点击下方绿色按钮「启动《天命之子》」立即开玩", 1000);
-                        appendLog("[DONE] 全部就绪！");
+                    writeConfigAllModes(directOk, adbOk, saf, targetDir, serverAddr);
+                    if (canExtract) {
+                        setUi("🎉 全部安装完成！", "点下方绿色按钮「启动《天命之子》」立刻开玩！", 1000);
                     } else {
-                        setUi("✅ 全部资源下载并校验完成！",
-                                "已保存至 Download/DestinyChildMod；点下方「可选高级写入方式」复制一键写入命令或解压到游戏目录",
-                                1000);
-                        appendLog("[DONE] 全部校验完成 -> Download/DestinyChildMod");
+                        setUi("✅ 全部文件已下载完毕！", "点上方「第 2 步：开启自动安装」输一次 6 位数字，即可自动装进游戏！", 1000);
                     }
                 } catch (Exception e) {
                     if (cancelled) {
-                        setUi("已暂停下载", "已保存分片进度，下次点击可断点续传", 0);
+                        setUi("已暂停下载", "进度已保存，随时点按钮接着下", 0);
                     } else {
-                        setUi("任务中断（已保留断点进度）", String.valueOf(e.getMessage()), 0);
+                        setUi("下载遇到波动（进度已保留，直接再点一次继续）", String.valueOf(e.getMessage()), 0);
                         appendLog("[ERR] " + e.getMessage());
                     }
                 } finally {
@@ -1221,28 +1383,21 @@ public class InstallerActivity extends Activity {
                 try {
                     Map<String, File> found = scanLocalZips();
                     if (found.isEmpty()) {
-                        throw new IOException("未在 Download / 夸克 / 百度网盘目录找到资源 ZIP。请先下载完成后重试，或点击「选择单个 ZIP 包」手动指定。");
+                        throw new IOException("还没找到网盘下好的压缩包！请确认下载完成，或点上面「手动选压缩包」选中它。");
                     }
 
                     boolean directOk = canWriteDirectlyToGameDir();
-                    boolean safOk = !directOk && hasWorkingSafWrite();
+                    boolean adbOk = !directOk && isAdbReady();
+                    boolean safOk = !directOk && !adbOk && hasWorkingSafWrite();
                     SafExtractor saf = safOk ? new SafExtractor(getContentResolver(), safTreeUri) : null;
                     File targetDir = directOk ? getGameFilesDir() : getFallbackDownloadDir();
                     if (!targetDir.exists()) targetDir.mkdirs();
 
                     List<File> zips = new ArrayList<>(found.values());
-                    appendLog("[Local] 扫描到 " + zips.size() + " 个本地资源压缩包，开始处理...");
-
-                    if (!directOk && !safOk) {
-                        // In Android 14-16 fallback mode, ensure files are in or referenced cleanly, write config.txt
+                    if (!directOk && !adbOk && !safOk) {
                         writeConfigTxt(targetDir, DEFAULT_SERVER_ADDR);
-                        StringBuilder names = new StringBuilder();
-                        for (File z : zips) {
-                            names.append(z.getName()).append(" ");
-                            appendLog("[Local] 已识别: " + z.getAbsolutePath());
-                        }
-                        setUi("✅ 已检测到 " + zips.size() + " 个本地资源包！",
-                                "因 Android " + Build.VERSION.RELEASE + " 限制直写 Android/data，请展开下方「可选高级写入方式」用无线调试命令 / MT 管理器 / 电脑脚本写入游戏目录",
+                        setUi("✅ 已找到压缩包（" + zips.size() + " 个）！",
+                                "请先点上面的「第 2 步：点我开启自动安装」输一次 6 位数字，再点金色按钮就能自动装进游戏！",
                                 1000);
                         return;
                     }
@@ -1252,30 +1407,30 @@ public class InstallerActivity extends Activity {
                         File z = zips.get(i);
                         final String fn = z.getName();
                         final int curIdx = i + 1, tot = zips.size();
-                        appendLog(String.format(Locale.US, "[Local %d/%d] 正在解压 %s (%.1f MB)...",
-                                curIdx, tot, fn, z.length() / 1048576.0));
-                        setUi(String.format(Locale.US, "正在本地解压 %d/%d (%s)...", curIdx, tot, fn),
-                                "高速离线解压中，无需消耗流量", (i * 1000) / Math.max(1, tot));
-                        int cnt;
+                        setUi(String.format(Locale.US, "正在自动装入第 %d/%d 个压缩包...", curIdx, tot), "离线高速安装中，请保持前台", (i * 1000) / Math.max(1, tot));
                         if (directOk) {
-                            cnt = extractZipDirect(z, targetDir, curIdx, tot, fn);
+                            extractZipDirect(z, targetDir, curIdx, tot, fn);
+                        } else if (adbOk) {
+                            adbHelper.extractZipFile(z, GAME_PKG, new WirelessAdbHelper.ExtractCallback() {
+                                @Override public void onProgress(int count, String lastFile) {
+                                    setUi(String.format(Locale.US, "正在自动装入第 %d/%d 个压缩包...", curIdx, tot), "已装入 " + count + " 个文件...", -1);
+                                }
+                                @Override public boolean isCancelled() { return cancelled; }
+                            });
                         } else {
-                            cnt = saf.extractZip(z, new SafExtractor.Callback() {
+                            saf.extractZip(z, new SafExtractor.Callback() {
                                 @Override public void onFileExtracted(int count) {
-                                    setUi(String.format(Locale.US, "SAF 直写解压 %d/%d (%s)...", curIdx, tot, fn),
-                                            "已写入 " + count + " 个文件...", -1);
+                                    setUi(String.format(Locale.US, "正在自动装入第 %d/%d 个压缩包...", curIdx, tot), "已装入 " + count + " 个文件...", -1);
                                 }
                                 @Override public boolean isCancelled() { return cancelled; }
                             });
                         }
-                        appendLog(String.format(Locale.US, "[Local %d/%d] 解压完成 (%d 文件)", curIdx, tot, cnt));
                     }
 
-                    writeConfigAllModes(directOk, saf, targetDir, DEFAULT_SERVER_ADDR);
-                    setUi("✅ 本地资源导入完成！", "已写入服务器配置，点击下方绿色按钮即可启动《天命之子》", 1000);
-                    appendLog("[DONE] 本地离线导入全部完成！");
+                    writeConfigAllModes(directOk, adbOk, saf, targetDir, DEFAULT_SERVER_ADDR);
+                    setUi("🎉 全部安装完成！", "点下方绿色按钮「启动《天命之子》」立刻开玩！", 1000);
                 } catch (Exception e) {
-                    setUi("本地导入提示", String.valueOf(e.getMessage()), 0);
+                    setUi("提示", String.valueOf(e.getMessage()), 0);
                     appendLog("[ERR] " + e.getMessage());
                 } finally {
                     working = false;
@@ -1295,21 +1450,30 @@ public class InstallerActivity extends Activity {
             public void run() {
                 try {
                     boolean directOk = canWriteDirectlyToGameDir();
-                    boolean safOk = !directOk && hasWorkingSafWrite();
+                    boolean adbOk = !directOk && isAdbReady();
+                    boolean safOk = !directOk && !adbOk && hasWorkingSafWrite();
                     SafExtractor saf = safOk ? new SafExtractor(getContentResolver(), safTreeUri) : null;
-                    if (!directOk && !safOk) {
-                        throw new IOException("当前 Android " + Build.VERSION.RELEASE + " 未开启直写权限，请先展开「可选高级写入方式」授权直写或使用无线调试/电脑脚本导入该 ZIP。");
+                    if (!directOk && !adbOk && !safOk) {
+                        throw new IOException("请先点上面的「第 2 步：开启自动安装」输一次 6 位数字，再选压缩包就能全自动装进游戏！");
                     }
                     File targetDir = directOk ? getGameFilesDir() : getFallbackDownloadDir();
                     if (!targetDir.exists()) targetDir.mkdirs();
 
-                    setUi("正在解压所选 ZIP 资源包...", "离线直写中，请保持前台", -1);
-                    appendLog("[Pick] 读取所选 ZIP: " + zipUri.getLastPathSegment());
+                    setUi("正在把所选压缩包装进游戏...", "离线高速装入中，请保持前台不要切走", -1);
                     if (directOk) {
                         try (InputStream is = getContentResolver().openInputStream(zipUri)) {
-                            if (is == null) throw new IOException("无法读取所选文件");
-                            int cnt = extractZipStreamDirect(is, targetDir, 1, 1, "所选压缩包");
-                            appendLog("[Pick] 解压完成 (" + cnt + " 文件)");
+                            if (is == null) throw new IOException("打不开所选压缩包");
+                            extractZipStreamDirect(is, targetDir, 1, 1, "游戏资源包");
+                        }
+                    } else if (adbOk) {
+                        try (InputStream is = getContentResolver().openInputStream(zipUri)) {
+                            if (is == null) throw new IOException("打不开所选压缩包");
+                            adbHelper.extractZipStream(new BufferedInputStream(is, 131072), GAME_PKG, new WirelessAdbHelper.ExtractCallback() {
+                                @Override public void onProgress(int count, String lastFile) {
+                                    setUi("正在自动装进游戏...", "已装入 " + count + " 个文件...", -1);
+                                }
+                                @Override public boolean isCancelled() { return cancelled; }
+                            });
                         }
                     } else if (saf != null) {
                         File tmp = new File(getExternalCacheDir() != null ? getExternalCacheDir() : getCacheDir(), "picked_import.zip");
@@ -1322,19 +1486,18 @@ public class InstallerActivity extends Activity {
                                 bos.write(b, 0, n);
                             }
                         }
-                        int cnt = saf.extractZip(tmp, new SafExtractor.Callback() {
+                        saf.extractZip(tmp, new SafExtractor.Callback() {
                             @Override public void onFileExtracted(int count) {
-                                setUi("SAF 直写解压所选 ZIP...", "已写入 " + count + " 个文件...", -1);
+                                setUi("正在自动装进游戏...", "已装入 " + count + " 个文件...", -1);
                             }
                             @Override public boolean isCancelled() { return cancelled; }
                         });
                         tmp.delete();
-                        appendLog("[Pick] SAF 直写完成 (" + cnt + " 文件)");
                     }
-                    writeConfigAllModes(directOk, saf, targetDir, DEFAULT_SERVER_ADDR);
-                    setUi("✅ 所选 ZIP 导入完成！", "点击下方绿色按钮启动游戏", 1000);
+                    writeConfigAllModes(directOk, adbOk, saf, targetDir, DEFAULT_SERVER_ADDR);
+                    setUi("🎉 全部安装完成！", "点下方绿色按钮「启动《天命之子》」立刻开玩！", 1000);
                 } catch (Exception e) {
-                    setUi("ZIP 导入提示", String.valueOf(e.getMessage()), 0);
+                    setUi("提示", String.valueOf(e.getMessage()), 0);
                     appendLog("[ERR] " + e.getMessage());
                 } finally {
                     working = false;
@@ -1357,9 +1520,7 @@ public class InstallerActivity extends Activity {
     private List<String> buildPartUrls(JSONObject part, String customBase) {
         List<String> urls = new ArrayList<>();
         String fn = part.optString("filename", "");
-        if (customBase != null && !customBase.isEmpty() && !fn.isEmpty()) {
-            urls.add(customBase + "/" + fn);
-        }
+        if (customBase != null && !customBase.isEmpty() && !fn.isEmpty()) urls.add(customBase + "/" + fn);
         JSONArray mirrors = part.optJSONArray("urls");
         if (mirrors != null) {
             for (int i = 0; i < mirrors.length(); i++) {
@@ -1368,13 +1529,9 @@ public class InstallerActivity extends Activity {
             }
         }
         String primary = part.optString("url", "").trim();
-        if (!primary.isEmpty() && !urls.contains(primary)) {
-            urls.add(primary);
-        }
+        if (!primary.isEmpty() && !urls.contains(primary)) urls.add(primary);
         String r2Fallback = DEFAULT_R2_BASE + "/" + fn;
-        if (!fn.isEmpty() && !urls.contains(r2Fallback)) {
-            urls.add(r2Fallback);
-        }
+        if (!fn.isEmpty() && !urls.contains(r2Fallback)) urls.add(r2Fallback);
         return urls;
     }
 
@@ -1391,38 +1548,28 @@ public class InstallerActivity extends Activity {
                 if (speedMBps > 0.05) {
                     long remBytes = Math.max(0L, (totalBytes - doneBefore - currentPartBytes));
                     long etaSec = (long) ((remBytes / 1048576.0) / speedMBps);
-                    etaStr = String.format(Locale.US, " · 约剩 %d分%02d秒", etaSec / 60, etaSec % 60);
+                    etaStr = String.format(Locale.US, " · 约剩 %d 分 %02d 秒", etaSec / 60, etaSec % 60);
                 }
                 setUi(
-                        String.format(Locale.US, "下载分包 %d/%d (%.1f%%) · %d线程", partNum, partTotal, pct, activeThreads),
-                        String.format(Locale.US, "%s · %.1f / %.1f MB · %.2f MB/s%s",
-                                fn, currentPartBytes / 1048576.0, partTotalBytes / 1048576.0, speedMBps, etaStr),
+                        String.format(Locale.US, "正在下载第 %d/%d 个包 (%.1f%%)", partNum, partTotal, pct),
+                        String.format(Locale.US, "速度 %.2f MB/s · %.0f / %.0f MB%s",
+                                speedMBps, currentPartBytes / 1048576.0, partTotalBytes / 1048576.0, etaStr),
                         overall
                 );
             }
 
-            @Override
-            public void onStatus(String title, String detail) {
-                setUi(title, detail, -1);
-            }
-
-            @Override
-            public boolean isCancelled() {
-                return cancelled;
-            }
+            @Override public void onStatus(String title, String detail) { setUi(title, detail, -1); }
+            @Override public boolean isCancelled() { return cancelled; }
         };
     }
 
-    private void writeConfigAllModes(boolean directOk, SafExtractor saf, File fallbackDir, String serverAddr) {
+    private void writeConfigAllModes(boolean directOk, boolean adbOk, SafExtractor saf, File fallbackDir, String serverAddr) {
         String addr = (serverAddr != null && !serverAddr.trim().isEmpty()) ? serverAddr.trim() : DEFAULT_SERVER_ADDR;
         String content = "{\n\"server_addr\":\"" + addr + "\",\n\"patch_addr\":\"" + DEFAULT_PATCH_HOST + "\"\n}\n";
-        if (directOk) {
-            writeConfigTxt(getGameFilesDir(), addr);
-        } else if (saf != null) {
-            try { saf.writeTextFile("config.txt", content); } catch (Exception ignored) {}
-        } else if (fallbackDir != null) {
-            writeConfigTxt(fallbackDir, addr);
-        }
+        if (directOk) writeConfigTxt(getGameFilesDir(), addr);
+        else if (adbOk) { try { adbHelper.writeConfigTxt(GAME_PKG, addr, DEFAULT_PATCH_HOST); } catch (Exception ignored) {} }
+        else if (saf != null) { try { saf.writeTextFile("config.txt", content); } catch (Exception ignored) {} }
+        else if (fallbackDir != null) writeConfigTxt(fallbackDir, addr);
     }
 
     private void writeConfigTxt(File filesDir, String serverAddr) {
@@ -1433,25 +1580,21 @@ public class InstallerActivity extends Activity {
             try (FileOutputStream fos = new FileOutputStream(new File(filesDir, "config.txt"))) {
                 fos.write(content.getBytes(StandardCharsets.UTF_8));
             }
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) {}
     }
 
     private JSONObject fetchManifest(String customBase) throws Exception {
         List<String> candidates = new ArrayList<>();
-        if (customBase != null && !customBase.isEmpty()) {
-            candidates.add(customBase + "/manifest.json");
-        }
+        if (customBase != null && !customBase.isEmpty()) candidates.add(customBase + "/manifest.json");
         candidates.add(MANIFEST_PRIMARY);
         candidates.add(MANIFEST_FALLBACK);
-
         Exception lastErr = null;
         for (String u : candidates) {
             try {
                 HttpURLConnection conn = ParallelDownloader.openConn(u, 0, -1);
                 try {
                     int code = conn.getResponseCode();
-                    if (code < 200 || code >= 300) throw new IOException("HTTP " + code);
+                    if (code < 200 || code >= 300) throw new IOException("网络错误 " + code);
                     try (InputStream is = conn.getInputStream(); ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
                         byte[] buf = new byte[8192];
                         int n;
@@ -1463,14 +1606,10 @@ public class InstallerActivity extends Activity {
                         }
                         if (obj.optJSONArray("parts") != null && obj.optJSONArray("parts").length() > 0) return obj;
                     }
-                } finally {
-                    conn.disconnect();
-                }
-            } catch (Exception e) {
-                lastErr = e;
-            }
+                } finally { conn.disconnect(); }
+            } catch (Exception e) { lastErr = e; }
         }
-        throw (lastErr != null ? lastErr : new IOException("无法读取清单"));
+        throw (lastErr != null ? lastErr : new IOException("连接服务器失败，请检查网络"));
     }
 
     private int extractZipDirect(File zipFile, File destRoot, int partNum, int partTotal, String fn) throws IOException {
@@ -1490,17 +1629,10 @@ public class InstallerActivity extends Activity {
                 if (cancelled) return count;
                 String name = entry.getName().replace('\\', '/');
                 while (name.startsWith("/")) name = name.substring(1);
-                // Strip leading "files/" wrapper if user imported an all-in-one archive with files/ prefix
                 if (name.startsWith("files/")) name = name.substring(6);
-                if (name.isEmpty() || name.contains("..")) {
-                    zis.closeEntry();
-                    continue;
-                }
+                if (name.isEmpty() || name.contains("..")) { zis.closeEntry(); continue; }
                 File out = new File(destRoot, name);
-                if (!out.getCanonicalPath().startsWith(rootCanon)) {
-                    zis.closeEntry();
-                    continue;
-                }
+                if (!out.getCanonicalPath().startsWith(rootCanon)) { zis.closeEntry(); continue; }
                 if (entry.isDirectory()) {
                     out.mkdirs();
                 } else {
@@ -1514,8 +1646,8 @@ public class InstallerActivity extends Activity {
                     long now = System.currentTimeMillis();
                     if (now - lastUi >= 400) {
                         final int c = count;
-                        setUi(String.format(Locale.US, "正在解压 %d/%d (%s)...", partNum, partTotal, fn),
-                                String.format(Locale.US, "已写入 %d 个资源文件...", c), -1);
+                        setUi(String.format(Locale.US, "正在自动装入第 %d/%d 个包...", partNum, partTotal),
+                                "已装入 " + c + " 个文件...", -1);
                         lastUi = now;
                     }
                 }
@@ -1528,32 +1660,25 @@ public class InstallerActivity extends Activity {
     private void launchGame() {
         try {
             Intent i = getPackageManager().getLaunchIntentForPackage(GAME_PKG);
-            if (i == null) {
-                setUi("尚未安装游戏本体", "请先点击步骤 1 安装内置《天命之子》游戏本体", 0);
-                return;
-            }
+            if (i == null) { setUi("还没安装游戏本体", "先点最上面的「第 1 步」安装游戏本体", 0); return; }
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
-        } catch (Exception e) {
-            setUi("启动游戏失败", String.valueOf(e.getMessage()), 0);
-        }
+        } catch (Exception e) { setUi("启动游戏失败", String.valueOf(e.getMessage()), 0); }
     }
 
     private void appendLog(final String line) {
         ui.post(new Runnable() {
-            @Override
-            public void run() {
+            @Override public void run() {
                 if (logBuf.length() > 3500) logBuf.delete(0, 1200);
                 logBuf.append(line).append('\n');
-                logTv.setText(logBuf.toString());
+                if (logTv != null) logTv.setText(logBuf.toString());
             }
         });
     }
 
     private void setUi(final String st, final String dt, final int permille) {
         ui.post(new Runnable() {
-            @Override
-            public void run() {
+            @Override public void run() {
                 statusTv.setText(st);
                 detailTv.setText(dt);
                 if (permille >= 0) {
@@ -1568,8 +1693,7 @@ public class InstallerActivity extends Activity {
 
     private void setWorkingUi(final boolean isWork) {
         ui.post(new Runnable() {
-            @Override
-            public void run() {
+            @Override public void run() {
                 btnPrimaryAction.setEnabled(!isWork);
                 btnInstallGame.setEnabled(!isWork);
                 btnPerm.setEnabled(!isWork);
@@ -1599,8 +1723,7 @@ public class InstallerActivity extends Activity {
                     return new JSONObject(bos.toString("UTF-8"));
                 }
             }
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) {}
         return new JSONObject();
     }
 
@@ -1612,7 +1735,6 @@ public class InstallerActivity extends Activity {
                 fos.write(st.toString(2).getBytes(StandardCharsets.UTF_8));
             }
             tmp.renameTo(dst);
-        } catch (Exception ignored) {
-        }
+        } catch (Exception ignored) {}
     }
 }
