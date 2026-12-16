@@ -620,7 +620,7 @@ public class InstallerActivity extends Activity {
         btnMt.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openFileManagerHelper(); }
         });
-        Button btnCfg = makeBtn("修复权限与连接", "#2A3348", "#D7E3F8", dp);
+        Button btnCfg = makeBtn("修复权限 / 切极速服", "#2A3348", "#D7E3F8", dp);
         btnCfg.setTextSize(11.5f);
         btnCfg.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { writeConfigTxtAction(); }
@@ -643,7 +643,7 @@ public class InstallerActivity extends Activity {
         logTv.setTypeface(Typeface.MONOSPACE);
         logTv.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
         logTv.setBackground(roundRect("#0A0D15", "#1C2438", 8 * dp, 1));
-        logTv.setText("[Ready] 安装器 v2.2.1 已就绪（直写与无线双通道全自动修复 Android 11-16 权限）\n");
+        logTv.setText("[Ready] 安装器 v2.2.2 已就绪（新加坡直连极速服 + Android 11-16 权限自愈）\n");
         card.addView(logTv, marginLp(dp, 2, 0));
 
         root.addView(card, new LinearLayout.LayoutParams(
@@ -1171,7 +1171,7 @@ public class InstallerActivity extends Activity {
                         boolean readable = verifyDirectGameDataReadable(gdir);
                         appendLog("[Direct-修复] fixedFiles=" + fixedFiles + " readable=" + readable);
                         if (readable && fixedFiles >= 80000) {
-                            setUi("🎉 权限与配置修复成功！", "已修好 " + fixedFiles + " 个游戏文件的跨应用读取权限，直接点绿色按钮启动游戏！", 1000);
+                            setUi("🎉 权限与极速线路已就绪！", "已切换到新加坡直连服并修好 " + fixedFiles + " 个文件权限；玩前请关闭「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
                             toast("✅ 权限与配置已修复，直接启动游戏！");
                         } else {
                             setUi("已修复服务器配置，但游戏数据还不完整", "当前检测到 " + fixedFiles + " 个文件，请点金色按钮安装完整资源包", 500);
@@ -1532,7 +1532,7 @@ public class InstallerActivity extends Activity {
 
                     writeConfigAllModes(directOk, adbOk, saf, targetDir, serverAddr);
                     if (canExtract) {
-                        setUi("🎉 全部安装完成！", "点下方绿色按钮「启动《天命之子》」立刻开玩！", 1000);
+                        setUi("🎉 全部安装完成！", "如曾开启过「无线调试/开发者选项」，请先去系统设置将其关闭（防 00000018），再点下方绿色按钮开玩！", 1000);
                     } else {
                         setUi("✅ 全部文件已下载完毕！", "点上方「第 2 步：开启自动安装」输一次 6 位数字，即可自动装进游戏！", 1000);
                     }
@@ -1612,7 +1612,7 @@ public class InstallerActivity extends Activity {
                             appendLog("[Direct-检查] files=" + fixedFiles + " readable=" + readable);
                             if (readable && fixedFiles >= 80000) {
                                 writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
-                                setUi("🎉 游戏数据已完整并修复权限！", "已修好 " + fixedFiles + " 个文件读取权限（含字体与登录UI），直接点绿色按钮启动游戏！", 1000);
+                                setUi("🎉 已切换新加坡极速服并修复权限！", "检测到 " + fixedFiles + " 个文件完整可读；玩前请先关闭手机「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
                                 return;
                             }
                         } else if (adbOk) {
@@ -1671,7 +1671,7 @@ public class InstallerActivity extends Activity {
                     }
 
                     writeConfigAllModes(directOk, adbOk, saf, targetDir, DEFAULT_SERVER_ADDR);
-                    setUi("🎉 全部安装完成！", "点下方绿色按钮「启动《天命之子》」立刻开玩！", 1000);
+                    setUi("🎉 全部安装完成！", "如曾开启过「无线调试/开发者选项」，请先去系统设置将其关闭（防 00000018），再点下方绿色按钮开玩！", 1000);
                 } catch (Exception e) {
                     setUi("提示", String.valueOf(e.getMessage()), 0);
                     appendLog("[ERR] " + e.getMessage());
@@ -1738,7 +1738,7 @@ public class InstallerActivity extends Activity {
                         tmp.delete();
                     }
                     writeConfigAllModes(directOk, adbOk, saf, targetDir, DEFAULT_SERVER_ADDR);
-                    setUi("🎉 全部安装完成！", "点下方绿色按钮「启动《天命之子》」立刻开玩！", 1000);
+                    setUi("🎉 全部安装完成！", "如曾开启过「无线调试/开发者选项」，请先去系统设置将其关闭（防 00000018），再点下方绿色按钮开玩！", 1000);
                 } catch (Exception e) {
                     setUi("提示", String.valueOf(e.getMessage()), 0);
                     appendLog("[ERR] " + e.getMessage());
