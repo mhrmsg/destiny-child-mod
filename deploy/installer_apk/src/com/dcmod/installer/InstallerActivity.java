@@ -21,6 +21,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.DocumentsContract;
 import android.provider.Settings;
+import android.system.Os;
+import android.system.StructStat;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
@@ -49,6 +51,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Enumeration;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -56,6 +60,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 
 public class InstallerActivity extends Activity {
@@ -638,7 +643,7 @@ public class InstallerActivity extends Activity {
         logTv.setTypeface(Typeface.MONOSPACE);
         logTv.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
         logTv.setBackground(roundRect("#0A0D15", "#1C2438", 8 * dp, 1));
-        logTv.setText("[Ready] 安装器 v2.2.0 已就绪（已内置 Android 11-16 目录权限自动修复）\n");
+        logTv.setText("[Ready] 安装器 v2.2.1 已就绪（直写与无线双通道全自动修复 Android 11-16 权限）\n");
         card.addView(logTv, marginLp(dp, 2, 0));
 
         root.addView(card, new LinearLayout.LayoutParams(
@@ -989,15 +994,97 @@ public class InstallerActivity extends Activity {
         return new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "DestinyChildMod");
     }
 
+    private static void chmodPath(File f, int mode) {
+        if (f == null) return;
+        try {
+            if (Build.VERSION.SDK_INT >= 21) {
+                Os.chmod(f.getAbsolutePath(), mode);
+                return;
+            }
+        } catch (Throwable ignored) {}
+        try {
+            f.setReadable(true, false);
+            f.setWritable(true, false);
+            if (f.isDirectory()) f.setExecutable(true, false);
+        } catch (Throwable ignored) {}
+    }
+
+    private static boolean isWorldAccessible(File f, boolean needExec) {
+        if (f == null || !f.exists()) return false;
+        try {
+            if (Build.VERSION.SDK_INT >= 21) {
+                StructStat st = Os.stat(f.getAbsolutePath());
+                int mask = needExec ? 0005 : 0004;
+                return (st.st_mode & mask) == mask;
+            }
+        } catch (Throwable ignored) {}
+        return f.canRead();
+    }
+
+    private static int fixDirectTreePermissions(File root) {
+        if (root == null || !root.exists()) return 0;
+        chmodPath(root, 0777);
+        int count = 0;
+        java.util.ArrayDeque<File> stack = new java.util.ArrayDeque<>();
+        stack.push(root);
+        while (!stack.isEmpty()) {
+            File cur = stack.pop();
+            File[] children = cur.listFiles();
+            if (children == null) continue;
+            for (File c : children) {
+                if (c.isDirectory()) {
+                    chmodPath(c, 0777);
+                    stack.push(c);
+                } else {
+                    chmodPath(c, 0666);
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    private static boolean verifyDirectGameDataReadable(File filesDir) {
+        if (filesDir == null || !filesDir.isDirectory()) return false;
+        File pack = new File(filesDir, "pack.pck");
+        File login = new File(filesDir, "ux/default/login_agreement.mvd");
+        File font = new File(filesDir, "font/daum_regular.ttf");
+        if (!pack.isFile() || pack.length() < 1000000L) return false;
+        if (!login.isFile() || login.length() < 1000L) return false;
+        if (!font.isFile() || font.length() < 100000L) return false;
+        if (!isWorldAccessible(login, false) || !isWorldAccessible(font, false)) return false;
+        String[] dirs = new String[]{"ux", "ux/default", "font", "asset", "bgm", "effect", "sound", "stage", "ui", "ux_default"};
+        for (String d : dirs) {
+            File df = new File(filesDir, d);
+            if (df.isDirectory() && !isWorldAccessible(df, true)) return false;
+        }
+        return true;
+    }
+
     private boolean canWriteDirectlyToGameDir() {
         try {
             File dir = getGameFilesDir();
             if (!dir.exists()) dir.mkdirs();
             if (!dir.isDirectory()) return false;
-            File probe = new File(dir, ".dc_write_probe");
-            try (FileOutputStream fos = new FileOutputStream(probe)) { fos.write('1'); }
-            probe.delete();
-            return true;
+            // Probe nested subdir + file AND verify Os.chmod(0777/0666) actually grants world read/exec!
+            // On Android 11-16 ROMs (e.g. Honor MagicOS), app-created files default to 0770/0660 owned by
+            // installer UID; only use direct write if Os.chmod can actually make them readable by game UID!
+            File probeDir = new File(dir, ".dc_probe_dir/sub");
+            if (!probeDir.exists()) probeDir.mkdirs();
+            if (!probeDir.isDirectory()) return false;
+            File probeParent = probeDir.getParentFile();
+            chmodPath(probeParent, 0777);
+            chmodPath(probeDir, 0777);
+            File probeFile = new File(probeDir, "p.txt");
+            try (FileOutputStream fos = new FileOutputStream(probeFile)) { fos.write('1'); }
+            chmodPath(probeFile, 0666);
+            boolean permOk = isWorldAccessible(probeParent, true)
+                    && isWorldAccessible(probeDir, true)
+                    && isWorldAccessible(probeFile, false);
+            probeFile.delete();
+            probeDir.delete();
+            if (probeParent != null) probeParent.delete();
+            return permOk;
         } catch (Exception e) { return false; }
     }
 
@@ -1077,8 +1164,19 @@ public class InstallerActivity extends Activity {
             public void run() {
                 try {
                     if (canWriteDirectlyToGameDir()) {
-                        writeConfigTxt(getGameFilesDir(), DEFAULT_SERVER_ADDR);
-                        toast("✅ 已修复服务器连接配置！");
+                        setUi("正在修复游戏目录权限与服务器配置...", "约 2 秒完成（解决乱码/卡漫画界面）", -1);
+                        File gdir = getGameFilesDir();
+                        int fixedFiles = fixDirectTreePermissions(gdir);
+                        writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
+                        boolean readable = verifyDirectGameDataReadable(gdir);
+                        appendLog("[Direct-修复] fixedFiles=" + fixedFiles + " readable=" + readable);
+                        if (readable && fixedFiles >= 80000) {
+                            setUi("🎉 权限与配置修复成功！", "已修好 " + fixedFiles + " 个游戏文件的跨应用读取权限，直接点绿色按钮启动游戏！", 1000);
+                            toast("✅ 权限与配置已修复，直接启动游戏！");
+                        } else {
+                            setUi("已修复服务器配置，但游戏数据还不完整", "当前检测到 " + fixedFiles + " 个文件，请点金色按钮安装完整资源包", 500);
+                            toast("配置已修复，当前文件数：" + fixedFiles);
+                        }
                     } else if (isAdbReady()) {
                         setUi("正在修复游戏目录权限与服务器配置...", "约 2 秒完成（解决卡漫画/文件无法读取）", -1);
                         adbHelper.fixGameDirPermissions(GAME_PKG);
@@ -1502,16 +1600,30 @@ public class InstallerActivity extends Activity {
                         return;
                     }
 
-                    // Fast repair path: if Android 11-16 ADB already has all 80k+ files on disk
-                    // and only had broken 2770 subdir permissions from an older installer, repair in 2 seconds!
-                    if (adbOk && zips.size() == 1 && remoteOnlyPaths.isEmpty() && zips.get(0).length() > 5_000_000_000L) {
-                        setUi("正在检查已有游戏数据与目录权限...", "若已完整解压将 2 秒自动修复，免重复等待", -1);
-                        WirelessAdbHelper.GameDataStatus existing = adbHelper.repairAndVerifyGameData(GAME_PKG);
-                        appendLog("[检查] 现有数据状态: " + existing.summary);
-                        if (existing.isCompleteAndReadable()) {
-                            writeConfigAllModes(false, true, null, targetDir, DEFAULT_SERVER_ADDR);
-                            setUi("🎉 游戏数据已完整并修复权限！", "检测到 " + existing.fileCount + " 个文件全部可读，直接点绿色按钮「启动《天命之子》」开玩！", 1000);
-                            return;
+                    // Fast repair path for BOTH directOk (Honor/MagicOS MANAGE_EXTERNAL_STORAGE) and adbOk:
+                    // If 80k+ files are already extracted on disk and only had 0770/0660 permissions from an older
+                    // installer, fix all permissions in ~2 seconds instead of re-extracting 9.1 GB!
+                    if (zips.size() == 1 && remoteOnlyPaths.isEmpty() && zips.get(0).length() > 5_000_000_000L) {
+                        if (directOk) {
+                            setUi("正在检查已有游戏数据与目录权限...", "若已完整解压将 2 秒自动修复权限（解决乱码/卡漫画），免重复等待", -1);
+                            File gdir = getGameFilesDir();
+                            int fixedFiles = fixDirectTreePermissions(gdir);
+                            boolean readable = verifyDirectGameDataReadable(gdir);
+                            appendLog("[Direct-检查] files=" + fixedFiles + " readable=" + readable);
+                            if (readable && fixedFiles >= 80000) {
+                                writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
+                                setUi("🎉 游戏数据已完整并修复权限！", "已修好 " + fixedFiles + " 个文件读取权限（含字体与登录UI），直接点绿色按钮启动游戏！", 1000);
+                                return;
+                            }
+                        } else if (adbOk) {
+                            setUi("正在检查已有游戏数据与目录权限...", "若已完整解压将 2 秒自动修复，免重复等待", -1);
+                            WirelessAdbHelper.GameDataStatus existing = adbHelper.repairAndVerifyGameData(GAME_PKG);
+                            appendLog("[检查] 现有数据状态: " + existing.summary);
+                            if (existing.isCompleteAndReadable()) {
+                                writeConfigAllModes(false, true, null, targetDir, DEFAULT_SERVER_ADDR);
+                                setUi("🎉 游戏数据已完整并修复权限！", "检测到 " + existing.fileCount + " 个文件全部可读，直接点绿色按钮「启动《天命之子》」开玩！", 1000);
+                                return;
+                            }
                         }
                     }
 
@@ -1708,9 +1820,11 @@ public class InstallerActivity extends Activity {
             if (!filesDir.exists()) filesDir.mkdirs();
             String addr = (serverAddr != null && !serverAddr.trim().isEmpty()) ? serverAddr.trim() : DEFAULT_SERVER_ADDR;
             String content = "{\n\"server_addr\":\"" + addr + "\",\n\"patch_addr\":\"" + DEFAULT_PATCH_HOST + "\"\n}\n";
-            try (FileOutputStream fos = new FileOutputStream(new File(filesDir, "config.txt"))) {
+            File cfg = new File(filesDir, "config.txt");
+            try (FileOutputStream fos = new FileOutputStream(cfg)) {
                 fos.write(content.getBytes(StandardCharsets.UTF_8));
             }
+            chmodPath(cfg, 0666);
         } catch (Exception ignored) {}
     }
 
@@ -1743,17 +1857,86 @@ public class InstallerActivity extends Activity {
         throw (lastErr != null ? lastErr : new IOException("连接服务器失败，请检查网络"));
     }
 
-    private int extractZipDirect(File zipFile, File destRoot, int partNum, int partTotal, String fn) throws IOException {
-        try (InputStream is = new BufferedInputStream(new FileInputStream(zipFile), 131072)) {
-            return extractZipStreamDirect(is, destRoot, partNum, partTotal, fn);
+    private static void ensureWorldWritableDirs(File destRoot, File dir, Set<String> chmodDone) {
+        if (dir == null) return;
+        java.util.ArrayList<File> chain = new java.util.ArrayList<>();
+        File cur = dir;
+        String rootPath = destRoot.getAbsolutePath();
+        while (cur != null && !cur.getAbsolutePath().equals(rootPath)) {
+            if (chmodDone.contains(cur.getAbsolutePath())) break;
+            chain.add(cur);
+            cur = cur.getParentFile();
+        }
+        if (!dir.exists()) dir.mkdirs();
+        for (int i = chain.size() - 1; i >= 0; i--) {
+            File d = chain.get(i);
+            if (d.isDirectory()) {
+                chmodPath(d, 0777);
+                chmodDone.add(d.getAbsolutePath());
+            }
         }
     }
 
-    private int extractZipStreamDirect(InputStream rawIs, File destRoot, int partNum, int partTotal, String fn) throws IOException {
+    private int extractZipDirect(File zipFile, File destRoot, int partNum, int partTotal, String fn) throws IOException {
+        chmodPath(destRoot, 0777);
         String rootCanon = destRoot.getCanonicalPath() + File.separator;
         byte[] buf = new byte[65536];
         int count = 0;
         long lastUi = 0;
+        Set<String> chmodDirs = new HashSet<>();
+        try (ZipFile zf = new ZipFile(zipFile)) {
+            int totalEntries = zf.size();
+            Enumeration<? extends ZipEntry> en = zf.entries();
+            while (en.hasMoreElements()) {
+                if (cancelled) return count;
+                ZipEntry entry = en.nextElement();
+                String name = entry.getName().replace('\\', '/');
+                while (name.startsWith("/")) name = name.substring(1);
+                if (name.startsWith("files/")) name = name.substring(6);
+                if (name.isEmpty() || name.contains("..")) continue;
+                File out = new File(destRoot, name);
+                if (!out.getCanonicalPath().startsWith(rootCanon)) continue;
+                if (entry.isDirectory()) {
+                    ensureWorldWritableDirs(destRoot, out, chmodDirs);
+                } else {
+                    ensureWorldWritableDirs(destRoot, out.getParentFile(), chmodDirs);
+                    try (InputStream eis = zf.getInputStream(entry);
+                         BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(out), 65536)) {
+                        int n;
+                        while ((n = eis.read(buf)) != -1) bos.write(buf, 0, n);
+                    }
+                    chmodPath(out, 0666);
+                    count++;
+                    long now = System.currentTimeMillis();
+                    if (now - lastUi >= 300 || count == totalEntries) {
+                        int perm = totalEntries > 0 ? (count * 1000) / totalEntries : -1;
+                        String info = totalEntries > 0
+                                ? ("已装入 " + count + " / " + totalEntries + " 个文件 (" + (count * 100 / totalEntries) + "%)")
+                                : ("已装入 " + count + " 个文件...");
+                        setUi(String.format(Locale.US, "正在自动装入第 %d/%d 个包...", partNum, partTotal), info, perm);
+                        lastUi = now;
+                    }
+                }
+            }
+        }
+        if (!cancelled && zipFile.length() > 5_000_000_000L) {
+            if (!verifyDirectGameDataReadable(destRoot)) {
+                fixDirectTreePermissions(destRoot);
+                if (!verifyDirectGameDataReadable(destRoot)) {
+                    throw new IOException("完整包解压后权限校验未通过，请改用无线调试模式重装");
+                }
+            }
+        }
+        return count;
+    }
+
+    private int extractZipStreamDirect(InputStream rawIs, File destRoot, int partNum, int partTotal, String fn) throws IOException {
+        chmodPath(destRoot, 0777);
+        String rootCanon = destRoot.getCanonicalPath() + File.separator;
+        byte[] buf = new byte[65536];
+        int count = 0;
+        long lastUi = 0;
+        Set<String> chmodDirs = new HashSet<>();
         try (ZipInputStream zis = new ZipInputStream(rawIs)) {
             ZipEntry entry;
             while ((entry = zis.getNextEntry()) != null) {
@@ -1765,14 +1948,14 @@ public class InstallerActivity extends Activity {
                 File out = new File(destRoot, name);
                 if (!out.getCanonicalPath().startsWith(rootCanon)) { zis.closeEntry(); continue; }
                 if (entry.isDirectory()) {
-                    out.mkdirs();
+                    ensureWorldWritableDirs(destRoot, out, chmodDirs);
                 } else {
-                    File parent = out.getParentFile();
-                    if (parent != null && !parent.exists()) parent.mkdirs();
+                    ensureWorldWritableDirs(destRoot, out.getParentFile(), chmodDirs);
                     try (BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(out), 65536)) {
                         int n;
                         while ((n = zis.read(buf)) != -1) bos.write(buf, 0, n);
                     }
+                    chmodPath(out, 0666);
                     count++;
                     long now = System.currentTimeMillis();
                     if (now - lastUi >= 400) {
