@@ -1327,8 +1327,10 @@ public class InstallerActivity extends Activity {
                         } else if (adbOk) {
                             setUi(String.format(Locale.US, "正在自动写入游戏第 %d/%d 个包...", pNum, pTot), "请保持在本界面不要关闭", -1);
                             adbHelper.extractZipFile(zipFile, GAME_PKG, new WirelessAdbHelper.ExtractCallback() {
-                                @Override public void onProgress(int count, String lastFile) {
-                                    setUi(String.format(Locale.US, "正在自动写入游戏第 %d/%d 个包...", pNum, pTot), "已装入 " + count + " 个文件...", -1);
+                                @Override public void onProgress(int count, int totalFiles, String lastFile) {
+                                    int perm = totalFiles > 0 ? (count * 1000) / totalFiles : -1;
+                                    String info = totalFiles > 0 ? ("已装入 " + count + " / " + totalFiles + " 个文件") : ("已装入 " + count + " 个文件...");
+                                    setUi(String.format(Locale.US, "正在自动写入游戏第 %d/%d 个包...", pNum, pTot), info, perm);
                                 }
                                 @Override public boolean isCancelled() { return cancelled; }
                             });
@@ -1412,8 +1414,10 @@ public class InstallerActivity extends Activity {
                             extractZipDirect(z, targetDir, curIdx, tot, fn);
                         } else if (adbOk) {
                             adbHelper.extractZipFile(z, GAME_PKG, new WirelessAdbHelper.ExtractCallback() {
-                                @Override public void onProgress(int count, String lastFile) {
-                                    setUi(String.format(Locale.US, "正在自动装入第 %d/%d 个压缩包...", curIdx, tot), "已装入 " + count + " 个文件...", -1);
+                                @Override public void onProgress(int count, int totalFiles, String lastFile) {
+                                    int perm = totalFiles > 0 ? (count * 1000) / totalFiles : -1;
+                                    String info = totalFiles > 0 ? ("已装入 " + count + " / " + totalFiles + " 个文件 (" + (count * 100 / totalFiles) + "%)") : ("已装入 " + count + " 个文件...");
+                                    setUi(String.format(Locale.US, "正在自动装入第 %d/%d 个压缩包...", curIdx, tot), info, perm);
                                 }
                                 @Override public boolean isCancelled() { return cancelled; }
                             });
@@ -1469,7 +1473,7 @@ public class InstallerActivity extends Activity {
                         try (InputStream is = getContentResolver().openInputStream(zipUri)) {
                             if (is == null) throw new IOException("打不开所选压缩包");
                             adbHelper.extractZipStream(new BufferedInputStream(is, 131072), GAME_PKG, new WirelessAdbHelper.ExtractCallback() {
-                                @Override public void onProgress(int count, String lastFile) {
+                                @Override public void onProgress(int count, int totalFiles, String lastFile) {
                                     setUi("正在自动装进游戏...", "已装入 " + count + " 个文件...", -1);
                                 }
                                 @Override public boolean isCancelled() { return cancelled; }

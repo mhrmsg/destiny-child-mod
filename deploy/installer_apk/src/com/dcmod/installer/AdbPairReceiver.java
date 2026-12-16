@@ -119,9 +119,9 @@ public class AdbPairReceiver extends BroadcastReceiver {
                         return;
                     }
 
-                    // Give adbd a short moment to publish connect service, then auto-connect!
-                    try { Thread.sleep(800); } catch (InterruptedException ignored) {}
-                    boolean connected = adb.connectAndVerify(adb.getDiscoveredConnHost(), adb.getDiscoveredConnPort(), GAME_PKG);
+                    // Give Android 16 adbd ~1.5s to flush paired cert, then auto-discover fresh connect port!
+                    try { Thread.sleep(1500); } catch (InterruptedException ignored) {}
+                    boolean connected = adb.connectAndVerify("127.0.0.1", -1, GAME_PKG);
                     if (connected) {
                         showPairingNotification(context,
                                 "✅ 无线调试直写已就绪！",

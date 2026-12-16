@@ -7,6 +7,7 @@ import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.x509.X509V3CertificateGenerator;
 
 import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -27,8 +28,10 @@ import java.security.cert.Certificate;
 import java.security.cert.CertificateFactory;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.Date;
+import java.util.Enumeration;
 import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 
 import javax.security.auth.x500.X500Principal;
@@ -39,12 +42,13 @@ import io.github.muntashirakon.adb.android.AdbMdns;
 
 /**
  * Built-in Android 11-16 Wireless Debugging client using official TLSv1.3 + SPAKE2 pairing
- * and local loopback ADB shell (UID 2000) to stream-extract game files directly into
- * /sdcard/Android/data/com.NextFloor.DestinyChild/files/ without PC, Shizuku, or MT Manager.
+ * and raw binary `exec:tar -xf -` pipe (NO PTY, zero Ctrl-C/Ctrl-D stream truncation!)
+ * to stream-extract any ZIP (including 9.1 GB ZIP64 Netdisk archives) directly into
+ * /sdcard/Android/data/com.NextFloor.DestinyChild/files/.
  */
 public class WirelessAdbHelper {
     public interface ExtractCallback {
-        void onProgress(int fileCount, String lastFile);
+        void onProgress(int fileCount, int totalFiles, String lastFile);
         boolean isCancelled();
     }
 
@@ -77,13 +81,18 @@ public class WirelessAdbHelper {
         this.appCtx = ctx;
         this.mgr = new InternalManager(ctx);
         this.mgr.setApi(Build.VERSION.SDK_INT);
-        this.mgr.setTimeout(15, TimeUnit.SECONDS);
+        this.mgr.setTimeout(20, TimeUnit.SECONDS);
     }
 
     public String getDiscoveredPairHost() { return discoveredPairHost; }
     public int getDiscoveredPairPort() { return discoveredPairPort; }
     public String getDiscoveredConnHost() { return discoveredConnHost; }
     public int getDiscoveredConnPort() { return discoveredConnPort; }
+
+    public void clearStalePorts() {
+        discoveredConnPort = -1;
+        verifiedWritable = false;
+    }
 
     public boolean isConnected() {
         try {
@@ -135,34 +144,59 @@ public class WirelessAdbHelper {
         String code = pairingCode == null ? "" : pairingCode.replaceAll("\\s+", "");
         if (port <= 0 || port > 65535) throw new IOException("配对端口无效：" + port);
         if (code.length() < 6) throw new IOException("请输入完整的 6 位无线调试配对码");
-        return mgr.pair(h, port, code);
+        boolean ok = mgr.pair(h, port, code);
+        if (ok) {
+            // Reset stale cached connect port so fresh mDNS connect port is discovered cleanly
+            clearStalePorts();
+        }
+        return ok;
     }
 
     public boolean connectAndVerify(String host, int port, String gamePkg) throws Exception {
         verifiedWritable = false;
-        boolean ok;
-        if (port > 0 && port <= 65535) {
-            String h = (host == null || host.trim().isEmpty()) ? "127.0.0.1" : host.trim();
-            ok = mgr.connect(h, port);
-        } else if (discoveredConnPort > 0) {
-            ok = mgr.connect(discoveredConnHost, discoveredConnPort);
-        } else {
-            ok = mgr.connectTls(appCtx, 8000L);
-            if (!ok) {
-                ok = mgr.autoConnect(appCtx, 6000L);
+        Exception lastErr = null;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            try {
+                try { mgr.disconnect(); } catch (Exception ignored) {}
+                boolean ok;
+                if (port > 0 && port <= 65535 && attempt == 0) {
+                    String h = (host == null || host.trim().isEmpty()) ? "127.0.0.1" : host.trim();
+                    ok = mgr.connect(h, port);
+                } else if (discoveredConnPort > 0 && attempt == 0) {
+                    ok = mgr.connect(discoveredConnHost, discoveredConnPort);
+                } else {
+                    ok = mgr.connectTls(appCtx, 8000L);
+                    if (!ok) ok = mgr.autoConnect(appCtx, 6000L);
+                }
+                if (ok) {
+                    String probe = runExec("mkdir -p /sdcard/Android/data/" + gamePkg
+                            + "/files && touch /sdcard/Android/data/" + gamePkg
+                            + "/files/.dc_adb_ok && rm -f /sdcard/Android/data/" + gamePkg
+                            + "/files/.dc_adb_ok && echo DC_ADB_READY");
+                    if (probe != null && probe.contains("DC_ADB_READY")) {
+                        verifiedWritable = true;
+                        return true;
+                    }
+                }
+            } catch (Exception e) {
+                lastErr = e;
+                if (attempt == 0) {
+                    clearStalePorts();
+                    try { Thread.sleep(1200); } catch (InterruptedException ignored) {}
+                }
             }
         }
-        if (!ok) return false;
-        String probe = runShell("mkdir -p /sdcard/Android/data/" + gamePkg + "/files && touch /sdcard/Android/data/" + gamePkg + "/files/.dc_adb_ok && rm -f /sdcard/Android/data/" + gamePkg + "/files/.dc_adb_ok && echo DC_ADB_READY");
-        verifiedWritable = probe != null && probe.contains("DC_ADB_READY");
-        return verifiedWritable;
+        if (lastErr != null) throw lastErr;
+        return false;
     }
 
-    public String runShell(String cmd) throws Exception {
+    /** Run a command over ADB `exec:` (raw pipe, no PTY). */
+    public String runExec(String cmd) throws Exception {
         if (!mgr.isConnected()) {
             throw new IOException("无线调试未连接，请先完成配对与连接");
         }
-        try (AdbStream stream = mgr.openStream("shell:" + cmd);
+        String wrapped = "sh -c " + shQuote(cmd);
+        try (AdbStream stream = mgr.openStream("exec:" + wrapped);
              InputStream is = stream.openInputStream()) {
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
@@ -180,30 +214,111 @@ public class WirelessAdbHelper {
         String dir = "/sdcard/Android/data/" + gamePkg + "/files";
         String cmd = "mkdir -p '" + dir + "' && printf '{\\n\"server_addr\":\"" + safeAddr
                 + "\",\\n\"patch_addr\":\"" + safePatch + "\"\\n}\\n' > '" + dir + "/config.txt'";
-        runShell(cmd);
+        runExec(cmd);
     }
 
     /**
-     * Stream-extract any ZIP (including 9.1 GB ZIP64 archives and content:// URIs) straight into
-     * /sdcard/Android/data/<gamePkg>/files/ via `adb shell tar -xf - -C <destDir>` with ZERO temp copy!
+     * Extract any local ZIP file (including 9.1 GB ZIP64 Netdisk bundles) straight into
+     * /sdcard/Android/data/<gamePkg>/files/ using Java ZipFile (exact entry sizes & total progress)
+     * piped into raw binary `exec:tar -xf - -C <destDir>` (NO PTY -> zero Stream closed!).
      */
     public int extractZipFile(File zipFile, String gamePkg, ExtractCallback cb) throws Exception {
-        try (InputStream is = new BufferedInputStream(new FileInputStream(zipFile), 131072)) {
-            return extractZipStream(is, gamePkg, cb);
-        }
-    }
-
-    public int extractZipStream(InputStream rawZipIs, String gamePkg, ExtractCallback cb) throws Exception {
         if (!isConnected()) {
-            throw new IOException("无线调试连接已断开，请先重新连接无线调试");
+            throw new IOException("无线调试连接已断开，请先点绿色「一键重连」按钮");
         }
         final String dstDir = "/sdcard/Android/data/" + gamePkg + "/files";
-        runShell("mkdir -p '" + dstDir + "'");
+        runExec("mkdir -p '" + dstDir + "'");
 
-        // Stream POSIX ustar tar entries over localhost ADB directly into Android's built-in /system/bin/tar
         int extracted = 0;
-        final StringBuilder stderrBuf = new StringBuilder();
-        try (AdbStream stream = mgr.openStream("shell:tar -xf - -C '" + dstDir + "' 2>&1")) {
+        final StringBuilder errBuf = new StringBuilder();
+        try (ZipFile zf = new ZipFile(zipFile)) {
+            final int totalEntries = zf.size();
+            try (AdbStream stream = mgr.openStream("exec:tar -xf - -C " + dstDir)) {
+                final InputStream is = stream.openInputStream();
+                Thread drainer = new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            byte[] b = new byte[4096];
+                            int n;
+                            while ((n = is.read(b)) != -1) {
+                                if (errBuf.length() < 2000) {
+                                    errBuf.append(new String(b, 0, n, StandardCharsets.UTF_8));
+                                }
+                            }
+                        } catch (Exception ignored) {}
+                    }
+                }, "dc-adb-tar-drain");
+                drainer.start();
+
+                byte[] copyBuf = new byte[65536];
+                byte[] padBuf = new byte[512];
+                try (BufferedOutputStream bos = new BufferedOutputStream(stream.openOutputStream(), 65536)) {
+                    Enumeration<? extends ZipEntry> en = zf.entries();
+                    while (en.hasMoreElements()) {
+                        if (cb != null && cb.isCancelled()) break;
+                        ZipEntry entry = en.nextElement();
+                        if (entry.isDirectory()) continue;
+
+                        String name = normalizeZipPath(entry.getName());
+                        if (name == null) continue;
+
+                        long size = entry.getSize();
+                        if (size < 0) continue;
+
+                        writeTarEntryHeader(bos, name, size);
+                        long remaining = size;
+                        try (InputStream eis = zf.getInputStream(entry)) {
+                            while (remaining > 0) {
+                                int n = eis.read(copyBuf, 0, (int) Math.min(copyBuf.length, remaining));
+                                if (n == -1) break;
+                                bos.write(copyBuf, 0, n);
+                                remaining -= n;
+                            }
+                        }
+                        while (remaining > 0) {
+                            int z = (int) Math.min(padBuf.length, remaining);
+                            bos.write(padBuf, 0, z);
+                            remaining -= z;
+                        }
+                        int rem512 = (int) (size % 512L);
+                        if (rem512 != 0) bos.write(padBuf, 0, 512 - rem512);
+
+                        extracted++;
+                        if (cb != null && (extracted % 30 == 0 || extracted == totalEntries)) {
+                            cb.onProgress(extracted, totalEntries, name);
+                        }
+                    }
+                    // End-of-archive two 512-byte zero blocks
+                    bos.write(padBuf, 0, 512);
+                    bos.write(padBuf, 0, 512);
+                    bos.flush();
+                }
+                try { drainer.join(15000); } catch (InterruptedException ignored) {}
+            }
+        }
+
+        if (extracted == 0 && errBuf.length() > 0) {
+            throw new IOException("解压管道报错: " + errBuf.toString().trim());
+        }
+        return extracted;
+    }
+
+    /**
+     * Extract a content:// ZIP InputStream (from file picker) straight into Android/data via `exec:tar -xf -`.
+     * Spills unknown-size entries to a tiny cache file so even large .pck files never OOM.
+     */
+    public int extractZipStream(InputStream rawZipIs, String gamePkg, ExtractCallback cb) throws Exception {
+        if (!isConnected()) {
+            throw new IOException("无线调试连接已断开，请先点绿色「一键重连」按钮");
+        }
+        final String dstDir = "/sdcard/Android/data/" + gamePkg + "/files";
+        runExec("mkdir -p '" + dstDir + "'");
+
+        int extracted = 0;
+        final StringBuilder errBuf = new StringBuilder();
+        File spillFile = new File(appCtx.getCacheDir(), ".dc_tar_spill.tmp");
+        try (AdbStream stream = mgr.openStream("exec:tar -xf - -C " + dstDir)) {
             final InputStream is = stream.openInputStream();
             Thread drainer = new Thread(new Runnable() {
                 @Override
@@ -212,99 +327,100 @@ public class WirelessAdbHelper {
                         byte[] b = new byte[4096];
                         int n;
                         while ((n = is.read(b)) != -1) {
-                            if (stderrBuf.length() < 2000) {
-                                stderrBuf.append(new String(b, 0, n, StandardCharsets.UTF_8));
+                            if (errBuf.length() < 2000) {
+                                errBuf.append(new String(b, 0, n, StandardCharsets.UTF_8));
                             }
                         }
-                    } catch (Exception ignored) {
-                    }
+                    } catch (Exception ignored) {}
                 }
             }, "dc-adb-tar-drain");
             drainer.start();
 
-            OutputStream rawOut = stream.openOutputStream();
-            try (ZipInputStream zis = new ZipInputStream(rawZipIs)) {
-                byte[] copyBuf = new byte[65536];
-                byte[] padBuf = new byte[512];
-                ByteArrayOutputStream memBuf = new ByteArrayOutputStream(131072);
-
+            byte[] copyBuf = new byte[65536];
+            byte[] padBuf = new byte[512];
+            try (BufferedOutputStream bos = new BufferedOutputStream(stream.openOutputStream(), 65536);
+                 ZipInputStream zis = new ZipInputStream(rawZipIs)) {
                 ZipEntry entry;
                 while ((entry = zis.getNextEntry()) != null) {
                     if (cb != null && cb.isCancelled()) break;
-                    String name = entry.getName().replace('\\', '/');
-                    while (name.startsWith("/")) name = name.substring(1);
-                    if (name.startsWith("files/")) name = name.substring(6);
-                    if (name.isEmpty() || name.contains("..")) {
-                        zis.closeEntry();
-                        continue;
-                    }
-                    if (entry.isDirectory()) {
-                        zis.closeEntry();
-                        continue;
-                    }
+                    if (entry.isDirectory()) { zis.closeEntry(); continue; }
+                    String name = normalizeZipPath(entry.getName());
+                    if (name == null) { zis.closeEntry(); continue; }
 
                     long size = entry.getSize();
                     if (size >= 0) {
-                        writeTarEntryHeader(rawOut, name, size);
+                        writeTarEntryHeader(bos, name, size);
                         long remaining = size;
                         while (remaining > 0) {
                             int n = zis.read(copyBuf, 0, (int) Math.min(copyBuf.length, remaining));
                             if (n == -1) break;
-                            rawOut.write(copyBuf, 0, n);
+                            bos.write(copyBuf, 0, n);
                             remaining -= n;
                         }
-                        if (remaining > 0) {
-                            // Pad unexpected short read cleanly so tar stream stays aligned
-                            while (remaining > 0) {
-                                int z = (int) Math.min(padBuf.length, remaining);
-                                rawOut.write(padBuf, 0, z);
-                                remaining -= z;
-                            }
+                        while (remaining > 0) {
+                            int z = (int) Math.min(padBuf.length, remaining);
+                            bos.write(padBuf, 0, z);
+                            remaining -= z;
                         }
                         int rem512 = (int) (size % 512L);
-                        if (rem512 != 0) rawOut.write(padBuf, 0, 512 - rem512);
+                        if (rem512 != 0) bos.write(padBuf, 0, 512 - rem512);
                     } else {
-                        // Unknown ZIP entry size (data descriptor): buffer file in memory (typically small or moderate)
-                        memBuf.reset();
-                        int n;
-                        while ((n = zis.read(copyBuf)) != -1) {
-                            memBuf.write(copyBuf, 0, n);
+                        long actualLen = 0L;
+                        try (BufferedOutputStream sf = new BufferedOutputStream(new FileOutputStream(spillFile), 65536)) {
+                            int n;
+                            while ((n = zis.read(copyBuf)) != -1) {
+                                sf.write(copyBuf, 0, n);
+                                actualLen += n;
+                            }
                         }
-                        byte[] data = memBuf.toByteArray();
-                        writeTarEntryHeader(rawOut, name, data.length);
-                        rawOut.write(data);
-                        int rem512 = data.length % 512;
-                        if (rem512 != 0) rawOut.write(padBuf, 0, 512 - rem512);
+                        writeTarEntryHeader(bos, name, actualLen);
+                        try (BufferedInputStream sfIn = new BufferedInputStream(new FileInputStream(spillFile), 65536)) {
+                            int n;
+                            while ((n = sfIn.read(copyBuf)) != -1) {
+                                bos.write(copyBuf, 0, n);
+                            }
+                        }
+                        int rem512 = (int) (actualLen % 512L);
+                        if (rem512 != 0) bos.write(padBuf, 0, 512 - rem512);
                     }
 
                     extracted++;
-                    if (cb != null && (extracted % 25 == 0)) {
-                        cb.onProgress(extracted, name);
+                    if (cb != null && (extracted % 30 == 0)) {
+                        cb.onProgress(extracted, 0, name);
                     }
                     zis.closeEntry();
                 }
-
-                // Write two 512-byte zero blocks to end tar archive cleanly
-                rawOut.write(padBuf, 0, 512);
-                rawOut.write(padBuf, 0, 512);
-                rawOut.flush();
+                bos.write(padBuf, 0, 512);
+                bos.write(padBuf, 0, 512);
+                bos.flush();
             } finally {
-                try { rawOut.close(); } catch (Exception ignored) {}
+                spillFile.delete();
             }
-            try { drainer.join(10000); } catch (InterruptedException ignored) {}
+            try { drainer.join(15000); } catch (InterruptedException ignored) {}
         }
 
-        if (extracted == 0 && stderrBuf.length() > 0) {
-            throw new IOException("ADB tar 解压失败: " + stderrBuf.toString().trim());
+        if (extracted == 0 && errBuf.length() > 0) {
+            throw new IOException("解压管道报错: " + errBuf.toString().trim());
         }
         return extracted;
     }
 
-    /** Write standard POSIX ustar header (with GNU LongLink support for paths > 100 bytes). */
+    private static String normalizeZipPath(String raw) {
+        if (raw == null) return null;
+        String name = raw.replace('\\', '/');
+        while (name.startsWith("/")) name = name.substring(1);
+        if (name.startsWith("files/")) name = name.substring(6);
+        if (name.isEmpty() || name.contains("..")) return null;
+        return name;
+    }
+
+    private static String shQuote(String s) {
+        return "'" + s.replace("'", "'\"'\"'") + "'";
+    }
+
     private static void writeTarEntryHeader(OutputStream out, String path, long size) throws IOException {
         byte[] pathBytes = path.getBytes(StandardCharsets.UTF_8);
         if (pathBytes.length > 100) {
-            // GNU LongLink ('L') header for paths longer than 100 bytes
             byte[] longPayload = new byte[pathBytes.length + 1];
             System.arraycopy(pathBytes, 0, longPayload, 0, pathBytes.length);
             byte[] lhdr = buildTarHeaderBlock("././@LongLink".getBytes(StandardCharsets.US_ASCII), longPayload.length, (byte) 'L');
@@ -354,27 +470,28 @@ public class WirelessAdbHelper {
 
     @SuppressWarnings("deprecation")
     private static class InternalManager extends AbsAdbConnectionManager {
-        private final PrivateKey privateKey;
+        private final byte[] keyPkcs8Bytes;
         private final Certificate certificate;
 
         InternalManager(Context ctx) {
             File keyFile = new File(ctx.getFilesDir(), "dc_adb_key.pk8");
             File certFile = new File(ctx.getFilesDir(), "dc_adb_cert.der");
-            PrivateKey pk = null;
+            byte[] loadedKey = null;
             Certificate cert = null;
             try {
                 if (keyFile.exists() && certFile.exists()) {
-                    byte[] kBytes = readAll(keyFile);
-                    pk = KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(kBytes));
+                    loadedKey = readAll(keyFile);
+                    // Validate private key decodes cleanly
+                    KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(loadedKey));
                     try (FileInputStream fis = new FileInputStream(certFile)) {
                         cert = CertificateFactory.getInstance("X.509").generateCertificate(fis);
                     }
                 }
             } catch (Exception ignored) {
-                pk = null;
+                loadedKey = null;
                 cert = null;
             }
-            if (pk == null || cert == null) {
+            if (loadedKey == null || cert == null) {
                 try {
                     if (Security.getProvider(BouncyCastleProvider.PROVIDER_NAME) == null) {
                         Security.addProvider(new BouncyCastleProvider());
@@ -382,7 +499,8 @@ public class WirelessAdbHelper {
                     KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");
                     kpg.initialize(2048, new SecureRandom());
                     KeyPair kp = kpg.generateKeyPair();
-                    pk = kp.getPrivate();
+                    PrivateKey pk = kp.getPrivate();
+                    loadedKey = pk.getEncoded();
 
                     X509V3CertificateGenerator gen = new X509V3CertificateGenerator();
                     X500Principal dn = new X500Principal("CN=DestinyChildInstaller");
@@ -396,7 +514,7 @@ public class WirelessAdbHelper {
                     cert = gen.generate(pk);
 
                     try (FileOutputStream fos = new FileOutputStream(keyFile)) {
-                        fos.write(pk.getEncoded());
+                        fos.write(loadedKey);
                     }
                     try (FileOutputStream fos = new FileOutputStream(certFile)) {
                         fos.write(cert.getEncoded());
@@ -405,7 +523,7 @@ public class WirelessAdbHelper {
                     throw new RuntimeException("Failed to initialize ADB RSA keypair", e);
                 }
             }
-            this.privateKey = pk;
+            this.keyPkcs8Bytes = loadedKey;
             this.certificate = cert;
         }
 
@@ -419,7 +537,15 @@ public class WirelessAdbHelper {
         }
 
         @Override
-        protected PrivateKey getPrivateKey() { return privateKey; }
+        protected PrivateKey getPrivateKey() {
+            // Always decode a fresh PrivateKey instance so AdbConnection.close() -> KeyPair.destroy()
+            // can never invalidate our reusable key on Android 14-16!
+            try {
+                return KeyFactory.getInstance("RSA").generatePrivate(new PKCS8EncodedKeySpec(keyPkcs8Bytes));
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
 
         @Override
         protected Certificate getCertificate() { return certificate; }
