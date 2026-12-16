@@ -1,0 +1,21 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local secrets & environment overrides
+.env
+.env.*
+!.env.example
+
+# Local tool runtime caches & temporary outputs
+tools/model-viewer/.cache/
+tools/model-viewer/candidates/
+tools/story-modifier/02_output/*.pck
+tools/voice-viewer/audition/audio/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

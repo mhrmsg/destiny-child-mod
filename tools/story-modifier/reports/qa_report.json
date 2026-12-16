@@ -1,0 +1,91 @@
+{
+  "checks": {
+    "1_script_json_and_toc": {
+      "total_scripts": 3754,
+      "json_valid": 3754,
+      "toc_hashes_exact_match": true,
+      "step_sequence_errors": 0
+    },
+    "2_engine_syntax_and_tags": {
+      "branch_and_jump_dead_links": 0,
+      "unclosed_richtext_tags_before": 3644,
+      "unclosed_richtext_tags_after": 0,
+      "invalid_facials": 0,
+      "invalid_distances": 0,
+      "invalid_positions": 0
+    },
+    "3_korean_check": {
+      "korean_dialogue_lines_before": 0,
+      "korean_dialogue_lines_after": 0
+    },
+    "4_locale_integrity": {
+      "total_entries": 87,
+      "readable_entries": 87,
+      "untouched_byte_identical": 79,
+      "expected_untouched": 79,
+      "tsv_column_mismatches": 0,
+      "hecate_2005_row": "2005\tChapter.5"
+    },
+    "5_before_vs_after_script_metrics": {
+      "before": {
+        "talk_steps": 177101,
+        "mc_weak_facial": 2410,
+        "mc_weak_shake": 2976,
+        "weak_mc_lines": 155,
+        "swapped_male_anomalies": 5,
+        "yuri_lines": 8,
+        "ntr_cp_lines": 8
+      },
+      "after": {
+        "talk_steps": 177130
+      },
+      "staging_summary": {
+        "dialogue_changed": 5323,
+        "staging_facial_changed": 3356,
+        "staging_screen_effect_changed": 1826,
+        "voiceid_cleared": 771,
+        "staging_before_effect_changed": 1400,
+        "staging_distance_changed": 37,
+        "staging_char_changed": 3,
+        "branches_added": 3,
+        "added_talk_steps": 44,
+        "phases_added": 9,
+        "staging_after_effect_changed": 82,
+        "staging_pos_changed": 4
+      }
+    },
+    "6_dictionary_and_tier_a": {
+      "total_roles": 1209,
+      "mc_male_count": 2,
+      "swapped_female_count": 467,
+      "female_count": 740,
+      "tier_a_unique_count": 28,
+      "tier_a_total_applied_with_twins": 30,
+      "tier_b_modified_scripts": 2333,
+      "total_modified_scripts": 2363
+    },
+    "7_live_sha256_zero_modification": {
+      "all_matched": true,
+      "files": {
+        "asset/scenario/script.pck": {
+          "path": "d:\\code\\workspace\\gemini\\dc_client_files\\com.NextFloor.DestinyChild\\files\\asset\\scenario\\script.pck",
+          "expected_sha256": "76ab79933fab25fd6dba5d872f996e1b7160dfef8362d7e5238f2fda9ea74812",
+          "actual_sha256": "76ab79933fab25fd6dba5d872f996e1b7160dfef8362d7e5238f2fda9ea74812",
+          "unchanged": true
+        },
+        "locale.pck": {
+          "path": "d:\\code\\workspace\\gemini\\dc_client_files\\com.NextFloor.DestinyChild\\files\\locale.pck",
+          "expected_sha256": "05b697bfacd385a1575eda8be59ebc79fd5c28479076f4b0436685bed80bd1dc",
+          "actual_sha256": "05b697bfacd385a1575eda8be59ebc79fd5c28479076f4b0436685bed80bd1dc",
+          "unchanged": true
+        },
+        "pack.pck": {
+          "path": "d:\\code\\workspace\\gemini\\dc_client_files\\com.NextFloor.DestinyChild\\files\\pack.pck",
+          "expected_sha256": "8896c9ac7b35b7483c24adf9c18462701f4de1a55236e80cb770ed0a3ad9d7bc",
+          "actual_sha256": "8896c9ac7b35b7483c24adf9c18462701f4de1a55236e80cb770ed0a3ad9d7bc",
+          "unchanged": true
+        }
+      }
+    }
+  }
+}

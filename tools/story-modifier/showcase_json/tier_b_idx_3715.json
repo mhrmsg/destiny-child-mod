@@ -1,0 +1,1237 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "bg089_f",
+      "bgm": "31",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "呵呵~ 呵呵呵~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense",
+      "before_effect": "enter_from_left_fast"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "家里一团糟啊~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "遭小偷了吗?",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "好像不是唉~?家里虽然被翻了,\\不过好像没少什么…",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sigh"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "整个家里都弥漫着一种香气…\\这小偷也不太专业啊~?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "好像是爱情的香气.",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "…是凯特莱啊.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "梅迪思眼睛真快~\\不对, 要不我读取一下达娜阁下的心吧~?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "不应该这么对达娜阁下.\\达娜阁下从来不说谎的.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "原来如此~ 那就不读取达娜阁下，读取一下莫娜的心意\\吧~?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "莫娜的心意?嗯… 她认为《家里的事不是我该知道的事.\\我想悠闲地喝杯咖啡.》.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "为什么这么准确，一个字都不差呢~?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left",
+      "one_ani": "attack"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "啊哈…",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "和莫娜一起喝茶呀~?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "我要红茶.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "新葡萄酒.",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "我来了!",
+      "bgm": "4",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy",
+      "before_effect": "enter_from_left_fast"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "我也来了!",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_left_fast"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "看起来你心情很不错嘛~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "我都要渴死了!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "好吧, 好吧!",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "现在你就在这里说吧\\谁是世界上最美的女人!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "世界上最美丽的女人就是,",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "勒达公主殿下~!",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "joy",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "哎呦喂~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "哦吼吼~!真的唉，这本来就不是一件难事.",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "before_effect": "shake"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "我根本就不用借助下人的嘴说出来,\\我本来就是世界上最美丽的人.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "没错, 勒达公主殿下~",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "但是你要怎么办?如果不行动\\肯定不会说服那个老顽固的.",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "肯定有不少苦衷啊~",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "bgm": "100",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "傻瓜…",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "呵呵呵呵.生气也没办法了.\\你还是别太郁闷了.",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "只是你们还不如勒达公主的脚尖而已,\\不是说你们丑~ 呵呵呵~!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "one_ani": "attack"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "《这些应该够了吧?》",
+      "bgm": "20",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "啊?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "《我按照约定选择了勒达\\所以一切该结束了.》",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "等等等啊…!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "《我得赶紧卖了手表弄点道具啊~!》",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "站住~!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "serious",
+      "before_effect": "none",
+      "screen_effect": "none"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "你是这么想的吧?",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "我忘了…\\梅迪思是个可以读心的孩子.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "为了卖手表把正经事都给忘了……",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "结束了, 勒达… 你被发现了…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "不，不就是心理证据吗?",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sulky",
+      "before_effect": "shake"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "梅迪思不管说什么都没用了?\\又不能用肉眼看到人的内心…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "对，没错!我没有那样想过!\\不要抓无辜的恶魔!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "before_effect": "none"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "啊，真是要冤死了…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "冤死了啊…",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sulky"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "恶魔啊.",
+      "bgm": "100",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "嗯.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "女神有很多令人憎恨的事…",
+      "bgm": "59",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "可恶?你是不是说得太严重了?",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "你先了解下情况吧, 勒达~!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "其中最令人憎恶的就是欺骗自己.",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "你鄙视女神，实际上是在欺骗自己.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "我错了!我就是错了!我求你!\\别生气!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "你想干什么?都成了恶魔居然还去求\\天子原谅, 你没有自尊的吗?",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "angry"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "这时候嗓门最高的恶魔必赢!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "自尊心当然很重要啊!\\达娜要是生气了，不知道会发生什么─",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "你种了什么种子，就收什么果.",
+      "char": "c183_01",
+      "speaker": "same",
+      "distance": "near"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "额啊啊啊!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "smile",
+      "before_effect": "none",
+      "screen_effect": "none"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "啊, 额~ 快冷静下来, 女神阁下~\\恶魔总会犯错的，不是吗~?",
+      "bgm": "100",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "你要是想责备我就尽管责备吧~\\我没能辅佐好恶魔阁下都是我的错~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "……你听听辅佐官的恳求吧，就仁慈点吧.",
+      "bgm": "20",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "然而公正的女神\\时绝对不会对该受罚的人手下留情的.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "莫,莫娜!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "我已经尽力了~\\你不应该犯错的~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "达娜阁下好像是想\\放你一马的样子，你就忍了吧~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "还有勒达公主阁下~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "这么严重的吗?",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "我不知道.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sigh"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "啥?你引起的这些事?",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sulky"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "不知道不是错!\\呃呃… 求你救救我啊, 达娜阁下…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "after_effect": "none",
+      "screen_effect": "none"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "愚蠢的家伙.被诅咒了.",
+      "char": "c183_01",
+      "speaker": "same",
+      "distance": "near"
+    },
+    "78": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer",
+      "wait": "normal",
+      "fade_in": "longer"
+    },
+    "79": {
+      "type": "curtain",
+      "background": "bg036_f",
+      "bgm": "4",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "现在是不是该有点温馨的一幕呢?",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "你说谁?",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "嗯… 你不需要知道.",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "为什么?什么?\\你是故意隐瞒的吗?",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "你这是什么态度啊?\\不是在审问我吧…",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "是在打架吗?",
+      "char": "c437_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_right_fast"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "我吗?呵呵.怎么跟小孩子打架啊.\\艾乌洛丝阁下真是够可爱.",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "呵呵~ 可爱?",
+      "char": "c437_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "哈!真是的… 真无语了…\\你说谁是小孩子?",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "怎么看不都是个小孩子吗?",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "我哪里像小孩?",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "非得那么说嘛…",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "你在哪看出来的?!",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "shake"
+    },
+    "93": {
+      "type": "curtain",
+      "background": "bg095_f",
+      "bgm": "64",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "抵达~!Master~ Master~ 我要和Master玩~",
+      "char": "c437_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "before_effect": "enter_from_left_fast"
+    },
+    "95": {
+      "type": "talk",
+      "dialogue": "不可以!Master很忙的!",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "dialog_shake"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "为什么…?",
+      "char": "c437_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "97": {
+      "type": "talk",
+      "dialogue": "因为要和我约会.",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "98": {
+      "type": "talk",
+      "dialogue": "我也要和Master，约会… 约会!",
+      "char": "c437_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sad"
+    },
+    "99": {
+      "type": "talk",
+      "dialogue": "你怎么知道约会的?",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "100": {
+      "type": "talk",
+      "dialogue": "两个人都和恶魔阁下约会怎么样?\\那样也不赖啊…",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "enter_from_left_fast"
+    },
+    "101": {
+      "type": "talk",
+      "dialogue": "这怎么行啊?",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "shake"
+    },
+    "102": {
+      "type": "talk",
+      "dialogue": "<b>让开, 让开─!!</b>",
+      "bgm": "45",
+      "char": "c000_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "smile",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "103": {
+      "type": "talk",
+      "dialogue": "呀!",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sad",
+      "before_effect": "shake"
+    },
+    "104": {
+      "type": "talk",
+      "dialogue": "呃啊啊啊─!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "after_effect": "go_to_left_point"
+    },
+    "105": {
+      "type": "talk",
+      "dialogue": "Master?你去哪里啊, Master…阁下…",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right",
+      "after_effect": "shake"
+    },
+    "106": {
+      "type": "talk",
+      "dialogue": "帕克哈特, 没事… 额… 有点… 突然…",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "kiss",
+      "after_effect": "shake"
+    },
+    "107": {
+      "type": "talk",
+      "dialogue": "呜呜… 好困……",
+      "char": "c437_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sad",
+      "before_effect": "shake"
+    },
+    "108": {
+      "type": "talk",
+      "dialogue": "大家都睡了.",
+      "bgm": "100",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_right_fast"
+    },
+    "109": {
+      "type": "talk",
+      "dialogue": "真是的~ 都是因为惹是生非的恶魔\\天子都遭罪了~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "110": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer",
+      "wait": "normal",
+      "fade_in": "longer"
+    },
+    "111": {
+      "type": "talk",
+      "dialogue": "《不久前》",
+      "background": "bg089_f",
+      "bgm": "20",
+      "char": "none",
+      "speaker": "none"
+    },
+    "112": {
+      "type": "talk",
+      "dialogue": "诅, 诅咒?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "113": {
+      "type": "talk",
+      "dialogue": "我会成为你们的老师.",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "114": {
+      "type": "talk",
+      "dialogue": "在你们懂得什么是真正的美丽之前\\我都会成为你的诅咒的鞭挞，时刻警告你.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "115": {
+      "type": "talk",
+      "dialogue": "用鞭子打我?不行!我不想那么疼!",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "angry",
+      "before_effect": "shake"
+    },
+    "116": {
+      "type": "talk",
+      "dialogue": "真的不疼的.\\可能…?那都是梦里的事.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "117": {
+      "type": "talk",
+      "dialogue": "梦?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "118": {
+      "type": "talk",
+      "dialogue": "你没有恋爱过吧?\\那现在我就让你在梦里好好恋爱一次.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "119": {
+      "type": "talk",
+      "dialogue": "打一巴掌给个甜枣\\还不如这冤枉吧.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none"
+    },
+    "120": {
+      "type": "talk",
+      "dialogue": "为什么要诅咒我不停地恋爱?",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack"
+    },
+    "121": {
+      "type": "talk",
+      "dialogue": "因为必须要一直做相同的梦啊…",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right",
+      "one_ani": "attack"
+    },
+    "122": {
+      "type": "talk",
+      "dialogue": "……!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "123": {
+      "type": "talk",
+      "dialogue": "哼!那都不算什么.\\本来梦这个东西就会在最紧要关头惊醒的.",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "124": {
+      "type": "talk",
+      "dialogue": "真的？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "125": {
+      "type": "talk",
+      "dialogue": "你连着都不知道?呵呵.\\如果你想从梦里醒来，只要死了就行了.",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy"
+    },
+    "126": {
+      "type": "talk",
+      "dialogue": "从高处掉下来, 或者被车撞死…\\还有什么?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "127": {
+      "type": "talk",
+      "dialogue": "还是有点不放心…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "128": {
+      "type": "talk",
+      "dialogue": "要想让女神收起愤怒\\就要走直路从女神的王座前走过.",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "129": {
+      "type": "talk",
+      "dialogue": "什么意思?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "130": {
+      "type": "talk",
+      "dialogue": "达娜要交作业了.\\要想摆脱诅咒就要做作业.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "131": {
+      "type": "talk",
+      "dialogue": "没有解答出来问题呢…?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "132": {
+      "type": "talk",
+      "dialogue": "那就要一直睡下去，额…",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right",
+      "one_ani": "attack"
+    },
+    "133": {
+      "type": "talk",
+      "dialogue": "那还不如死了呢~!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "before_effect": "none"
+    },
+    "134": {
+      "type": "talk",
+      "dialogue": "既然如此还不如把一切都交给可以尽情吃咖喱的梦境呢.",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "135": {
+      "type": "talk",
+      "dialogue": "你要解除诅咒!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none"
+    },
+    "136": {
+      "type": "talk",
+      "dialogue": "达娜阁下~ 这都是苦口婆心劝你的话,\\凯特莱的香气好像太浓了~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "137": {
+      "type": "talk",
+      "dialogue": "家里都是那个孩子的气息,\\这样还能下达诅咒吗~?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "138": {
+      "type": "talk",
+      "dialogue": "掉落的露珠能战胜暴雨吗?\\还是扔了吧.",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "139": {
+      "type": "talk",
+      "dialogue": "额，可以那么说吧~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "140": {
+      "type": "talk",
+      "dialogue": "呃啊啊─!",
+      "bgm": "100",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "go_to_left_fast",
+      "screen_effect": "none"
+    },
+    "141": {
+      "type": "talk",
+      "dialogue": "啊,逃跑了.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "142": {
+      "type": "talk",
+      "dialogue": "等着，仆人!",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "after_effect": "go_to_left_fast"
+    },
+    "143": {
+      "type": "talk",
+      "dialogue": "诅咒已经开始了.",
+      "bgm": "45",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "144": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "shorter",
+      "wait": "normal",
+      "fade_in": "shorter"
+    },
+    "145": {
+      "type": "talk",
+      "dialogue": "两个人都和恶魔阁下约会怎么样?\\那样也不赖啊…",
+      "background": "bg095_f",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "146": {
+      "type": "talk",
+      "dialogue": "这怎么行啊?",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "147": {
+      "type": "talk",
+      "dialogue": "<b>让开, 让开─!!</b>",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "148": {
+      "type": "talk",
+      "dialogue": "呀!",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sad",
+      "before_effect": "shake"
+    },
+    "149": {
+      "type": "talk",
+      "dialogue": "呃啊啊啊─!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "after_effect": "go_to_left_point"
+    },
+    "150": {
+      "type": "talk",
+      "dialogue": "Master?你去哪里啊, Master…阁下…",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "right",
+      "after_effect": "shake"
+    },
+    "151": {
+      "type": "talk",
+      "dialogue": "帕克哈特, 没事… 额… 有点… 突然…",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "kiss",
+      "after_effect": "shake"
+    },
+    "152": {
+      "type": "talk",
+      "dialogue": "呜呜… 好困……",
+      "char": "c437_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sad",
+      "before_effect": "shake"
+    },
+    "153": {
+      "type": "talk",
+      "dialogue": "大家都睡了.",
+      "bgm": "100",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_right_fast"
+    },
+    "154": {
+      "type": "talk",
+      "dialogue": "真是的~ 都是因为惹是生非的恶魔\\天子都遭罪了~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "155": {
+      "type": "talk",
+      "dialogue": "别太在意了.\\你再担心那些担心的事也不会消失.",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "156": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

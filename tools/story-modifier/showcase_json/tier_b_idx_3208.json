@@ -1,0 +1,914 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "呼...终于见面了吗?",
+      "background": "bg395_f",
+      "bgm": "17",
+      "char": "c494_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "是的.可能现在训练结束后\\在更衣室吧!",
+      "char": "c480_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "应该长很大了吧...可以认出来吗?",
+      "char": "c494_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "怎么会呢!",
+      "char": "c480_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "恶魔大人,我去找泰奥法诺!",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "far",
+      "before_effect": "enter_from_right_fast",
+      "after_effect": "go_to_left_point"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "嗯.我有问题问那个人.\\等下就跟上!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "far",
+      "before_effect": "enter_from_right_fast",
+      "after_effect": "go_to_left_point"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "嗯?是恶魔啊?是去哪里呢?",
+      "char": "c480_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "遇到的话也许会无缘无故的唠叨着走动.\\洛桑娜我们去其他路吧!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "梅西耶...我们公主...\\我这个母亲去了...!",
+      "char": "c494_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sad"
+    },
+    "11": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "银河!稍等下!",
+      "background": "bg999_f",
+      "bgm": "31",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "为什么一直跟着我?\\小组作业不是已经定好了吗?",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "我想问一下跟随你的天子.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "天子?\\从刚才开始你在说什么啊?",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "银河看不到啊.最近总是和天子\\签订合同产生错觉...",
+      "char": "none",
+      "speaker": "none",
+      "pos": "left",
+      "screen_effect": "dark"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "那最近有签过什么约定吗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "为什么问那个?",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "那个...也有可能是和恶魔签约的…\\签约的时候有什么奇怪的气氛...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "screen_effect": "none"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "噗哈哈哈!恶魔?\\你还真不是普通奇怪的家伙啊?",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "shake"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "难道是伪集团吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "什么伪集团...\\才不是呢!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "不管是什么我也不知道是什么声音,\\在我报警前赶紧走开!",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation",
+      "one_ani": "attack"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "看来不是最近签约的.\\什么也不知道啊...",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "那么关于带走特奥法诺的天子\\该怎么问呢?",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "......啊!好吧!普泰纳!\\你的天子也说了普泰纳话题.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "普泰纳?那个你怎么...",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "啊...我有认识的人知道...那女孩每天\\都在说普泰纳.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "说是宇宙最漂亮的行星...\\说自己以前是皇后被驱逐到地球来了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "所以每天晚上都说想回到\\普泰纳而哭...",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "呃...你相信这话吗?\\如果举报你是伪集团会怎么样?",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "dark"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "你知道皇后洛桑娜?天呐…",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "你是从普泰纳来的啊?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy",
+      "screen_effect": "dialog_shake"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "哦?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "screen_effect": "none"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "要不然怎么可能把它那么详细的...\\难道库珠老师...",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation",
+      "after_effect": "shake"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "库珠老师?不,不是!\\教授关于这个话题完全不知情.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "screen_effect": "none"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "现在的问题不是这个而是普泰娜的公主\\把我的朋友带走了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "普泰纳的公主...先去我工作室吧!给你看个东西!",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy",
+      "after_effect": "go_to_right_fast"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "等,等下 不是这个啊...!\\难道不能直接告诉是去哪里吗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "before_effect": "go_to_right_slow",
+      "screen_effect": "none"
+    },
+    "40": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "hide_char": "on"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "这里是我工作的工作室!",
+      "background": "bg410_f",
+      "bgm": "4",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "哦...工作什么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "当然是研究\\普泰纳!",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy",
+      "one_ani": "attack"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "研究普泰纳?\\不是小说吗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "对的.普泰纳其实是我6岁的时候\\因为想念妈妈而创作的童话.",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "库珠老师听了我的故事后让我制作成小说\\所以现在在这个工作室中准备出刊.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "啊...因为渴望创作一本好的小说\\所以把小说中的人物洛桑娜以天子诞生了.",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "dark"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "这样的话那个流浪天子是什么呢?",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "dark"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "但是最近找到了和普泰纳一模一样的行星.\\再加上出现了你!",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "这个不是偶然.\\你明白我说什么吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "什么, 你说什么…?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none",
+      "screen_effect": "none"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "意思就是你来自普泰纳!\\这不是小说!你去过土星吗?",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "我正在研究土星和地球,和普泰纳的\\关系...",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "joy"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "说的太快了.没听明白在说什么…\\还有现在重要的不是土星什么的…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "银河~",
+      "bgm": "31",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "老师!",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "洛桑娜的契约者...!",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "啊,你?",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "你,你...好...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "screen_effect": "none"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "老师你认识吗?",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "和Cafe de petit老板很亲的妹妹.\\但是为什么这个孩子在这里啊?",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "啊,那个可疑的咖啡.",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "irritation",
+      "screen_effect": "dialog_shake"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "可疑的咖啡...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "screen_effect": "none"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "银河,你没说要带朋友来啊.",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "老师!这孩子好像是从普泰纳来的外界人!",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "你说什么?",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "before_effect": "shake"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "都说了不是!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "对普泰纳非常详细的了解!\\我想要给你研究资料所以带你来了.",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy",
+      "one_ani": "attack"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "说着...学生吗?",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "screen_effect": "dialog_shake"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "是的!!我的资料放哪儿了...\\在学校吗?",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "呃嗯..银河再怎么说...\\没跟老师商量...",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "这个人是我的命运!",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "命,命运...?现在在说什么啊?\\别那么确信~哈哈...",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "before_effect": "shake"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "还有很多机会啊.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "不是的.我可以确信.\\这个人是我的命运!",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy",
+      "one_ani": "attack"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "等等!为什么没有我的意见…\\这是什么情况啊...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "你!待在这里别动等等我!\\我去学校拿研究资料!",
+      "bgm": "20",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "河秀!慢点走!要摔倒!",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "screen_effect": "dialog_shake"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "老师也稍等一会!\\我马上回来!",
+      "char": "c493_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy",
+      "after_effect": "go_to_right_point"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "呃啊...疯了.\\结果什么情报也没有获得...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "screen_effect": "none"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "学生.不知是出于什么意图接近\\我们的银河,请马上放弃!",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "嗯?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "虽然不知道我们用什么话牵扯到了银河,\\我们银河还很小前途广阔.",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "你误会了!因为小组作业今天第一次见面.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "我只是问了一下关于小说的问题,\\随便拉过来的",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "上次也突然来找我问关于小说内容的问题…\\到底是对什么感到疑惑呢?",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "哦...那个...洛桑娜说要回到普泰纳\\每天都哭泣,要怎么安慰她呢?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "screen_effect": "none"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "这个...从银河那里听到什么了?\\我们也不知道结局.在开会.",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "dialog_shake"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "呵...顶着黄头发拿着长矛的\\公主的藏身之处...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "顶着黄头发拿着长矛?\\难道你是在说梅西耶吗?",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "梅西耶...?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "那流浪天子是洛桑娜的女儿吗?",
+      "bgm": "31",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "哈!你了解的信息比我想象的要多.",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "不知道我们银河跟你讲了多少关于小说\\的内容,",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "95": {
+      "type": "talk",
+      "dialogue": "你知道的东西是还没有出版的\\小说中的内容.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "所以请不要随便说.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "97": {
+      "type": "talk",
+      "dialogue": "和银河的交往在小说出版以后\\再说吧.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "98": {
+      "type": "talk",
+      "dialogue": "呃...交,交往吗?\\我 不是那样...!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "99": {
+      "type": "talk",
+      "dialogue": "啊,还有我在那个咖啡厅算了一笔塔罗牌子的\\真希望不要告诉任何人.",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "100": {
+      "type": "talk",
+      "dialogue": "如果知道做了那种不科学的行为\\会受到冲击的.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "101": {
+      "type": "talk",
+      "dialogue": "你想和银河交往的话\\塔罗牌店最好不要再看了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "102": {
+      "type": "talk",
+      "dialogue": "嗯?塔罗牌为什么...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "screen_effect": "none"
+    },
+    "103": {
+      "type": "talk",
+      "dialogue": "既然喜欢我们银河连这个也不知道吗?",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "104": {
+      "type": "talk",
+      "dialogue": "那我会好好告诉银河\\请出去吧.",
+      "char": "c494_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "one_ani": "attack"
+    },
+    "105": {
+      "type": "talk",
+      "dialogue": "稍等!全都是误会啊!\\我还有问题!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "before_effect": "go_to_right_slow"
+    },
+    "106": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "hide_char": "on"
+    }
+  }
+}

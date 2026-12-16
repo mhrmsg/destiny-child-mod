@@ -1,0 +1,444 @@
+{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "圣米迦勒, 圣加布里埃尔, 圣拉斐尔, \\所有伟大的天使们和天使长们, \\被祝福圣灵的所有英灵们…",
+      "background": "e048_01_f",
+      "bgm": "54",
+      "char": "c412_02",
+      "speaker": "same"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "… ",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "请大发慈悲.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "请原谅我们把, 主啊.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "请原谅我们把, 主啊.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "请原谅我们把, 主啊.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "7": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer",
+      "wait": "longer",
+      "fade_in": "longer"
+    },
+    "8": {
+      "type": "curtain",
+      "background": "bg267_f",
+      "bgm": "100",
+      "fade_in": "normal",
+      "hold": "shorter",
+      "char": "c413_00"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "凯因前辈~ \\姐姐~？睡醒了吗喂~？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "旅行太累了么?\\从来都没睡过懒觉来的, \\今天处于完全眩晕的状态.",
+      "bgm": "14",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "最温柔的凯因老师~？前辈~？大美人师父~？\\啊啊，真睡得超级沉呢。看来这趟巡礼确实耗神太久了。",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "你、你这家伙平日在旁边也是用这种奇奇怪怪的敬语哄姐姐醒床的吗？！",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "shake_weak",
+      "facial": "shy"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "才没有啦~ 不过换着花样喊两句甜的，师父马上就睁眼了嘛，虽然每次吓一跳的样子挺可爱的。",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "难怪！连平时再端庄的姐姐被这么闹腾也要脸红起来吧……真是拿你这套没辙。",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "放心吧，师父脾气再好也不可能真跟我这种小迷妹弟子计较啦。",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "难道要说不接受么, \\现在到了快晕过去的状态了…",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "是我的失策… \\凯恩完全不知道你 \\会这么累…",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "姐姐对自己向来太不上心。明明忙得要命，还在众人与 Master 面前总是硬撑着温和微笑。",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "因为不是你的错, 不用费心.\\嗯, 直到这次巡礼结束 \\和姐姐一起旅行吧?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "是.虽然没能见到朝圣的目标亚拉汉… \\但这个国家也有很多大的寺庙 \\哪怕是上供也要去的.",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "虽然师父有时嘴上总督促得格外严格……但比起那些虚礼，连 Master 都常叮嘱要多照顾好她嘛，嘿嘿。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "嘛, 因为是信念的问题….\\当初驱魔师之间宗教不同\\也是没办法的事.",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "反正你也很辛苦了.\\姐姐就算看不见但还是很敏感的 \\若中间不注意的话 \\就会这样传播开来.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "因为总是关心别人 \\所以对自己倒是不怎么上心\\所以一起出行的人来说真的很郁闷.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "啊, 我会教你识别姐姐 \\状态的好方法.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "还有这样的办法么?",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "嗯.那就是…",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "就是?",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "让姐姐感到厌烦啊.",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "啊？并不喜欢这样.是说不想得罪人的话.",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "熟练的助教由我来示范.\\等下姐姐起来再说.",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "32": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer",
+      "wait": "longer",
+      "fade_in": "longer"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "唔……天呐，现在居然睡过头到这种地步了么？",
+      "background": "bg267_f",
+      "char": "c412_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "比卢法~？醒了的话也不用这样紧张地一直守在门边呀……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "终于睡饱了吗，凯因师父~？之前太累了，所以特地让您多安稳睡一会儿。",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "哇~ 不愧是最贴心的凯因姐姐和首席弟子组合！姐姐自己可千万不许硬扛着不肯说累哦。",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "姐姐，虽然早饭时间过了，要不我替您做点热汤垫垫肚子？山里叫不到外送，咱们凑合吃点家常菜嘛。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "呃… 不会吧, 算了.",
+      "char": "c412_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "那么请带我去祈祷室吧?\\称为祈祷室的不就是庙里只有坐垫的那个地方.",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "好吧, 就这样吧.",
+      "char": "c412_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "还要什么?",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "啊… 这么嘛.\\不清楚.",
+      "char": "c412_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "姐姐还很累呢.\\不要这样稍微休息会儿, \\吃完午饭一起去祈祷室吧.",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "嗯？不用, 没事的.",
+      "char": "c412_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "不, 得休息.\\从早上开始就来回走动的尼赫蒂 \\也在为姐姐操心没休息.",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "阿, 阿贝尔…",
+      "char": "c412_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "走吧~ 出门吃顿好的！凯因大美女还需要再好好恢复下元气才行~ 等回去还要漂漂亮亮去见 Master 呢！",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "48": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "看见了吗?",
+      "background": "bg267_f",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "唔……大致摸清门道了！原来凯因前辈平时都是强忍着疲惫替大家操心的温柔之人呢。",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "啧, 啧, 啧.看看, 看看.我就知道。\\对于凯恩姐姐还一无所知~",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "姐姐嘛, \\累了不知道自己需要什么.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "平时就这样, \\一边做还一边管着闲事.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "啊啊, 这样看来!\\怪不得回答的吞吞吐吐, \\只说不清楚来的!",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "没错呀。哪怕再累也总惦记着照顾别人、惦记着别让 Master 和我们担心，简直强迫症一样善良。",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "不管怎样已经告知要领了姐姐就拜托你了.\\除非太勉强 \\因为是个挺好的人, 不要害怕.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "恩.请存起来!\\不会让你的手沾上一滴水!",
+      "char": "c193_00",
+      "speaker": "same",
+      "pos": "left",
+      "after_effect": "go_to_left_fast"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "不过看着她跟活力满满的你在一起放松了不少，我也终于放心啦——姐姐终于遇到能逗她笑的好帮手呢。",
+      "char": "c413_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "有这么可爱能帮忙缓解放松的弟子 \\对姐姐来说也有好处.太好了, 太好了~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "60": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

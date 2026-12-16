@@ -1,0 +1,488 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "raid18_seth_3",
+      "bgm": "144",
+      "fade_out": "longest",
+      "wait": "longer",
+      "fade_in": "longer",
+      "hold": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "洛奇…?",
+      "background": "raid18_seth_3",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "superangry",
+      "voiceid": "20263962"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "Master, 看那里.是该隐.",
+      "char": "c001_01",
+      "speaker": "same",
+      "facial": "angry",
+      "voiceid": "20263972"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c412_02",
+      "speaker": "cain",
+      "facial": "sigh"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "该隐悬在半空低垂着头颅，宛如被丝线牵引着、沉睡在梦魇中的脆弱少女人偶。",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "难道真是那位危险的魔女\\将圣女该隐强行转化成了天子……！",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "干嘛一直窃窃私语呀~ 我可是最讨厌被最关注的 Master 晾在一旁不管的魔女哦♡",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "对我有任何好奇尽管直接来问吧，Master~\\对您，我向来知无不言呢♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "是魔王候补生么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "voiceid": "20264021"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "不.曾有想过当个魔王\\也不错, 但却失去了兴趣.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20264031"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "你从什么时候起和文道令联手了？从一开始就是冲着我布局接近的吗？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "猜错了一点点哦~\\和那位固执可爱的道令姐姐成为同盟，只是顺手搭的桥罢了。",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "真正花尽心思一步步等在这里设局的……从始至终都只为了引您亲自走进我的视线里呀♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "还有什么想问的吗，Master？您知道我等这单独直面您的一天，等了有多久吗……♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt",
+      "distance": "near"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "别跟这儿绕弯子转移注意力。对达菲动手的人——就是你吧，洛奇。",
+      "bgm": "100",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "没错呀♡！",
+      "bgm": "123",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "tempt"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "敢对我的天子下这种黑手……看来不给这位魔女一点教训是不行了！",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "serious",
+      "before_effect": "none"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "Master, 请冷静.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "teach",
+      "voiceid": "20264112"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "哇哈~这么护短动怒的样子也很迷人呢♡\\不过心软护着每个人的你，其实和我一样孤独吧，Master？",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "少揣测我的想法——！接招！",
+      "char": "c000_01",
+      "speaker": "same",
+      "distance": "normal",
+      "facial": "angry",
+      "after_effect": "go_to_right_fast"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "还请手下留情、恪守礼节，暗影公子。",
+      "char": "c319_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "normal",
+      "one_ani": "attack",
+      "facial": "serious"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "　",
+      "char": "none",
+      "speaker": "none",
+      "mvd": "effect/scenario/guard_001/scenario_set.mvd"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "唔……好厚重的防御结界，不愧是能挡在魔女身前的古武道令啊。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "讨厌嘛，人家明明只想和 Master 好好贴近聊聊心事……为何偏偏要拔刀相向呢？",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "好了，文道令姐姐，可以停手了。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "谨遵魔女大人指令。",
+      "char": "c319_01",
+      "speaker": "same",
+      "facial": "idle"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "退下吧，别再阻挡我看向 Master 了。",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "遵照命令吧.",
+      "char": "c319_01",
+      "speaker": "same",
+      "after_effect": "go_to_right_point",
+      "one_ani": "attack",
+      "voiceid": "20264202"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "好啦好啦，不打架了对不对？真不想把宝贵的时间浪费在无谓交锋上呀，Master♡",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "我无意与文道令纠缠。这场闹剧的元凶从头到尾只有你一人。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "真要和人家动真格呀？明明我对您一片炽热真心……\\可真是绝情又迷人的主宰呢。",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "要不仔细考虑一下站到我这边如何？要是让您受了一丁点损伤，我可是会心疼得发疯的哦♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "别自说自话。在我救回达菲之前，你的盘算休想得逞。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "Master, 得离开这里.\\不能不管达菲.",
+      "char": "c001_01",
+      "speaker": "same",
+      "facial": "fury",
+      "voiceid": "20264261"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c003_01",
+      "speaker": "same",
+      "facial": "confused"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "该死…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "superangry",
+      "voiceid": "20264282"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "别把话说得那么决绝嘛，您知道当初传出您出事时，我有多不安吗……",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "我可是特地为您一个人备下了整座舞台的惊喜呢~ 来嘛，再多留下来陪我玩一会儿好不好？♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "one_ani": "attack",
+      "facial": "tempt"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "莫娜.你先走吧.\\我要杀掉那家伙.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "superfury",
+      "voiceid": "20264311"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "我懂Master的心情.我也能做到的话…\\但现在不是时候.",
+      "char": "c001_01",
+      "speaker": "same",
+      "facial": "fury",
+      "voiceid": "20264322"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "对手的实力, 目标我们完全不知道.\\再加上达菲还处于魅惑术的状态.",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "angry",
+      "voiceid": "20264332"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "对我们太不利了.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "fury",
+      "voiceid": "20264342"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "真让人舍不得放您离开呢~……不想知道这只黄金巨茧里面，到底为 Master 唤醒了怎样一份惊喜吗？♡",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "44": {
+      "type": "curtain",
+      "background": "raid18_seth_6",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "longer",
+      "hold": "longer"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "<color=808080>(那是什么?蚕茧里有什么…)</color>",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20264361"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "动达菲一根手指试试看——我不会放过你。",
+      "background": "raid18_seth_3",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "放心好啦，我对小丫头片子哪有多余兴致？我的视线自始至终都只锁定着 Master 一人呀。\\现在，为您揭晓下一幕……",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "该隐.",
+      "bgm": "100",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20264392"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "呃嗯…",
+      "char": "c412_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "idle",
+      "voiceid": "20264402"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "听到洛奇的低声呼唤，悬浮半空的该隐缓缓抬起略显迷茫的双眸，安静地望向下方。",
+      "background": "raid18_seth_3",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "facial": "idle"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "与此同时蚕茧的触须像蛇一样\\昂了起来向该隐移动.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20264421"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "触须将提到空中该隐的身子\\向下拖.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20264432"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "少女纤细的身影被轻巧送至巨茧门扉之前，黑紫色的触须随之悄然停息。",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "facial": "idle"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "紧接着巨茧大门无声裂开，一道熟悉的少女身影从中缓步走来。",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "facial": "idle"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "的…",
+      "char": "c412_02",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20264461"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "好久不见啦，亲爱的姐姐大人……最近过得还好吗？",
+      "char": "c413_00",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "57": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longest",
+      "fade_in": "normal",
+      "hold": "normal"
+    }
+  }
+}

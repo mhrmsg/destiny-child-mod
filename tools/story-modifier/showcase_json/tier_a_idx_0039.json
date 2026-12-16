@@ -1,0 +1,1139 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "在这间工作室一起赶稿倒没问题……不过先说好，这次的主角特辑灵感全要围绕着 Master 来画哦。",
+      "background": "bg408_f",
+      "bgm": "4",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "呵，那吴德勋今天恐怕得先贡献出她珍藏的十本草稿本当作入场费了。",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "不是吧？！人家为了记录 Master 的风采熬了好几个通宵呢！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shy"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "切，你们几个小丫头整天就只会围着那家伙画同人？\\算了……眼光倒是意外地还算勉强及格。",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "喂，那边的。比起在这群迷妹里当什么工具人，不如趁早跟本小姐重新缔结只属于强者的契约？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "tempt"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "别乱挖墙脚啊弗雷，我可是正牌暗影之主。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "哼，契约不契约的……本小姐倒要看看你能让几个人彻底死心塌地跟着你！",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky",
+      "one_ani": "attack"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "放心吧，只要你需要我的时候，就算再忙我也一定会站在你身前。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "好了，时间紧张，直接开干吧！\\除了我们两位搭档外，这回还得再加两个得力帮手。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "那边那位气场强得像大姐头的弗雷小姐，还有心思最缜密的蕙兰——来搭把手如何？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "让我替你们画手稿？……看在某个笨蛋就在旁边的份上，说说看要做什么吧。",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "我们要做的不是那么难的事情,\\别担心.",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "诶诶！！既然要分工组队，泰奥法诺当然要留在这边跟着 Master 一起构图分镜呀~！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "twinkle"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "嗯嗯！我也想多画几张以 Master 为绝对主角的帅气插画呢，一起坐在 Master 身边吧♡",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shy",
+      "before_effect": "shake"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "呜哇！大家别光抢着凑到 Master 旁边呀，我的灵感笔记本都快被你们挤飞啦！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy",
+      "screen_effect": "dialog_shake"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "哈哈，嘴上整天念叨着 Master 的英姿，这会儿倒一个个争先恐后抢起了前排位置。",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "既然德勋人手不够，就让最沉稳可靠的 Master 和我们泰奥法诺联手收尾吧，怎么样？",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "行，分镜和统筹交给我，你们专心画好每一张名场面就行。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "distance": "near"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "有 Master 亲自坐在旁边指导，我肯定不会像以前那样容易紧张出错啦。",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "好~ 那就让我好好发挥，画出只属于 Master 最耀眼的一格！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "twinkle"
+    },
+    "22": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/motion_graphic/scenario_valentine_transition_set_04.mvd"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "怀亚特, 蕙兰!\\请在这里碰一下笔.",
+      "background": "bg408_f",
+      "bgm": "31",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "相信我吧.",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "怀亚特, 你知道如何布置集中线么?",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "喂, 我是从你那里诞生的天子.\\你知道的我也知道.",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "哈哈，放心吧，我们全员的目标都是把 Master 最迷人的一面展现出来嘛。",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "别担心，简单的事情就交给恶魔去做.",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "别自顾自排起名次……算了，本小姐画出来的黑羽之主才是最霸气的。",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky",
+      "one_ani": "attack"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "那么帮我画一下背景建筑.\\在这边用尺子画成 3分透视画就行了.",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "好的, 最近功能变好了很多要是好好利用\\《子功能》画建筑就没难么难了.",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "四、三点透视？……哼，这点小技法看一遍本小姐就能学会！",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "screen_effect": "dialog_shake"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "换个简单的工作怎么样?",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "哈哈!不管是什么基础最重要, 基础…",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "那么拜托请涂黑有 X 标记的地方.",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "首先用墨水形状的工具在 X 标记涂上墨,\\然后给没有填满的白色地方直接涂黑.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "这个简单!\\哈哈, 瞬间就能搞定呢?",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "one_ani": "attack"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "然后结束的话请注意色调.\\每个场面都贴上了指定的色调，剪掉就可以了.",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "因为全部都是以新的顺序进行, 所以即使\\稍微错了也能修正，不用担心.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "突然冒出一堆专业黑话……网点纸又是什么玩意儿？",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sulky",
+      "screen_effect": "dialog_shake"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "喂，Master。坐过来换你替本小姐扶一下尺子，敢看扁我试试看。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt",
+      "distance": "near"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "没问题。不过这页关于暗影之主的台词，怎么被你们偷偷写得这么直白？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "这可是同人志的灵魂所在嘛！敢把偏爱堂堂正正画出来才是王道！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack",
+      "facial": "joy"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "其中我的小说是在原作的基础上添加了原创设定\\以新的方式进行!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "哈哈，一聊到创作，你连平时跟在我身后的害羞劲儿都忘得一干二净了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "本来, 工作的时候，会不知不觉地模仿\\正在写作中的角色.",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "花心思就输了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "得做老样子了…",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sigh"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "这里, 有设置错误.",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "所以说, 同人志还有多种形态…",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "这个角色.从第2话去了城市应该没有,\\可是跟一行人一起泰然自若的说呢?",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "设置错误啊!!\\啊啊, 谈了多少?",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "分5页继续出来…",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "嗯嗯!删除相关角色的台词，修正其他人物的\\台词… 这怎么做啊!",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused",
+      "screen_effect": "dialog_shake"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "这个直接全重新用回更快!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "这边第 3话目录写着《VERITAS LUX MEA》\\这样的文字, 这是故意跟书名一样么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "没错！第三话就是重头戏——《暗影降临，唯独守护在你身侧的誓约》！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "twinkle",
+      "one_ani": "attack"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "把大家心中最想对 Master 诉说的心意全塞进了那一页的告白分镜里！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shy"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "尤其要把主角团为了抢占 Master 身旁位置互不相让的修罗场画得淋漓尽致！！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "泰妍还画了超绝特刊《心动☆独占指南！》那个短篇！！哇~! 还有隐藏彩页呢！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "twinkle"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "你们这帮家伙，画起这种心跳剧情倒是配合得天衣无缝啊。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "呀！不小心当着 Master 本尊把隐藏企划全盘托出了……快回去贴网点！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "等一下，这一百五十一页往后怎么直接跳到了第一百五十四页？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "idle"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "呀啊！一百五十二和一百五十三页那两张和 Master 牵手的特写忘打包了！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shy",
+      "before_effect": "shake"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "而且上面标注的是与宿敌对决……附加插图怎么全是暧昧壁咚特写啊。",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "嗯？我翻翻看……怎么画风一转全是黑羽御姐贴着我耳边说话的特写，弗雷你也有出镜？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "那两张是我偷偷塞进去的福利彩蛋被发现了啊啊啊~！！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "69": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/motion_graphic/scenario_valentine_transition_set_03.mvd"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "<b>《几天后》</b>",
+      "background": "bg408_f",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "这个… 最后… 校对… 结束…",
+      "bgm": "9",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sigh"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "终于……全部……赶……完……了。",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sigh",
+      "screen_effect": "dialog_shake"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "呜……让我靠着休息一会儿……",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sigh"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "起来, 蠢货!\\现在睡着就完蛋了!",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "少偷懒，连这点通宵都撑不住的话，待会儿去漫展怎么抢前排——嘛，我也稍微眯五分钟。",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "不, 距印刷厂关门还有 10分钟\\现在不起来就真完了?",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "什么？！离印刷厂截稿还有十分钟？！都给我打起精神！",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "one_ani": "attack",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "呜嗯……再睡五分钟……梦里 Master 还在夸我画得棒呢……呼呼……",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "谁让你真睡得这么香啊！……算了，看在你也尽力了的份上，叫不醒再让那家伙出马好了。",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "恩…",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sigh"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "这家伙完全没味道?",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "切… 没有办法.\\不答应, 只能使出杀手锏了.",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "那又是什么?",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "让开, 一句话就能搞定.\\呼… 让我们开始吧.",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "真是太雄伟了.",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "姐姐……太阳晒屁股咯，Master 已经坐在门口等你一起去吃早饭啦♡",
+      "bgm": "94",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "哇啊啊啊！！什么？！可不能让 Master 在外面等急了！我现在立刻满血复活！！",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "twinkle",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "……真是够直白有效的一招。",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "啊?做梦了啊?",
+      "bgm": "9",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "shake"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "看，一句话精准命中所有少女的死穴。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "呼… 真不是能做第二次的事.\\虽然是我做的，但胳膊都起鸡皮疙瘩了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "泰妍、蕙兰！全搞定啦！我们四格番外也顺利画完发过去了！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "昏过去了一会儿.蕙兰… 错了, 已经睡着了.\\看样子那里只有你活下来了…",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "95": {
+      "type": "talk",
+      "dialogue": "离印刷厂关门还剩 7分钟!\\工作怎么样了?",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "什么?!糟糕了, 虽然结束了…\\啊!文件?!",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "shake"
+    },
+    "97": {
+      "type": "talk",
+      "dialogue": "刚打包传上云端服务器了，你们那份赶快和 Master 的终审稿一起提交印刷吧。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "98": {
+      "type": "talk",
+      "dialogue": "是么?那么现在就一起上传到印刷厂吧!\\是约好各弄 100本吧?追加印刷是?",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "99": {
+      "type": "talk",
+      "dialogue": "反正 100本卖不完!\\就那么进行吧!",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "100": {
+      "type": "talk",
+      "dialogue": "请相信我, 朋友!",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "101": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "102": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/motion_graphic/scenario_valentine_transition_set_02.mvd"
+    },
+    "103": {
+      "type": "talk",
+      "dialogue": "<b>《同人活动当日》</b>",
+      "background": "bg409_f",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center"
+    },
+    "104": {
+      "type": "talk",
+      "dialogue": "起初以为不可能…\\怎么样了.",
+      "bgm": "14",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "105": {
+      "type": "talk",
+      "dialogue": "不要再考虑搞第二次… 因为做你们助手皮肤\\都变差了.很难管理啊…",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "106": {
+      "type": "talk",
+      "dialogue": "唔……熬夜果然好拼，今晚一定要请 Master 和大家吃顿大餐才算交代！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "screen_effect": "dialog_shake"
+    },
+    "107": {
+      "type": "talk",
+      "dialogue": "倒也不用那么急着表现，先照顾好自己的黑眼圈吧。",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "108": {
+      "type": "talk",
+      "dialogue": "每回做完一本给 Master 看的企划，大家都会莫名充满干劲呢。",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "109": {
+      "type": "talk",
+      "dialogue": "切……一群陷入热恋似的傻丫头……",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "110": {
+      "type": "talk",
+      "dialogue": "嗯，通宵守着你们校对完，总算能喘口气了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "111": {
+      "type": "talk",
+      "dialogue": "哼，昨晚靠在桌边打盹的时候倒是一点防备都没有……真想发给全魔界看？……喂，我拍了照片要看么？",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "tempt"
+    },
+    "112": {
+      "type": "talk",
+      "dialogue": "敢拿出来我可就不客气了——说起来，弗雷你自己昨晚偷偷画的彩页，是不是还没让我过目呢？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none",
+      "distance": "near"
+    },
+    "113": {
+      "type": "talk",
+      "dialogue": "　",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "distance": "normal",
+      "facial": "idle",
+      "branch_theme": "ux/talk/btn_script_select_form_01.mvd",
+      "branch": {
+        "branch1": {
+          "selection": "《扣住弗雷的手腕拉近距离，低声反逗这位嘴硬的黑羽御姐》",
+          "target": "2"
+        },
+        "branch2": {
+          "selection": "《从容抱臂轻笑，直接宣布替大家包下展台黄金区当作专属庆功宴》",
+          "target": "3"
+        }
+      }
+    }
+  },
+  "phase2": {
+    "1": {
+      "type": "talk",
+      "dialogue": "（趁她举起手机炫耀的瞬间顺势扣住手腕，顺手拉近两人的距离，凑到她耳畔低声轻笑）……让我看看，偷拍我的照片里，到底是谁一直红着脸在旁边盯着我看？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "smile",
+      "bgm": "157",
+      "background": "bg409_f"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "唔哇——？！你这家伙怎么突然靠这么近！快、快放手！",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "怎么，刚才不是很嚣张地说抓到了我打盹的把柄么？既然藏不住了，干脆老老实实承认：其实本小姐也很期待在展会上独享我的时间，对不对？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "……啰、啰嗦！！就算本小姐真是这么想的，那也得由我先挑最靠前排的位置才算数！敢分给别人超过一半的视线，本小姐绝不饶你……笨蛋 Master！♡",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "tempt"
+    },
+    "5": {
+      "type": "jump_phase",
+      "target": "4"
+    }
+  },
+  "phase3": {
+    "1": {
+      "type": "talk",
+      "dialogue": "（从容抱臂轻笑，抬手敲了敲桌面）那张照片姑且让你留着作纪念。作为交换，今天展会所有的特刊发行与VIP庆功席位，我全数替你们承包下来了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "smile",
+      "bgm": "157",
+      "background": "bg409_f"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "哇啊啊啊！Master 万岁！！果然唯独 Master 才是最懂我们少女心的完美君主呀！！♡",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "facial": "twinkle"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "谢谢您一直这么纵容大家……今晚大家一起为 Master 好好庆祝一番吧♡",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "切……真会收买人心啊你这家伙。不过——既然包场了，最中间那个离你最近的位子，可必须提前替本小姐留好哦！",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "sulky"
+    },
+    "5": {
+      "type": "jump_phase",
+      "target": "4"
+    }
+  },
+  "phase4": {
+    "1": {
+      "type": "talk",
+      "dialogue": "咳、说回正事，契约者们，我有个疑问。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "background": "bg409_f",
+      "bgm": "14"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "怎么了怀亚特？随时问吧。",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "我们的展位是最靠角落那片没错吧？",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "确定……不对，最显眼的中央特展区怎么也写着我们的社团名？！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "surprise"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "哇……难不成是谁暗中把VIP黄金展位直接给我们包下来了？！",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "twinkle"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "整排展架上摆得整整齐齐的全是 Master 主角特刊！",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "而且现场排起的长龙全都是来抢特刊签名的妹妹们，热度简直炸裂了啊！！",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "twinkle"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "哎呀，大老板们总算来了，VIP 包场物资已全部就位，请各位检阅吧~！",
+      "char": "none",
+      "speaker": "boss",
+      "speaker_icon": "scenario_icon_02",
+      "pos": "center",
+      "screen_effect": "dialog_shake",
+      "facial": "smile"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "这批豪华同人特典全是以吴德勋小姐和暗影之主阁下的名义统一下单的，您看满意吗？",
+      "char": "none",
+      "speaker": "boss",
+      "speaker_icon": "scenario_icon_02",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "10": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    }
+  }
+}

@@ -1,0 +1,605 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "算起来，距离我们跟着 Master 那位不可思议的主宰已经快一个月了吧？",
+      "background": "bg395_f",
+      "bgm": "4",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "啊, 已经那么久了么?",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "可不是么。这一个月里德勋为了吸引 Master 的目光写了八百字情书草稿还没敢递出去……而我……",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "我到现在连正式面对 Master 说出心意都还没鼓起勇气啊！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "什么都没做, 那是什么意思?",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "明明每天守在 Master 身后却总找不到恰当的独处机会……",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "哇……泰妍，你这发言可是会点燃全员修罗场的危险信号哦。",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense",
+      "screen_effect": "dialog_shake"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "前阵子怀亚特还抱着榴弹炮笑眯眯警告过大家不许偷偷抢跑去向 Master 告白呢。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "难道你想成为榴弹训练场上的头号靶子不成？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "哈哈……就算怀亚特挡在前面，我也早有被狠狠回绝一顿的心理准备啦。",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "dialog_shake"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "话说回来，干嘛突然憋不住一定要冲到最前面呀？",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "正因为明知 Master 身边天子云集……如果这辈子一直沉默看着……",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "我一定会在心里后悔得睡不着觉的！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "嗯……难得看你露出这么少女坦率的眼神呢……",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "看来这次是真的彻底陷进 Master 的魅力里咯？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "事先提醒你哦，送礼物可得认真点，绝不能学德勋那样搞抽象。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "哈哈哈那当然！再怎么紧张，我也不可能学德勋捧着个Q版手办去向 Master 表白的啦！",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy",
+      "screen_effect": "dialog_shake"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "我想挑一束高雅又明艳的鲜花，堂堂正正交到 Master 手上。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "太好啦，总算回归一个正常纯情少女的思路了。",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "嗯，那我现在就去花店挑花！",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "祝你好运呀~ 我回房间继续打游戏了，成功或被捉弄回来记得告诉我！",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "哈哈哈.",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "go_to_left_point",
+      "screen_effect": "dialog_shake"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_1.5s"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "喂……刚路过就听见某位大小姐在打什么了不得的算盘。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_right_fast",
+      "facial": "serious"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "竟敢瞒着我、打算抢在所有人前面亲自跑去向 Master 表白……这可真是让人坐不住了啊。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sulky"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "平时明明放狠话说谁敢偷跑向 Master 告白就把榴弹塞过去来着……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "结果她自己反而真买花冲上去了……真是拿我这契约搭档没辙。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sigh"
+    },
+    "29": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "天空~ 蝴蝶在跳着舞~\\滴溜溜~ 轻飘飘~ 轻飘飘~ 的舞动~",
+      "background": "bg394_f",
+      "bgm": "31",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "泰奥法诺，稍微借一步说话。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast",
+      "facial": "serious"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "呀，怀亚特~ 快来和蝴蝶一同跳舞吧？今天的微风好温柔呢♪",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "浪漫提议以后再陪你跳。喂……眼下有件事我想听听你的想法。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "怀亚特是来跟我咨询的么?\\当然要听听了, 有什么事?",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "dialog_shake"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "泰妍那丫头……铁了心要去向 Master 正式表白。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "诶诶？泰妍也打算加入 Master 专属后宫争夺战了吗？！",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dialog_shake",
+      "facial": "surprise"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "哈哈，谁知道呢！连她都被 Master 拿捏得死死的。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "screen_effect": "dialog_shake"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "说实话我平时嘴上拦着，真到了认真表白的时候，总不能冷着脸拿炮口唬人吧……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "她也是鼓足了莫大勇气才不愿留遗憾的。其实……我自己又何尝不是站在同一阵线。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "哎呀…",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "dialog_shake"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "真伤脑筋啊。面对带着花束来的诚恳女孩，该用什么样的姿态面对才不算煞风景呢。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "你至少比我在这些事情上多些经验\\觉得能提点什么建议.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "论应付这种热情攻势呀……首先还是得帮 Master 维持好清爽的空气才行呢~德勋平时那股猛劲我都得稳稳接住呀。",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "dialog_shake",
+      "facial_bak": "smile"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "虽然不想接受，但是不想白白地给予希望,\\所以要彻底地保持距离.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "因为对自己心里坦诚才是第一位.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "坦诚地表达自己的心… 哈哈!\\是么, 我也苦恼了很久.",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "dialog_shake"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "找到答案了么?",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "也是呢！既然大家都是围在 Master 身边的小天子，那就各自拿出最帅气的风格公平竞争呗！",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "说到底，我正是回应着渴望强大依靠的愿望诞生的！若能在 Master 面前全力绽放本色——",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "那就顺着泰妍最率真的风格，用飒爽漂亮的一击帮她一起把心意送到 Master 面前吧！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "反倒比扭扭捏捏更符合我们姐妹的行事作风。哈哈！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "虽然不太清楚,\\但似乎找到了答案真是万幸.",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "好吧.谢谢你, 泰奥法诺.",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "Master 刚才是不是在客厅休息？怀亚特、泰奥法诺！",
+      "bgm": "157",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "twinkle",
+      "before_effect": "enter_from_right_fast"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "哇, 说曹操曹操就到\\还真没错!",
+      "char": "c482_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "screen_effect": "dialog_shake"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "来得正好，刚正准备出发去找 Master 呢。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "太好啦！我有件积攒已久的心事想趁现在亲口对您——还有各位都知晓！",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "哟呵，小鬼头手里这束鲜花还挑得挺有眼光嘛。",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "我已经做好心理准备了，不管前面有多少强敌！",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "我要把这束花亲手献给最崇敬的 Master，然后立下永远陪在他身边的誓约！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "哈哈哈！听着比刚才豪迈多了，不愧是我们的同伴！",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "不过既然如此，在去见 Master 之前——先接本小姐这关再说吧，可别被我的火力抢跑咯！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "tempt"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "哈……我就知道你绝不会轻易把头香让给别人！",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "dialog_shake",
+      "facial": "joy"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "那是当然！作为最懂战术掩护的我，这就替你的花束点缀点惊艳特效吧！",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "嗯?回敬?",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "dialog_shake"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "接好咯！这是庆祝姐妹大胆追爱的礼炮……",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "特制庆典彩色烟花发射！一起跑着去见 Master 吧——！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "one_ani": "attack",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "longest_3s",
+      "mvd": "effect/scenario/boom_001/scenario_set.mvd"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "哇啊啊啊？！怎么还自带礼花炮掩护冲刺的啊！！这下全大厅的竞争对手都要看见了！！",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy",
+      "before_effect": "shake",
+      "after_effect": "go_to_right_point",
+      "screen_effect": "dialog_shake"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "那就看谁先一步冲进 Master 怀里吧！哈哈哈！！",
+      "char": "c481_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy",
+      "one_ani": "attack"
+    },
+    "71": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    }
+  }
+}

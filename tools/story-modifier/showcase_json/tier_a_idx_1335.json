@@ -1,0 +1,553 @@
+{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "啊~好无聊~ 没意思~",
+      "background": "bg257_f",
+      "bgm": "9",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "纳尔维, 让我看看有趣的东西~",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "对不起.无法理解命令.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "…随便乱做的所以功能还比较混乱.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "达菲.你,跑出过根据地吧?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "…嗯.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "怎么样?人类有意思吗?",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "是的.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "说谎.",
+      "char": "c224_01",
+      "speaker": "same",
+      "distance": "near"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "没撒谎.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "不是~ 是谎话.\\因为你不知道什么有趣.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "…那么就更让人觉得不是谎话了.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "哼.我不喜欢听没有意思的天子\\的故事~\\我要出去了.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "要和人类签契约吗?",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "契约?哼… 虽然那比较有趣…\\不过有比那更有趣的东西.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "知道那是什么吗?听说在人界有和像神一样的恶魔战斗\\并拯救了人类的灵魂的孩子们.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "…驱魔师吗?",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "驱魔师.就是把用神的能力攻击恶魔\\来拯救人类的灵魂这样的事\\当做谋生手段的人类.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "是的.我想要找到那些孩子们.应该很有意思吧?\\你要是想去的话我可以带你去.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "…我就算了吧.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "是吗?真可惜.真的会很有趣的…\\那么, 我走了.纳尔维.在看家呢~",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "after_effect": "go_to_right_point"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "要安全到家啊, 洛奇.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "…真幼稚.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "纳尔维.",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "是, 达菲.说吧.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "会过家家… 吗?",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "过家家就是模拟将来与最重视的挚爱一起过温馨日子的彩排训练。",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "……你会陪我练一回吧？",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "你想预演哪一段剧本？",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "嗯……！我想练习将来在 Master 回家时第一个冲到门口迎接他的新娘台词！",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "明白，我将严格按照标准流程担任接应考官。",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "35": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "Master，我做好热乎乎的晚饭等你回来咯~ 今天也要最先抱抱人家哦♡",
+      "background": "bg257_f",
+      "bgm": "31",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "before_effect": "enter_from_left_fast",
+      "facial": "joy"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "指令识别：目标人物 Master 尚未抵达大厅，建议切换为达菲状态复核。",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "笨蛋纳尔维！你要替 Master 扮演回家的那个温柔回应角色嘛，不要直接报我名字啊！",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "抱歉，权限档案中 Master 专属声音模块不可被替代模拟。",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "呜……真不愧是顽固的人造偶！好吧好吧，换个日常情景再来一次总行了吧？",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "我回来啦，纳尔维~！今天外面好热闹哦！",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "从哪回来的, 达菲?\\我知道今天是不外出的.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "……那不当迎接 Master 的彩排了，演一回温柔照顾家里的母亲与撒娇女儿怎么样？",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "对不起.\\我是不会有子女的.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "哈哈… 就当是演戏嘛.\\你演母亲,我来演女儿.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "明白了吗…?",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "演戏.就是演员按照剧本\\用肢体和语言来演一些情节和人物的舞台艺术.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "演戏的4大要素.舞台, 演员, 关系, 剧本.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "因为舞台, 关系, 剧本准备不充足\\下载乃不能形成戏剧.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "练习!是练习!",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "center",
+      "distance": "near"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "…是准备戏剧吗?",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "额, 嗯… 是的.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "知道了.剧本准备好了吗?",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "即, 是即兴表演.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "知道了.从现在开始进行戏剧练习.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "56": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "睡得好吗, 母亲?",
+      "background": "bg257_f",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "早上好.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "今天早餐吃什么?\\要是吃达菲喜欢的香肠就好了~",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "今天的早餐是\\用猪颈肉和肩膀肉\\制成的德式手工香肠.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "…我母亲是不会那么说话的.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "达菲的母亲是不存在的.",
+      "bgm": "100",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "达菲能够延续至今，源于契约与愿望的交织；然而真正带给你温暖回忆的守护者另有其人。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "不是的…!我也是有母亲的.\\我的母亲… 很和蔼,\\经常会夸我长得漂亮…",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "screen_effect": "dialog_shake"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "经常… 会和我在一起…",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "达菲以为母亲不在了.\\得更新一下信息了.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "真的不是母亲.就算不更新也没事.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "啊, 那个人好像是演\\达菲的母亲的角色的.",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "你说母亲的角色…?…也许是吧.\\不过真的像母亲一样总是很疼爱我.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "很想念她吗?",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "额… 不过没事的.马上就能见到了.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "那么, 在见到达菲的母亲之前\\继续进行演戏练习吧?",
+      "char": "c384_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "……算啦，不练这些生硬台词了。等真见到 Master 还有莫娜姐姐，我直接扑过去撒娇肯定更自然！",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "75": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

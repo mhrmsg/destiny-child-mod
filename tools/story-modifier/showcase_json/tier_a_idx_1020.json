@@ -1,0 +1,463 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "上次卢萨卡为 Master 唱响的那首心意情歌实在太打动人了……\\我也绝不能一直退在幕后啊……",
+      "background": "bg123_f",
+      "bgm": "9",
+      "char": "c349_00",
+      "speaker": "same",
+      "facial": "serious"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "至少这次……我也想亲口把这份真心传达给他。",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "shy"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "塞顿？今天明明是难得的休息日，你怎么独自关在排练室里练声？",
+      "char": "c352_00",
+      "speaker": "Maestro",
+      "before_effect": "enter_from_right_fast",
+      "sound": "sfx_door_open",
+      "facial": "smile"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "呀啊？！大、大师前辈？！你什么时候进来的！",
+      "char": "c349_00",
+      "speaker": "same",
+      "facial": "shy"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "哈哈，看你脸红成这个样子，难不成是在排练只打算唱给哪位大人物听的私人告白曲？",
+      "char": "c352_00",
+      "speaker": "Maestro",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "既然是为了心上人努力，可别把嗓子提前练哑了呀。",
+      "char": "keep",
+      "speaker": "Maestro",
+      "facial": "smile"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "呜、不是啦！才不是什么私人表白——只是新舞台的歌词反复顺几遍而已！",
+      "char": "c349_00",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "<color=808080>(绝不能被前辈看穿……人家是在偷偷练习向 Master 告白的台词啊……)</color>",
+      "char": "none",
+      "speaker": "Saturn",
+      "screen_effect": "dark",
+      "facial": "shy"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "呵呵，放心好了，我什么都没猜到~ 总之面对重要之人时，坦率微笑就是最好的武器。去加油吧。",
+      "char": "c352_00",
+      "speaker": "Maestro",
+      "facial": "smile"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "嗯、谢谢前辈……大师今天特意过来一趟，是有舞台安排找我吗？",
+      "char": "c349_00",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "idle"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "本来只是顺路来拿份曲谱，刚好听见屋里有动静，想顺便提醒你今晚 Master 似乎有空来视察排练进度。",
+      "char": "c352_00",
+      "speaker": "Maestro",
+      "facial": "smile"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "虽然不是非要今天上台，但你若准备好把心意唱给他听，今晚可是绝佳的机会哦。",
+      "char": "keep",
+      "speaker": "Maestro",
+      "facial": "tempt"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "真、真的吗？！Master 今晚会过来……？！",
+      "char": "c349_00",
+      "speaker": "same",
+      "facial": "twinkle",
+      "distance": "near"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "祝你好运啦，可爱的小后辈~ 先走一步咯。",
+      "char": "c352_00",
+      "speaker": "Maestro",
+      "facial": "smile"
+    },
+    "16": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "shorter",
+      "wait": "normal",
+      "fade_in": "shorter"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "呼……差点就被大师前辈全猜中了……\\不过晚上 Master 真的要来听排练啊！",
+      "background": "bg123_f",
+      "bgm": "8",
+      "char": "c349_00",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "好、稳住心情……一定要在 Master 亲自到来之前，把最动人的告白练顺畅！",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "serious"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "告, 告白练习… 呃…",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "confused"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "…告白练习到底该怎么做呢?",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "confused",
+      "screen_effect": "dialog_shake"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "首先……那个……\\『M、Master，其实我早就喜欢上您了！』",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "是不是稍微直白了一点……？\\那么换成『我好仰慕您，最爱 Master 了！』",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "不不, 这也有点太不正经.\\要不… 再感动些…",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "angry"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "『……哪怕只能以最微小的光陪伴在身旁，我也想永远留在 Master 身边……』",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "shy"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "唔，再温柔诚挚一点……眼神要直直望进 Master 眼里才行对吧？再来一次！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "哇啊……（屏住呼吸悄悄鼓掌）",
+      "char": "c450_02",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_right_fast",
+      "facial": "twinkle"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "卢、卢萨卡？！你怎么在这里！",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "shy",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "呵呵~ 刚刚那句告白台词，甜得人家心都要化掉咯♡",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "before_effect": "enter_from_right_fast"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "玛斯？！连你也在门外偷听？究竟听见了多少啊——！！",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "听到大师前辈说今晚有大人物视察，我们当然得来替塞顿加油撑场呀~",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "原以为是在排练合唱……没想到一推门就听见这么火热的真情告白，我都替你心跳加快了呢♡",
+      "char": "c450_02",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shy"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "所以~ 这个绝密特训就是准备送给 Master 的对吧♡",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "啊, 这, 这是……",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "screen_effect": "dialog_shake"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "呼……既然都被你们发现啦……\\没错。就像之前卢萨卡借着歌声向 Master 传达心意一样，我也想亲口告诉他。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "原来是向 Master 表白呀！这绝对是最棒的决定——只要是真诚的心意，Master 一定会被打动的！",
+      "char": "c450_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "twinkle"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "难得下这么大决心！好吧~ 要不要先拿我们试演一遍，让我们把关一下打多少分？",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "拿、拿你们当成 Master 来演吗……？",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "嘿嘿，把心跳调整到最高档，闭上眼想象最喜欢的 Master 就站在门前……来吧！",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "（吱呀——）正在这时，练习室的木门悄无声息地被人从外面轻轻推开了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "distance": "near",
+      "before_effect": "enter_from_left_slow"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "　",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "distance": "normal",
+      "facial": "idle",
+      "branch_theme": "ux/talk/btn_script_select_form_01.mvd",
+      "branch": {
+        "branch1": {
+          "selection": "《悄悄鼓掌走进排练室，温柔接下她的告白：‘我全听见咯，塞顿。’》",
+          "target": "2"
+        },
+        "branch2": {
+          "selection": "《悄然走上前牵起她的手亲自当男主角，低声引导她说出最后一句心意》",
+          "target": "3"
+        }
+      }
+    }
+  },
+  "phase2": {
+    "1": {
+      "type": "talk",
+      "dialogue": "（轻轻鼓起掌走向排练台，微笑着望进塞顿发红的双眸）不用拿她们当替身了。刚刚那句『想永远留在身边』的练习，我全数一字不落地听见咯，塞顿。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "smile",
+      "bgm": "157",
+      "background": "bg123_f"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "咦——？！M、Master……您从什么时候开始站在门外的……呜呜，脸烫得快冒烟了……！！",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "（抬手替她顺好垂落肩头的发丝）不用躲也不用慌，你的心意我全部收下了。往后不管是舞台上还是私底下，我的视线都会好好停在你身上的。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "太好了……原来我的祈祷真的传达到了……♡ 从今以后，塞顿的每一首歌、每一分心跳，都只唱给 Master 一个人听！",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "twinkle"
+    },
+    "5": {
+      "type": "jump_phase",
+      "target": "4"
+    }
+  },
+  "phase3": {
+    "1": {
+      "type": "talk",
+      "dialogue": "（放轻脚步悄然走到正闭眼紧张深呼吸的塞顿身前，低笑一声伸出手替她托住微微发颤的指尖）既然要模拟男主角，不如直接由本尊来当你的搭档如何？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "smile",
+      "bgm": "157",
+      "background": "bg123_f"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "呀……这只手的温度——？！（猛地睁大眼睛撞入 Master 温柔笑颜里）Ma、Master……？！",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "台词还没念完可不许中途卡壳。来，照着心里最想说的那句话，再小声向我念一次？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "……嗯。Master，我喜欢你——比世上所有的星光与掌声加起来，都要更加喜欢您♡",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "kiss"
+    },
+    "5": {
+      "type": "jump_phase",
+      "target": "4"
+    }
+  },
+  "phase4": {
+    "1": {
+      "type": "talk",
+      "dialogue": "哇哦~ 大圆满成功！塞顿这一波直球告白简直满分中的满分嘛♡",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "facial": "joy",
+      "background": "bg123_f",
+      "bgm": "8"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "太棒了……祝贺你，塞顿！不过接下来轮到我的时候，Master 可也要一样认真偏心倾听才行哦♡",
+      "char": "c450_02",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "3": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

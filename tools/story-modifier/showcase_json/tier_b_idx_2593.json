@@ -1,0 +1,1142 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "shortest_0.1s",
+      "fade_in": "shortest_0.1s"
+    },
+    "2": {
+      "type": "curtain",
+      "background": "bg095_f",
+      "bgm": "14",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "hold": "longest_1.5s"
+    },
+    "3": {
+      "type": "curtain",
+      "background": "bg086_f",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "哈啊啊~ 真是要困死了…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sigh",
+      "voiceid": "20700720"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "刚好辅助们都出去玩了不在家,\\不如悠闲地睡个午觉吧?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah",
+      "before_effect": "go_to_left_slow",
+      "voiceid": "20700730"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "哦~ 这想法不错.\\我这身体一躺在床上…",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dialog_shake",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "20700740"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "呃啊?!你, 谁啊?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "voiceid": "20700750"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "冷血的家伙, 这么快就把我忘了?",
+      "bgm": "4",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20700760"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "不是维纳斯吗?谁说不是恶魔啊\\居然还笑嘻嘻地随便闯入别人的家!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "screen_effect": "none",
+      "voiceid": "20700770"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "维纳斯阁下~!您要是先进入可怎么办啊~!\\如果因为开不开门而把门把手给弄坏的话…",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused",
+      "before_effect": "enter_from_right_fast",
+      "voiceid": "20700780"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "啊, 你好, 恶魔!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20700790"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "你好~ 好久不见了!",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "before_effect": "enter_from_right_fast",
+      "voiceid": "20700800"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "刚好您在家.关于把门弄坏这件事\\我替代维纳斯阁下先向您道歉.",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast",
+      "voiceid": "20700810"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "我绝对不会被骗的!\\我要向麦伊斯特鲁要赔偿!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "screen_effect": "none",
+      "voiceid": "20700820"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "这事可挺难办啊.\\麦伊斯特鲁阁下还有事呢.",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "voiceid": "20700830"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "你以为我会因为 《哎呀~ 那我\\就该理解一下嘛~》这而被骗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "voiceid": "20700840"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "这身体我要亲自带给麦伊斯特鲁.\\塞顿, 你是说有个地方有医院吧?",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20700850"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "医院?你什么意思?\\莫不是和其他侯选生打架受伤了?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "screen_effect": "none",
+      "voiceid": "20700861"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "那家伙… 跟塞顿越好见面地点…",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "voiceid": "20700871"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "有多严重?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20700881"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "哈啊… 这种时候就别开玩笑了.\\他的确身体不适， 但不是因为战斗造成的.",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20700890"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "他是因为疲劳过度才倒下的.",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "voiceid": "20700900"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "疲劳过度~?唉… 那家伙肯定很累啊.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah",
+      "screen_effect": "none",
+      "voiceid": "20700910"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "你们到底让他累成什么样\\居然导致一个恶魔因为疲劳过度而倒下?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "voiceid": "20700921"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "这都是我的错.是我没有尽到一个队长应尽的责任.\\所以麦伊斯特鲁阁下才…",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sad",
+      "voiceid": "20700930"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "不, 不是的~ 我不是那个意思…\\呀呀, 别哭啊…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "voiceid": "20700941"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "我不哭.\\因为哭是解决不了问题的.",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "20700950"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "额… 还是精神一点比较好…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah",
+      "voiceid": "20700960"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "我知道了.还是先去探病吧…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "after_effect": "go_to_right_point",
+      "voiceid": "20700970"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "哦~ 这是什么?\\这玩具好可爱啊~",
+      "bgm": "12",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20700980"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "等等!!那不是玩具是限定版公仔!\\别乱摸, 那东西很精致的~!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "before_effect": "enter_from_right_fast",
+      "screen_effect": "none",
+      "voiceid": "20700990"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "啊, 腿掉了.",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20701000"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "嗯啊?!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "voiceid": "20701011"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "维纳斯阁下, 请你自重.现在不是开玩笑的时候.\\我们现在的立场是在求人.",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "angry",
+      "voiceid": "20701020"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "求你了~ 不要破坏别人的胳膊腿…\\头也不行~!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "voiceid": "20701030"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "不可以无视软弱的恶魔.\\因为那可不是因为一句请求就轻易上当的人.",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "voiceid": "20701040"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "但是如果创造出难以拒绝的条件\\这话也就不一样了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20701050"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "例如, <b>人质!</b>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20701060"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "<b>别晃~!</b>",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "screen_effect": "none",
+      "voiceid": "20701071"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "不管是请求还是命令我都答应\\求你饶了我的公仔吧…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "20701081"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "感觉自己像是个坏蛋…",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused",
+      "voiceid": "20701090"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "真的, 要是像个偶像似的肯定会变本加厉~",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "20701100"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "玛斯阁下… 你是在笑吗?",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "voiceid": "20701110"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "哈啊……",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation",
+      "voiceid": "20701120"
+    },
+    "45": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "哈啊… 原来把限定公仔当成人质\\是有原因的…",
+      "background": "bg089_f",
+      "bgm": "31",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sigh",
+      "voiceid": "20701130"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "临时制作人, 这合适吗?!\\不行!不要!你想看恶魔窒息而死的样子吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "fury",
+      "voiceid": "20701140"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "这可是甜蜜的玛斯的请求~?",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "20701152"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "不是甜蜜, 说糖精都不行!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "screen_effect": "none",
+      "voiceid": "20701161"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "这个冷血的恶魔!我们很着急啊!\\不到万不得已我们怎么会让你这种恶魔来呢!",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20701170"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "你们这是求人的态度吗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "voiceid": "20701181"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "呼哈哈~ 感觉还得耽搁些时间那我就睡觉了.\\等完事了再叫醒我.",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "before_effect": "go_to_left_point",
+      "voiceid": "20701190"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "维纳斯阁下也应该出把力啊~!",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "nonsense",
+      "voiceid": "20701200"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "就是你们全上来都不行.\\我也是有家有口的人了.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sigh",
+      "voiceid": "20701210"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "辅助们倒是很会办事~",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20701220"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "呃呃… 而, 而且我\\就是一个平凡的恶魔!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky",
+      "before_effect": "none",
+      "voiceid": "20701231"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "什么偶像, 演出, 演艺界的事我有必要了解吗?\\这种事应该交给专家去做.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah",
+      "voiceid": "20701241"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "既然话都说到这了, 我就提一句~\\你, 最近不是当过经纪人吗?",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20701250"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "你, 你, 你说什么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "voiceid": "20701260"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "我说你以前是埃尔歌手的经纪人.",
+      "background": "bg100_f",
+      "char": "c275_00",
+      "speaker": "Mars",
+      "speaker_icon": "c348_00_ci_f",
+      "pos": "center",
+      "voiceid": "20701270",
+      "mvd_env_efx": "ux/page/homeedit/efx/tv.mvd"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "哈!真是的… 你, 你这是在哪\\听到的胡话啊…",
+      "background": "bg089_f",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "20701280"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "这是什么~?",
+      "bgm": "38",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "20701290"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "嗬!相机?!不可以~!\\把摄像挪开, 赶紧挪开~!",
+      "background": "bg225_f",
+      "char": "c000_01",
+      "speaker": "media_interview",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line_letterbox.mvd",
+      "voiceid": "20701300"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "呃呵…!",
+      "background": "bg089_f",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "before_effect": "none",
+      "voiceid": "20701311"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "呵呵呵… 这个就是在 <color=ff9900>埃尔的舞台上发生的\\</color><color=ff9900>醉汉乱入事件</color>.",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense",
+      "voiceid": "20701321"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "你就是在这里以经纪人的身份接受过采访吧~?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20701331"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "那, 那又怎样!时间很短!就那么一次!\\你看看.最后, 不是出现了大事故了吗?",
+      "bgm": "31",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "voiceid": "20701341"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "演艺圈的事真的不是我能管得了的.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah",
+      "voiceid": "20701351"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "这跟埃尔说的可不一样唉?她一直称赞你是最优秀的\\经纪人呢.",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense",
+      "voiceid": "20701361"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "说谎!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "voiceid": "20701372"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "真的.\\我们听到埃尔亲口这么说的.",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20701380"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "埃尔, 这个没眼光的家伙!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none",
+      "voiceid": "20701391"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "除了恶魔就没有可信的人了.\\我们都这么求你了, 你就帮帮忙吧.",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy",
+      "voiceid": "20701400"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "额额恩…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "voiceid": "20701411"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "你要是不帮忙\\你的公仔朋友的脑袋可就没了.",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_left_fast",
+      "voiceid": "20701420"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "维纳斯阁下!现在不应该威胁人\\而是在求人~!",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "before_effect": "shake",
+      "voiceid": "20701430"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "呃呃……",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "voiceid": "20701440"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "我知道了!我帮忙, 我帮你不就得了!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "20701451"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "看来对付恶魔还是要下猛药才有效~!",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack",
+      "voiceid": "20701461"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "我担心他会不会抱怨.",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "teach",
+      "voiceid": "20701470"
+    },
+    "81": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "新歌发布会…\\准备到哪了?",
+      "background": "bg386_f",
+      "bgm": "9",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20701480"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "哦… 那个, 就是… 塞, 塞顿会告诉你的!",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shock",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20701490"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "啊, 所以… 麦伊斯特鲁阁下\\做了不少准备…",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "voiceid": "20701500"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "你在那卖什么关子呢?\\好了, 这里除了这件衣服没有别的了.",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20701510"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "你们真是… 没有良心.哈哈…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "voiceid": "20701520"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "这, 这个公仔很珍贵的\\一定要随时带着它!",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "20701530"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "赶紧把它放我们家里!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none",
+      "voiceid": "20701540"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "真棒, 我的小狗狗~",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "right",
+      "one_ani": "attack",
+      "voiceid": "20701553"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "那么… 开音乐会的日期是哪一天?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "voiceid": "20701560"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "决定下个月初进行发布…",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "voiceid": "20701570"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "下月初?!那不是马上就到了?\\可是除了衣服什么都没准备呢啊?",
+      "bgm": "4",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none",
+      "voiceid": "20701580"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "没想到麦伊斯特鲁是这么\\没主意的人…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "voiceid": "20701591"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "不会的!麦伊斯特鲁阁下可不是\\不负责任的人!",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "20701600"
+    },
+    "95": {
+      "type": "talk",
+      "dialogue": "我知道, 我知道了…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sigh",
+      "voiceid": "20701612"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "你说服装已经准备好了是吧?\\那新歌呢?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20701620"
+    },
+    "97": {
+      "type": "talk",
+      "dialogue": "那个现在…",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20701630"
+    },
+    "98": {
+      "type": "talk",
+      "dialogue": "啥?新歌还没有影呢?!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "none",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "20701641"
+    },
+    "99": {
+      "type": "talk",
+      "dialogue": "啊哈~ 我知道了.原来不是新歌发表而是时装秀啊~\\你应该早点说嘛.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "voiceid": "20701651"
+    },
+    "100": {
+      "type": "talk",
+      "dialogue": "我不是已经说了新歌发表好多次了\\说得耳朵都快磨出茧子了吗?",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20701660"
+    },
+    "101": {
+      "type": "talk",
+      "dialogue": "这情况简直让人不敢相信!\\新歌也没有, 舞台也一点都没准备!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "screen_effect": "none",
+      "voiceid": "20701671"
+    },
+    "102": {
+      "type": "talk",
+      "dialogue": "偶像的事可不能开玩笑.\\你们, 公演的票怎么样了?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "voiceid": "20701682"
+    },
+    "103": {
+      "type": "talk",
+      "dialogue": "那, 那个…",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20701690"
+    },
+    "104": {
+      "type": "talk",
+      "dialogue": "活动地点的安全员呢?\\化妆呢?!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "confused",
+      "voiceid": "20701700"
+    },
+    "105": {
+      "type": "talk",
+      "dialogue": "宣传呢?预约网站呢?编舞练习呢~?!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "confused",
+      "voiceid": "20701710"
+    },
+    "106": {
+      "type": "talk",
+      "dialogue": "这要准备的东西多了去了, 怎么可能准备几件衣服就完事了,\\这像话吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "fury",
+      "screen_effect": "none",
+      "voiceid": "20701720"
+    },
+    "107": {
+      "type": "talk",
+      "dialogue": "这家伙越来越过分了…",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20701731"
+    },
+    "108": {
+      "type": "talk",
+      "dialogue": "不, 我也很担心, 很担心…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky",
+      "screen_effect": "none",
+      "voiceid": "20701741"
+    },
+    "109": {
+      "type": "talk",
+      "dialogue": "看来你对这里的事很了解啊!",
+      "char": "c351_00",
+      "speaker": "same",
+      "pos": "right",
+      "one_ani": "attack",
+      "voiceid": "20701752"
+    },
+    "110": {
+      "type": "talk",
+      "dialogue": "哎呀, 我气懵了所以才…",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20701760"
+    },
+    "111": {
+      "type": "talk",
+      "dialogue": "看来还是我的眼光超群.",
+      "bgm": "67",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "voiceid": "20701770"
+    },
+    "112": {
+      "type": "talk",
+      "dialogue": "建议去求亚里亚阁下的Master\\的塞顿阁下…",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "teach",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20701780"
+    },
+    "113": {
+      "type": "talk",
+      "dialogue": "玛斯阁下反倒不以为然…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "voiceid": "20701790"
+    },
+    "114": {
+      "type": "talk",
+      "dialogue": "我~我吗~?",
+      "char": "c348_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20701803"
+    },
+    "115": {
+      "type": "talk",
+      "dialogue": "啊, 是我看错了…",
+      "char": "c350_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20701810"
+    },
+    "116": {
+      "type": "talk",
+      "dialogue": "虽然情况十分恶劣但我还是要再求你一次.\\我们也会尽量帮忙的.",
+      "char": "c349_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "voiceid": "20701820"
+    },
+    "117": {
+      "type": "talk",
+      "dialogue": "哎呀呀……",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sigh",
+      "voiceid": "20701832"
+    },
+    "118": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    }
+  }
+}

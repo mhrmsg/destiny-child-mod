@@ -1,0 +1,853 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "bg188_f",
+      "bgm": "17",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal",
+      "hold": "normal",
+      "screen_effect": "gray"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "说好咯~ 等达菲长成独当一面的大美女以后，就要堂堂正正抢占最特别的位置，一直黏在最最喜欢的大家和未来新主人身边！",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy",
+      "screen_effect": "gray"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "诶嘿嘿~ 达菲就这么舍不得莫娜姐姐，连未来都要一并算进去吗？♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "facial": "smile"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "嗯!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "gray",
+      "voiceid": "20100310"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "不过呀，等达菲真正长大了以后，说不定眼光和心跳都会悄悄改变哦~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt",
+      "screen_effect": "gray"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "也许很快就会出现一位比莫娜姐姐还要宠爱达菲、让人一眼就想永远依赖的温柔 Master 呢♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "screen_effect": "gray"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "才没有那么简单被抢走呢！莫娜姐姐在达菲心里可是独一无二的最重要——哪怕有了新的 Master，姐姐也不准把达菲丢在一边哦？",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "facial": "sulky"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "呵呵…",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "voiceid": "20100720"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "说好啦！永远最偏爱达菲！拉勾不许赖皮哦莫娜姐姐~",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy",
+      "screen_effect": "gray"
+    },
+    "10": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer",
+      "wait": "longest",
+      "fade_in": "longer"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "莫娜姐姐… 莫娜姐姐…",
+      "background": "back",
+      "bgm": "15",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sad",
+      "voiceid": "20100920"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "达菲每天都在好好变乖……莫娜姐姐为什么还不回来带我去找新的归宿……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sad"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "只有我自己这么觉得吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sad",
+      "voiceid": "20101120"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "好想你.莫娜姐姐……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sad",
+      "voiceid": "20101220"
+    },
+    "15": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "longer",
+      "fade_in": "longer"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "一, 二, 三……",
+      "background": "bg188_f",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sad",
+      "voiceid": "20101310"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "过了几晚来着?莫娜姐姐离开了几天……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sad",
+      "voiceid": "20101410"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "数的太多了反而记不清楚了.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast",
+      "voiceid": "20101520"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "嗯?",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle",
+      "voiceid": "20101610"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "每天都在数.来到这里…",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20101720"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "数什么呢?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20101810"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "数达菲睡了几晚.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle",
+      "voiceid": "20101910"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "哈哈!想看看自己是不是变成大人了?",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20102020"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "…莫娜姐姐离开了.所以才等待的.\\第100夜晚来临之前肯定会回来的…",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20102110"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "所有总是忘记过了几个晚上.达菲太笨了.\\所以莫娜姐姐才丢下我走的.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20102210"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "额哼~ 莫娜姐姐在第100个夜晚之前\\会回来的事, 确定吗?",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20102320"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "嗯?",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20102410"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "她说了睡100个晚上就会回来?",
+      "char": "c224_01",
+      "speaker": "same",
+      "distance": "near",
+      "voiceid": "20102520"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "这, 这个……\\莫娜姐姐每次去远处都会这么说.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20102610"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "在100个夜晚之前一定会回来.所以这次也是…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20102710"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "你真的很喜欢莫娜姐姐啊.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20102820"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "嗯！莫娜姐姐是达菲最初最重视的家人~ 达菲绝不想被抛弃在孤零零的角落里！",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "可是真把你当成重要宝贝的话，怎么忍心让你一人留在魔界白白干等这么久呢？",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "不, 不是的… 莫娜姐姐说了喜欢达菲.\\每天都说达菲可爱, 还说喜欢我.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20103110"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "是吗?那为什么抛下你走了?",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20103220"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "那… 那是因为达菲还太小,\\不懂的太多了.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20103310"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "莫娜姐姐这么说的.达菲还小所以解释\\也理解不了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20103410"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "所以达菲相信莫娜姐姐.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20103510"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "听完你的话莫娜姐姐究竟会说什么呢?",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20103620"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "换做是我呀，才不会把这么乖巧可爱的小达菲扔在家里独守空房呢……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "既然想见的人已经走远，不如顺从心意换条路走，亲自去抢回属于自己的偏爱呀。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "会有…负担?达菲会对她造成负担?\\不, 不是的.莫娜姐姐喜欢达菲.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20103910"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "她说了她喜欢达菲.真的.真的……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "voiceid": "20104010"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "你是不是也知道?莫娜的心……",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20104120"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "莫娜姐姐的心……",
+      "char": "c003_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "sad",
+      "voiceid": "20104210"
+    },
+    "46": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "longer",
+      "fade_in": "longer"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "是吧, 莫娜姐姐~ 为什么参加魔王争夺战呢~?",
+      "background": "bg188_f",
+      "bgm": "keep",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "voiceid": "20104320"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "要选出新的魔王.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "voiceid": "20104420"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "要是……达菲变得跟莫娜姐姐一样成熟美丽的话，大家就会重新夸奖达菲、不再把我当小孩子看对吧~？",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "facial": "serious"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "也可以这么说, 也可以不这么说~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "voiceid": "20104620"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "什么意思?",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "voiceid": "20104710"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "嘿嘿~\\达菲还太小理解不了.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "voiceid": "20104820"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "嗯~ 达菲如果跟莫娜姐姐一样高的话\\就能理解了吧~?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "voiceid": "20104910"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky",
+      "screen_effect": "gray",
+      "voiceid": "20105010"
+    },
+    "55": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer",
+      "wait": "longer",
+      "fade_in": "longer"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "莫娜姐姐什么都不教我.\\因为达菲还小… 因为达菲还不聪明…",
+      "background": "bg188_f",
+      "bgm": "keep",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20105120"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "因为达菲无法成为莫娜姐姐…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20105210"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "…不知道莫娜姐姐是不是讨厌达菲….\\所有才离开我了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20105320"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "不知道喜欢的是不是只有达菲….",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20105420"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "…可怜的达菲.被抛弃了.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20105520"
+    }
+  },
+  "phase2": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer",
+      "wait": "longer",
+      "fade_in": "longer"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "被… 抛弃?",
+      "background": "bg188_f",
+      "bgm": "129",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20105620"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "好可怜的小家伙……既然不想继续苦等，干脆去那位新的归宿身边寻找属于你的位置吧？",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "趁现在前往人界，去看看究竟是谁抢走了莫娜姐姐全部的目光呀♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "莫娜姐姐……",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20105910"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "不要.不想见到莫娜姐姐.不是丢下我了吗?\\她肯定不想见到我.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20106010"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "真心的吗?这样分开可以吗?",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20106120"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "不可以… 没有莫娜姐姐的话达菲会死的…\\但是我讨厌莫娜姐姐.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad",
+      "voiceid": "20106110"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "喜欢莫娜姐姐, 又讨厌她.\\达菲的心怎么会这样呢?不能随心所欲.呃哼…!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "cry",
+      "voiceid": "20106310"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "哈啊… 人心就是这样.糟心, 又复杂.\\丢下就行了…",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20106420"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "所有人都做不到.像笨蛋一样.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20106530"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "啊, 是啊.我来帮你.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20106610"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "怎么帮…?",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20106611"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "帮你丢掉你的内心.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20106810"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "把犹疑和软弱通通甩在身后，带着纯粹只想被偏爱的炽热执念前往人界——",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "简单吧?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20107021"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "你能做到吗?",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20107020"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "当然了.但是你要跟我签约.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20107211"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "签…约?我是妖女啊…\\听说妖女不能和恶魔签约啊…",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20107210"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "那不过是旧时代刻板无聊的规矩罢了。怎么，难道你不想再次见到莫娜、不想亲眼看看那位牵住她心的暗影君王吗？",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "想… 想见.想见!!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20107410"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "那, 来吧.签约吧.",
+      "char": "c224_01",
+      "speaker": "same",
+      "distance": "near",
+      "voiceid": "20107510"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "…嗯.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20107610"
+    }
+  },
+  "phase3": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "keep",
+      "fade_out": "normal",
+      "wait": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "　　　",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "normal",
+      "mvd": "effect/scenario/c339_davi_sommon_001/scenario_set.mvd"
+    },
+    "3": {
+      "type": "curtain",
+      "bgm": "keep",
+      "fade_out": "shorter",
+      "wait": "normal"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "　　",
+      "background": "bg188_f",
+      "char": "c339_01",
+      "speaker": "none",
+      "pos": "center",
+      "one_ani": "attack",
+      "sound": "se_summon",
+      "timeout_forced": "longer"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "你好.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20107920"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "…你好.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "voiceid": "20108010"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "重新出生的感觉怎么样?",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20108120"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "好黑好黑… 内心一下子空了.\\只有黑暗.",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "voiceid": "20108210"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "有种独自过夜的感觉.",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "left",
+      "voiceid": "20108310"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "嗯~ 好像不错啊!",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20108420"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "来, 现在做你想做的.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20108620"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "想做什么就做什么?",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "voiceid": "20108720"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "顺从你内心最渴望独占一切爱的本能……去到那位 Master 身边吧♡",
+      "char": "c224_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "tempt"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "按照我的欲望… 欲望… 我的欲望…",
+      "char": "c339_01",
+      "speaker": "same_full",
+      "pos": "left",
+      "voiceid": "20108920"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "我……我想要的，是永远再也不分开的独一无二偏爱……！",
+      "char": "keep",
+      "speaker": "same_full",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "17": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

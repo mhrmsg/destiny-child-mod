@@ -1,0 +1,4756 @@
+{
+  "source_pck": "d:\\code\\workspace\\gemini\\dc_client_files\\com.NextFloor.DestinyChild\\files\\locale.pck",
+  "output_pck": "d:\\code\\workspace\\gemini\\dc_bespoke_workshop\\08_ML向剧情独立沙盒工程\\02_output\\locale_ml.pck",
+  "total_entries": 87,
+  "modified_tables_count": 8,
+  "untouched_entries_count": 79,
+  "total_modified_rows": 588,
+  "table_stats": {
+    "HECATE_GROUP": {
+      "entry_idx": 20,
+      "modified_rows": 1,
+      "total_data_rows": 24
+    },
+    "HECATE_BOOK": {
+      "entry_idx": 86,
+      "modified_rows": 31,
+      "total_data_rows": 711
+    },
+    "CHARACTER_PROFILE_DESC_": {
+      "entry_idx": 74,
+      "modified_rows": 67,
+      "total_data_rows": 2536
+    },
+    "CHARACTER_NAME_SKIN_DESC": {
+      "entry_idx": 12,
+      "modified_rows": 39,
+      "total_data_rows": 2729
+    },
+    "CHARACTER_DESCRIPTION_": {
+      "entry_idx": 6,
+      "modified_rows": 26,
+      "total_data_rows": 613
+    },
+    "SPEAKER_NAMES": {
+      "entry_idx": 22,
+      "modified_rows": 6,
+      "total_data_rows": 680
+    },
+    "CHAT_": {
+      "entry_idx": 82,
+      "modified_rows": 284,
+      "total_data_rows": 17104
+    },
+    "CHAT_SPA_": {
+      "entry_idx": 70,
+      "modified_rows": 134,
+      "total_data_rows": 3134
+    }
+  },
+  "diffs": [
+    {
+      "table_idx": 20,
+      "table_name": "HECATE_GROUP",
+      "key": "2005",
+      "reason": "exact_director_rewrite",
+      "before": "竞速挑战\t跨越翻涌的海浪，驰骋于海上航路吧。",
+      "after": "Chapter.5"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100002",
+      "reason": "exact_director_rewrite",
+      "before": "1-2\\恶魔弗雷伊\\登场\t1-2 小恶魔弗雷伊登场\tDestiny Child Chapter I\t无法忍受莫娜的折磨Master开始寻找天子.\\但是… 出现在他面前的恶魔是…",
+      "after": "1-2\\恶魔弗雷\\登场\t1-2 黑羽宿敌弗雷登场\tDestiny Child Chapter I\t踏上契约最强天子之路的暗影君王 Master.\\然而主动撞上门来的傲娇黑羽女恶魔竟然是…"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100100",
+      "reason": "exact_director_rewrite",
+      "before": "SECRET\\BRIDE\tSECRET BRIDE\tDestiny Child Sub Stories\t我会接受你的命运, 我的秘密新娘!",
+      "after": "SECRET\\BRIDE\tSECRET BRIDE\tDestiny Child Sub Stories\t我会把一生都交给你，成为只属于 Master 的秘密花嫁！"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100163",
+      "reason": "exact_director_rewrite",
+      "before": "可拉\t小鬼可拉\tAffection Scenario\t能听见吗?\\我朋友的声音…",
+      "after": "可拉\t可拉的秘密人偶\tAffection Scenario\t能听见吗？\\我心底呼唤 Master 的声音…"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100225",
+      "reason": "exact_director_rewrite",
+      "before": "普卡诺斯\t复苏的普卡诺斯\tAffection Scenario\t梦想着征服世界的傲慢公子.",
+      "after": "普卡诺斯\t复苏的普卡诺斯\tAffection Scenario\t梦想着征服世界的傲慢大小姐，唯独对 Master 心悦诚服。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100269",
+      "reason": "exact_director_rewrite",
+      "before": "卢萨卡\t犹豫的卢萨卡\tAffection Scenario\t心怀羞涩的告白歌唱始终如一爱情的天子.",
+      "after": "卢萨卡\t犹豫的卢萨卡\tAffection Scenario\t怀着羞涩与真挚心意，只为 Master 献唱专一爱恋的天子。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100284",
+      "reason": "exact_director_rewrite",
+      "before": "塔利亚\t助威团塔利亚\tAffection Scenario\t为疲惫的人带来希望!\\就算他是恶魔…",
+      "after": "塔利亚\t助威团塔利亚\tAffection Scenario\t为疲惫的 Master 带来希望与力量！\\只属于您的专属应援~♡"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100289",
+      "reason": "exact_director_rewrite",
+      "before": "迪娜希\t幼小的迪娜希\tAffection Scenario\t粗粗糙糙, 马马虎虎随意生活的小鬼天子.",
+      "after": "迪娜希\t天真的迪娜希\tAffection Scenario\t随性自在、古灵精怪却最粘 Master 的俏皮少女天子。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100323",
+      "reason": "exact_director_rewrite",
+      "before": "黑卡蒂\t想象中的赫卡特\tAffection Scenario\t有些傲娇的, 梦想中恋人.",
+      "after": "黑卡蒂\t想象中的赫卡特\tAffection Scenario\t嘴硬心软、暗中把 Master 视作理想恋人的傲娇少女。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100338",
+      "reason": "exact_director_rewrite",
+      "before": "圣诞驯鹿\t不速之客鲁道夫\tAffection Scenario\t贪心的小鬼~\\礼物要分着拿~",
+      "after": "圣诞驯鹿\t不速之客鲁道夫\tAffection Scenario\t贪心的小馋猫~\\送给 Master 的礼物可要亲手拆开哦~♡"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100407",
+      "reason": "exact_director_rewrite",
+      "before": "库巴巴\t骑士库巴巴\tAffection Scenario\t我是来和你一起旅行的, 小鬼们!\\今天的天气是《晴转多云》呀!",
+      "after": "库巴巴\t骑士库巴巴\tAffection Scenario\t本小姐特意来陪 Master 一同踏上旅途了！\\今天的天气是《晴转偏爱》呀！"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100416",
+      "reason": "exact_director_rewrite",
+      "before": "文道令\t转生柳树公子\tAffection Scenario\t死亡是无法避免的真理.\\但活下去的机会都在各自的手心.",
+      "after": "文道令\t转生柳树仙子\tAffection Scenario\t死亡虽是宿命的试炼，但只要握紧 Master 的手便能逆转生机。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100421",
+      "reason": "exact_director_rewrite",
+      "before": "莫娜\t菜鸟莫娜\tAffection Scenario\t初心者的幸运总是可怕的!\\起始者 莫娜,出击的说~!",
+      "after": "莫娜\t初阵莫娜\tAffection Scenario\t初恋般的幸运总是令人心跳加速！\\起始之魅魔莫娜，为 Master 出击的说~♡"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100427",
+      "reason": "exact_director_rewrite",
+      "before": "普莫纳\t纯白色的普莫纳\tAffection Scenario\t我会让你幸福的.\\嫁给我吧!",
+      "after": "普莫纳\t纯白色的普莫纳\tAffection Scenario\t我会让您幸福的，Master！\\请一直留在我的身边好吗♡"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100446",
+      "reason": "exact_director_rewrite",
+      "before": "雷奥\t多情的莱奥\tAffection Scenario\t啊, 你好啊!\\伊芙阁下的女仆莱奥, 拜拜!",
+      "after": "莱奥\t多情的莱奥\tAffection Scenario\t您好呀，Master！\\唯独宣誓效忠并守在您身侧的剑姬莱奥，向您报到！"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100456",
+      "reason": "exact_director_rewrite",
+      "before": "伊皮斯\t迎宾的伊皮斯\tAffection Scenario\t我会等你的.我的太阳, 我的灵魂.\\我会接受你的命运.",
+      "after": "伊皮斯\t迎宾的伊皮斯\tAffection Scenario\t我会一直等着您。Master 是我的太阳、我的灵魂，我愿献上全部宿命。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100463",
+      "reason": "exact_director_rewrite",
+      "before": "玛丽罗兹\t玛丽罗兹\tAffection Scenario\t小恶魔仆人.会享受大人们的假期!",
+      "after": "玛丽罗兹\t玛丽罗兹\tAffection Scenario\t俏皮优雅的小恶魔少女，最期待与 Master 共度的浪漫假期！"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100471",
+      "reason": "exact_director_rewrite",
+      "before": "巴托丽\t诱惑的巴托丽\tAffection Scenario\t从今天开始你就是我的新娘.\\守护着你,发誓…",
+      "after": "巴托丽\t诱惑的巴托丽\tAffection Scenario\t从今天起唯独您是我认定的契约之主。\\以血族之名守护在 Master 身侧，立誓永不背离…"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100493",
+      "reason": "exact_director_rewrite",
+      "before": "凯瑟琳\t花心凯瑟琳\tAffection Scenario\t一定要结婚吗?\\我可不想被别人管束…",
+      "after": "凯瑟琳\t傲娇的凯瑟琳\tAffection Scenario\t嘴上说着不想被婚姻束缚，可一看到 Master 的温柔笑容就彻底败下阵来♡"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100500",
+      "reason": "exact_director_rewrite",
+      "before": "欧宝\t领先的欧宝\tAffection Scenario\t人生没有 1秒钟可以荒废.所以啊!\\先跟我写结婚申请书吧.",
+      "after": "欧宝\t领先的欧宝\tAffection Scenario\t人生没有一秒钟可以虚度！所以呀，Master！\\快跟我签下只属于两个人的专属爱恋契约吧~♡"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100543",
+      "reason": "exact_director_rewrite",
+      "before": "万圣节\t梦幻万圣节\tAffection Scenario\t不要过来!\\穿着怪兽服的胆小鬼天子,万圣.",
+      "after": "万圣节\t梦幻万圣节\tAffection Scenario\t别、别突然吓人家啦！\\穿着怪兽装却只想躲进 Master 怀里的胆怯少女万圣。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100570",
+      "reason": "exact_director_rewrite",
+      "before": "不莱梅\t微微笑着的不莱梅\tAffection Scenario\t你好~亲爱的朋友~我是舞蹈的人偶~\\等了你好长时间~",
+      "after": "不莱梅\t微微笑着的不莱梅\tAffection Scenario\t您好~亲爱的 Master~我是为您起舞的人偶~\\为了这一刻等了好久好久呢~♡"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100588",
+      "reason": "exact_director_rewrite",
+      "before": "灵魂伴侣\t灵魂伴侣\tUnit Episode\t<<不足的Master会有有能力的助手帮助!>>\\我收到了把魔界最弱体弄成魔王的使命.",
+      "after": "灵魂伴侣\t灵魂伴侣\tUnit Episode\t<<沉稳强悍的暗影君王身边，总有得力的红颜助手相伴！>>\\能亲手辅佐 Master 登上魔王宝座，正是莫娜最得意的使命♡"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100658",
+      "reason": "exact_director_rewrite",
+      "before": "尤诺\t洛德尤诺\tAffection Scenario\t爱情比地狱之火更加灼热.\\有蒂瓦兹在, 我的爱情之火就不会熄灭.",
+      "after": "尤诺\t洛德尤诺\tAffection Scenario\t爱意比地狱之火更加灼热。\\只要有 Master 在身旁，我的纯爱之火就永不熄灭。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100659",
+      "reason": "exact_director_rewrite",
+      "before": "杰斐罗斯\t疾走的杰斐罗斯\tAffection Scenario\t真有意思.\\他那要战胜我发狂的样子.",
+      "after": "杰斐罗斯\t疾走的杰斐罗斯\tAffection Scenario\t真有意思。\\她那股无论如何都想证明自己配得上 Master 的炽热模样。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100699",
+      "reason": "exact_director_rewrite",
+      "before": "丽莎\t幻梦的丽莎\tAffection Scenario\t既然是为了Master就算是献出生命.\\当然他们应该是具有这种价值的Master.",
+      "after": "丽莎\t幻梦的丽莎\tAffection Scenario\t若是为了 Master，即便献出全部亦无悔。\\毕竟，唯独您才配得上丽莎如此倾心。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100732",
+      "reason": "exact_director_rewrite",
+      "before": "怀亚特\t格雷内德怀亚特\tAffection Scenario\t战斗中需要的是, 我后背可托付的战友以及\\轰轰烈烈的火力!",
+      "after": "怀亚特\t格雷内德怀亚特\tAffection Scenario\t战斗中唯一能托付后背的存在——唯有 Master 与我轰轰烈烈的火力！"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100733",
+      "reason": "exact_director_rewrite",
+      "before": "泰奥法诺\t纯真的泰奥法诺\tAffection Scenario\t有点奇怪也没关系.\\我会一直为你加油.",
+      "after": "泰奥法诺\t纯真的泰奥法诺\tAffection Scenario\t就算笨拙一点也没关系。\\我会一直站在 Master 身后为您加油打气♡"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100768",
+      "reason": "exact_director_rewrite",
+      "before": "赞德拉甘塔\t太阳的赞德拉甘塔\tAffection Scenario\t再也不能让他出现了.",
+      "after": "赞德拉甘塔\t太阳的赞德拉甘塔\tAffection Scenario\t为了守护与 Master 的羁绊，绝不能让那家伙继续放肆。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100882",
+      "reason": "exact_director_rewrite",
+      "before": "The Invitations\tThe Invitations\tDestiny Child Sub Stories\t尤诺和蒂瓦兹的第二次婚礼. 尤诺还给蒂瓦兹的\\请柬中附上了设计独特的时装券…",
+      "after": "The Invitations\tThe Invitations\tDestiny Child Sub Stories\t尤诺和蒂瓦兹为献给 Master 的盛大庆典携手筹备。请柬中还附上了她们亲手挑选的礼服券…"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100911",
+      "reason": "exact_director_rewrite",
+      "before": "艾洛佩\t庇佑的艾洛佩\tAffection Scenario\t恶魔先生是花.\\艾洛佩是支撑花的花托.",
+      "after": "艾洛佩\t庇佑的艾洛佩\tAffection Scenario\tMaster 是独一无二的璀璨之花。\\艾洛佩便是甘愿一生托举这朵花的温柔花托。"
+    },
+    {
+      "table_idx": 86,
+      "table_name": "HECATE_BOOK",
+      "key": "100919",
+      "reason": "exact_director_rewrite",
+      "before": "Wizard OZ\tWizard OZ\tDestiny Child Sub Stories\t寻找伟大魔法师奥兹的胆小鬼恶魔格林达.",
+      "after": "Wizard OZ\tWizard OZ\tDestiny Child Sub Stories\t在 Master 的陪伴与鼓励下鼓起勇气、寻回真我的少女恶魔格林达。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c005_interest",
+      "reason": "exact_director_rewrite",
+      "before": "最弱的恶魔,真是无奈.",
+      "after": "唯有您这样从容不迫的 Master，才算勉强入得了我的眼。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c009_profile",
+      "reason": "exact_director_rewrite",
+      "before": "自诩实力至上, 自诩为伊利亚最大的英雄《亥图勒》.\\由于暗恋达菲的契约者的影响, 对达菲很友好.\\自私, 目标导向, 轻浮的样子与向往长辈, 想要变强的契约者的样子正好相反.\\如今身心皆已倾心于唯一的Master，誓言一生只深爱Master一人♡",
+      "after": "自诩实力至上、豪爽直率的少女英雄《亥图勒》.\\虽曾口硬心软，但如今身心皆已倾心于唯一的 Master，誓言一生只追随并深爱 Master 一人♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c027_interest",
+      "reason": "exact_director_rewrite",
+      "before": "美丽的男神啊,如果您是女孩子就会像你告白的.",
+      "after": "真是令众生倾倒的绝世风姿……能站在 Master 身侧侍奉，是我此生最大的幸事♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c051_love",
+      "reason": "exact_director_rewrite",
+      "before": "笨蛋Master…本小姐的心早就全部属于你一个人了♡",
+      "after": "哼、总是让人放心不下的 Master……本小姐的心早就全部属于你一个人了♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c069_interest",
+      "reason": "exact_director_rewrite",
+      "before": "最弱体还是个备胎…我觉得我选错了Master.",
+      "after": "别人嘴上说得再响亮也不如 Master 您靠得住……看来我选对人了呢。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c090_interest",
+      "reason": "exact_director_rewrite",
+      "before": "最近叫奴隶为Master吗?",
+      "after": "能把心高气傲的我也收服得服服帖帖……Master 您还真是厉害啊。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c126_profile",
+      "reason": "exact_director_rewrite",
+      "before": "从失去单恋的少女的悲伤中诞生的天子.\\像契约者一样暗恋某人的精灵 《萨玛吉斯》的名字作为洗礼名.\\这才是爱情的妖精.\\想要的东西绝对不会变的永恒之爱.\\比较可怜谁都不会相信自己转悠的巴斯泰特.",
+      "after": "从珍视单恋回忆的少女心中诞生的天子。借用了爱情精灵《萨玛吉斯》之名。\\在遇见 Master 后终于明白什么是不曾动摇的双向奔赴，把全部爱恋都倾注在 Master 身上。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c141_profile",
+      "reason": "exact_director_rewrite",
+      "before": "怀着给暗恋的人情书的羞涩少女身上诞生的天子.\\洗礼名是实现爱情的神《阿莫尔》的名字.\\和优柔寡断的契约者不同会积极表现自己的内心.\\看到自己单恋的天子就会积极相助.\\自己以为《女战士女武神》在暗恋自己.",
+      "after": "怀着羞涩情书而诞生的纯情少女《阿莫尔》。\\曾经在角落里偷偷助威的她，如今所有的情书与心意都只写给 Master 一人。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c148_interest",
+      "reason": "exact_director_rewrite",
+      "before": "怎么会有这种菜鸟恶魔?",
+      "after": "不愧是 Master，每次出手都干脆利落到让人心跳加快呢。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c149_profile",
+      "reason": "exact_director_rewrite",
+      "before": "内心越来越大但是不知道为什么此刻什么话都没办法说出来...\\因为丢失了声音没办法告白的人鱼，借了《卢萨卡》的名字.\\因为羞涩的性格所以没有太多言语.向单恋的人\\无法告白自己的心情...\\正在和Master学习如何告白自己的心情.\\虽然有点蹩脚的地方...",
+      "after": "因羞涩不善言辞而借用人鱼《卢萨卡》之名的少女。\\如今正在 Master 温柔的注视下鼓起勇气，只愿把最动听的告白唱给 Master 听。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c152_profile",
+      "reason": "exact_director_rewrite",
+      "before": "从身心疲惫的打工仔身上诞生的天子.\\根据梦想火热的青春的契约者的愿望借了青春的女神《亥佩》的名字.\\满脑子只有《怎样才能玩的开心》的开心的天子.\\因契约者之间的姻缘可以随便操控《万用的赫尔莫德》的唯一的天子.",
+      "after": "从渴望热烈青春的少女愿望中诞生的天子，借用了青春女神《亥佩》之名。\\最喜欢拉着 Master 四处玩乐，唯独在面对 Master 时会露出毫无防备的甜美笑颜。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c153_interest",
+      "reason": "exact_director_rewrite",
+      "before": "胆小鬼.我不和胆小鬼恶魔聊天.",
+      "after": "只有像 Master 这样沉稳可靠的强者，才配得上我全心效忠。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c158_like",
+      "reason": "exact_director_rewrite",
+      "before": "可是你…有女朋友吗?",
+      "after": "既然已经走到我身边了，Master 的眼睛里可不许再装进别的女人哦？"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c158_profile",
+      "reason": "exact_director_rewrite",
+      "before": "从一次都没有成功恋爱过的少女身上诞生的天子.\\根据想要被爱活下去的契约者的欲望借了诱惑美男之后拖到水里的妖精《纳伊尔斯》之名.\\喜欢帅哥.看到帅哥就会就会无条件追求是个很积极的天子.\\追求的方法和传说中的纳伊尔斯一模一样…",
+      "after": "从渴望被偏爱的少女心中诞生的天子《纳伊尔斯》。\\曾经痴迷幻想中的完美骑士，直到遇见真正的暗影君王 Master，才彻底交付了一颗毫无保留的芳心。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c189_profile",
+      "reason": "exact_director_rewrite",
+      "before": "《这个家伙是!那个家伙也是!全部都是坏人!必须要处罚!》 因为从想要处罚所有人的欲望里诞生，所以借了表示全力的名字《克拉图斯》的洗礼名.\\口头禅是《告白吧！》被克拉图斯抓住的话不管是什么罪最好说出来.说出来的话处罚一下就可以过去，不过不说的话直到你说为止折磨你.\\如今身心皆已倾心于唯一的Master，誓言一生只深爱Master一人♡",
+      "after": "执掌惩罚之名的正义少女《克拉图斯》。\\口头禅是《坦白吧！》，如今却每天都在用严厉的眼神审问 Master 到底有多偏爱她，身心皆已归属 Master 一人♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c190_profile",
+      "reason": "exact_director_rewrite",
+      "before": "从梦想着当演员的某个柔弱少女身上诞生的天子.\\根据想要成为百变明星的契约者的愿望，借了又是妹妹又是老婆\\还是母亲的魔法师女神《伊西丝》的名字.\\日常就是演戏.与根据气氛担当的角色不同.\\最喜欢的角色是表面看起来不喜欢但其实是恶毒的婆婆.\\从Master身上看到了演员的资质.",
+      "after": "从憧憬舞台的少女梦想中诞生的百变女演员《伊西丝》。\\日常最爱在 Master 面前变换各种温柔角色试探心意，只盼能成为 Master 生命里唯一的主角。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c191_interest",
+      "reason": "exact_director_rewrite",
+      "before": "这个菜鸟最弱体居然是我的Master?",
+      "after": "居然能接住我的全力一击……Master 您比传闻中还要强得多嘛。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c214_interest",
+      "reason": "exact_director_rewrite",
+      "before": "没用的家伙.",
+      "after": "有 Master 坐镇在这里，再棘手的场面也没什么好担心的。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c218_profile",
+      "reason": "exact_director_rewrite",
+      "before": "我认为，应该照顾因现实而疲惫不堪的签约者高士虎以及虽然是恶魔，但生活并不富裕的Master.因为无论什么事情都持肯定态度，所以有时会遇到持否定态度的Master，但大部分阿尔夫都会配合Master.另外, 阿尔夫的愿望是找最棒的新娘过上富足的生活，所以经常关注Master的天子.",
+      "after": "始终以积极温柔的态度守望在 Master 身侧的天子《阿尔夫》。\\她最大的心愿就是与 Master 携手共度安稳富足的每一天，默默为 Master 打理好一切。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c219_interest",
+      "reason": "exact_director_rewrite",
+      "before": "没用的部分还很烦人.",
+      "after": "嘴上嫌麻烦，其实只要是 Master 的吩咐，我什么时候拒绝过？"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c220_profile",
+      "reason": "exact_director_rewrite",
+      "before": "从想要成为世界最好的网球选手为目标的少女身上诞生的天子.想要的只有胜利而已.\\洗礼名《艾特洛普斯》是根据只看着向前跑的座右铭从未来女神身上借来的.\\为了在魔王争霸战胜利所以必须要把最弱者Master弄成魔王.\\那样的话只能让那个弱到不行的家伙先从体力锻炼起来…",
+      "after": "以成为世界第一选手为目标的少女天子《艾特洛普斯》。\\被 Master 的绝对器量所折服，为了与 Master 共同站上顶峰而全力挥洒汗水。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c227_profile",
+      "reason": "exact_director_rewrite",
+      "before": "虽然是胆小鬼但是说一定要查出谁是杀了姐姐的凶手而和恶魔契约的少女.\\就那么诞生的天子如同逝去的姐姐一样坚强并且勇敢.\\取了正义女神《玛弗黛特》之名的天子.\\正义, 并且顽固, 意志很强.\\在天子们之间自主成为了纪律班长.",
+      "after": "背负着守护与正义信念的坚毅少女《玛弗黛特》。\\在天子之间是严厉的纪律班长，却唯独对 Master 的温柔毫无抵抗力。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c231_profile",
+      "reason": "exact_director_rewrite",
+      "before": "为了成为世界上最伟大的母亲，利亚西尔维亚选择恶魔作为自己的新娘.选择都不错, 这恶魔.这并不像想象中的那么简单.欲望嘛只有睡觉和吃!为什么没有别的欲望~!不能就此放弃.不管好还是不好只能哄哄这个女子了… 为了终极理想，利亚西尔维亚表示必须以Master为主.真的能成长为伟大的母亲么?",
+      "after": "渴望拥有温暖家庭的少女《利亚西尔维亚》。\\曾经不知该如何表达心意，如今明白只有伴在 Master 身旁才是一切的归宿，每日都全心全意照顾着 Master。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c234_profile",
+      "reason": "exact_director_rewrite",
+      "before": "从追随恶魔痕迹的少女考古学家身上诞生的天子.\\为了完成自己的业绩继承了契约者的意志\\因此借了施行12个业绩的《赫拉克勒斯》之名.\\想要试验自己力气的，富有挑战心理的天子.\\因为独立性很强所以很难控制但也是个很可靠的战力.\\在天子之间据说是《大哥》.\\如今身心皆已倾心于唯一的Master，誓言一生只深爱Master一人♡",
+      "after": "继承《赫拉克勒斯》之名的飒爽英姿少女天子。\\独立好强却唯独心甘情愿臣服于 Master 的决断，是天子之间最可靠又护主的姐姐，身心皆已倾心于 Master 一人♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c242_interest",
+      "reason": "exact_director_rewrite",
+      "before": "挺有意思的小鬼呢~?",
+      "after": "真是个深不可测又有趣的 Master 呢~让人越看越移不开眼♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c277_profile",
+      "reason": "exact_director_rewrite",
+      "before": "只要有酒和钱，还有女人的话就很幸福的女子，为了骗玛蒙的眼睛，莫娜雇佣的魔界的宁芙.\\总算以为还清了恶臭的魔界生活成了社会人，但第一个雇佣主居然是玛蒙...\\喜欢 sns, 还有只爱我一个人的帅哥恶魔.\\虽然还是社会新手但是以《给多少做多少》的组有名坚持稳定的生活每一天.",
+      "after": "精明洒脱、向往自由生活的魔界少女。\\在被 Master 救赎并给予安身之所后，彻底把「唯独只爱 Master 一人」当成毕生信条，再也不愿离开半步。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c283_like",
+      "reason": "exact_director_rewrite",
+      "before": "我是因为贝尔德雷才忍着的.",
+      "after": "能留在 Master 身边效忠并陪伴左右，就是我最大的心愿。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c283_love",
+      "reason": "exact_director_rewrite",
+      "before": "请为了贝尔德雷一定成为魔王.",
+      "after": "请为了我、也为了大家的未来，一定要登上魔王宝座，Master♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c283_profile",
+      "reason": "exact_director_rewrite",
+      "before": "受苦的人生,以为会永远都会不幸的那一瞬间闪过一丝光芒.为了献给自己一丝光芒的她,少女决定显出自己的所有.爱上梦魔贝尔德雷的天子《摩根》.虽然被贝尔德雷利用,但是她的Master永远只有贝尔德雷.除了贝尔德雷意外什么都不感兴趣,并且仅此一个的同伴希尔德也会经常无视掉.",
+      "after": "在绝望深渊中渴望一丝微光的孤独侍从《摩根》。\\曾经迷茫于自己的宿命，直到遇见沉稳可靠的 Master，终于找到了值得献上全部忠诚与爱意的唯一主君。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c296_profile",
+      "reason": "exact_director_rewrite",
+      "before": "疯狂的战争狂《希尔德》.连洗礼名都是女战士女武士的别名.在争霸赛的时候失去了第一个Master,成了贝尔德雷的女仆之后寻找新Master的途中被Master迷倒.喜欢的是到死为止一直打架.而且把新认识的Master放在希尔德的兜兜里.出了Master别人一概看不起,如果有妨碍Master和自己的存在,不管填在还是恶魔都会用枪打死.",
+      "after": "热血好战的狂战士《希尔德》。\\历经波折来到 Master 麾下后彻底被您的器量折服，发誓在战场上为您挥剑破敌，私底下却只愿依偎在您怀中♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c308_profile",
+      "reason": "exact_director_rewrite",
+      "before": "全盛时代 没有理由的参与魔王争夺战的库巴巴为了让自己的手开启王座而从地狱上来.\\为了将老前辈的魄力赋予给新生的小鬼们!相比随性而为更喜欢教育粗糙和卑鄙的恶魔喜欢制造数字和拥有粗野的个性.\\现在应该在某处行驶着库巴巴的摩托车.",
+      "after": "重返现世的霸气御姐魔王候补《库巴巴》。\\向来看不惯平庸之辈，却唯独对沉稳果决的 Master 另眼相看，甘愿收起锋芒并肩同行。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c338_profile",
+      "reason": "exact_director_rewrite",
+      "before": "受新娘戒指的保护魔法影响得到了新能量.与希尔德不同的是没有受新娘戒指《姻缘烙印》的影响, 反而利用它让伊皮斯对自己的感情更加深刻了.\\依旧话很少, 依旧羞涩安静的普莫纳,依然堂堂正正.",
+      "after": "始终温柔沉静的纯情少女《普莫纳》。\\对旧日纷扰毫不动摇，只把亲手编织的玫瑰花环与最真挚的一生许诺献给 Master 一人♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c351_profile",
+      "reason": "exact_director_rewrite",
+      "before": "与外貌不符的使用些老土口气的神秘偶像.\\真面目是麦伊斯特鲁的发小,同为魔王候补生的恶魔.精通跳舞和创作舞蹈，创作歌曲等所以能被分类到天才，但是因很快就厌倦了的性格，作为偶像的成果并不理想.\\听到成为偶像征服人间界的Master，如浮云的请求后想着 《这家伙搞错了什么吧.》后又觉得很有趣就什么都没说.",
+      "after": "口吻复古却舞姿绝伦的神秘偶像少女《维纳斯》。\\原以为世间一切皆乏味，直到遇见从容自信的 Master，才真正想要只为这一人站上最耀眼的舞台。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c362_interest",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙阁下的好友么?",
+      "after": "能留在 Master 身边效忠并守护左右，便是我此生唯一的愿望。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c374_profile",
+      "reason": "exact_director_rewrite",
+      "before": "被寻找最强新娘的恶魔伊皮斯绑架的希尔德.带上新娘戒指失去理性的希尔德没能认Master反而开始攻击她.《别妨碍小Master和希尔德的婚礼~!》 陷入混乱的爱情究竟能不能恢复原样?!",
+      "after": "憧憬纯白婚礼的元气新娘少女《希尔德》。\\曾一度被新娘戒指的诅咒困扰，幸得 Master 亲手破除枷锁，如今满心只盼能早日与 Master 携手步入殿堂♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c377_interest",
+      "reason": "exact_director_rewrite",
+      "before": "新娘替补?",
+      "after": "我唯一认定的契约之主与新郎——只有 Master 您一人。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c377_profile",
+      "reason": "exact_director_rewrite",
+      "before": "继承了母亲的《新娘戒指》后,就背负着必须找到最厉害新娘的责任，为了找到新娘替补参与魔王争夺战的恶魔.\\说要抑制凶残的本性像淑女一样行动.\\在普莫纳的影响下学会了自我肯定.\\虽然因天生的资质依旧保持着淑女的态度, 但对待普莫纳的时候能接近本性.",
+      "after": "继承《新娘戒指》的华丽魔女《伊皮斯》。\\曾经漫无目的地寻找理想伴侣，直到被 Master 强势收服才恍然大悟，从此收起一切尖刺，只做 Master 一人的专属花嫁。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c385_profile",
+      "reason": "exact_director_rewrite",
+      "before": "受到综合企业 《DOATEC》的领头艾蕾娜的照顾.\\小恶魔仆人.在艾蕾娜的假期中一起, 当到达维纳斯岛的瞬间会有一种别样的心情.那个女孩不开心自己在维纳斯庆典被当小孩看待，下决心通过成为第1名获得艾蕾娜成人的认可.\\然后这个女孩在这个岛上跟命运中的恶魔相遇了.",
+      "after": "渴望被当作真正大人看待的倔强少女《玛丽罗兹》。\\在度假岛屿的漫天星火下与 Master 缔结了无法割舍的羁绊，眼中从此只有 Master 的身影。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c416_interest",
+      "reason": "exact_director_rewrite",
+      "before": "胆小鬼。鬼神应该会喜欢吧.",
+      "after": "就算是幽灵鬼怪，在 Master 面前也得老老实实退避三舍呢。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c420_profile",
+      "reason": "exact_director_rewrite",
+      "before": "在大型服装设计企业任职的聪慧才女《凯瑟琳》。工作上干练独立的她，私底下却是满脑子只想着Master的纯情小女人。\\她最大的梦想就是早日穿上亲手设计的纯白婚纱，成为Master一生唯一的专属新娘♡",
+      "after": "在大型服装设计企业任职的聪慧才女《凯瑟琳》。工作上干练独立的她，私底下却是满脑子只想着 Master 的纯情小女人。\\她最大的梦想就是早日穿上亲手设计的纯白婚纱，成为 Master 一生唯一的专属新娘♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c423_love",
+      "reason": "exact_director_rewrite",
+      "before": "我们，现在不能结婚!",
+      "after": "等这场风波平息，Master……一定要只属于我一个人哦♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c425_profile",
+      "reason": "exact_director_rewrite",
+      "before": "用驱魔师凯恩和阿贝尔肉体制作的塞斯.她是专为洛奇存在的人偶.用天地技能强化的塞斯不仅感受不到痛苦, 而且无论是什么伤口都能快速自我治愈.\\仅仅只是为了成为洛奇盾牌的塞斯.在洛奇丧失魔力后,她仍成为忠实的仆人守护在她的身边.\\如今身心皆已倾心于唯一的Master，誓言一生只深爱Master一人♡",
+      "after": "由双子记忆铸就的无痛守护少女《塞斯》。\\在 Master 温暖的呼唤下终于找回自我与心跳，从此斩断过往傀儡宿命，只愿作为忠诚又依恋的骑士伴随 Master 左右。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c433_love",
+      "reason": "exact_director_rewrite",
+      "before": "前辈, 你到底什么时候才想结婚呢?",
+      "after": "Master，你到底什么时候才肯牵起我的手、许下永恒的约定呢♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c434_interest",
+      "reason": "exact_director_rewrite",
+      "before": "不给买巧克力的仆人.",
+      "after": "只要 Master 今天也亲自过来哄我，再难办的事人家都会替你摆平啦。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c438_love",
+      "reason": "contextual_rule_sanitize",
+      "before": "啊啊… 我的世界都是洛奇阁下.",
+      "after": "啊啊… 我的世界都是洛奇女皇."
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c439_profile",
+      "reason": "exact_director_rewrite",
+      "before": "为了向心爱的Master传达珍藏已久的纯洁爱意，特地换上华美朱丽叶礼服反复练习告白的纯情少女《塞顿》。\\一想到Master温柔的笑容就会脸红心跳，只盼Master能收下她满溢的真心♡",
+      "after": "为了向心爱的 Master 传达珍藏已久的纯洁爱意，特地换上华美朱丽叶礼服反复练习告白的纯情少女《塞顿》。\\一想到 Master 温柔的笑容就会脸红心跳，只盼 Master 能收下她满溢的真心♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c448_love",
+      "reason": "exact_director_rewrite",
+      "before": "成为我的奴隶如何?一~辈子会好好疼你.",
+      "after": "从今以后，只准 Master 看着我一个人哦~一辈子都会好好疼爱你的♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c449_interest",
+      "reason": "exact_director_rewrite",
+      "before": "你… 真的没用啊?",
+      "after": "Master 的实力果真名不虚传……稍微对您改观了呢。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c453_profile",
+      "reason": "exact_director_rewrite",
+      "before": "阳光般照耀在虚无的灵魂中.墨丘利将那束阳光当作绳索，从虚无的空洞中救了出来.墨丘利是唯一能理解被误认为花花大小姐蒂瓦兹真心的人, 她既是蒂瓦兹的朋友, 也是姐妹, 也是母亲.\\虽然并不是本意但得到了尤诺的爱情, 但是也因此受到了无法洗刷的羞耻心和罪恶感的折磨，但是没关系.因为墨丘利的心始终如一.",
+      "after": "如阳光般温柔守护身侧的少女《墨丘利》。\\曾经为同伴之事奔走操劳，在 Master 揽下一切重担后终于可以安心展露笑颜，一心守望在 Master 身旁。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c454_profile",
+      "reason": "exact_director_rewrite",
+      "before": "气质高雅、感情深沉专一的恶魔少女《尤诺》。作为蒂瓦兹的亲密姐妹搭档，她平素冷静端庄，唯独对Master抱有无比炽热的独占欲与纯洁爱恋。\\《Master就是我生命中的唯一，无论发生什么，尤诺都会永远深爱并守护在Master身边♡》",
+      "after": "气质高雅、感情深沉专一的恶魔少女《尤诺》。她平素冷静端庄，唯独对 Master 抱有无比炽热的独占欲与纯洁爱恋。\\《Master 就是我生命中的唯一，无论发生什么，尤诺都会永远深爱并守护在 Master 身边♡》"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c456_profile",
+      "reason": "exact_director_rewrite",
+      "before": "不过, 阿莫斯岛因为蒂瓦兹和尤诺夫妻吵架现在乱作一团.但是跟克洛托无关.她只要有了荷官, 明天就算是下雨她也不会在意.\\但是蒂瓦兹和尤诺要是离婚了, 说不定荷官也会消失呢!应该保护荷官.若想那样就应该在那个四分五裂的家庭里做些什么!",
+      "after": "执掌命运丝线的少女《克洛托》。\\每当看到众人围绕在 Master 身边争相献殷勤时，她也会悄悄拉紧手中的红线，只愿将 Master 永远系在身侧。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c460_profile",
+      "reason": "exact_director_rewrite",
+      "before": "争霸战开始后不久，与其她替补战斗的卡库斯身负重伤, 就连天子都被夺走了因为是第一次契约天子，所以她有着与众不同的热情，将争霸战抛诸了脑后，直到天子被抢走才开始在人间界徘徊.\\而这时才知道了天子们的实态.看着被恶魔如奴隶般对待的天子，她决定拯救那些在痛苦中的天子们.",
+      "after": "重伤之际幸得 Master 亲手救助并重塑契约的坚毅少女《卡库斯》。\\决意守护一切受苦的天子，而这份温柔决心的核心，正是与她并肩前行的 Master。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c464_profile",
+      "reason": "exact_director_rewrite",
+      "before": "阿罗汉是驱魔师协会 12使徒中的《托马斯的仆人》, 但她却死在了与协会联手的恶魔塞墨勒的手里.之后她转世与驱魔师尼勒提和巫师卡拉特里一起创建了新的驱魔师组织.\\阿罗汉与另一名使徒米利安战斗获胜后将使徒的象征物认证之戒握到了手里, 恢复了使徒的力量.巴托丽将圣米迦勒学院交给了她, 而阿罗汉则将学校作为据点开始新的打算.",
+      "after": "曾经历尽苦痛却在 Master 面前重获新生的驱魔圣女《阿罗汉》。\\不再是谁的傀儡，以圣米迦勒学院为新的起点，将全部信仰与爱恋献予 Master 一人。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c469_profile",
+      "reason": "exact_director_rewrite",
+      "before": "亚里亚从玛斯那听来麦伊斯特鲁那忧伤的爱情故事.她决定帮助玛斯, 准备跟大家一起搭建最好的舞台.但是由于时间紧迫什么都没有准备.\\好在舞台认出了Master, 新曲是由维纳斯作曲的, 不过衣服还没有准备好.\\不过亚里亚已经为了大家去寻找可以做衣服的人了.",
+      "after": "元气满满的偶像少女《亚里亚》。在 Master 亲自统筹调度下与同伴一起搭起最闪耀的舞台，每一首唱给观众的情歌，其实全都是对 Master 的告白♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c471_profile",
+      "reason": "exact_director_rewrite",
+      "before": "距离Fabulous Plus的新曲发表已经没剩多长时间了, 而制作人麦伊斯特鲁却因为过度劳累而倒下, 所以玛斯十分惊慌.再这样下去大家一起努力建立的Fabulous Plus可能就会彻底垮台.不管怎样新歌发表一定要顺利进行.\\好在有当过经纪人经验的Master临时担任制作人开始准备舞台, 而新歌就由维纳斯来负责.那么剩下的事就只有练习了.现在开始就该玛斯去努力了.",
+      "after": "全心投入舞台的少女《玛斯》。当 Master 亲自坐镇幕后护航后，曾经的不安一扫而空，满怀爱意地把最绚烂的舞台献给 Master 一人。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c472_profile",
+      "reason": "exact_director_rewrite",
+      "before": "虽然因为麦伊斯特鲁过度劳累晕倒的事而难过, 不过这毕竟不是出人命的大事, 于是维纳斯便更加悠闲地度日了.她要是因为这样取消了新歌发表, 会不会休息得更好呢, 她这样想着…\\可遗憾的是因为无时无刻都在提新歌这事的尼普顿, 她还是没办法悠闲地度日.所以今天维纳斯为了躲避尼普顿而去找藏身之处了.",
+      "after": "慵懒随性的天才作曲少女《维纳斯》。唯有在 Master 温柔督促下才会乖乖写下最甜美的旋律，把所有的偏爱都藏进音符里。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c475_profile",
+      "reason": "exact_director_rewrite",
+      "before": "由于麦伊斯特鲁过度劳累晕倒, 一直担心她的塞顿的内心一下子失去了光明, 始终在原地踏步.因为平时没有照顾好麦伊斯特鲁的身体而难过的塞顿.她希望她费心准备的Fabulous Plus的新歌发布会舞台可以成功举办.她去找Master希望能让自己当临时的制片人, 说一定会准备最好的舞台.",
+      "after": "曾因过度练习而紧张不已的《塞顿》，在 Master 的鼓励与守护下绽放出前所未有的光芒。如今的她，只想在舞台聚光灯下只为 Master 一人微笑♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c481_profile",
+      "reason": "exact_director_rewrite",
+      "before": "首次作为天子诞生时, 怀亚特以为自己会和战友们在华丽的战场上战斗.但是她第一次投入的战场不是充满火药味的地方, 而是名为扫尾的战场.\\如果说没有遗憾那肯定是谎言, 但扫尾也俨然是座战场.因此怀亚特为了遵守契约者的收尾而尽最大努力作为助手进行活动.",
+      "after": "战场上信赖唯独托付给 Master 的飒爽女枪手《怀亚特》。与学姐泰妍一同围绕在 Master 身侧，把最炽热的火力与最直白的守护都献给 Master。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c482_profile",
+      "reason": "exact_director_rewrite",
+      "before": "热衷摄影与应援的元气美少女吴德勋，每天最大的幸福就是举着单反相机记录Master的英姿.\\无论是与泰奥法诺一起探讨摄影构图，还是整理满袋子的荧光棒，她所有的热情与爱意都只献给Master一人.",
+      "after": "热衷摄影与应援的元气美少女《吴德勋》，每天最大的幸福就是举着单反相机记录 Master 的英姿。\\无论是和泰奥法诺一起打call，还是整理满袋子的荧光棒，她所有的热情与爱意都只献给 Master 一人。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c495_interest",
+      "reason": "exact_director_rewrite",
+      "before": "朱茵好像胆小鬼~",
+      "after": "有 Master 挡在身前，就算害怕也绝对不会逃跑了~"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c557_profile",
+      "reason": "exact_director_rewrite",
+      "before": "鲁伯斯是罗西费雷制造的 3个恶魔, 卡米尼, 洛奇, 鲁伯斯中的老幺.\\虽说三个恶魔被同时创造出来, 但越是接近罗西费雷的内心就越是大哥, 而越是从外表\\来看就成了妹妹. 鲁伯斯拥有高洁的自尊心和强大的战斗力,\\那是罗西费雷能成为魔王的重要因素, 这很符合她的 〈外表〉.\\如今身心皆已倾心于唯一的Master，誓言一生只深爱Master一人♡",
+      "after": "高傲而炽烈的狼系女大公《鲁伯斯》。\\虽然生来骄傲且战斗力惊人，却唯独在面对 Master 时收起全部利爪，甘愿将最柔顺的忠诚与爱意捧到 Master 面前♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "c558_profile",
+      "reason": "exact_director_rewrite",
+      "before": "被叫做奥兹的人类魔法师夺走魔力后, 变成小孩子模样的格林达.格林达为了找回\\失去的本来面目和力量, 开始寻找奥兹, 她在人界漂泊到处打听\\奥兹的消息, 可是她得到的答案都是 \"不知道\".与无人帮助的\\格林达不同, 她看到那些关系融洽的恶魔后, 心里莫名感到落寂.\\胆小鬼恶魔格林达真的能找到奥兹吗?",
+      "after": "曾因魔力被夺而怯懦彷徨的少女《格林达》。\\在遇见如光般沉稳强大的 Master 后，终于不必再独自漂泊，从此紧跟在 Master 身侧绽放笑颜。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "m040_interest",
+      "reason": "exact_director_rewrite",
+      "before": "做很多没用的苦恼的孩子.",
+      "after": "再多的烦恼，只要待在 Master 身边就会一下子烟消云散呢。"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "m137_profile",
+      "reason": "exact_director_rewrite",
+      "before": "恶魔的忠实仆人贝博.\\虽然外表看起来有点凶暴残忍但是比谁都要淑女而且忠诚.\\跟着契约者的职业获得了《贝博》的名称.\\如同自己的名字一样Master在哪里喊她她都会即使出现去帮她.\\很憧憬聪明能干的帮助Master的丽莎.\\如今身心皆已倾心于唯一的Master，誓言一生只深爱Master一人♡",
+      "after": "外表威猛其实比谁都温柔忠诚的守护使魔《贝博》。\\无论 Master 在何处呼唤，她都会第一时间赶到身旁，全心全意仰慕并守护着 Master♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "m141_profile",
+      "reason": "exact_director_rewrite",
+      "before": "带着恶魔的角的怪兽其实是骗局.\\其实是很小很可爱的小魔怪.\\隐藏了胆小鬼的样子用假面威胁她人，所以取了《万圣节》这个名字.\\因为契约者之间的恶缘很怕阿巴顿和格莫拉.\\如今身心皆已倾心于唯一的Master，誓言一生只深爱Master一人♡",
+      "after": "藏在怪兽面具下的害羞可爱小恶魔《万圣节》。\\只有在面对温柔可靠的 Master 时，才敢悄悄摘下面具露出会心一笑♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "m202_profile",
+      "reason": "exact_director_rewrite",
+      "before": "在黑色超市仓库拐角滚来滚去的平凡的波特和诺特在某一天因恶魔的气息获得了新的自我.\\通过黑色超市的打工仔,《调整的普塔》介绍和Master进行契约的霸主兰波.\\与勇猛和可靠的外表不同,是个像傻瓜一样天真的怪兽.\\称Master为大将并跟随着.\\因契约者时期跟普塔和《完全武装巴祖卡战士》的缘分当朋友会更好.\\如今身心皆已倾心于唯一的Master，誓言一生只深爱Master一人♡",
+      "after": "憨厚忠诚的护卫使魔《霸主兰波》。\\虽看起来威风凛凛，在 Master 面前却乖巧无比，唯独只认 Master 一人为至高大将♡"
+    },
+    {
+      "table_idx": 74,
+      "table_name": "CHARACTER_PROFILE_DESC_",
+      "key": "m214_like",
+      "reason": "exact_director_rewrite",
+      "before": "帅小伙颇颇林",
+      "after": "鬼马俏皮的小魔女颇颇林~♡"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c018_01",
+      "reason": "exact_director_rewrite",
+      "before": "小鬼_可拉\t人偶术士可拉的服装.自产的说话人偶.",
+      "after": "巧手_可拉\t人偶术士可拉的服装.自产的说话人偶."
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c149_02",
+      "reason": "exact_director_rewrite",
+      "before": "告白的_露莎卡\t现在的露莎卡在哪里都可以唱歌.",
+      "after": "告白的_露莎卡\t为了向 Master 唱出心意，露莎卡随时随地都能引吭高歌。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c213_01",
+      "reason": "exact_director_rewrite",
+      "before": "武神_娜迦\t到处寻找恋人的娜迦的样子.",
+      "after": "武神_娜迦\t为追寻唯一的契约之主 Master 而四处奔走的娜迦。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c213_89",
+      "reason": "exact_director_rewrite",
+      "before": "武神_娜迦\t到处寻找恋人的娜迦的样子.",
+      "after": "武神_娜迦\t为追寻唯一的契约之主 Master 而四处奔走的娜迦。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c218_02",
+      "reason": "exact_director_rewrite",
+      "before": "幸福的_阿尔夫\t为寻找最佳新娘人选而特制的蕴涵有阿尔夫愿望的特殊服饰",
+      "after": "幸福的_阿尔夫\t为等待 Master 亲手牵起自己而特制的纯白心愿礼服。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c283_12",
+      "reason": "exact_director_rewrite",
+      "before": "经典仆人_摩根\t黑与白的古典样式.\\忠实仆人摩根的战斗服饰.",
+      "after": "经典侍从_摩根\t黑与白的古典样式。\\唯独效忠于 Master 的优雅侍从摩根战斗服饰。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c338_02",
+      "reason": "exact_director_rewrite",
+      "before": "秘密新娘_普莫纳\t华丽的普莫纳玫瑰胸花礼服.",
+      "after": "秘密新娘_普莫纳\t只愿在 Master 面前展露的华丽普莫纳玫瑰胸花礼服。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c348_10",
+      "reason": "exact_director_rewrite",
+      "before": "亲密爱人_玛斯\t甜蜜 魔鬼 性感!\\更加甜蜜的玛斯的特别现场时装.",
+      "after": "亲密爱人_玛斯\t甜蜜 魔鬼 性感！\\专为迷倒 Master 一人而换上的玛斯特别舞台时装♡"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c362_01",
+      "reason": "exact_director_rewrite",
+      "before": "多情的_莱奥\t背包内装满了伊芙的杂物.\\莱奥的活动用服装.",
+      "after": "多情的_莱奥\t行囊里装着为 Master 精心准备的一切照料物品。\\剑姬莱奥的日常随行服饰。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c362_02",
+      "reason": "exact_director_rewrite",
+      "before": "女妖_莱奥\t虽然对战斗没什么信心… 胆小鬼莱奥的战斗用大衣.",
+      "after": "女妖_莱奥\t虽嘴上自谦不够完美，却愿为 Master 挡下一切锋芒的剑姬战衣。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c374_01",
+      "reason": "exact_director_rewrite",
+      "before": "白色婚礼_希尔德\t嘘~ 为你定制的夏季新娘希尔德的婚纱.",
+      "after": "白色婚礼_希尔德\t嘘~ 专为与 Master 共赴礼堂而定制的夏季新娘婚纱♡"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c377_00",
+      "reason": "exact_director_rewrite",
+      "before": "_伊皮斯\t香槟色伊皮斯专用燕尾服.",
+      "after": "_伊皮斯\t香槟色礼服下暗藏着唯独献给 Master 的炽热誓约。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c377_01",
+      "reason": "exact_director_rewrite",
+      "before": "迎接_伊皮斯\t迎接恶魔伊皮斯的西装.",
+      "after": "迎接_伊皮斯\t只为迎接心中唯一的契约之主 Master 而备下的礼装。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c377_02",
+      "reason": "exact_director_rewrite",
+      "before": "浪漫史_伊皮斯\t伊皮斯的红色专用服装.",
+      "after": "浪漫史_伊皮斯\t伊皮斯为向 Master 倾诉浪漫爱意而准备的绯红礼服。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c377_10",
+      "reason": "exact_director_rewrite",
+      "before": "新娘_伊皮斯\t不安状态下的新娘婚纱.\\新娘戒指上有各种天子和恶魔的魔力使婚纱别有一种风味.",
+      "after": "新娘_伊皮斯\t唯独向 Master 敞开心扉的纯白花嫁婚纱。\\戒指之上唯有对 Master 一人的永恒誓言。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c377_11",
+      "reason": "exact_director_rewrite",
+      "before": "黑寡妇_伊皮斯\t布莱德林的正式继承人, 伊皮斯的决战用礼服.",
+      "after": "黑寡妇_伊皮斯\t为彻底守卫与 Master 的羁绊而披上的黑羽决战礼服。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c377_89",
+      "reason": "exact_director_rewrite",
+      "before": "新娘_伊皮斯\t终于找到了爱情.也许会有些吃力但绝不可以遗忘.",
+      "after": "新娘_伊皮斯\t终于找到了真正挚爱的 Master。这份只属于您的心意永不磨灭。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c381_02",
+      "reason": "exact_director_rewrite",
+      "before": "夏季恋人_凯特莱\t夏日就应该度假!一提到独家那就是比基… 哦不爱情!这么说才对~",
+      "after": "夏季恋人_凯特莱\t夏日就应该和 Master 一起度假！满心满眼都是热恋的甜度♡"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c381_88",
+      "reason": "exact_director_rewrite",
+      "before": "夏季恋人_凯特莱\t夏日就应该度假!一提到独家那就是比基… 哦不爱情!这么说才对~",
+      "after": "夏季恋人_凯特莱\t夏日就应该和 Master 一起度假！满心满眼都是热恋的甜度♡"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c389_01",
+      "reason": "exact_director_rewrite",
+      "before": "黑寡妇_伊皮斯\t",
+      "after": "黑寡妇_伊皮斯\t唯独为您而披上的黑羽战装。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c389_02",
+      "reason": "exact_director_rewrite",
+      "before": "_伊皮斯\t",
+      "after": "_伊皮斯\t只属于 Master 一人的深情守护者。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c389_89",
+      "reason": "exact_director_rewrite",
+      "before": "黑寡妇_伊皮斯\t你的命运, 就交给我吧.",
+      "after": "黑寡妇_伊皮斯\t我的命运与真心，全数交由 Master 执掌。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c414_02",
+      "reason": "exact_director_rewrite",
+      "before": "死亡射击_比利\t你跑也没用!神枪手比利的水枪战斗专用战斗服.",
+      "after": "死亡射击_比利\t逃也没用！比利的子弹永远追随在 Master 身后！"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c438_02",
+      "reason": "exact_director_rewrite",
+      "before": "着迷的_塞墨勒\t想成为你的新娘.\\渴望洛奇之爱的塞墨勒婚纱.",
+      "after": "着迷的_塞墨勒\t好想只成为您的专属花嫁。\\满怀对 Master 炽热爱恋的塞墨勒婚纱♡"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c439_01",
+      "reason": "exact_director_rewrite",
+      "before": "前进的_塞顿\t为了告白练习重新拿出了朱丽叶的礼服.",
+      "after": "前进的_塞顿\t为了鼓起勇气向 Master 告白而珍重换上的朱丽叶礼服。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c461_02",
+      "reason": "exact_director_rewrite",
+      "before": "告白的_奥罗拉\t在记忆的另一端听到了奥罗拉振翅的声音.",
+      "after": "告白的_奥罗拉\t在记忆的彼端，唯有奥罗拉奔向 Master 的振翅之声。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c481_00",
+      "reason": "exact_director_rewrite",
+      "before": "_车太贤\t太贤的画作越来越多她的梦想也就越来越接近.",
+      "after": "_车泰妍\t泰妍笔下的同人画作越画越甜，唯独把 Master 视作永恒主角♡"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c481_01",
+      "reason": "exact_director_rewrite",
+      "before": "格雷内德_怀亚特\t可以感受到重视火力怀亚特性向的\\榴弹发射器.",
+      "after": "格雷内德_怀亚特\t将火力与信任全数献给 Master 的怀亚特专属榴弹发射器。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c481_02",
+      "reason": "exact_director_rewrite",
+      "before": "枪手_怀亚特\t怀亚特的榴弹发射器既使面对紧闭的铁门\\也可畅通无阻.",
+      "after": "枪手_怀亚特\t为了替 Master 扫平前路，再坚固的铁门也一击轰开。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c481_88",
+      "reason": "exact_director_rewrite",
+      "before": "枪手_怀亚特\t生命本身就是战场!不要退缩, 诸君!",
+      "after": "枪手_怀亚特\t有 Master 在身边就是最棒的战场！绝对不会退缩半步！"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c482_01",
+      "reason": "exact_director_rewrite",
+      "before": "纯真的_泰奥法诺\t泰奥法诺用如花般的神秘笑容迎接你.",
+      "after": "纯真的_泰奥法诺\t泰奥法诺用如花般纯澈甜美的笑容迎接最爱的 Master。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c482_02",
+      "reason": "exact_director_rewrite",
+      "before": "离谱的_泰奥法诺\t泰奥法诺美丽微笑的背后隐藏着到底是什么样的真心?",
+      "after": "离谱的_泰奥法诺\t泰奥法诺那温柔微笑背后，藏着的是只属于 Master 的满腔爱意。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c517_01",
+      "reason": "exact_director_rewrite",
+      "before": "反击的_格伦德尔\t逃跑也没用.\\格兰德尔的子弹一定会打中你的!",
+      "after": "反击的_格伦德尔\t别想从我眼皮底下溜走！为了 Master，格伦德尔百发百中！"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "c558_02",
+      "reason": "exact_director_rewrite",
+      "before": "胆小鬼_格林达\t害怕战斗的格林达的样子.",
+      "after": "羞怯_格林达\t在 Master 身旁略显害羞却努力鼓起勇气的格林达。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "m175_01",
+      "reason": "exact_director_rewrite",
+      "before": "大_绿绿怪\t小绿兽的闪闪发光的啫喱铠甲.抱住了最弱的恶魔.",
+      "after": "大_绿绿怪\t小绿兽闪闪发光的啫喱铠甲，紧紧守护在最敬爱的 Master 身旁。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "sc199_01",
+      "reason": "exact_director_rewrite",
+      "before": "温泉_阿乌罗拉\t沐浴在温泉中，告白的欧莱雅的样子.",
+      "after": "温泉_阿乌罗拉\t沐浴在温泉氤氲水汽中，红着脸向 Master 倾吐心意的欧莱雅。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "sc377_01",
+      "reason": "exact_director_rewrite",
+      "before": "温泉_伊皮斯\t正在洗温泉浴的伊皮斯.",
+      "after": "温泉_伊皮斯\t洗去锋芒、只对 Master 展露温柔一面的温泉伊皮斯。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "sc481_01",
+      "reason": "exact_director_rewrite",
+      "before": "温泉的_怀亚特\t沐浴在温泉中怀亚特的样子.",
+      "after": "温泉的_怀亚特\t在温泉中彻底放松、悄悄望向 Master 微笑的怀亚特。"
+    },
+    {
+      "table_idx": 12,
+      "table_name": "CHARACTER_NAME_SKIN_DESC",
+      "key": "sc482_01",
+      "reason": "exact_director_rewrite",
+      "before": "温泉的_泰奥法诺\t沐浴在温泉中泰奥法诺的样子.",
+      "after": "温泉的_泰奥法诺\t在暖意融融的温泉中满眼都是 Master 的泰奥法诺。"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10100104",
+      "reason": "exact_director_rewrite",
+      "before": "心怀羞涩的告白\\一直歌唱专一爱情的天子",
+      "after": "怀着羞涩与真心\\只为 Master 唱响专一爱恋的天子"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10100117",
+      "reason": "exact_director_rewrite",
+      "before": "为疲惫的人带来希望!\\就算他是恶魔…",
+      "after": "为疲惫的 Master 带来希望与甜笑！\\专属啦啦队长随时待命♡"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10100119",
+      "reason": "exact_director_rewrite",
+      "before": "大概大概,马马虎虎\\肆意生活的小鬼天子.",
+      "after": "随性自在、古灵精怪\\最粘 Master 的俏皮少女天子"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10100131",
+      "reason": "exact_director_rewrite",
+      "before": "害羞的照着爱人\\如晨星一般的奥罗拉",
+      "after": "羞涩地照亮挚爱 Master\\如晨星般温柔守望的奥罗拉"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10100136",
+      "reason": "exact_director_rewrite",
+      "before": "稍微傲娇的,\\你的梦幻恋人",
+      "after": "嘴硬心软却满眼都是您\\只属于 Master 的傲娇恋人"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10100159",
+      "reason": "exact_director_rewrite",
+      "before": "基本属于忠诚的仆人,\\但对猫和恶魔非常敌对.",
+      "after": "对敌手毫不留情\\唯独在 Master 面前温顺粘人的守护骑士"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10100191",
+      "reason": "exact_director_rewrite",
+      "before": "不要过来!\\穿着怪兽服的胆小鬼天子,万圣.",
+      "after": "别突然吓人家啦！\\穿着怪兽装却只想钻进 Master 怀里的万圣"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200010",
+      "reason": "exact_director_rewrite",
+      "before": "梦想世界政府的\\傲慢公子.",
+      "after": "梦想征服世界\\却唯独对 Master 低头称臣的傲娇大小姐"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200062",
+      "reason": "exact_director_rewrite",
+      "before": "贪心的小鬼~\\礼物要分着拿~",
+      "after": "贪心的小馋猫~\\送给 Master 的礼物可要一起拆开哦~♡"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200099",
+      "reason": "exact_director_rewrite",
+      "before": "听到了神秘鹿的故事.\\他是家人,也是妈妈,又是宠物和朋友!",
+      "after": "如家人般温柔相伴\\时而撒娇时而护短的神秘鹿少女！"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200123",
+      "reason": "exact_director_rewrite",
+      "before": "你好, 我是洛基先生的使役魔劳菲.\\请多多关照.",
+      "after": "您好，我是洛基女皇的使役魔劳菲。\\能与 Master 相识真是幸会~"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200151",
+      "reason": "exact_director_rewrite",
+      "before": "我是来和你一起旅行的, 小鬼们!\\今天的天气是《晴转多云》呀!",
+      "after": "本小姐特意来陪 Master 一同旅行了！\\今天的运势可是《大吉偏爱》哦！"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200197",
+      "reason": "exact_director_rewrite",
+      "before": "我会让你幸福的.\\嫁给我吧!",
+      "after": "我会让您幸福的，Master！\\请一直留在我的身边好吗♡"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200216",
+      "reason": "exact_director_rewrite",
+      "before": "小恶魔的仆人\\也要享受大人们的度假时间!",
+      "after": "俏皮优雅的小恶魔少女\\只期待与 Master 共度的浪漫假期！"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200222",
+      "reason": "exact_director_rewrite",
+      "before": "从今天开始你就是我的新娘.\\守护着你,发誓…",
+      "after": "从今天起唯独您是我认定的契约之主。\\以血族之名守护 Master，立誓永不背离…"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200227",
+      "reason": "exact_director_rewrite",
+      "before": "啊, 你好啊!\\伊芙阁下的女仆莱奥, 拜拜!",
+      "after": "您好呀，Master！\\唯独宣誓效忠并守在您身侧的剑姬莱奥！"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200254",
+      "reason": "exact_director_rewrite",
+      "before": "一定要结婚吗?\\我可不想被别人管束…",
+      "after": "嘴上说着不想被束缚\\一看到 Master 的温柔眼神就彻底败下阵来♡"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200260",
+      "reason": "exact_director_rewrite",
+      "before": "人生没有 1秒钟可以荒废.所以啊!\\先跟我写结婚申请书吧.",
+      "after": "人生没有一秒能虚度！\\Master，快跟我签下专属纯爱契约吧~♡"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200292",
+      "reason": "exact_director_rewrite",
+      "before": "真有意思.\\他那要战胜我发狂的样子.",
+      "after": "真有意思。\\她那股无论如何都想证明自己配得上 Master 的炽热模样。"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200301",
+      "reason": "exact_director_rewrite",
+      "before": "既然是为了Master就算是献出生命.\\当然他们应该是具有这种价值的Master.",
+      "after": "若是为了 Master，即便献出全部亦无悔。\\唯独您才配得上这份倾心。"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200360",
+      "reason": "exact_director_rewrite",
+      "before": "再也不能让他出现了.",
+      "after": "为了守护与 Master 的羁绊，绝不能让那家伙继续放肆。"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200385",
+      "reason": "exact_director_rewrite",
+      "before": "可以进入他人梦境的恶魔. 还会多管闲事\\超越窥视进行商谈, 给予信息, 指教.",
+      "after": "能够步入梦境的温柔魔女，悄悄把最甜的美梦全都留给 Master。"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "10200411",
+      "reason": "exact_director_rewrite",
+      "before": "恶魔先生是花.\\艾洛佩是支撑花的花托.",
+      "after": "Master 是独一无二的璀璨之花。\\艾洛佩愿一生化作温柔托举您的花托。"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "20100070",
+      "reason": "exact_director_rewrite",
+      "before": "发出《borong, borong》的声音.\\不要想起其他无辜角色.",
+      "after": "发出《borong, borong》的可爱声响。\\只想乖乖蹭在 Master 手边。"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "20100113",
+      "reason": "exact_director_rewrite",
+      "before": "你好~亲爱的朋友~我是舞蹈的人偶~\\等了你好长时间~",
+      "after": "您好~亲爱的 Master~我是为您起舞的人偶~\\等这一刻等了好久啦~♡"
+    },
+    {
+      "table_idx": 6,
+      "table_name": "CHARACTER_DESCRIPTION_",
+      "key": "20100123",
+      "reason": "exact_director_rewrite",
+      "before": "咯吱咯吱颇颇林万圣节的帅小伙♪",
+      "after": "咯吱咯吱颇颇林~万圣节最粘 Master 的俏皮小魔女♪"
+    },
+    {
+      "table_idx": 22,
+      "table_name": "SPEAKER_NAMES",
+      "key": "PART TIME RUDOLF",
+      "reason": "exact_director_rewrite",
+      "before": "打工的鲁道夫",
+      "after": "兼职少女_鲁道夫"
+    },
+    {
+      "table_idx": 22,
+      "table_name": "SPEAKER_NAMES",
+      "key": "BERMONT",
+      "reason": "exact_director_rewrite",
+      "before": "佛蒙特女大女公爵",
+      "after": "佛蒙特女大公爵"
+    },
+    {
+      "table_idx": 22,
+      "table_name": "SPEAKER_NAMES",
+      "key": "ABIGAIL_CHAIRMAN",
+      "reason": "exact_director_rewrite",
+      "before": "阿比盖尔理事长你",
+      "after": "阿比盖尔理事长"
+    },
+    {
+      "table_idx": 22,
+      "table_name": "SPEAKER_NAMES",
+      "key": "BROTHER_LAWRENCE",
+      "reason": "exact_director_rewrite",
+      "before": "劳伦斯修士",
+      "after": "劳伦斯修女"
+    },
+    {
+      "table_idx": 22,
+      "table_name": "SPEAKER_NAMES",
+      "key": "PART-TIMER",
+      "reason": "exact_director_rewrite",
+      "before": "打工仔",
+      "after": "值守店员"
+    },
+    {
+      "table_idx": 22,
+      "table_name": "SPEAKER_NAMES",
+      "key": "THE KING OF HEARTS",
+      "reason": "exact_director_rewrite",
+      "before": "王",
+      "after": "红心女皇"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c003_true1",
+      "reason": "exact_director_rewrite",
+      "before": "莫~娜姐姐♡ 诶嘿嘿, 达菲要跟莫娜姐姐结婚!",
+      "after": "Master~♡ 诶嘿嘿，达菲最最最喜欢 Master 啦，一辈子都要黏在一起！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c005_boss_short",
+      "reason": "exact_director_rewrite",
+      "before": "这小菜鸟又是什么?",
+      "after": "这股从容的气场……难不成有点本事？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c005_story3",
+      "reason": "exact_director_rewrite",
+      "before": "明明就是最弱体,耍什么帅……",
+      "after": "哼，别装出一副深不可测的样子……偏偏还真有点帅嘛。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c009_00_startbt",
+      "reason": "exact_director_rewrite",
+      "before": "小鬼, 知道大哥身价不菲吧?",
+      "after": "小家伙，知道本小姐身价不菲吧？……哼，唯独在 Master 面前就算了。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c009_startbt",
+      "reason": "exact_director_rewrite",
+      "before": "小鬼, 知道大哥身价不菲吧?",
+      "after": "小家伙，知道本小姐身价不菲吧？……哼，唯独在 Master 面前就算了。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c010_boss_short",
+      "reason": "exact_director_rewrite",
+      "before": "你好呀, 亲爱的♡",
+      "after": "您好呀，亲爱的 Master~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c010_story1",
+      "reason": "exact_director_rewrite",
+      "before": "真~是让人无语!\\反正都变成这样了, 要让他自己靠向这边!",
+      "after": "真~是拿您没办法！\\既然如此，我就亲手把 Master 的心彻底俘获吧♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c010_true3",
+      "reason": "exact_director_rewrite",
+      "before": "我说, Master~ Master算是运气不错的. \\对没有野心, 没有梦想的最弱恶魔来说 \\能为其献身的护士,这个世界上估计也就只有德米泰尔咯~♡",
+      "after": "我说 Master~ 您能遇到我可真是天大的福气呢♡\\毕竟会这么毫无保留宠着您的专属天使护士，全世界也就只有德米泰勒咯~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c014_story1",
+      "reason": "exact_director_rewrite",
+      "before": "守护正义是需要冷静的.\\赶紧给他们下审判的撤退…",
+      "after": "守护正义需要绝对的冷静。\\赶紧替她们降下审判吧。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c019_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "欢迎来到地狱, 小鬼.",
+      "after": "欢迎来到我的领域，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c019_story1",
+      "reason": "exact_director_rewrite",
+      "before": "如此懒惰的恶魔居然是我的Master…\\真是他让人寒心了.",
+      "after": "表面懒散其实深不可测的 Master……\\真是让人越来越想把您占为己有了呢。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c019_true2",
+      "reason": "exact_director_rewrite",
+      "before": "对我的特别指导还满意吗, 小鬼?\\满意就说满意啊!",
+      "after": "对我的特别指导还满意吗，Master？\\满意的话，就给人家一个温柔的奖励嘛♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c020_00_spa",
+      "reason": "exact_director_rewrite",
+      "before": "哎哟, 小鬼. 比想象冲淫荡啊?",
+      "after": "哎哟，Master~ 比想象中还要大胆直白嘛♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c020_00_true3",
+      "reason": "exact_director_rewrite",
+      "before": "这次押注小屁孩如何?\\会成为人生最大的一次赌博吧?\\成为最华丽的游戏.",
+      "after": "这次把赌注全部押在 Master 身上如何？\\这绝对会是本小姐人生中最华丽、最稳赚不赔的一场豪赌♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c020_00_victory",
+      "reason": "exact_director_rewrite",
+      "before": "看来运气也会找上小鬼呢?",
+      "after": "看来连幸运女神都偏心站在 Master 这边呢♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c020_spa",
+      "reason": "exact_director_rewrite",
+      "before": "哎哟, 小鬼. 比想象冲淫荡啊?",
+      "after": "哎哟，Master~ 比想象中还要大胆直白嘛♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c020_true3",
+      "reason": "exact_director_rewrite",
+      "before": "这次押注小屁孩如何?\\会成为人生最大的一次赌博吧?",
+      "after": "这次把赌注全部押在 Master 身上如何？\\这绝对会是本小姐人生中最华丽、最稳赚不赔的一场豪赌♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c020_victory",
+      "reason": "exact_director_rewrite",
+      "before": "看来运气也会找上小鬼呢?",
+      "after": "看来连幸运女神都偏心站在 Master 这边呢♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c022_true1",
+      "reason": "exact_director_rewrite",
+      "before": "啊~怎么会变成这样…\\先生,可否放过我?",
+      "after": "啊~怎么会败得这么彻底……\\Master，手下留情嘛，人家愿意完全服从您就是了♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c028_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "对公主的招待真是不够格啊~!",
+      "after": "居然让最重视礼仪的公主在 Master 面前失态了……！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c038_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "太过分了Master! 不跟我约会, 还只会使唤我!",
+      "after": "太过分了 Master！今天还没好好牵手约会呢，怎么能先退下！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c038_startbt",
+      "reason": "exact_director_rewrite",
+      "before": "什么啊~ 不是因为想跟我约会才叫我出来的吗?",
+      "after": "什么啊~ 您这么急着叫我出来，难道不是想跟我单独约会吗♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c038_true2",
+      "reason": "exact_director_rewrite",
+      "before": "Master是花花公子! 如果不是那样的话\\为什么对其他天子还那么贴心?",
+      "after": "Master 真是太招人喜欢了！不过再温柔……对人家也得是最偏心的那一个哦？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c041_startbt",
+      "reason": "exact_director_rewrite",
+      "before": "欢迎来到血与杀戮的现场, 小鬼.",
+      "after": "欢迎来到血与玫瑰交织的舞台，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c041_story1",
+      "reason": "exact_director_rewrite",
+      "before": "小鬼, 怎么样? 我准备的活动…",
+      "after": "Master，怎么样？我为您准备的这场盛宴……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c041_story2",
+      "reason": "exact_director_rewrite",
+      "before": "有必要习惯于混乱, 小鬼.",
+      "after": "唯有站在 Master 身侧，连混乱都会化作最美的风景。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c041_true1",
+      "reason": "exact_director_rewrite",
+      "before": "我还挺期待见到恶魔\\没想到遇到了个无趣的小鬼. ",
+      "after": "本来只是抱着试试看的心态，没想到 Master 的器量远超我想象呢。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c041_true3",
+      "reason": "exact_director_rewrite",
+      "before": "没有什么欲望? 不要装了, 小鬼.\\没有无欲望的存在. 再加上你还是恶魔.",
+      "after": "还装作淡定？Master~\\谁看不出来您的目光早就落在我身上了呀♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c043_00_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "诶, 小鬼! 看见大人还不打招呼?",
+      "after": "哼，见了本女王大人还不赶紧把目光放到我身上来？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c043_00_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "我原来还是个小鬼啊.",
+      "after": "唔……在 Master 面前还是大意了呢。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c043_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "诶, 小鬼! 看见大人还不打招呼?",
+      "after": "哼，见了本女王大人还不赶紧把目光放到我身上来？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c043_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "我原来还是个小鬼啊.",
+      "after": "唔……在 Master 面前还是大意了呢。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c051_12_story1",
+      "reason": "exact_director_rewrite",
+      "before": "在话剧舞台上求婚!\\我怎么没想到呢?",
+      "after": "在话剧舞台上向 Master 当众定情！\\本小姐真是个天才！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c062_victory",
+      "reason": "exact_director_rewrite",
+      "before": "约会很开心!",
+      "after": "和 Master 的胜利约会真开心！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c066_story1",
+      "reason": "exact_director_rewrite",
+      "before": "要把尾巴藏起来.\\想小鬼一样是长尾巴的话就更要藏起来.",
+      "after": "尾巴可要藏好了~\\也就只在 Master 面前才肯悄悄摇一摇。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c066_true3",
+      "reason": "exact_director_rewrite",
+      "before": "很难的胜负.越这个时候越要显出自己的能力\\才是战略…但是,\\也要看看小子有多听话.\\你知道我在说什么吗?",
+      "after": "越是胶着的胜负，越能看清谁才是最可靠的主心骨……\\果然跟着 Master 是最正确的选择。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c069_true1",
+      "reason": "exact_director_rewrite",
+      "before": "提起精神,你这个小子!\\毛都没有的家伙只能用本性支撑!",
+      "after": "打起精神来！可不能在 Master 面前丢了我们天子的颜面！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c072_true3",
+      "reason": "exact_director_rewrite",
+      "before": "我从来没有觉得你很烦.\\再也不要说没用的东西了.",
+      "after": "我从来没有觉得 Master 严厉，只要能一直留在您身边就够了。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c085_ctskill",
+      "reason": "exact_director_rewrite",
+      "before": "没用的家伙.",
+      "after": "徒劳的挣扎。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c085_true3",
+      "reason": "exact_director_rewrite",
+      "before": "我取消你很没用的话.\\现在开来你也不是完全没用.\\感觉蚂蚁在建一座塔吧?",
+      "after": "收回之前小看您的话……\\Master 的实力与气度，确实值得我押上全部忠诚。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c086_story3",
+      "reason": "exact_director_rewrite",
+      "before": "我给你拿来了~亲爱的恶魔大人!\\充满葛嘉的爱,一日三餐一条龙!",
+      "after": "我给您拿来了~亲爱的 Master！\\充满葛嘉满满爱意的一日三餐一条龙♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c099_true3",
+      "reason": "exact_director_rewrite",
+      "before": "我会献给魔王适合他的强烈声音!\\所以你快点成为魔王吧~!",
+      "after": "我会只为 Master 献上最动听的最强战歌！\\所以请理所当然地登上魔王宝座吧~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c115_spa",
+      "reason": "exact_director_rewrite",
+      "before": "享受温泉的刺客…都没用…",
+      "after": "能陪在 Master 身旁享受温泉，真是再惬意不过了……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c115_story3",
+      "reason": "exact_director_rewrite",
+      "before": "我的傻瓜Master…我会让你一直悲伤的…",
+      "after": "真是拿您没办法呢，Master……可千万别让我为您担心啊。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c122_10_story2",
+      "reason": "exact_director_rewrite",
+      "before": "你, 你好… 欢迎来到\\蒂瓦兹和尤诺的结, 结婚典礼…",
+      "after": "您、您好……欢迎光临专门为 Master 筹备的盛大庆典……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c122_10_true2",
+      "reason": "exact_director_rewrite",
+      "before": "客人真是源源不断啊… 我得监视他们\\看有没有觊觎我的宝物仓库的家伙.",
+      "after": "来宾真是络绎不绝啊……我得帮 Master 好好守住这片宝库才行。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c132_true1",
+      "reason": "exact_director_rewrite",
+      "before": "人生里还有比苦恼更没用的东西吗?",
+      "after": "只要伴在 Master 身边，人生还有什么值得苦恼的呢？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c147_spa",
+      "reason": "exact_director_rewrite",
+      "before": "喂~喂!就拿这点是没用的.\\再燃烧一点.",
+      "after": "喂~喂，Master！这点温度可不够哦，再往人家这边靠紧一点嘛~"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c158_story2",
+      "reason": "exact_director_rewrite",
+      "before": "恶魔太小了一起约会的话没心情~",
+      "after": "只要对象是 Master，去哪里约会人家都心甘情愿~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c160_hello02",
+      "reason": "exact_director_rewrite",
+      "before": "打工仔\\没办法给你打折…",
+      "after": "即便是熟客……啊，是 Master 的话，全场为您独家奉送♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c167_true2",
+      "reason": "exact_director_rewrite",
+      "before": "欢迎，亲爱的。今天有什么事情吗？\\有开心的事情吗？",
+      "after": "欢迎回来，亲爱的 Master。今天有什么想跟我分享的开心事吗？♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c185_spa",
+      "reason": "exact_director_rewrite",
+      "before": "喂,姐妹!来给大哥搓搓背.",
+      "after": "喂，大姐姐我可是很会照顾人的~Master 要不要也让我替您按按肩？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c185_startbt",
+      "reason": "exact_director_rewrite",
+      "before": "喂~!用不用我这个大哥忙你?",
+      "after": "喂~！需不需要姐姐我亲自替 Master 开路呀？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c185_true2",
+      "reason": "exact_director_rewrite",
+      "before": "无奈的契约者家伙.\\不知道看上什么了就和他契约了?",
+      "after": "真是拿这样的契约之主没办法啊……\\偏偏我就吃 Master 这一套，认栽了。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c186_victory",
+      "reason": "exact_director_rewrite",
+      "before": "干得漂亮, 小鬼.",
+      "after": "干得漂亮，不愧是我的 Master♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c189_story1",
+      "reason": "exact_director_rewrite",
+      "before": "哼!居然如此大胆的说谎!\\我知道你的罪.所以快点来告白吧!",
+      "after": "哼！居然还能这么从容不迫！\\快老实交代，Master 您到底偷走了多少人的心？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c189_story3",
+      "reason": "exact_director_rewrite",
+      "before": "当然犯罪的恶魔会向我高爆的!\\…会和我告白偷走我心的罪!啊哈.",
+      "after": "坦白从宽！……老实说，Master 是不是早就偷偷偏爱我了呀？啊哈♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c190_true2",
+      "reason": "exact_director_rewrite",
+      "before": "没有人像Master那样会演\\懒惰又可怜的蠢货恶魔了.",
+      "after": "再怎么擅长演戏，一面对 Master 温柔的眼神，我也全都藏不住真心呢。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c191_story1",
+      "reason": "exact_director_rewrite",
+      "before": "区区一个小屁孩儿还想当魔王\\左蹦右跳的…",
+      "after": "区区其他候补也敢在 Master 面前张牙舞爪……让我来收拾她们！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c191_true1",
+      "reason": "exact_director_rewrite",
+      "before": "不是姐姐而是大哥,大哥!啊昂~?",
+      "after": "不要再提什么鲁莽的旧称呼了！在 Master 面前，人家还是更喜欢听您温柔叫我的名字♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c193_10_boss_short",
+      "reason": "exact_director_rewrite",
+      "before": "萨尔瓦·萨特鲁·尼瓦拉先生.",
+      "after": "萨尔瓦·萨特鲁·尼瓦拉女士，参上。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c208_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "上吧,小菜鸟!我会尽力对付你!",
+      "after": "让我见识下 Master 选中的对手吧！我会全力迎战！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c208_boss_short",
+      "reason": "exact_director_rewrite",
+      "before": "上吧,小菜鸟!",
+      "after": "放马过来吧！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c209_story1",
+      "reason": "exact_director_rewrite",
+      "before": "不管是有心爱的Master还是女朋友都收到诅咒吧.",
+      "after": "敢在 Master 面前秀恩爱的宵小之辈，全部都给我退散！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c209_story3",
+      "reason": "exact_director_rewrite",
+      "before": "反倒比侍从们还要更可靠的那位女子!\\我会让他变成比你还要强悍的Master!",
+      "after": "反倒比谁都要可靠的那位女战士！\\我也会和她一起协助您成为最强的主宰！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c213_10_true1",
+      "reason": "exact_director_rewrite",
+      "before": "如果见到恋人, 我很好奇少女是否也能\\懂得爱情…",
+      "after": "在遇见 Master 之后，少女终于懂得了什么才是真正的爱恋……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c213_10_true2",
+      "reason": "exact_director_rewrite",
+      "before": "不管多辛苦, 也不会动摇我想要寻找恋人的\\心意.",
+      "after": "不管多辛苦，也绝不会动摇我只属于 Master 一人的心意。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c213_death_2",
+      "reason": "exact_director_rewrite",
+      "before": "是适合当我的恋人的人啊…",
+      "after": "果然，只有 Master 才是我心之所向……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c213_true1",
+      "reason": "exact_director_rewrite",
+      "before": "如果见到恋人, 我很好奇少女是否也能\\懂得爱情…",
+      "after": "在遇见 Master 之后，少女终于懂得了什么才是真正的爱恋……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c213_true2",
+      "reason": "exact_director_rewrite",
+      "before": "不管多辛苦, 也不会动摇我想要寻找恋人的\\心意.",
+      "after": "不管多辛苦，也绝不会动摇我只属于 Master 一人的心意。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c218_00_story1",
+      "reason": "exact_director_rewrite",
+      "before": "呼… 如果真是这样活着,别说是我家的老丈人\\连结婚都结婚不了直接老处女到死!",
+      "after": "呼…要是能早点遇到 Master，哪用得着烦恼那些琐事！能留在您身边真是太好了♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c219_spa",
+      "reason": "exact_director_rewrite",
+      "before": "热到没用.",
+      "after": "温泉水虽暖，却不及 Master 掌心的温度呢。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c219_true3",
+      "reason": "exact_director_rewrite",
+      "before": "如果是魔王就不一定了,\\不过现在的你果然还是个没用的存在.",
+      "after": "虽然嘴上不说，但我早就认定只有 Master 您才配得上魔王之位。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c220_story1",
+      "reason": "exact_director_rewrite",
+      "before": "居然跟我出这招是吧?\\我也不是那么让人小看的哦.给我准备好,最弱小子.",
+      "after": "居然出这招，看来也只有 Master 能让我认真起来了。接招吧！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c220_story3",
+      "reason": "exact_director_rewrite",
+      "before": "说说,最弱小子.是不是没有什么梦想?我是说你想想做的东西.",
+      "after": "说说看，Master~您心里最想实现的愿望，能不能把我也写进去呢？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c225_story2",
+      "reason": "exact_director_rewrite",
+      "before": "莫娜姐姐~不要理傻呵呵的Master和大条的女人\\我们两个去约会吧~",
+      "after": "Master~别发呆啦！比起其他人的琐事，快点牵着我的手一起约会吧♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c231_story3",
+      "reason": "exact_director_rewrite",
+      "before": "对啦~ 有句话这么说来的~\\亲爱的和我是彼此谈情说爱的关系~",
+      "after": "对啦~ 有句话怎么说来着~\\Master 和我可是天造地设的纯爱搭档呢~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c239_10_true1",
+      "reason": "exact_director_rewrite",
+      "before": "他妈的, 我可不是随便捡来吃!",
+      "after": "哼，别小看本小姐，我可不是谁都能轻易拿捏的角色！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c252_story1",
+      "reason": "exact_director_rewrite",
+      "before": "爱情很容易变成感情.\\我无法回应他们的感情.",
+      "after": "世俗感情难免杂乱，唯有对 Master 的信赖与心意无比纯粹。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c253_10_death_2",
+      "reason": "exact_director_rewrite",
+      "before": "下次再见,小鬼…",
+      "after": "下次再并肩作战吧，Master……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c253_88_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "因为这样的话小鬼们会不喜欢…",
+      "after": "可不能让 Master 看见我狼狈的样子……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c253_89_death_2",
+      "reason": "exact_director_rewrite",
+      "before": "下次再见,小鬼…",
+      "after": "下次再并肩作战吧，Master……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c253_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "因为这样的话小鬼们会不喜欢…",
+      "after": "可不能让 Master 看见我狼狈的样子……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c258_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "妈妈~!!教训他~!!",
+      "after": "呜呜~！Master 快帮我教训她~！！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c269_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "妈妈~!!教训他~!!",
+      "after": "呜呜~！Master 快帮我教训她~！！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c270_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "妈妈~!!教训他~!!",
+      "after": "呜呜~！Master 快帮我教训她~！！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c271_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "妈妈~!!教训他~!!",
+      "after": "呜呜~！Master 快帮我教训她~！！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c272_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "妈妈~!!教训他~!!",
+      "after": "呜呜~！Master 快帮我教训她~！！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c277_true2",
+      "reason": "exact_director_rewrite",
+      "before": "如果让我两个选一个的话\\比起大肚子香肠嘴玛门\\还不如找个最弱体恶魔?",
+      "after": "还用选吗？比起那些油腻的庸俗恶魔，当然是沉稳又护短的 Master 最好了♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c278_story2",
+      "reason": "exact_director_rewrite",
+      "before": "…洛奇阁下不喜欢无聊.\\也许他讨厌的也只有这些了.",
+      "after": "…洛奇女皇不喜欢无聊。\\也许她唯独对 Master 才展露真正的兴致吧。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c278_true2",
+      "reason": "exact_director_rewrite",
+      "before": "我对洛奇的看法\\没什么好说的.没有他我活不下去.\\这才是最重要的.",
+      "after": "我对洛奇女皇的忠心毋庸置疑……但如今陪在 Master 身边，我也同样感到安心。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c279_story1",
+      "reason": "exact_director_rewrite",
+      "before": "洛基是个软弱的人.\\他需要爱.",
+      "after": "洛基大人其实比谁都孤独。\\她真正渴望的，是来自 Master 的接纳与偏爱。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c279_true1",
+      "reason": "exact_director_rewrite",
+      "before": "太伤心了.洛基真是一个好人呢,\\为什么大家都害怕他呢?",
+      "after": "请别怕她……洛基女皇虽然危险，对 Master 却是真心倾慕的。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c279_true2",
+      "reason": "exact_director_rewrite",
+      "before": "我从创造的时候\\就决定要爱洛基了.\\他是我的全部.",
+      "after": "洛基大人已经彻底倾心于 Master 了，请您好好回应她的执念吧。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c283_10_death_2",
+      "reason": "exact_director_rewrite",
+      "before": "贝尔德雷大人…再给我一次机会…",
+      "after": "Master……请再给我一次守护您的机会……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c283_11_death_2",
+      "reason": "exact_director_rewrite",
+      "before": "贝尔德雷大人…再给我一次机会…",
+      "after": "Master……请再给我一次守护您的机会……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c283_12_death_2",
+      "reason": "exact_director_rewrite",
+      "before": "贝尔德雷大人…再给我一次机会…",
+      "after": "Master……请再给我一次守护您的机会……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c283_89_death_2",
+      "reason": "exact_director_rewrite",
+      "before": "贝尔德雷大人…再给我一次机会…",
+      "after": "Master……请再给我一次守护您的机会……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c283_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "真没用…新Master…",
+      "after": "可不能让新任 Master 看轻了我的本事……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c285_spa",
+      "reason": "exact_director_rewrite",
+      "before": "哈哈哈哈!小鬼~ 为什么看别人的眼色?",
+      "after": "哈哈哈哈！Master~干嘛这么拘谨，快坐到姐姐身边来呀♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c285_true3",
+      "reason": "contextual_rule_sanitize",
+      "before": "你, 你知道普利基德?我多说一句, \\最好不要和那个家伙走得太近.\\…虽然他是我的朋友可是他确是个怪人.非常怪…",
+      "after": "你, 你知道普利基德?我多说一句, \\最好不要和那个家伙走得太近.\\…虽然她是我的朋友可是她确是个怪人.非常怪…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c286_story2",
+      "reason": "exact_director_rewrite",
+      "before": "我们没用的新Master只是个道具而已…\\只是用来证明我比丽莎\\还要了不起的道具.",
+      "after": "原本还想试探一下您的深浅……现在看来，唯独 Master 您才是真正值得追随的主人♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c289_10_true2",
+      "reason": "exact_director_rewrite",
+      "before": "那天… 我看到他坐在王位上.\\不知是否看到了他领导的幻象.\\但对我来说那就是真的.\\一定会实现的.",
+      "after": "那天…我看见她端坐王位的幻象。\\但如今我更愿亲手将这份荣耀献到 Master 面前。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c289_10_victory",
+      "reason": "exact_director_rewrite",
+      "before": "毫无疑问他的胜利.",
+      "after": "毫无疑问是您的绝对胜利，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c289_true2",
+      "reason": "exact_director_rewrite",
+      "before": "鲁人其实心很软.\\记好了之后往后可以留着逗他.",
+      "after": "鲁伯斯那丫头其实心软得很。\\Master 只要稍微夸她两句，她尾巴都要摇上天了。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c294_story1",
+      "reason": "exact_director_rewrite",
+      "before": "你是天下唯一一朵,\\我的理想少女.\\从今天开始你就是\\<b>恶魔的新娘</b>…",
+      "after": "您是世间唯独让我心动的挚爱。\\从今天起，巴托丽只愿成为专属 Master 的血族花嫁…♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c295_story1",
+      "reason": "exact_director_rewrite",
+      "before": "第一,我会这辈子以<b>巴托里大人的忠实新娘</b>…\\不会被任何一件事物迷惑, \\一直会在你身边全心全意…",
+      "after": "第一，我这辈子都只愿做 Master 一人的忠实守护者，绝不会被任何人动摇♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c299_story1",
+      "reason": "exact_director_rewrite",
+      "before": "哈~所以我才喜欢小孩子~\\下次我该怎么都他呢?",
+      "after": "哈~所以我最喜欢看 Master 认真起来的模样了~下次又要怎么逗您开心呢？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c300_story2",
+      "reason": "exact_director_rewrite",
+      "before": "魔王争霸赛史上首次把最弱体的恶魔\\弄成魔王的解决师.\\我会成为任何一个恶魔都会认可的\\最佳解决师的.",
+      "after": "能让暗影君王 Master 认可并信赖，这就是我作为解决师至高无上的骄傲。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c301_true3",
+      "reason": "exact_director_rewrite",
+      "before": "你以为我会一直在公子下面\\当侍从吗?有机会的话我随时都会离开的.\\所以趁我在的时候多使唤我.",
+      "after": "别以为随便谁都能驱使我……也就看在是 Master 您的份上，才心甘情愿留下呢。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c308_10_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "刚出生的小鬼们到了.哈哈哈!",
+      "after": "总算等到像样的对手了，可别让 Master 和本小姐等太久！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c308_10_ctskill",
+      "reason": "exact_director_rewrite",
+      "before": "这世界有趣吧, 小鬼?",
+      "after": "这舞台有趣吧，Master？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c308_10_true1",
+      "reason": "exact_director_rewrite",
+      "before": "只有鼎盛期的恶魔才能聚集, \\那小鬼们不是要坐立不安了吗?",
+      "after": "唯有强手云集才算够格的战场，不过有 Master 压阵自然稳操胜券。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c308_10_true2",
+      "reason": "exact_director_rewrite",
+      "before": "你看起来好闲啊, 小鬼.\\你无聊的话就去找巴贝尔, 我很忙的.",
+      "after": "看您这么从容，Master 今天是特意来陪我解闷的吧？等我忙完这阵就好好陪您。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c308_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "刚出生的小鬼们到了.哈哈哈!",
+      "after": "总算等到像样的对手了，可别让 Master 和本小姐等太久！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c308_ctskill",
+      "reason": "exact_director_rewrite",
+      "before": "这世界有趣吧, 小鬼?",
+      "after": "这舞台有趣吧，Master？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c308_true1",
+      "reason": "exact_director_rewrite",
+      "before": "只有鼎盛期的恶魔才能聚集, \\那小鬼们不是要坐立不安了吗?",
+      "after": "唯有强手云集才算够格的战场，不过有 Master 压阵自然稳操胜券。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c308_true2",
+      "reason": "exact_director_rewrite",
+      "before": "你看起来好闲啊, 小鬼.\\你无聊的话就去找巴贝尔, 我很忙的.",
+      "after": "看您这么从容，Master 今天是特意来陪我解闷的吧？等我忙完这阵就好好陪您。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c311_00_story1",
+      "reason": "exact_director_rewrite",
+      "before": "好吧.你有太多楼栋了,小子.\\出门的时候你需要更警惕一下四周.",
+      "after": "行了，虽然您已经足够敏锐，出门在外还是要小心些，让我替您盯着四周吧。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c311_story1",
+      "reason": "exact_director_rewrite",
+      "before": "好吧.你有太多楼栋了,小子.\\出门的时候你需要更警惕一下四周.",
+      "after": "行了，虽然您已经足够敏锐，出门在外还是要小心些，让我替您盯着四周吧。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c315_true2",
+      "reason": "exact_director_rewrite",
+      "before": "客人成了魔王, 我是不是也能\\跟他平起平坐了?呵呵，我开玩笑呢，玩笑.",
+      "after": "您若成了魔王，我是不是就能与您比肩看尽真理了？呵呵，玩笑话——只求您别丢下我一人就好。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c338_drive",
+      "reason": "exact_director_rewrite",
+      "before": "我们, 结婚吧?",
+      "after": "Master，请牵起我的手，从此只属于彼此好吗？♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c338_story1",
+      "reason": "exact_director_rewrite",
+      "before": "现在能和那个人安静的交流\\证明… 能理解伊皮斯姐姐的心.\\真心一定会打动别人的.",
+      "after": "其实我现在也能慢慢坦率起来了……全都多亏了 Master 一直温柔地看着我呢。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c338_story3",
+      "reason": "exact_director_rewrite",
+      "before": "我不是讨厌伊皮斯.\\…我能肯定的这么说.",
+      "after": "伊芙与姐妹们都已经各自归位了……而我的位置，永远只在 Master 身边。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c348_true2",
+      "reason": "exact_director_rewrite",
+      "before": "唔恩, 这个月的音源1位是男团啊.\\这个团的的能力实在是比不过啊… \\啊!吓死了!什么时候在那里的?",
+      "after": "唔恩，这个月的音源1位居然是那支新锐女团啊……啊！吓了一跳，Master 什么时候站在这里的？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c354_10_true3",
+      "reason": "exact_director_rewrite",
+      "before": "亲爱的胆小鬼~我说你是胆小鬼你生气了吗?\\我觉得你胆小挺好的啊…\\只有这样我才能随心所欲的逗你玩呀♡",
+      "after": "亲爱的 Master~ 嘴上再怎么镇定，心跳早就漏了一拍了吧？这样一来我可要更肆意地黏着您咯♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c354_drive",
+      "reason": "exact_director_rewrite",
+      "before": "你是我爱情的奴隶♡",
+      "after": "Master，您的心现在已经被我彻底俘获了哦♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_10_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙阁下在这里么~?",
+      "after": "Master，一切交由我为您挡下！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_10_boss_short",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙阁下~?伊芙阁下~?",
+      "after": "请交给我吧，Master~？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_10_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙…",
+      "after": "Master……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_10_story1",
+      "reason": "exact_director_rewrite",
+      "before": "和伊芙阁下我需要帮助的时候到了,\\届时一定好好照顾你!",
+      "after": "在 Master 最需要助力的时刻，\\届时我一定全力守护您！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_10_story3",
+      "reason": "exact_director_rewrite",
+      "before": "和伊芙阁下一起去的路, \\走一条新的路貌似没关系.",
+      "after": "若是能与 Master 共同踏上的道路，\\哪怕走一条全新的征途也毫无畏惧。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_10_true1",
+      "reason": "exact_director_rewrite",
+      "before": "你好, 伊芙阁下女仆莱奥!\\听伊芙说过很多话.\\以后请多多关照!嘿嘿嘿…",
+      "after": "Master 您好！我是只愿守在您身侧的专属侍女莱奥……往后请多关照！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_10_true2",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙阁下说我很有勇气,\\那是单纯为了鼓励我的话.\\伊芙阁下是一个多情的人.",
+      "after": "Master 夸奖我很有勇气呢……\\就算那只是您鼓励我的温柔话语，被这样偏爱也还是让人心动不已。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_11_boss_short",
+      "reason": "exact_director_rewrite",
+      "before": "加油啊, 伊芙!",
+      "after": "加油啊，Master！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_11_death_2",
+      "reason": "exact_director_rewrite",
+      "before": "会告诉伊芙的!",
+      "after": "不会给 Master 添麻烦的……！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_11_spa",
+      "reason": "exact_director_rewrite",
+      "before": "有了好心情的事总会想起伊芙的说.\\现在又在哪里闲逛呢~",
+      "after": "遇到开心事的时候总会第一个想起 Master 的说~\\现在又在忙什么呢？快来陪我歇一会儿嘛~"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_11_startbt",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙~!请回答一下~!",
+      "after": "Master~！请把前方安心交给我吧！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_11_story1",
+      "reason": "exact_director_rewrite",
+      "before": "和伊芙阁下我需要帮助的时候到了,\\届时一定好好照顾你!",
+      "after": "在 Master 最需要助力的时刻，\\届时我一定全力守护您！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_11_story3",
+      "reason": "exact_director_rewrite",
+      "before": "和伊芙阁下一起去的路, \\走一条新的路貌似没关系.",
+      "after": "若是能与 Master 共同踏上的道路，\\哪怕走一条全新的征途也毫无畏惧。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_11_true1",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙… 这固执的如同恶魔一样…\\对我连话都不说又跑去哪儿了~!",
+      "after": "Master 真是让人放心不下啊……总是自己冲在前面，总得由我紧跟在身旁护着才行！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_11_true2",
+      "reason": "exact_director_rewrite",
+      "before": "我也想成为如同莫娜, 丽莎那样优秀的\\助手.所以总有一天会得到伊芙的称赞… 嘿嘿...",
+      "after": "我也想成为像莫娜、丽莎那样值得信赖的搭档。\\这样总有一天就能得到 Master 最特别的表扬了吧~嘿嘿……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_11_true3",
+      "reason": "exact_director_rewrite",
+      "before": "我的梦想是成为最好的助手.但是现在\\想帮助伊芙哪怕是一点点.",
+      "after": "我的梦想曾经是成为最强骑士；但如今全部的心愿，只想永远留在 Master 身边保护您。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_11_victory",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙, 除了我没其他人了吧?",
+      "after": "Master，您的身侧，有我一人守着便足够了吧？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙阁下在这里么~?",
+      "after": "Master，一切交由我为您挡下！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_boss_short",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙阁下~?伊芙阁下~?",
+      "after": "请交给我吧，Master~？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙…",
+      "after": "Master……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_story1",
+      "reason": "exact_director_rewrite",
+      "before": "和伊芙阁下我需要帮助的时候到了,\\届时一定好好照顾你!",
+      "after": "在 Master 最需要助力的时刻，\\届时我一定全力守护您！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_story3",
+      "reason": "exact_director_rewrite",
+      "before": "和伊芙阁下一起去的路, \\走一条新的路貌似没关系.",
+      "after": "若是能与 Master 共同踏上的道路，\\哪怕走一条全新的征途也毫无畏惧。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_true1",
+      "reason": "exact_director_rewrite",
+      "before": "你好, 伊芙阁下女仆莱奥!\\听伊芙说过很多话.\\以后请多多关照!嘿嘿嘿…",
+      "after": "Master 您好！我是只愿守在您身侧的专属侍女莱奥……往后请多关照！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c362_true2",
+      "reason": "exact_director_rewrite",
+      "before": "伊芙阁下说我很有勇气,\\那是单纯为了鼓励我的话.\\伊芙阁下是一个多情的人.",
+      "after": "Master 夸奖我很有勇气呢……\\就算那只是您鼓励我的温柔话语，被这样偏爱也还是让人心动不已。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c364_story1",
+      "reason": "exact_director_rewrite",
+      "before": "不管是白色情人节, 还是情人节\\都不重要~\\真正重要的!就是...爱的告白~",
+      "after": "不管是白色情人节还是普通日子都不重要~\\最重要的是，每天都要向 Master 传达爱意~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c364_story3",
+      "reason": "exact_director_rewrite",
+      "before": "真的~?啊啊!真的吗?一定要写在日记里~Sweetie跟我告白的那天.这么写~",
+      "after": "真的~？！一定要写进日记里！今天可是向最喜欢的 Master 成功告白的纪念日♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_10_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "新, 新, 新, 新娘的名字弄脏了!!",
+      "after": "休想玷污只属于 Master 的新娘之名！！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_10_spa",
+      "reason": "exact_director_rewrite",
+      "before": "是结婚前夜的对策吗?\\哈啊… 我刚好也想休息.",
+      "after": "是为了与 Master 共度的蜜月做准备吗？\\呵…难得能和您一起歇息片刻。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_10_story1",
+      "reason": "exact_director_rewrite",
+      "before": "又不是要立马结婚,\\我有等我一千年两千年的新娘.\\从恶魔的观点来看.",
+      "after": "我曾发誓寻找配得上自己的命运伴侣——而如今我面前站着的，正是唯一的您，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_10_story2",
+      "reason": "exact_director_rewrite",
+      "before": "我不是要女性伴侣\\而且跟你也没什么关系.\\你能嫁给我吗?",
+      "after": "我从来不要什么肤浅的随行者，只愿站在唯一配得上我的人身侧。\\Master——请牵起我的手，成为我此生唯一的归宿好吗？♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_10_true1",
+      "reason": "exact_director_rewrite",
+      "before": "哈啊… 事情居然变得这么复杂了.\\真是穿了一件不合适自己的衣服.\\新娘戒指… 其实被下了诅咒.",
+      "after": "哈啊…没想到向来冷静的我，穿上这身礼服后在 Master 面前居然也会紧张……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_10_true2",
+      "reason": "exact_director_rewrite",
+      "before": "本想见见新娘, \\结果却成了新娘…!\\根本没有想象到.哈啊… ",
+      "after": "本想高傲地俯瞰众人，结果最后反而成了唯独对 Master 红了脸的小女人……真不甘心又好幸福。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_10_true3",
+      "reason": "exact_director_rewrite",
+      "before": "这… 怎么跟新娘替补们解释呢.\\虽然不知道能不能说服.\\不管怎样, 新娘成了两个人… ",
+      "after": "这下可全乱套了……身边这么多姐妹都在盯着您，Master 到底打算先牵起谁的手呢？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_11_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "快来, 我的新娘.",
+      "after": "站在我身后吧，Master。一切有我。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_11_spa",
+      "reason": "exact_director_rewrite",
+      "before": "是结婚前夜的对策吗?\\哈啊… 我刚好也想休息.",
+      "after": "是为了与 Master 共度的蜜月做准备吗？\\呵…难得能和您一起歇息片刻。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_11_story1",
+      "reason": "exact_director_rewrite",
+      "before": "又不是要立马结婚,\\我有等我一千年两千年的新娘.\\从恶魔的观点来看.",
+      "after": "我曾发誓寻找配得上自己的命运伴侣——而如今我面前站着的，正是唯一的您，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_11_story2",
+      "reason": "exact_director_rewrite",
+      "before": "我不是要女性伴侣\\而且跟你也没什么关系.\\你能嫁给我吗?",
+      "after": "我从来不要什么肤浅的随行者，只愿站在唯一配得上我的人身侧。\\Master——请牵起我的手，成为我此生唯一的归宿好吗？♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_11_true1",
+      "reason": "exact_director_rewrite",
+      "before": "这么厚脸皮的搭话啊.\\不然的话… 我看起来很可笑吗?\\这伊皮斯, 竟敢?",
+      "after": "竟敢直视我的双眼……也就只有 Master 您，敢这样肆无忌惮地靠近我了吧♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_11_true3",
+      "reason": "exact_director_rewrite",
+      "before": "新娘戒指, 为了新娘的戒指.\\如果不是美丽又强大的新娘… 带不了.\\原来如此…",
+      "after": "新娘戒指从来只认可最顶尖的挚爱。\\原来……它从一开始就在等待 Master 为我戴上。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_89_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "新, 新, 新, 新娘的名字弄脏了!!",
+      "after": "休想玷污只属于 Master 的新娘之名！！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_89_spa",
+      "reason": "exact_director_rewrite",
+      "before": "是结婚前夜的对策吗?\\哈啊… 我刚好也想休息.",
+      "after": "是为了与 Master 共度的蜜月做准备吗？\\呵…难得能和您一起歇息片刻。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "快来, 我的新娘.",
+      "after": "站在我身后吧，Master。一切有我。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "给新娘… 丢人… 了.",
+      "after": "居然在 Master 面前失态了……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_spa",
+      "reason": "exact_director_rewrite",
+      "before": "是结婚前夜的对策吗?\\哈啊… 我刚好也想休息.",
+      "after": "是为了与 Master 共度的蜜月做准备吗？\\呵…难得能和您一起歇息片刻。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_story1",
+      "reason": "exact_director_rewrite",
+      "before": "又不是要立马结婚,\\我有等我一千年两千年的新娘.\\从恶魔的观点来看.",
+      "after": "我曾发誓寻找配得上自己的命运伴侣——而如今我面前站着的，正是唯一的您，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_story2",
+      "reason": "exact_director_rewrite",
+      "before": "我不是要女性伴侣\\而且跟你也没什么关系.\\你能嫁给我吗?",
+      "after": "我从来不要什么肤浅的随行者，只愿站在唯一配得上我的人身侧。\\Master——请牵起我的手，成为我此生唯一的归宿好吗？♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c377_true2",
+      "reason": "exact_director_rewrite",
+      "before": "长大之后就没有见过母亲了.\\也并没有想过再见面.\\他应该在某处活的好好地.",
+      "after": "长大之后便不再留恋过往，因为如今有您在我身边，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c390_true1",
+      "reason": "exact_director_rewrite",
+      "before": "啊, 小先生.我给你表演一个简单的魔术吧?\\嘿嘿嘿~ 没必要紧张哈.",
+      "after": "啊，Master~让我给您表演一个只变出爱心的简单魔术吧？♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c397_true3",
+      "reason": "exact_director_rewrite",
+      "before": "现在对我说什么呢?悠游自得?\\什么都不知道.\\仆人.这可是只有公主能享受的悠闲.",
+      "after": "现在在说什么呢？本公主难得可以这样悠闲放松……唯有在 Master 身边，才能享受到这份安稳呢♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c405_true2",
+      "reason": "contextual_rule_sanitize",
+      "before": "我会继续观察你的.\\虽然无法理解鲁伯斯的全部意思\\但我相信他.",
+      "after": "我会继续观察你的.\\虽然无法理解鲁伯斯的全部意思\\但我相信她."
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c412_story2",
+      "reason": "exact_director_rewrite",
+      "before": "所有都被造物主使用.\\如果这是他的意思,\\我只要跟着到此就好.",
+      "after": "过往的宿命皆成烟云。\\若这是您的意志，Master，我便愿永远跟随左右。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c412_true3",
+      "reason": "exact_director_rewrite",
+      "before": "啊啊, 阿贝尔.今天也做了梦… 每天都是相同的梦.\\用我的手来杀死你, 我活了下来…\\还有他的声音.\\凯因啊, 终于听到我的声音了么.还有.",
+      "after": "阿贝尔，昨夜又梦到从前了……\\但现在有 Master 在我身边，我们姐妹再也不必重蹈覆辙了。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c416_true3",
+      "reason": "contextual_rule_sanitize",
+      "before": "绝对不能忽视死人.\\死亡并不代表所有的一切都结束了.\\…你已经看见过他们了…… 对吧?",
+      "after": "绝对不能忽视死人.\\死亡并不代表所有的一切都结束了.\\…你已经看见过她们了…… 对吧?"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c417_00_true2",
+      "reason": "exact_director_rewrite",
+      "before": "现代的肉真是太好了!\\太让我惊奇了!这肉汁，这肉感… 啊啊… 新的爱人\\最好能给我买肉!",
+      "after": "现世的烤肉真是太棒了！\\太令人惊奇了！这肉汁、这口感……最可爱的 Master，今天再请人家吃一顿好不好嘛♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c417_true2",
+      "reason": "exact_director_rewrite",
+      "before": "现代的肉真是太好了!\\太让我惊奇了!这肉汁，这肉感… 啊啊… 新的爱人\\最好能给我买肉!",
+      "after": "现世的烤肉真是太棒了！\\太令人惊奇了！这肉汁、这口感……最可爱的 Master，今天再请人家吃一顿好不好嘛♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c418_drive",
+      "reason": "exact_director_rewrite",
+      "before": "游戏到此结束，小鬼头.",
+      "after": "游戏到此结束，准备见识本小姐的实力吧！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c419_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "说白了，我就是想成为你的女朋友.",
+      "after": "说白了，我就是想成为您唯一的专属恋人，Master♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c419_true1",
+      "reason": "exact_director_rewrite",
+      "before": "难道，我们一定要结婚吗?\\我可不想被别人管着…",
+      "after": "就算嘴上说不想被规矩束缚……但如果是和 Master 的话，现在去挑婚纱也不是不行哦♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c420_10_story3",
+      "reason": "exact_director_rewrite",
+      "before": "对不起，我有约会.",
+      "after": "抱歉了各位，今天我有和 Master 的专属约会♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c421_true3",
+      "reason": "exact_director_rewrite",
+      "before": "知道了自己有女朋友后…\\我这是第一次想隐藏我内心的想法.",
+      "after": "意识到自己早就深深喜欢上 Master 后……这是我第一次想小心翼翼珍藏心意。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_10_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "亲爱的… 好想你啊…",
+      "after": "亲爱的 Master……好想您啊…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_10_boss_short",
+      "reason": "exact_director_rewrite",
+      "before": "要回到亲爱的身边…",
+      "after": "马上回到亲爱的 Master 身边…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_10_drive",
+      "reason": "exact_director_rewrite",
+      "before": "就这样结束了!会回到亲爱的身边!",
+      "after": "就这样结束了！一切只为回到亲爱的 Master 身边！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_10_spa",
+      "reason": "exact_director_rewrite",
+      "before": "想跟亲爱的一起来…",
+      "after": "最想和亲爱的 Master 一起来泡温泉了…♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_10_story1",
+      "reason": "exact_director_rewrite",
+      "before": "啊…亲爱的到底去了哪里…",
+      "after": "啊…亲爱的 Master 到底去哪儿了…不能离开我的视线呀…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_10_story2",
+      "reason": "exact_director_rewrite",
+      "before": "亲爱的… 好幸福啊… 现在我们… 不要分开了…",
+      "after": "亲爱的 Master…好幸福啊…现在我们…再也不要分开了♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_10_story3",
+      "reason": "exact_director_rewrite",
+      "before": "拜托救救我… 想再次见到亲爱的…",
+      "after": "请握紧我的手…我只想时时刻刻待在亲爱的 Master 身边…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_10_true1",
+      "reason": "exact_director_rewrite",
+      "before": "因为见不到亲爱的, 感觉要疯了.",
+      "after": "哪怕只是一会儿见不到亲爱的 Master，思念都要满溢出来了♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_10_true2",
+      "reason": "exact_director_rewrite",
+      "before": "啊… 和亲爱的结婚太幸福了.",
+      "after": "啊…和亲爱的 Master 永远在一起真是太幸福了♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_87_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "亲爱的… 好想你啊…",
+      "after": "亲爱的 Master……好想您啊…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_87_boss_short",
+      "reason": "exact_director_rewrite",
+      "before": "要回到亲爱的身边…",
+      "after": "马上回到亲爱的 Master 身边…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_87_bubble_prskill",
+      "reason": "exact_director_rewrite",
+      "before": "要回到亲爱的身边… 嗯?",
+      "after": "要回到亲爱的 Master 身边…嗯？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_87_hit_3",
+      "reason": "exact_director_rewrite",
+      "before": "亲爱的…",
+      "after": "Master…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c423_87_prskill",
+      "reason": "exact_director_rewrite",
+      "before": "要回到亲爱的身边… 嗯?",
+      "after": "要回到亲爱的 Master 身边…嗯？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c425_10_spa",
+      "reason": "exact_director_rewrite",
+      "before": "主的恩典无止境,\\我怎么离开他呢?",
+      "after": "能承蒙 Master 的偏爱与信赖，我又怎么舍得离开您的身旁呢？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c425_10_story1",
+      "reason": "exact_director_rewrite",
+      "before": "主,愿他们永远安息.\\永远的光辉照在他身上吧.",
+      "after": "愿一切纷争归于安宁，而唯独您的光辉永远照耀在我身上，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c425_spa",
+      "reason": "exact_director_rewrite",
+      "before": "主的恩典无止境,\\我怎么离开他呢?",
+      "after": "能承蒙 Master 的偏爱与信赖，我又怎么舍得离开您的身旁呢？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c425_story1",
+      "reason": "exact_director_rewrite",
+      "before": "主,愿他们永远安息.\\永远的光辉照在他身上吧.",
+      "after": "愿一切纷争归于安宁，而唯独您的光辉永远照耀在我身上，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c425_true1",
+      "reason": "exact_director_rewrite",
+      "before": "我只为他而活.时机一到\\我会成为主的繁物消失在火中.",
+      "after": "我只为 Master 而活。只要您一声令下，我愿化作护卫您的炽烈之盾。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c428_true1",
+      "reason": "exact_director_rewrite",
+      "before": "主的眼珠是不会熄灭的火.\\谁都无法逃脱他的审判.",
+      "after": "主宰之瞳是永不熄灭的圣火——唯有 Master 的裁决无人能逃。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c429_true2",
+      "reason": "exact_director_rewrite",
+      "before": "弗林斯是唯一的特殊天子.\\见到他真的很幸运吧?",
+      "after": "弗林斯是个格外认真的好孩子。\\能有她和我在 Master 身边效力，不是很开心吗？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c434_10_story1",
+      "reason": "exact_director_rewrite",
+      "before": "有话直说, 亚里亚. 和仆人一起\\上学的事是真的吗?",
+      "after": "老实交代，亚里亚！今天到底是谁陪在 Master 身边一起出门的？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c434_boss_short",
+      "reason": "exact_director_rewrite",
+      "before": "你想成为仆人?",
+      "after": "想让本小姐听您的话？那可得看您的诚意了。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c434_true2",
+      "reason": "exact_director_rewrite",
+      "before": "你就当你的仆人吧.\\你最适合这个职位了.",
+      "after": "哼，别以为区区几颗糖果就能收买我……至少也得 Master 您亲自喂过来才算数！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_10_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "是来庆祝塞墨勒结婚么~?",
+      "after": "各位是来为塞墨勒与 Master 献上祝福的么~？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_10_drive",
+      "reason": "exact_director_rewrite",
+      "before": "开始结婚吧?",
+      "after": "准备好见证我的告白了吗？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_10_prskill",
+      "reason": "contextual_rule_sanitize",
+      "before": "洛奇阁下好奇么?",
+      "after": "洛奇女皇好奇么?"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_10_true1",
+      "reason": "contextual_rule_sanitize",
+      "before": "你好, 我是恶魔塞墨勒.啊, 我名字什么的\\不用在意.洛奇阁下的名字最重要.",
+      "after": "你好, 我是恶魔塞墨勒.啊, 我名字什么的\\不用在意.洛奇女皇的名字最重要."
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_10_true2",
+      "reason": "contextual_rule_sanitize",
+      "before": "真可怜.如果你也听过洛奇阁下的《福音》,\\那么肯定能醒悟什么…",
+      "after": "真可怜.如果你也听过洛奇女皇的《福音》,\\那么肯定能醒悟什么…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_10_true3",
+      "reason": "exact_director_rewrite",
+      "before": "现在还无法忘记.和他一起跳过的舞…\\和他一起… 和那个孩子一起……",
+      "after": "到现在都难以忘怀……曾经与您共舞的那一夜，Master，您也还记得吧？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_10_victory",
+      "reason": "contextual_rule_sanitize",
+      "before": "洛奇阁下, 您开心吗?",
+      "after": "洛奇女皇, 您开心吗?"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "是来庆祝塞墨勒结婚么~?",
+      "after": "各位是来为塞墨勒与 Master 献上祝福的么~？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_drive",
+      "reason": "exact_director_rewrite",
+      "before": "开始结婚吧?",
+      "after": "准备好见证我的告白了吗？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_prskill",
+      "reason": "contextual_rule_sanitize",
+      "before": "洛奇阁下好奇么?",
+      "after": "洛奇女皇好奇么?"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_true1",
+      "reason": "exact_director_rewrite",
+      "before": "成为洛奇阁下的新娘就是与他\\同饮的意思.除了我没人能承受.",
+      "after": "能站在 Master 身侧成为您唯一的恋人，是我梦寐以求的宿愿♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_true2",
+      "reason": "exact_director_rewrite",
+      "before": "除了洛奇阁下还有谁能成为魔王?能拥抱\\这个世界的只有他.",
+      "after": "除了您以外还有谁配得上魔王之名？能拥抱这个世界的唯有 Master 一人。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_true3",
+      "reason": "exact_director_rewrite",
+      "before": "你耳朵里听不到他的声音么?\\真可怜.竟然听不到他美妙的话语...",
+      "after": "能时时刻刻聆听 Master 沉稳的声音，是我此生最安心的时刻。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c438_victory",
+      "reason": "contextual_rule_sanitize",
+      "before": "洛奇阁下, 您开心吗?",
+      "after": "洛奇女皇, 您开心吗?"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c439_story1",
+      "reason": "exact_director_rewrite",
+      "before": "啊… 吓我一跳.\\差点儿就在不知情的情况下告白…",
+      "after": "啊…吓我一跳！差点就不小心当着 Master 的面直接表白了…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c439_story2",
+      "reason": "exact_director_rewrite",
+      "before": "这是麦伊斯特鲁准备的朱丽叶服装.\\本以为再也不会穿了…",
+      "after": "这是为了献给 Master 而珍重准备的朱丽叶礼服……果然穿在身上好紧张啊。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c439_story3",
+      "reason": "exact_director_rewrite",
+      "before": "现在就去, 麦伊斯特鲁.",
+      "after": "现在就奔向您身边，Master！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c439_true1",
+      "reason": "exact_director_rewrite",
+      "before": "不能一直原地踏步.\\我要靠近你麦伊斯特鲁.",
+      "after": "不能一直停在原地。\\我要鼓起勇气向您靠近，Master♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c439_true2",
+      "reason": "exact_director_rewrite",
+      "before": "我想永远和麦伊斯特鲁在一起.\\那样的话真的会很幸福…",
+      "after": "我想永远和 Master 在一起。\\那样的话，一定会比舞台聚光灯还要幸福♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c439_true3",
+      "reason": "exact_director_rewrite",
+      "before": "麦伊斯特鲁总是说不要勉强\\但没办法啊.想到他我…",
+      "after": "Master 总是温柔地照顾大家……可每当想到您，我的心就会扑通扑通跳个不停♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c454_story1",
+      "reason": "exact_director_rewrite",
+      "before": "你说的对.我并不喜欢战争.\\我只是个喜欢派对的公子哥儿.",
+      "after": "您说得对，其实我本就不喜无谓争斗。\\我只是个喜欢和 Master 一起优雅小酌的大小姐罢了♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c455_12_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "欢迎来到我们的婚礼~",
+      "after": "欢迎来到属于我与 Master 的纯爱婚礼~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c455_12_startbt",
+      "reason": "exact_director_rewrite",
+      "before": "新娘入场~",
+      "after": "只属于 Master 的新娘入场~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c455_12_story2",
+      "reason": "exact_director_rewrite",
+      "before": "大家快来~\\原来大家都参加我的婚礼了啊?",
+      "after": "大家快来~\\原来大家都来祝贺我与 Master 的誓约了吗？♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c455_12_true1",
+      "reason": "exact_director_rewrite",
+      "before": "居然再次和尤诺举办结婚仪式…\\好激动. 我, 可能真的很爱尤诺吧.",
+      "after": "居然能换上纯白礼服站在 Master 面前……好激动。我，可能真的已经无可救药地爱上 Master 了♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c455_86_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "谢谢参加我的婚礼.",
+      "after": "感谢大家见证我与 Master 的永恒婚礼♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c455_86_skill",
+      "reason": "exact_director_rewrite",
+      "before": "完美的婚礼!",
+      "after": "只属于 Master 的梦幻婚礼！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c456_true3",
+      "reason": "exact_director_rewrite",
+      "before": "如果看到尤诺阁下和蒂瓦兹阁下偶尔也会\\很羡慕.他们互相很疼惜对方吗?",
+      "after": "看着大家整天围绕在 Master 身边热闹争宠，其实还挺让人羡慕又心痒呢。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c458_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "运气真好, 小鬼…",
+      "after": "下一次绝不会再大意了……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c462_startbt",
+      "reason": "exact_director_rewrite",
+      "before": "起来吧, 我的恋人.",
+      "after": "站到我身边来吧，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c462_story2",
+      "reason": "exact_director_rewrite",
+      "before": "可以尽情约会么?\\嘛, 虽然你说不做也没关系…",
+      "after": "今天可以和 Master 尽情约会么？\\嘛，就算只是静静散步我也心满意足啦~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c464_11_story1",
+      "reason": "exact_director_rewrite",
+      "before": "爱情很容易变成感情.\\我无法回应他们的感情.",
+      "after": "世俗感情难免杂乱，唯有对 Master 的信赖与心意无比纯粹。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c470_story3",
+      "reason": "exact_director_rewrite",
+      "before": "维纳斯阁下~!为了麦伊斯特鲁阁下\\现在请制作新歌~!",
+      "after": "维纳斯阁下~！为了不辜负 Master 的期待，现在请快点创作最闪耀的新歌吧~！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c472_true3",
+      "reason": "exact_director_rewrite",
+      "before": "偶像活动中最重要的事就是休息.\\要不我们去向麦伊斯特鲁要个休息室呀~?",
+      "after": "偶像活动最重要的就是张弛有度。\\要不我们一起去向 Master 讨个温柔的怀抱充充电呀~？"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c474_10_true3",
+      "reason": "exact_director_rewrite",
+      "before": "将最弱的东西给熔化掉产生最强的东西.\\这才是我唯一的价值.",
+      "after": "将顽铁百炼成只属于 Master 的绝世神兵，这便是我唯一的价值！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c475_true2",
+      "reason": "exact_director_rewrite",
+      "before": "麦伊斯特鲁总是很拼命.\\所以我不能丢下他.",
+      "after": "Master 总是独自扛下所有重担，所以我才更不能丢下您不管啊。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c481_00_story1",
+      "reason": "exact_director_rewrite",
+      "before": "哈哈, 不愧是吴德勋.\\第一次看到跟踪恶魔的人.",
+      "after": "哈哈，真让人佩服。\\第一次见到这么死心塌地为 Master 全力应援的同好呢~"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c481_00_true1",
+      "reason": "exact_director_rewrite",
+      "before": "以后我想和怀亚特在一起.\\如果怀亚特也和我有着一样的想法就好了…",
+      "after": "以后我想每天都能和 Master 在一起。\\要是 Master 心里也有我的一席之地就好了…♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c482_00_story3",
+      "reason": "exact_director_rewrite",
+      "before": "我我… 我还能吃还能吃… 嗝儿!\\泰奥法诺~ 嗝儿…",
+      "after": "呜呜……Master 最棒了……最喜欢看您大显身手的样子了♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c482_00_true2",
+      "reason": "exact_director_rewrite",
+      "before": "终于找到了自己梦寐以求的女人!\\泰奥法诺小姐, 请接收我的告白~!",
+      "after": "终于遇到心目中无可替代的完美存在！\\Master，请务必收下德勋满腔的热血告白~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c482_00_true3",
+      "reason": "exact_director_rewrite",
+      "before": "公仔告白失败了, 卡通浴巾告白也失败了…\\那下次来个卡通枕头告白?",
+      "after": "手办应援不够看，定制荧光棒也还差一点……\\下次干脆亲自把心意做成便当送给 Master 好了！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c482_boss_long",
+      "reason": "exact_director_rewrite",
+      "before": "你好, 我是泰奥法诺!",
+      "after": "您好，我是全心支持您的泰奥法诺！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c488_00_story3",
+      "reason": "exact_director_rewrite",
+      "before": "恶魔好像是容易吃亏的性格.\\就这么丢下他, 有点不放心啊…",
+      "after": "真是拿善良的 Master 没办法……\\这么让人放不下心，我只好一辈子亲自守在您身边咯♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c500_true1",
+      "reason": "exact_director_rewrite",
+      "before": "我负责的事我要办好. 哪怕是为了那个小鬼头.",
+      "after": "既然是我接下的委托，就一定会替 Master 漂漂亮亮办妥。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c501_86_bubble_prskill",
+      "reason": "exact_director_rewrite",
+      "before": "你这臭小子!",
+      "after": "看招！这下别想跑！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c501_86_prskill",
+      "reason": "exact_director_rewrite",
+      "before": "你这臭小子!",
+      "after": "看招！这下别想跑！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c501_87_bubble_prskill",
+      "reason": "exact_director_rewrite",
+      "before": "你这臭小子!",
+      "after": "看招！这下别想跑！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c501_87_prskill",
+      "reason": "exact_director_rewrite",
+      "before": "你这臭小子!",
+      "after": "看招！这下别想跑！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c501_88_bubble_prskill",
+      "reason": "exact_director_rewrite",
+      "before": "你这臭小子!",
+      "after": "看招！这下别想跑！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c501_88_prskill",
+      "reason": "exact_director_rewrite",
+      "before": "你这臭小子!",
+      "after": "看招！这下别想跑！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c501_89_bubble_prskill",
+      "reason": "exact_director_rewrite",
+      "before": "你这臭小子!",
+      "after": "看招！这下别想跑！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c501_89_prskill",
+      "reason": "exact_director_rewrite",
+      "before": "你这臭小子!",
+      "after": "看招！这下别想跑！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c504_story2",
+      "reason": "exact_director_rewrite",
+      "before": "咳…我不是在逃跑?那…因为有约会\\好吧!可爱的小姐,再见.",
+      "after": "咳…才不是逃跑呢，只是赶着去赴和 Master 的约定罢了！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c513_10_spa",
+      "reason": "exact_director_rewrite",
+      "before": "好多没用的朋友啊?\\ 亲爱的和我, 只要有我们两个人就行了~",
+      "after": "闲杂人等实在太多啦~\\只有 Master 和我两个人独处才刚刚好♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c513_10_story1",
+      "reason": "exact_director_rewrite",
+      "before": "为什么抛弃了这么有能力的奴隶呢?\\是个呆萌的恶魔啊~",
+      "after": "居然有人没眼光到不懂珍惜您的才华？\\没关系，往后有我陪着 Master 呢~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c513_story1",
+      "reason": "exact_director_rewrite",
+      "before": "为什么抛弃了这么有能力的奴隶呢?\\是个呆萌的恶魔啊~",
+      "after": "居然有人没眼光到不懂珍惜您的才华？\\没关系，往后有我陪着 Master 呢~♡"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c527_10_story1",
+      "reason": "exact_director_rewrite",
+      "before": "哈……所以我最讨厌眼力见太快的小鬼了……",
+      "after": "哈……还真是敏锐得让人一点秘密都藏不住呢，Master……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c538_true1",
+      "reason": "exact_director_rewrite",
+      "before": "我能和他再会吗…\\现在是什么样子呢?",
+      "after": "我还能再次见到 Master 安然无恙的温柔笑颜吗……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c544_story2",
+      "reason": "exact_director_rewrite",
+      "before": "叫我使徒比卢法.\\你们是恶魔的走狗吧?",
+      "after": "记住我的名字，使徒比卢法。休想在 Master 面前嚣张！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c548_death_1",
+      "reason": "exact_director_rewrite",
+      "before": "我对这么个小屁孩…",
+      "after": "居然会在 Master 面前露出破绽……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c548_true1",
+      "reason": "exact_director_rewrite",
+      "before": "所以才不想签订佳约…\\怎样才能把他分开?",
+      "after": "所以才不想轻易动心啊……偏偏被您盯上了还怎么抽身嘛，Master。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c557_10_true2",
+      "reason": "exact_director_rewrite",
+      "before": "我再也不会输了. 不只是我, 还有我们\\都可以通过训练变得更强. 等能像他们那样配合默契\\地战斗, 就能强大数十, 数百倍.",
+      "after": "我不会再输了。不只是我，只要紧跟着 Master 的步伐，我们就能比从前强大百倍！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c558_10_story3",
+      "reason": "exact_director_rewrite",
+      "before": "叫库巴巴的恶魔真的很厉害.\\如果有机会还想再见他.",
+      "after": "库巴巴小姐果然深不可测……不过在 Master 身边，我也同样在不断变强。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "c560_true1",
+      "reason": "contextual_rule_sanitize",
+      "before": "我想让至今为止坚持的天子们在失去\\生活欲望之前成为他们的力量.",
+      "after": "我想让至今为止坚持的天子们在失去\\生活欲望之前成为她们的力量."
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "m039_story3",
+      "reason": "exact_director_rewrite",
+      "before": "小鸡…玩偶…从傻瓜Master身上抢走…",
+      "after": "小鸡玩偶……必须由我来帮 Master 紧紧守护好……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "m039_true3",
+      "reason": "exact_director_rewrite",
+      "before": "傻瓜Master…如果不发火…会输…我代替…发火!",
+      "after": "Master 太温柔了……不开心的时候，就由我来代替您出气！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "m050_spa",
+      "reason": "contextual_rule_sanitize",
+      "before": "妨碍我休息的人\\我会咔嚓砍了他的头…",
+      "after": "妨碍我休息的人\\我会咔嚓砍了她的头…"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "m077_10_story2",
+      "reason": "exact_director_rewrite",
+      "before": "从现在开始我才是真正的摩尔…傻瓜Master…",
+      "after": "从现在起，我才是唯独守在 Master 身旁最可靠的伙伴……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "m077_11_story2",
+      "reason": "exact_director_rewrite",
+      "before": "从现在开始我才是真正的摩尔… 傻瓜Master… ",
+      "after": "从现在起，我才是唯独守在 Master 身旁最可靠的伙伴……"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "m152_true1",
+      "reason": "exact_director_rewrite",
+      "before": "你这种弱小子怎么赢的?无效,无效!\\重来!这次我会赢!",
+      "after": "不服气！刚刚那局绝对只是手滑！\\Master 您等着，下次我一定会赢回来的！"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "m189_true3",
+      "reason": "exact_director_rewrite",
+      "before": "虽然我的宝物又小又没用不过在这个世界上最珍贵.\\公子的宝物也是这样吧?",
+      "after": "虽然我的宝物很小巧，但就像我对 Master 的心意一样，是世上最珍贵的宝贝~"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "m200_true3",
+      "reason": "exact_director_rewrite",
+      "before": "我的法老会成为了历史上独一无二的二大王国的\\Master.\\我做他的看门人已经很满足了.",
+      "after": "能追随历史上独一无二的暗影君王 Master，做您的专属近卫，我已经心满意足了。"
+    },
+    {
+      "table_idx": 82,
+      "table_name": "CHAT_",
+      "key": "m201_true1",
+      "reason": "contextual_rule_sanitize",
+      "before": "队长!敌人在哪里?\\我要毁了他们!",
+      "after": "队长!敌人在哪里?\\我要毁了她们!"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc009_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "对你好都没用.\\我是不相信雇佣主的人.\\朋友?朋友啊…那应该没关系…",
+      "after": "我对谁都保持警惕，唯独对您构不成防线……\\因为是 Master 您的话，稍微信赖一下也无妨吧。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc012_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "召集这么多天子\\到底能成为魔王吗?\\驯服他们并不是一件容易之事…",
+      "after": "能将这么多桀骜的天子收归麾下，Master 您的器量还真是深不可测……"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc020_spa_1",
+      "reason": "exact_director_rewrite",
+      "before": "哎哟, 小鬼. 比想象冲淫荡啊?",
+      "after": "哎哟，Master~ 比想象中还要直白大胆嘛♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc028_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "我一定要说出来很满意吗?\\如果那么想听我的答案我就告诉你.\\水温,湿度,水质和仆人,\\都很满意.呵呵.",
+      "after": "非要人家亲口说出来才算吗？\\好吧好吧——水温、水色，还有一直贴心陪着我的 Master，本公主全都超满意啦♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc039_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "你期待我跟你温柔的说话吗?\\完~全开玩笑.\\不要想那么多没用的给我滚开!",
+      "after": "期待我说些温柔的甜言蜜语吗？\\……哼，拿您没办法，今天看在温泉舒服的份上，就允许 Master 靠过来一点吧。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc043_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "我看了来这里的天子,\\果然我是最棒的!你要想着有我这种了不起的姐姐\\当做天子是个幸运,小子~!",
+      "after": "能被我这样出众的姐姐全心偏爱，Master 可要好好珍惜这份独一份的幸运哦~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc045_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "我跟你说,我跟你说~!刚才有个天子\\跟我说他是我粉丝呢?\\而且我还给他签名了!\\哎哎~Master,你现在是信不过我把?切,总这样.",
+      "after": "我跟您说呀 Master~！刚才有个女粉丝认出我来要签名呢！\\诶？您可不许吃醋哦，我最最偏心的永远是 Master♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc045_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "Master,总有一天会带你去的.\\尖叫声如同星星一样废物,\\危险不断的两个人的舞台上…",
+      "after": "Master，总有一天我一定会牵着您的手\\站上属于我们两个人的最闪耀舞台……♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc057_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "今天也累透了…?\\嘿嘿.即使躲起来也能看到脸…\\这么简单就读懂的小鬼二米…\\兰佩伊应该很喜欢…\\蠢蠢地稚气的小孩们.",
+      "after": "今天也辛苦了呢~？\\嘿嘿，就算想藏情绪也藏不住哦~\\不过唯独面对您……人家可是一点算计都没有的♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc057_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "你好,小鬼大小姐\\今天也偷偷的逃出来啦.\\当然是看表情知道的….嘿嘿.\\小鬼大小姐,兰佩伊的手掌上.\\恶魔的粉丝,说的话真狂妄啊…?",
+      "after": "您好呀，亲爱的 Master~\\今天也偷偷跑出来放松啦？\\在兰佩伊身边，您永远可以卸下所有防备哦~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc065_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "好久不见的感觉真好.\\小鬼恶魔要在我面前耍乖的话\\会更好~\\",
+      "after": "好久不见的感觉真好呢。\\Master 若是肯再多来陪陪我，我会更高兴哦~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc066_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "……啊.来了啊,小鬼.\\今天想自己待会儿…\\没事,没关系.",
+      "after": "……啊，来啦，Master。\\本来想独自清净一下……不过如果是您的话，坐到旁边也无妨。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc066_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "你的资源非常匮乏.\\如果是我的话,别人都在哈哈大笑的同时\\我会选择节省资源并休息.\\像小鬼……",
+      "after": "越是运筹帷幄，越该懂得适时歇息。\\别光顾着操心别人，Master 也过来泡泡温泉吧。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc066_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "啊啊,最近?陷入了逗笨蛋小鬼的\\乐趣中.\\哈哈,但是真的好好玩.\\想什么就做什么的单纯家伙.\\也包括你,别笑.",
+      "after": "问我最近在笑什么？\\只是觉得每次逗一逗总爱替所有人兜底的 Master，还挺有意思的。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc072_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "我…知道你在找那女孩的麻烦.\\但我的职责就是保护他.\\这就是我…出生的理由.",
+      "after": "只要是 Master 重视的人，我也会全力替您护好。\\这就是我……站在您身边的理由。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc090_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "向世人发扬伏尔甘的珍贵\\办法只有一个.\\让他成为魔王!",
+      "after": "想要让世人彻底见识伏尔甘的荣耀，唯一的办法就是——亲手辅佐 Master 登上魔王之位！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc101_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "邪恶的轴!恶魔的走狗!\\别假装跟我很熟!",
+      "after": "休想用花言巧语动摇我！……除非是 Master 亲口吩咐。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc110_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "千叶的料理世界第一.\\但并不是因为这个才结婚的, 宝贝儿.",
+      "after": "美食虽好，可最令本小姐沉醉的，还是与 Master 共处一池的这一刻呢，宝贝儿~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc115_spa_1",
+      "reason": "exact_director_rewrite",
+      "before": "享受温泉的刺客…都没用…",
+      "after": "能陪在 Master 身旁享受温泉，真是再惬意不过了……"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc135_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "你对我也太友善了,恶魔小子.\\真正的勇士是绝不会\\背叛自己的Master.\\所以你就相信我吧.",
+      "after": "对我总是这么温柔周到呢，Master。\\真正的骑士绝不会背叛自己的主君，请您尽管依靠我吧。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc135_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "我应该站在你的前面,\\恶魔小子.\\你的位置正好在我的灯后面.",
+      "after": "请让我站在您的身前护卫吧，Master。\\我的全部力量，只为您一人闪耀。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc156_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "小鬼…画出你的魔界.\\也许这个才会\\成为我战斗的动力.",
+      "after": "Master……描绘出只属于您的魔界蓝图吧。\\只要是您的愿望，就是我战斗的全部意义。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc156_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "总感觉再躲避我…\\小鬼,我很可怕吗?\\有点失落呢.",
+      "after": "感觉今天您有些安静呢……\\Master，是我哪里做得不够好吗？真希望您能多依靠我一点。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc156_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "我总是在黑暗之中.\\这也说明小鬼一直在你\\身边.",
+      "after": "即便置身黑暗之中，我也总能第一时间捕捉到 Master 的身影，因为我的视线从未离开过您。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc158_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "我发现了符合我胃口的女子.\\向那位女子告白~\\对了,那位女子是恶魔.没关系吧,恶魔?",
+      "after": "原本以为世上没有令我心动的人，直到站在 Master 面前……\\我的眼里从此再也容不下任何人了，没关系吧？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc159_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "可爱的小鬼,\\今天也看到我这勤勉的眼睛了么?\\想要什么呢?没找到目标的说,找不到啊~\\我已经把我的所有都献给了那位的说.\\小鬼你就是迟到的学生嘛~",
+      "after": "亲爱的 Master~ 今天也注意到我闪闪发亮的眼神了吗？\\人家早就把全部心思都奉献给您了，可不许装作看不见哦~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc172_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "你好,小鬼恶魔?来的正好.\\其实,我们在为你祈祷.\\你也帮我祈祷…哎呦,跑了?\\嘿嘿…",
+      "after": "您好呀，Master？来得正好！\\其实刚刚我一直在心里默默为您祈祷呢……♪"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc172_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "其实很苦恼…\\听见了有点让我负担的告白…\\但是小鬼恶魔,如果你能给我勇气\\或许会打开心扉…",
+      "after": "说实话，对他人毫无半点兴趣呢……\\可唯独面对 Master 时，若是您对我伸出手，我的心扉随时都会向您敞开♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc172_spa_end",
+      "reason": "exact_director_rewrite",
+      "before": "幸福的时光总是这么短暂.\\但是还有下一个幸福在等着.\\来,小鬼恶魔.一起回去吧.",
+      "after": "和 Master 在一起的幸福时光总是过得飞快呢……\\但没关系，明天还有更多甜蜜在等着我们，一起回去吧♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc174_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "你好~我们的新人小鬼替补~?\\今天带来了怎样惊人的消息呢?\\哈哈哈!开玩笑的!\\即使没事也能来.",
+      "after": "您好~我们威风凛凛的 Master~？\\今天带来了怎样令频道爆火的独家约会消息呢？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc174_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "吼哦?真是个好奇的小鬼替补呢.\\没关系,没关系.\\今天我能腾出一点\\私人的时间.所以,有什么事吗?\\慢慢说!",
+      "after": "哦豁？难得见到 Master 私下这么放松呢。\\没关系，今天我特地腾出了全部私人时间，只陪您一个人慢慢聊♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc174_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "《世界级记者与人工智能的\\亲密约会!》\\恩?你和我要出演的\\亲密约会是广告.\\怎么样?不想演吗?\\说了能保证收视率.",
+      "after": "《世界级主持人与暗影君王的温泉独家密会！》\\嗯？才不是什么广告拍摄呢~\\人家可是真心只想和 Master 两个人单独待在一起♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc180_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "这位玛门先生想要的只有钱和女人!\\女人和钱!\\其他的都不需要~!",
+      "after": "原本世俗欲望纷繁复杂，直到遇到您之后……本小姐眼里就只剩下一个 Master 啦！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc180_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "要把莫娜小姐和玛门先生在一起,\\可能是这句话!\\额哈!哇啊啊啊啊!哇啊啊啊啊~!",
+      "after": "能把满心期待全部寄托在 Master 身上，简直是再幸福不过的事了！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc180_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "好了,侍从1号,不对,鸽子1号~\\快去把玛门先生对莫娜小姐的一片丹心\\告诉她~!",
+      "after": "喂，使魔鸽子~快把我满心只想陪在 Master 身边的真心传达到位哦~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc183_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "我问你还记不记得当契约者的那些日子?\\真愚蠢,你这个恶魔.\\人类的生命就像是而被卷走的雾都\\没用的东西早已被埋葬.",
+      "after": "昔日种种早已随雾散去，唯独您带给我的新生与归宿，我将铭记终生，Master。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc185_spa_1",
+      "reason": "exact_director_rewrite",
+      "before": "喂,姐妹!来给大哥搓搓背.",
+      "after": "喂，Master~ 姐姐我可是很会照顾人的，要不要靠过来让我帮您揉揉肩？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc188_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "我终于找到证据了!\\现在犯人就是瓮中之鳖!\\根据这个证据…\\犯人就是你,恶魔小子!",
+      "after": "我终于找到全部证据了！\\偷走本侦探一整颗芳心的犯人——正是您，Master~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc188_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "用正义的铁锤…\\不对,用正义的锤子打坏人\\是我的使命!所以叫你活得善良点儿,\\恶魔小子.",
+      "after": "用正义与爱意捕获最特别的您，是我的专属使命！所以请您乖乖留在我身边吧，Master♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc191_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "我力量的源泉是什么?\\是热情啊!求胜心!无尽的信心!\\像你这样的小屁孩儿死两次\\也是很困难的.",
+      "after": "我力量的源泉是什么？当然是为了守护 Master 的决胜心与炽热爱意！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc191_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "我是讲信义的塞赫麦特!\\只要缔结了缘分,到死也会守住!\\所以你要相信我,小子.",
+      "after": "我是最重情义的塞赫麦特！\\既然与您缔结了誓约，至死都会守在您身旁，请绝对相信我，Master！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc202_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "什么~?你想知道什么,\\有没有恋人吗?哈哈,开玩笑的啦!\\是跟我报仇有关的吗?被恶魔诱惑的\\某个愚蠢的中年女性\\结果家庭破碎,变成了个废人~",
+      "after": "什么~？想打听人家有没有心上人吗？\\哼哼，远在天边近在眼前——除了您这位让人着迷的 Master，还能有谁呀♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc208_spa_end",
+      "reason": "exact_director_rewrite",
+      "before": "哇啊啊啊啊~!!力量涌上来了!谢啦,小屁孩儿!\\这恩惠,我会用尽所有力量来报答!",
+      "after": "哇啊啊啊~！！力量涌上来了！谢啦，Master！\\这份宠爱，我会用尽全力护在您身前报答！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc218_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "适当的温度, 松软的毛巾, 滑溜溜的烟气…\\如果真这样结婚的话，会过上这样浪漫的生活吧?",
+      "after": "恰到好处的温热池水、柔软的毛巾，还有身旁的您……\\如果以后每天都能和 Master 这样相伴生活，该有多浪漫啊♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc223_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "我是流浪者.旁观者看到了所有.\\小鬼恶魔,你是我看过的\\风景之一.",
+      "after": "作为流浪的旅人，我曾见过无数风景……\\可直到遇见 Master，才发现最值得驻足的风景就在您身上。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc223_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "遇见你真的很幸运.\\多亏了你,我的旅行中装满了有趣的回忆.\\谢谢你,小鬼恶魔.",
+      "after": "遇见 Master 是我此生最大的幸运。\\我的旅途因您而圆满了，谢谢您，Master。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc225_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "姐姐没有女朋友吗?\\和克里斯玛斯来一场轰轰烈烈的恋爱.\\即使这样说\\我现在也是个单身狗~",
+      "after": "Master 该不会还没收下我的圣诞情书吧？\\今年冬天最想和您谈一场轰轰烈烈的恋爱呢~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc229_spa_4",
+      "reason": "contextual_rule_sanitize",
+      "before": "布朗尼不是老鼠是灰鼠!\\叫他老鼠简直是侮辱它!",
+      "after": "布朗尼不是老鼠是灰鼠!\\叫她老鼠简直是侮辱它!"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc231_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "既然是Master的话，那我就先\\客串下新娘吧… 要不要考虑下别的恶魔?",
+      "after": "既然是 Master 的话，那人家现在就先提前习惯一下只属于您的花嫁身份好不好~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc231_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "据说恶魔是我的新娘,\\还记得吧?",
+      "after": "早就说过要一辈子做 Master 的专属恋人了，还记得吧？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc231_spa_end",
+      "reason": "exact_director_rewrite",
+      "before": "想到亲爱的，时间不知道怎么就过去了.",
+      "after": "一想到亲爱的 Master，时间就不知不觉悄悄溜走了呢♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc231_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "只要当上魔王那不就是我的新娘么.\\所以, 不管怎样都请成为魔王, 知道了么?",
+      "after": "只要有 Master 牵着我的手，我就是世上最幸福的新娘~所以请一辈子都别放开我哦♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc237_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "梅布总说我是傻子, \\以后一定要让他道歉.\\这话说的太严重了吧… 真可笑?",
+      "after": "梅芙总爱逗我，偏偏今天在 Master 面前也差点失态……哼，唯独不准您跟着一起笑话我！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc242_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "你这小鬼, 天天滑头滑脑的想干嘛~?\\真是的~ 烦人~ 女人们~\\哪怕有一点时间也要动歪脑筋好吗?\\啊, 生气干嘛?",
+      "after": "Master 今天怎么又一副游刃有余的坏笑呀~\\真是的，明知道人家就吃您这一套还故意逗我♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc242_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "派对结束了~ 吵闹也结束啦.\\恶魔的玩笑没有任何意义所以才很开心.\\虽然吵闹但没有意义.\\努力的做着没用的事 \\太搞笑了所以没忍住.",
+      "after": "喧闹过后，能这样安静地陪在 Master 身边听您笑，反而是最让人安心的瞬间呢。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc242_spa_5",
+      "reason": "contextual_rule_sanitize",
+      "before": "遇见笛梵之后百年之内好像 \\热衷于怎么折磨他了.\\太蠢了看起来很可爱.\\而且估算一算未来两百年内应该会很开心, 嗯.",
+      "after": "遇见笛梵之后百年之内好像 \\热衷于怎么折磨她了.\\太蠢了看起来很可爱.\\而且估算一算未来两百年内应该会很开心, 嗯."
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc247_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "竟敢叫女王我小鬼?\\我要把你那无礼的脑袋揪下来!",
+      "after": "竟敢用这么炽热的眼神盯着女王看……\\哼，也就唯独 Master 您有这个特权啦♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc266_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "永远的活下去~ 这是真心的.\\你也有个跟你一样的恶魔会烦死的, \\始终和坏小子们一起的话 \\难道不会非常累?",
+      "after": "永远陪在您身旁——这是我的真心话。\\与其跟那些难缠的家伙周旋，不如只靠在我身边休息片刻吧，Master？"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc279_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "我只喜欢\\洛基一人.\\因为他是我的\\本质.",
+      "after": "洛基女皇从不轻易对谁展露真心……可唯有 Master 您，成了她眼里唯一的例外。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc279_spa_end",
+      "reason": "exact_director_rewrite",
+      "before": "想我了么?\\真是个傻小子.",
+      "after": "想我了吗？真是拿您没办法呢，Master~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc283_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "我是贝尔德雷的女仆.\\而且对女仆来说Master…\\直到死只有一位.",
+      "after": "贝尔德雷大人与我同样只认可 Master 一位主宰……直到终局，我也只效忠于您。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc285_spa_1",
+      "reason": "exact_director_rewrite",
+      "before": "哈哈哈哈!小鬼~ 为什么看别人的眼色?",
+      "after": "哈哈哈哈！Master~ 干嘛那么拘谨，快坐到姐姐身边来呀♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc285_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "小鬼, 你觉得我怎么样?嗯?\\啊哈哈~ 性感~!不是问这个啦?\\和叫A.I的丫头片子比起来, 你觉得我怎么样!",
+      "after": "Master，您觉得姐姐我怎么样？嗯？\\和那些整天吵吵闹闹的小丫头片子比起来，我是不是最合您心意呀~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc285_spa_end",
+      "reason": "exact_director_rewrite",
+      "before": "额,这里好像空了很久了.\\那么~ 下次见, 小鬼!",
+      "after": "这里的雾气太舒服了，下次可要再来陪我一起泡哦，Master♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc286_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "候补中最弱的… 很好.用来证明我的能力\\没有更完美的条件了.",
+      "after": "表面看似低调的候补……其实比谁都深不可测。\\唯独 Master 您，才配成为我唯一效忠的契约之主。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc289_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "小鬼, 虽说我相信我比任何人都更适合 \\鲁伯斯的王位继承… 但鲁伯斯对你更感兴趣 \\同样的我也是.所以, \\直到最后让我们也沿着鲁伯斯的路走.",
+      "after": "Master，原本我以为世间无人能驾驭那份桀骜，\\可唯独您让所有人都心悦诚服。直到终点，我也愿为您开疆拓土。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc296_spa_1",
+      "reason": "exact_director_rewrite",
+      "before": "哈啊~很不自觉的想象了一下\\小鬼客人洗澡的样子呢~",
+      "after": "哈啊~一不小心就幻想起和 Master 一起泡温泉的画面了呢~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc296_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "见到小鬼客人希尔德很开心呢~\\哇哇… 小鬼客人应该还都不清楚吧~?",
+      "after": "能够独享与 Master 相处的时光，希尔德开心得心都要飞起来了~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc296_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "将刁难小鬼客人的家伙弄个粉碎!\\为什么呢, 因为刁难小鬼客人就是在\\刁难希尔德♥",
+      "after": "敢对我的 Master 不敬的家伙全部轰飞！\\为什么呢？因为惹您不开心，就是惹希尔德心疼呀♥"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc296_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "什么都说吧,小鬼客人~♥ \\我会从战略上帮助你的~\\当然不要忘了为我点赞哦~?",
+      "after": "什么都可以吩咐希尔德哦，Master~♥\\无论是战斗还是撒娇，我都会全力以赴♥"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc296_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "小鬼客人, 看起来很累呢~?\\现在放轻松, 在希尔德旁边休息就好…\\呵呵♥",
+      "after": "Master 看起来有点累了呢~？\\放轻松，靠在希尔德肩上安心歇会儿就好……呵呵♥"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc296_spa_end",
+      "reason": "exact_director_rewrite",
+      "before": "哈~ 很可惜…\\没看到小鬼客人害羞的样子…",
+      "after": "哈~好可惜……\\还没看够 Master 脸红微醺的样子呢……♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc296_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "希尔德知道如何让小鬼客人爽~\\因为那是女仆的本分~",
+      "after": "希尔德最知道怎么让 Master 彻底放松啦~\\因为让您幸福，就是专属女仆唯一的本分呀♥"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc297_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "听助手说你是胆小鬼.\\我觉得评价的挺合适的.",
+      "after": "本来以为传闻有些夸张，亲自站到 Master 身旁才发现，您的器量确实令人折服。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc299_spa_1",
+      "reason": "exact_director_rewrite",
+      "before": "哇哦,小鬼.\\ 你已经过了跟妈妈一起去浴池的年龄了哦?",
+      "after": "哇哦，Master~\\都已经是大人了，和姐姐一起共浴不会害羞吧？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc299_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "喂… 常常看到你这小鬼\\会有种不靠谱的感觉.\\听说过么新的正义?",
+      "after": "哼哼，每次看到 Master 这么淡定从容的样子，就让人忍不住想靠近试探一番呢。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc305_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "我是他的仆从.\\只是听从他的命令做事.",
+      "after": "我是您的忠诚使者，只需听从 Master 的吩咐行事。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc308_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "在偷偷观察着, 胆小鬼!\\恶魔的战斗只是虚张声势.即使你很害怕 \\也绝对不能表现出来.",
+      "after": "偷偷看着呢吧，Master！\\恶魔的交锋气势先不能输，有我替您压阵，只管放手一搏就是！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc320_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "我是萨拉丁的奴隶.\\而且你的朋友,你的记忆.\\那都是我选择的命运.",
+      "after": "曾经受困于萨拉丁的枷锁……可如今站在 Master 面前，我终于选择了属于自己的新生与归宿。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc322_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "雅恩… 你是个伟大的勇士\\不是我的奴隶.",
+      "after": "雅恩… 你是与我并肩作战的挚友，而如今我们都要站在 Master 身侧共迎未来。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc338_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "伊皮斯真是个奇怪的恶魔.\\为什么会向我这样的孩子伸出手呢…?这一点和恶魔很像.\\像笨蛋一样诚实, 即使知道会受伤 \\但还是伸出了手… 真的很善良. ",
+      "after": "从前我总觉得自己不够勇敢，可站在 Master 身后看着您的背影……\\我也终于鼓起勇气向您伸出手了呢♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc348_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "对我来说做到好不是更好么~?\\我是所有人的恋人.因为是偶像!\\甜美恶魔公主是不需要爱情这样的事~",
+      "after": "虽然在舞台上被大家称作所有人的偶像……可私底下我的心和目光，明明全都被 Master 一个人占满了呀♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc377_spa_1",
+      "reason": "exact_director_rewrite",
+      "before": "是结婚前夜的对策吗?\\哈啊… 我刚好也想休息.",
+      "after": "是为了与 Master 共度的蜜月做准备吗？\\呵…难得能和您一起歇息片刻。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc377_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "第一次见到这么多恶魔和\\天子.\\嗯, 性格不是很合群.\\虽然我想找到新娘后魔王争夺战\\一结束就\\回到魔界… \\但普莫纳还在这里,估计不行.",
+      "after": "起初我还傲慢地觉得没人配得上与我并肩，\\可如今能待在您身边，早已是我求之不得的归宿，Master。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc377_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "既然这样, \\就只想一些开心的事情吧.\\…不, 不是和普莫纳的婚礼计划.\\真的… 别开玩笑.因为现在还没有\\这个想法.",
+      "after": "既然这样，\\就只想一些专属于我们两人的开心事吧。\\……才、才不是正在幻想和 Master 的蜜月婚礼计划呢，您可别调侃人家了♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc377_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "哈啊… 现在慢慢\\熟悉这里了.继承新娘戒指\\之后第一次\\这么悠闲的\\过着.你问我孤独吗?\\这个嘛… 那个岛上\\除了我之外有\\很多新娘替补.",
+      "after": "哈啊…渐渐彻底习惯这温暖的日常了。\\只要每天睁眼能看见您，孤寂什么的早就消失无踪了，Master。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc377_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "看来你的作战成功了.\\我好像跟你有感情了.\\其实我不想交朋友… \\这就难办了.如果不介意做新娘替补的话, \\要不要做候选人?\\…嘿嘿.开玩笑的.",
+      "after": "看来您的温柔攻略大获成功了呢，Master。\\既然我已彻底沦陷，这辈子可就不准再放手了哦？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc390_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "什么~?让我告诉你技巧吗?\\哈!真是没有良心\\的先生们~?",
+      "after": "什么~？想让我告诉您魔术的秘密吗？\\哈，偏偏也就只肯偷偷告诉您呢，Master~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc390_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "伟大的魔术师就是把失误当作成功.\\有没有安慰到你呢, 小先生?",
+      "after": "最厉害的魔术就是把所有惊喜都留给最重视的人。\\有没有让您心动呢，Master？"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc390_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "魔术的奇妙\\不是在于惊喜吗?\\嘿嘿嘿~ 等着吧,\\小先生.我会给你一场\\难忘的表演~!",
+      "after": "魔术最奇妙的地方，不就在于心跳加速的瞬间吗？\\嘿嘿嘿~等着吧 Master，只为您一人献上难忘的演出~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc390_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "能见到小先生这样的客人\\真是太幸运了~\\小先生挺有\\意思的.嘿嘿嘿~",
+      "after": "能遇见 Master 这样独一无二的契约之主，真是我此生最大的幸运呢♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc394_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "女性的华丽裙子有种当新娘子的感觉.\\所以说, 这衣服难道是新年穿的嘛?\\不管怎样都请为了我穿上这件?\\嗯?不要, 有想法的家伙~",
+      "after": "这身华丽裙装最有新娘的感觉了对吧~\\哼，当然是为了最喜欢的 Master 才特意换上给您看的呀♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc405_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "鲁伯斯阁下成为了\\魔界之王.\\因为他将全部残次的东西\\全都变得完整\\的唯一之人.",
+      "after": "Master 成为万众仰望的君王，全因唯有您能让一切支离破碎重归完整。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc410_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "你好, 小鬼Master~\\今天又要\\吐槽多少废话\\来数下呢?",
+      "after": "您好呀，Master~\\今天又要和人家一起在温泉里聊多少悄悄话呢？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc412_spa_2",
+      "reason": "contextual_rule_sanitize",
+      "before": "你好, 阿贝尔.\\看来今天也会是愉快的一天.\\即使不约而同也能这样见面\\多亏了他亲切的安排.\\那么, 会祈祷么?",
+      "after": "你好, 阿贝尔.\\看来今天也会是愉快的一天.\\即使不约而同也能这样见面\\多亏了她亲切的安排.\\那么, 会祈祷么?"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc412_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "如果去梵蒂冈的话, 我们一起生活吧.\\有了可爱的徒弟, 一定很有意思.希望你也喜欢.\\比卢法是个好孩子.\\现在刚刚把见习去掉\\依然还有很多东西不足我们要多帮点忙.\\这样的相遇最终也是他的意思吧.",
+      "after": "若能与您和阿贝尔一起生活，一定很有意思呢。\\比卢法也是个善良的好孩子……我们大家都能走到 Master 身边，或许从一开始就是最幸福的宿命吧。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc416_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "我本以为你是个胆小鬼…\\现在看来，你不过就是个心智不成熟的小孩.\\虽然不配当个恶魔… 呵呵.\\我说的很对吧.",
+      "after": "起初还以为您只是个普通恶魔……如今才真正见识到暗影君王深不可测的风采，失敬了，Master。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc423_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "啊~ 这温泉\\真是太好了… 以后\\结婚时\\家里一定要有温泉\\啊.\\哈啊~ 身体都要融化啦~",
+      "after": "啊~这温泉真是太舒服了…以后我和 Master 结婚的时候，家里也一定要建一座专属温泉呀♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc425_spa_1",
+      "reason": "exact_director_rewrite",
+      "before": "主的恩典无止境,\\我怎么离开他呢?",
+      "after": "能承蒙 Master 的偏爱与信赖，我又怎么舍得离开您的身旁呢？"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc429_spa_2",
+      "reason": "contextual_rule_sanitize",
+      "before": "原来是给弗林斯推荐的地方呢.\\啊, 对他来说好像有些冷淡的感觉?",
+      "after": "原来是给弗林斯推荐的地方呢.\\啊, 对她来说好像有些冷淡的感觉?"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc429_spa_3",
+      "reason": "contextual_rule_sanitize",
+      "before": "弗林斯觉得害怕?没有比他更幼小的\\天子了… 原来小狗狗的声音还挺大的?",
+      "after": "弗林斯觉得害怕?没有比她更幼小的\\天子了… 原来小狗狗的声音还挺大的?"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc431_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "在一起的时间够了, 就会慢慢走向结婚?\\...是么?开个玩笑怎么就跑了?真是有意思.",
+      "after": "待在一起的时间久了，自然而然就想永远陪在 Master 身边啦~怎么，被我的直球吓一跳吗？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc438_spa_3",
+      "reason": "contextual_rule_sanitize",
+      "before": "哼~ 你好像也想要什么?别放下\\说说看.洛奇阁下也许会听你的吧?",
+      "after": "哼~ 你好像也想要什么?别放下\\说说看.洛奇女皇也许会听你的吧?"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc438_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "与他的记忆… 做了个如崩溃般消失的梦.\\太可怕了.如果没有他的话，我…",
+      "after": "曾做过您远去的噩梦，醒来后才发现您就在身旁……\\没有您的话，我真的不知该去往何方，Master。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc438_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "您就是我的王, 我的新娘, 我的全部…\\洛奇阁下.只要能死在你的怀里…",
+      "after": "您就是我唯一的王、我的挚爱、我的全部……\\Master，只要能一直依偎在您怀里便已别无所求♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc439_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "除了练习还要练习.\\为了麦伊斯特鲁…",
+      "after": "除了练习还是练习！\\全都是为了在 Master 面前绽放最完美的一刻……♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc439_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "如果能更坦率些就更好了… 既然如此,\\能否向麦伊斯特鲁传达这份心意呢?",
+      "after": "如果能再坦率一点就好了……这份满溢的心意，Master 您其实早就听见了吧？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc439_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "一直很感谢麦伊斯特鲁.\\因为是他给了我新生.",
+      "after": "一直非常感谢您，Master。是您亲手点亮了我的梦想与新生♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc445_spa_end",
+      "reason": "exact_director_rewrite",
+      "before": "仆从, 呃阿罗汉来找我了.",
+      "after": "呵，阿罗汉已经先一步赶过来了呢。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc446_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "可以请到尤诺与蒂瓦兹.\\这样的话夫妻间的争吵也能停止.",
+      "after": "能看到大家为了争抢 Master 的注意力而热热闹闹的，这里还真是充满生机呀♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc452_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "今天晚上要去买新衣服帮帮我呗.\\呵呵, 是说约会申请么?你说呢~♪",
+      "after": "今天晚上要去买新衣服，Master 一定要陪我挑哦♪\\呵呵，当然是在向您发出约会邀请呀，难道会拒绝人家吗？~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc453_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "蒂瓦兹说又收到求婚了?\\哈哈… 如果尤诺知道这事的话…",
+      "after": "看着大家都争先恐后地想让您多看自己一眼，Master 还真是幸福又让人操心呢~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc453_spa_3",
+      "reason": "contextual_rule_sanitize",
+      "before": "蒂瓦兹的话语就是一线光明.\\因为认识了他才知道了什么是幸福.",
+      "after": "蒂瓦兹的话语就是一线光明.\\因为认识了她才知道了什么是幸福."
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc457_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "只要契约者的遗志存在我心,\\他的生命就不会熄灭.",
+      "after": "只要契约者与 Master 的温柔心意长存我心，\\这份羁绊与守护便永不熄灭。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc471_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "趁这个机会加入我们如何?与麦伊斯特鲁阁下一起\\分担工作, 应该会比现在顺利许多!是吧?",
+      "after": "有 Master 亲自坐镇统筹一切，再难的舞台也变得无比安心，随时都能陪您冲向巅峰♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc474_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "你说我身上有伤口?真是新奇.\\对铁匠来说就这种程度\\被称为先生可是不好意思的说.",
+      "after": "这点伤痕对锻造师而言算不得什么~不过能被 Master 您这么关心地盯着看，人家还是挺心动的说♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc498_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "怎么了, 小鬼头? 你不进来吗?",
+      "after": "怎么了，Master？还站在池边发呆吗？快下来陪我呀♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc514_spa_2",
+      "reason": "contextual_rule_sanitize",
+      "before": "没有秋田真不舒服.\\他虽然有点狂妄,但工作做得好.",
+      "after": "没有秋田真不舒服.\\她虽然有点狂妄,但工作做得好."
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc514_spa_end",
+      "reason": "exact_director_rewrite",
+      "before": "什么?这里不是免费的吗?\\…天啊~ 忘了有约会了.以后再见吧~",
+      "after": "这里简直是人间仙境！……啊，差点忘了等会儿还有和 Master 的专属约会，先一步等您哦~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc517_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "不喜欢吵架?胆小鬼啊?\\没关系,没关系~不是有格伦德尔姐姐吗.",
+      "after": "累了吗？那就别勉强自己啦~\\随时都可以依靠在格伦德尔姐姐的肩膀上哦，Master♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc523_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "给善良的孩子送礼物是圣诞甜心做的事情~ 来, 小鬼.想要什么礼物呢?",
+      "after": "给珍爱之人送上最棒的礼物是圣诞甜心的使命~来，Master，今天想要什么专属奖励呢？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc547_spa_3",
+      "reason": "exact_director_rewrite",
+      "before": "别推辞了, 达令~ 像我这样的女人\\成为新娘子, 那不是最棒的吗?",
+      "after": "别推辞了，达令~ 能让我这样倾国倾城的大美人只做您一个人的新娘，Master 还不偷着乐呀~♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc547_spa_max",
+      "reason": "exact_director_rewrite",
+      "before": "呵呵~ 既然都来到这了\\就只能结婚了吧?",
+      "after": "呵呵~ 既然气氛都这么甜了，那我们是不是该直接定下终身之约了呀，Master？♡"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc557_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "真是有意思, 小鬼头. 你是个怎样的恶魔?",
+      "after": "有意思……能令我心跳加速的强者，唯有 Master 您一人。"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sc557_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "这有大哥, 也有小哥.\\三个人都互相看不顺眼.\\…尤其是小哥.",
+      "after": "无论是谁想要挑衅您，都得先问过我这位狼系女大公的利爪同不同意！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sm003_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "我不是蠢货.\\恶魔在利用我.\\我, 绝对,不会,相信恶魔!",
+      "after": "有 Master 您一直真诚护着我，我终于彻底相信您了！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sm004_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "我不是蠢货.\\恶魔在利用我.\\我, 绝对,不会,相信恶魔!",
+      "after": "有 Master 您一直真诚护着我，我终于彻底相信您了！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sm050_spa_1",
+      "reason": "contextual_rule_sanitize",
+      "before": "妨碍我休息的人\\我会咔嚓砍了他的头…",
+      "after": "妨碍我休息的人\\我会咔嚓砍了她的头…"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sm056_spa_5",
+      "reason": "exact_director_rewrite",
+      "before": "没用的家伙果断还是去掉好了!\\把厉害的家伙放你旁边才对.",
+      "after": "那些没用的杂音全部清理掉就好！只要把最忠心最厉害的我留在 Master 身旁就够啦！"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sm057_spa_end",
+      "reason": "contextual_rule_sanitize",
+      "before": "讨厌的家伙就是因为他\\应该空出位置.",
+      "after": "讨厌的家伙就是因为她\\应该空出位置."
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sm151_spa_2",
+      "reason": "exact_director_rewrite",
+      "before": "很久,很久以前~\\红色恶魔和蓝色恶魔见面后结婚了~\\两人幸福的生活着…\\互相抓来吃… 哈哈哈哈….",
+      "after": "很久很久以前~小红和小蓝遇到最喜欢的 Master，然后幸福地一起抢着被摸头啦~哈哈哈哈…"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sm192_spa_end",
+      "reason": "contextual_rule_sanitize",
+      "before": "哼!无论是谁说出去,做出去.\\只要我想出去定能出去.\\…那么, 就别管他们了!",
+      "after": "哼!无论是谁说出去,做出去.\\只要我想出去定能出去.\\…那么, 就别管她们了!"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sm199_spa_end",
+      "reason": "contextual_rule_sanitize",
+      "before": "哼!无论是谁说出去,做出去.\\只要我想出去定能出去.\\…那么, 就别管他们了!",
+      "after": "哼!无论是谁说出去,做出去.\\只要我想出去定能出去.\\…那么, 就别管她们了!"
+    },
+    {
+      "table_idx": 70,
+      "table_name": "CHAT_SPA_",
+      "key": "sm224_spa_4",
+      "reason": "exact_director_rewrite",
+      "before": "小屁孩, \\若是伤害了克莱奥帕特拉 \\恐怕,是无法避免 \\得承受阿佩普的诅咒!",
+      "after": "敢对 Master 不敬的话，阿佩普的雷霆怒火可不会轻易饶过哦！"
+    }
+  ]
+}

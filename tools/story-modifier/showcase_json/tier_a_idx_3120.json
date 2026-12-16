@@ -1,0 +1,514 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "longest_1.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_3s",
+      "mvd": "effect/scenario/hurt_punch_multiple_02/scenario_set.mvd"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "呃啊啊!",
+      "background": "bg351_f",
+      "bgm": "57",
+      "char": "none",
+      "speaker": "devil1",
+      "speaker_icon": "scenario_icon_05",
+      "screen_effect": "shake",
+      "voiceid": "38001570"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "就这些?",
+      "char": "c213_02",
+      "speaker": "same",
+      "voiceid": "38001580"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "要成为少女的对手还差得远呢.",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "38001590"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "咳呃… 别小看我!",
+      "char": "none",
+      "speaker": "devil1",
+      "speaker_icon": "scenario_icon_05",
+      "screen_effect": "dialog_shake",
+      "voiceid": "38001600"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/hurt_punch_multiple_01/scenario_set.mvd"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "那根本不可能!",
+      "char": "c213_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "38001610"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_3s",
+      "mvd": "effect/scenario/straight_slash/scenario_set.mvd"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "啊! 该, 该死… 我居然被这种家伙给…",
+      "char": "none",
+      "speaker": "devil1",
+      "speaker_icon": "scenario_icon_05",
+      "screen_effect": "shake",
+      "voiceid": "38001620"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "噢噢~ 这怎么可能!",
+      "char": "c174_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused",
+      "screen_effect": "dialog_shake",
+      "voiceid": "38001630"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "获胜者竟然是~ 娜迦! 闪亮出现的新锐\\瞬间横扫了许多参赛者!",
+      "char": "c174_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "voiceid": "38001640"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "……",
+      "bgm": "100",
+      "char": "c454_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "38001650"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "无聊啊.",
+      "bgm": "20",
+      "char": "c454_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "voiceid": "38001660"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "嗯? 尤诺, 你怎么了?",
+      "char": "c455_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "screen_effect": "dialog_shake",
+      "voiceid": "38001670"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "毕竟她一个人就把对手扫光了，结束得未免太干脆。真想看更叫人心血沸腾的对决……",
+      "char": "c454_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "呼唔, 这么快就结束了吗?",
+      "char": "c213_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "voiceid": "38001690"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "获胜者~ 说一下感想吧~",
+      "char": "c174_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast",
+      "voiceid": "38001700"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "感想就算了, 不过, 我能和那边的人谈谈吗?",
+      "char": "c213_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "38001710"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "……?",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "38001720"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "啊! 你是想要奖品和采访吗?\\那么给你 5分钟的采访时间~",
+      "char": "c174_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "38001730"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "你的名字是叫 \"贝尔德莱\"吧?",
+      "char": "c213_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "38001740"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "…是的.",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "38001750"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "若论实力，此处似乎已无人能挡住本少女。不过……",
+      "char": "c213_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "在此之前，有一件事关我心中唯一主君的疑问想请教。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "哦？作为这届特别嘉宾的我，倒是有幸听听看。",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "少女从不在意大会虚名。能令武者彻底折服的，唯有那位名动魔界的暗影君王——真正的《Master》。",
+      "bgm": "134",
+      "char": "c213_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "one_ani": "attack"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "听说你麾下的女仆总把你唤作老板，甚至也曾挂着《Master》的名号……可敢在此接本少女一试，证一证谁才有资格追随那位真正的暗影之主！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "什么……你是冲着挑明效忠名分来的？",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "before_effect": "shake"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "呵……这可越来越好玩了呢，蒂瓦兹。",
+      "char": "c454_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "tempt"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "哇~ 果然不愧是奔着最强 Master 而来的英姿少女！好直爽！",
+      "char": "c455_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "facial": "twinkle"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "有意思……虽说咖啡厅确实曾被称作主理人，可如果是我拒绝无谓比试呢？",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "我不会强迫你的. 但是, 你也有可能会故意\\输给我, 所以还是说个条件吧.",
+      "char": "c213_02",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "38001850"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "那少女便亲自摘走你的《Café de Petit》招牌，亲自前往真牌暗影 Master 面前报到！",
+      "char": "c213_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "facial": "serious"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "你, 你说什么? 为什么非要拿我咖啡厅的招牌…",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "before_effect": "shake",
+      "voiceid": "38001870"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "你听说过踢馆吗? 就是给武术道场下挑战书\\然后赢得那个道场的牌匾.",
+      "char": "c213_02",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "38001880"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "少女要挑战的从来不是花哨头衔，而是亲自掂量一下未来同僚的份量——理所应当。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "真是固执的小丫头……大赛分明都已经散场了……",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sulky"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "谁说结束了?",
+      "bgm": "65",
+      "char": "c454_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "voiceid": "38001910"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "只要精彩，再来一场以 Master 麾下席位为彩头的特别加赛，倒也很令人期待呀~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "喂, 等等. 番外比赛?",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "screen_effect": "dialog_shake",
+      "voiceid": "38001930"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "作为vvip, 你不是有很多权限可以要求〈再来一个〉\\吗? 主持人觉得怎么样?",
+      "char": "c454_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "voiceid": "38001940"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "什么?! 啊… 是, 是~ 那是当然~!\\就这么结束了, 我也觉得很可惜~",
+      "char": "c174_01",
+      "speaker": "same",
+      "facial": "confused",
+      "before_effect": "shake",
+      "voiceid": "38001950"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "尤诺这么积极, 还真是出乎我的意料啊?",
+      "char": "c455_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky",
+      "voiceid": "38001960"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "看着这股不管不顾也要冲到那位 Master 面前证明自己的劲头，倒让我想起初见 Master 时那股按捺不住的悸动呢♡",
+      "char": "c454_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "哎呀~ 尤诺嘴上高冷，心头还是一门心思念着那位主宰嘛~ 那我也全力声援这场比赛好咯！",
+      "char": "c455_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "facial": "smile"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "<color=808080>(正好借这场比试试探一下贝尔德雷真正的立场……在真正走到 Master 身边前，多余的杂音可得清理干净呢。)</color>",
+      "char": "c454_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "tempt",
+      "screen_effect": "dark"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "…我有一个问题想问你. \\你为什么要这么要求我?",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "38002000"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "少女自幼苦修世间诸般武艺，只为站在真正值得托付终身的主君身侧。",
+      "char": "c213_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "然而寻遍四方，始终未曾遇见足以接下本少女全部信念与忠心的存在……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "直至听闻那位不断打破宿命、收容万千天子的暗影 Master 之名……少女便下定决心要亲临现场验证。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "贝尔德雷，接招吧。胜者才有资格并肩站在那位唯一的 Master 左右！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "我是…",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "38002050"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "慢着，那份在真正 Master 身前炫耀的资格，可不是凭外人几句话就能插队的。",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "unknown1",
+      "facial": "serious"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/dagger_counter/scenario_set.mvd"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "无论前方迎来怎样的对手，我绝不会允许任何人撼动我们效忠的尊严！",
+      "char": "c283_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "one_ani": "attack"
+    },
+    "57": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "longest_1.5s"
+    }
+  }
+}

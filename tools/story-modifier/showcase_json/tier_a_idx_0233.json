@@ -1,0 +1,579 @@
+{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "Master，今天的早饭人家想吃热腾腾的韩式家常菜嘛。",
+      "background": "bg089_f",
+      "bgm": "4",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "facial": "sulky"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "大清早就这么有精神发号施令啊，我的公主殿下。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "哼，我是公主，那负责宠爱照顾公主的当然就只有 Master 您一人了呀。",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "那不是公主身份，是你唯独在我面前才敢撒的娇吧。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "少废话~ 从缔结契约那天起，我就认定要赖定您了。",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "还理直气壮啊!",
+      "char": "none",
+      "speaker": "none"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "总而言之 Master！人家早上想吃亲手做的料理嘛！快点帮我准备填饱肚子的早餐好不好~",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "行吧，这可是特选的三分五十九秒浓香咖喱。去加热一下吧。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "什么嘛，卡在三分钟和四分钟之间的速食咖喱……\\而且这也不是人家点名的早饭呀！",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "想要享受顶级美食，总得先在最心爱的 Master 面前亲自下一次厨才算合格吧？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "唔……我还以为当上您的专属公主就能每天躺着被您喂到饱呢……！",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "嘴上自称孤傲公主的勒达，其实每天早晨都只盼着能和 Master 多待一会儿。",
+      "char": "none",
+      "speaker": "none",
+      "facial": "idle"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "别看她现在一副高高在上的样子，最初还是只靠一点心意就跟了我呢。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "呃？！",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "dialog_shake",
+      "facial": "shy"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "提起当初契约时被 Master 轻易收服的心动往事，勒达瞬间红了脸。",
+      "char": "none",
+      "speaker": "none",
+      "facial": "idle"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "别、别提当初啦！！好狡猾啊，居然现在还拿来调侃人家！",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "哪有调侃。能用最简单的一份心意换到独一无二的勒达，对我来说可是稳赚不赔的珍宝。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "distance": "near"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "……这算什么呀。那份心意，本来就只属于您一个人好不好。",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "是啊，幸好那时候你没多要别的条件，不然我还得花更多功夫把你哄回来。哈哈哈。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "唔……这么一说好像人家很容易被您哄走似的！虽、虽然事实确实只有您办得到……",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "怎么，不打算吃这份香浓咖喱的话，那我可自己先享用咯？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "啊！等、等一下！我吃，人家要吃啦！\\只要是 Master 拿出来的，不管是咖喱还是别的我全都喜欢！",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "distance": "near"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "真乖。那先把你那份端过去热一下？顺便连我的也一起热了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "居然反向使唤堂堂公主殿下……真是坏心眼的 Master！",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "谁让你偏偏只对我一个人露这副模样呢？公主角色扮演也该歇会儿啦。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "…….",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "…?怎么了.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "…………帮、帮我热一下嘛。",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "嗯?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "……微、微波炉的按钮……人家其实不会按啦……\\……Master 帮我热好不好……",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "distance": "near"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "真的呀….",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "连微波炉都指望着用眼神让 Master 动手……这分明就是想贴近撒娇的借口。",
+      "char": "none",
+      "speaker": "none",
+      "facial": "idle"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "既然想请我帮忙，是不是该拿出一点令我心动的请求才行？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "真拿您没办法。只准听这一次哦？\\……听好了。",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "好的,好的.快请讲.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "哼！能得本公主亲自点头赞许，你这坏心眼的 Master 还不快自觉过来宠着我！",
+      "char": "c028_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "sulky"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "哪有人一边求抱抱一边用命令口吻说话的啊。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "那、那换一句……\\吃了您亲手准备的早饭，人家的心里就全被您填满了吧？",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "不想吃了.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "那究竟想让我怎么表达才算过关呀？故意用美食逗人家的坏心眼 Master。",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "向重要的人撒娇请求帮忙，怎么能连一句正经好听话都不肯说呢。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "什么?\\让我拜托你?",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "来，试着看着我的眼睛，用温柔一点的语气拜托我看看？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "distance": "near"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "<b>咖喱！帮人家热好啦！大、大笨蛋 Master！</b>",
+      "char": "c028_01",
+      "speaker": "same",
+      "distance": "face",
+      "screen_effect": "dialog_shake",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "facial": "shy"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "噗……让你温柔一点，可没让你红着脸扯着嗓子喊啊。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "真是爱欺负人的坏主君……人家明明都快把脸贴到桌底下了。",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "乖，最后再听你老老实实说一遍真心话。不说我可真不动手了哦？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "请、请帮人家热一下早餐嘛……我最喜欢的 Master……♡",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "distance": "face"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "嗯——这么老实可爱的勒达，看样子普通微波炉可配不上今天的早餐了。让我想想该怎么宠你？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "distance": "near"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "　",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "distance": "normal",
+      "facial": "idle",
+      "branch_theme": "ux/talk/btn_script_select_form_01.mvd",
+      "branch": {
+        "branch1": {
+          "selection": "《亲自系上围裙，笑眯眯地替这位小公主煎一份溏心蛋》",
+          "target": "2"
+        },
+        "branch2": {
+          "selection": "《轻轻捏住她鼓起的脸颊，逗她手把手学会用微波炉》",
+          "target": "3"
+        }
+      }
+    }
+  },
+  "phase2": {
+    "1": {
+      "type": "talk",
+      "dialogue": "唔……Master 突然系上围裙走过来，难道是要……？！",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy",
+      "bgm": "157",
+      "background": "bg089_f"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "总不能真让饿着肚子的公主大清早只吃速食咖喱吧。煎两个你最爱的单面溏心蛋。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "唔哇啊……金黄油亮的蛋香飘过来了……\\Master 怎么连下厨都这么温柔又厉害啊！人家彻底没脾气了啦♡",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "joy"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "（轻轻踮起脚尖，在 Master 脸颊边飞快啄了一下）……谢谢你，这是只属于我们两个人的秘密早安吻哦♡",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "kiss"
+    },
+    "5": {
+      "type": "jump_phase",
+      "target": "4"
+    }
+  },
+  "phase3": {
+    "1": {
+      "type": "talk",
+      "dialogue": "呀唔！干、干嘛突然捏人家的脸颊啦，很痒的说——！",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "sulky",
+      "bgm": "157",
+      "background": "bg089_f"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "光看这鼓成小包子的脸颊就可爱得不行。来，我从背后扶着你的手，一起按下启动键？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "笨、笨蛋 Master……胸膛贴这么近，心跳声全被你听见了啦！按钮都要按歪了唔……♡",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "shy"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "哼，算你赢啦。作为赔偿……今天的早餐人家要坐到你腿上亲自喂着吃才行！",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "tempt"
+    },
+    "5": {
+      "type": "jump_phase",
+      "target": "4"
+    }
+  },
+  "phase4": {
+    "1": {
+      "type": "talk",
+      "dialogue": "诶诶……可恶的坏主君，连怎么系围裙都这么熟练，人家更移不开视线了啦。",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "background": "bg089_f",
+      "bgm": "4"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "慢慢学就好，反正往后还有一整辈子都在我身边。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "昨天还嘴硬说绝不低头的公主，此刻却乖乖跟在 Master 身侧眨巴着眼睛。",
+      "char": "none",
+      "speaker": "none",
+      "facial": "idle"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "等你学会用微波炉又学会做几道小菜，下次我带你去吃全城最棒的大餐。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "真的吗？那我可要挑最浪漫、只有我们两个人约会的那种甜点套餐哦，Master！\\还有……下次想亲自给您做一份专属爱心便当！",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy",
+      "distance": "near"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "明明嘴上说是要报恩，其实满满都是独占的约会预约。",
+      "char": "none",
+      "speaker": "none",
+      "facial": "idle"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "好啦好啦~!现在就手把手教我嘛！\\快来牵着我的手教人家嘛，我最最喜欢的 Master！♡",
+      "char": "c028_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "kiss",
+      "distance": "near"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "好，先把这碗早饭端好。今天也请多指教啦，我的小公主。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "9": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

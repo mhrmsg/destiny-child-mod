@@ -1,0 +1,828 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/motion_graphic/scenario_valentine_transition_set_05.mvd"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "<b>《不久前.》</b>",
+      "background": "bg394_f",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "梅迪思~!!内普蒂斯 ~!!又去哪儿了!",
+      "bgm": "14",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "这些家伙为什么老不听我的话\\总是跑校园里玩.你们是什么大学地缠灵!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "神特么地缠灵~",
+      "char": "c476_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "啊!原来在那里!\\别动老老实实等着.知道了吧?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "<color=ff7480>《哎呦, 气喘吁吁.体力不足真够呛.》</color>这么\\想到.",
+      "char": "c468_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "是么?哈哈, 那应该让Master再多做点运动.\\这次去那边玩怎么样?",
+      "char": "c476_01",
+      "speaker": "same",
+      "pos": "right",
+      "after_effect": "go_to_right_point"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "嗯, 好想法.",
+      "char": "c468_01",
+      "speaker": "same",
+      "pos": "right",
+      "after_effect": "go_to_right_point"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "什么?!等一下, 等一下!\\稍微休息下再走不行么~!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "12": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "喂~ 梅迪思~!内普蒂斯 ~!呃… 啊…",
+      "background": "bg395_f",
+      "bgm": "9",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "before_effect": "enter_from_left_fast"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "我, 我说.我用大海一样的广阔胸怀\\特别允许你们在今天玩耍.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "才不是因为我体力不支\\追不上你们~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "sound": "sfx_phonevib_long",
+      "timeout_block_forced": "longest_4s"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "啊, 吓我一跳!贝尔德莱的电话?\\喂, 你好?什么事.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused",
+      "before_effect": "none"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "你在运动么?\\声音听起来好累啊.",
+      "char": "none",
+      "speaker": "berdle",
+      "speaker_icon": "c286_00_ci_f",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "什么运动啊.\\我在追梅迪思和内普蒂斯累的.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "好事情啊, 战斗中体力是必须的.\\最好趁这个机会坚持进行体力锻炼.",
+      "char": "none",
+      "speaker": "berdle",
+      "speaker_icon": "c286_00_ci_f",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "不会是为了说那个才打电话的吧…\\说正题吧, 现在不好说了.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "打扰了.给你打电话的原因不在于别的…\\听说丽莎亲自去了自炊房.",
+      "char": "none",
+      "speaker": "berdle",
+      "speaker_icon": "c286_00_ci_f",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "说是要看看Master有没有去玩是不是在好好契约\\中途会亲自来检查.",
+      "char": "none",
+      "speaker": "berdle",
+      "speaker_icon": "c286_00_ci_f",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "你说什么?不行, 不行!告诉她不要来.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "before_effect": "none"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "你以为我劝阻你就会听么?",
+      "char": "none",
+      "speaker": "berdle",
+      "speaker_icon": "c286_00_ci_f",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "嗯… 如果是丽莎的话，应该让他提出不用来\\的合理理由…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "irritation"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "哼.但也没必要担心.因为这段时间\\认真契约反而多了很多值得炫耀的东西.",
+      "char": "none",
+      "speaker": "berdle",
+      "speaker_icon": "c286_00_ci_f",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "丽莎来了的话，就会感叹我的支持者能力.",
+      "char": "none",
+      "speaker": "berdle",
+      "speaker_icon": "c286_00_ci_f",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "果然还是要丽莎燃起竞争意识…\\我懂了, 谢谢你告诉我.我挂了.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "haah"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "嗯, 好的, 再见…\\今天也希望能努力寻找契约者.",
+      "char": "none",
+      "speaker": "berdle",
+      "speaker_icon": "c286_00_ci_f",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "不管是这家伙还是那家伙都要每天契约, 契约…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "哈… 虽然没有什么可扎的, 但也不是别人\\丽莎来了的话就白费心思了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "none"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "先回去打扫下房间吧…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "haah"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "不, 我说真的啊!弗雷还告诉我了\\召唤恶魔的方法.",
+      "char": "none",
+      "speaker": "Theophano_contractor",
+      "speaker_icon": "c482_00_ci_f",
+      "pos": "center"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "嗯嗯?这什么意思?弗雷伊?召唤恶魔?\\现在, 是她们说的么?",
+      "bgm": "100",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused",
+      "screen_effect": "none"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "哒哒~!这就是, 召唤恶魔的魔法阵!",
+      "bgm": "31",
+      "char": "none",
+      "speaker": "Theophano_contractor",
+      "speaker_icon": "c482_00_ci_f",
+      "pos": "center"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "…报纸上只是画着被压瘪的星星模样而已.\\难道那就是恶魔召唤阵么?",
+      "char": "none",
+      "speaker": "Wyatt_contractor",
+      "speaker_icon": "c481_00_ci_f",
+      "pos": "center"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "噗嗤…!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "irritation",
+      "screen_effect": "none"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "报纸上画着的红色东西… 闻到了熟悉的味道.\\那不是番茄酱嘛?",
+      "char": "none",
+      "speaker": "Artemisia_contractor",
+      "speaker_icon": "c483_00_ci_f",
+      "pos": "center"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "噗… 噗嗤…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "irritation",
+      "screen_effect": "none"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "从弗雷那里得到的恶魔召唤财物,\\就是这个胡萝卜!",
+      "char": "none",
+      "speaker": "Theophano_contractor",
+      "speaker_icon": "c482_00_ci_f",
+      "pos": "center"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "噗哈哈哈!弗雷这家伙, 真会开这种玩笑!\\平常也是那样么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy",
+      "screen_effect": "none"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "啊~ 白费心思了.\\这样的玩笑怎么可能召唤恶魔呢.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "haah"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "噗, 如果有被胡萝卜召唤的恶魔\\那倒也挺搞笑.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "irritation",
+      "screen_effect": "none"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "嗯嗯!来, 那么我们召唤试试.\\咒语是… 额… 这么看来没听到.",
+      "bgm": "9",
+      "char": "none",
+      "speaker": "Theophano_contractor",
+      "speaker_icon": "c482_00_ci_f",
+      "pos": "center"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "多亏了弗雷好久没这么笑了.\\那么, 要不要去打扫下出租房?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "haah",
+      "after_effect": "go_to_left_point"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "咒语也不知道?我真是…\\先把萝卜丢到报纸里?",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "Wyatt_contractor",
+      "speaker_icon": "c481_00_ci_f",
+      "pos": "center"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "你要不知道的话,\\就说恶魔出来吧, 嘭~ 出来吧…",
+      "char": "none",
+      "speaker": "Artemisia_contractor",
+      "speaker_icon": "c483_00_ci_f",
+      "pos": "center"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "ux/battle/sfx_enchant.mvd|boom_start"
+    },
+    "50": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "shorter_0.3s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shorter_0.3s"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/motion_graphic/scenario_valentine_transition_set_02.mvd"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "<b>《回到现在.》</b>",
+      "background": "bg395_f",
+      "char": "none",
+      "speaker": "none"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "萝卜啊… 我的萝卜… 哈…",
+      "bgm": "31",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "…恶魔垂头丧气的?",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "就算我是恶魔也会灰心丧气吧.\\因为被萝卜召唤了.",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "也是, 被吃剩的胡萝卜召唤似乎是有点…",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "忧郁…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "不对… 积极思考下.这是阴谋…\\好吧, 明显是弗雷这家伙的阴谋.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "haah"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "不然的话我是不可能被胡萝卜召唤的.\\不管怎么从外表看都是恶魔造的召唤阵…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "screen_effect": "none"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "啊, 有点精神了.",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "太初的至高无上的存在, 这未开化的人想要\\向你恳求一件事…",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "就到这儿吧!就当我没听到吧.",
+      "bgm": "12",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation",
+      "screen_effect": "none"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "请满足我的愿望吧!!",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "哎呀呀…\\为什么每次都是这样…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sigh",
+      "screen_effect": "none"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "遗憾的是，并不是像人们常想的那样\\恶魔能够实现愿望.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "特别是, 金钱方面!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "fury"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "莫非, 你想要过多的财产就要付出\\相应的数字灵魂…?",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused",
+      "screen_effect": "dialog_shake"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "不, 只是因为我是平凡的便利店兼职而已.\\啊, 最近换成了传单兼职…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "恶魔在做传单兼职,\\这个有点不清醒…",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "irritation",
+      "screen_effect": "dialog_shake"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "兼职的恶魔…\\同人志材料可能还不错.",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation",
+      "screen_effect": "dialog_shake"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "吵死了!我正大光明的赚钱\\不给你们人类添麻烦!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky",
+      "screen_effect": "none"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "打工的善良恶魔… 不错的材料.\\创意要记下.",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "这个不错.我也把这种素材写到了征文比赛…\\不, 并不是这个!我们的愿望不是钱!",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "我们盼望的是能帮助我们度过\\急迫结局的助手!即, 希望召唤同伴!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "恶魔弗雷已经听完了.\\听说可以用契约制造天子!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "竟然还说了那样的话?!\\我精神不正常, 弗雷这家伙…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "你说你喝醉了，是不是有点神志不清?",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "你喝多了吧!\\呼… 那家伙都说了啥?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "并没有说太多, 只是妖女, 天子,\\恶魔, 魔王争霸战听到这些.",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "这不是都说了嘛~!\\弗雷这笨蛋!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "none",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "呼… 冷静, 冷静.\\好吧, 该知道的都知道了…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "是, 所以契约后\\将天子作为助手!",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "既然知道了恶魔的存在, 也可以期待助手.",
+      "char": "c481_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "拥有恶魔力量的助手, 相信该如何去安排\\不足的我们的日程.",
+      "char": "c483_00",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "弗雷… 因为这个蠢货害得我头疼.",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "dark"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "这样的情况真的很讨厌…\\因为弗雷…!!",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "dark"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "契约这该怎么做?\\啊!难道是血盟?!",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "等等.天子不是随你们喜欢在\\利用的存在.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "连我都难以驾驭… 可能会诞生非常\\危险的家伙.所以放弃合同…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "这时, 告诉那个名为丽莎的那个人《不想契约》\\的文字却被弗雷得知了.",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "哎呀!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "不, 稍等一下.先把那个手机放下来.\\冷静下来听我说.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "我是说即使成功契约了.你们不能保证\\看到自己的天子.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "而且可能连契约瞬间的记忆都想不起来~\\缺点有很多还是放弃契约吧…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "95": {
+      "type": "talk",
+      "dialogue": "弗雷表示如果继续拒绝的话，到时候再给\\莫娜发短信就可以解决了…",
+      "char": "c482_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "啊啊啊~!\\弗雷这个没用的家伙~!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "97": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    }
+  }
+}

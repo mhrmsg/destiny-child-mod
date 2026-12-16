@@ -1,0 +1,193 @@
+{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "周边暂时没有异动，这片区比想象中平静得多。",
+      "background": "bg089_f",
+      "bgm": "9",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "normal",
+      "facial": "idle"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "《这么平静？》\\嘿嘿~ Master 每次侦查完都要故意故作轻松的样子，真是越看越迷人呢♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt",
+      "before_effect": "enter_from_right_fast"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "别悄无声息就贴到耳边吹气啊，小狐狸。",
+      "char": "c000_01",
+      "speaker": "same",
+      "facial": "smile",
+      "screen_effect": "none",
+      "one_ani": "attack"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "我可是故意等你的！\\就知道你肯定偷偷跑去那家店喝咖啡顺带暗中盯梢吧？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "难不成是担心本小姐突然从背后扑进怀里吓一跳嘛~？♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "你这股香风老远我就察觉到了，哪会被吓到。不过——扑进怀里我倒是欢迎。",
+      "char": "c000_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "嘴上占这么大便宜，莫娜可也要害羞起来咯~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "好啦，说正事吧，今天跟踪调查有什么好东西~？",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "哪有什么惊天秘密~ 我只是顺路出来透口气，把巴托里那边的动静摸清楚而已。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "哎呦，真的只是顺路~？",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "连出门的路线都挑得这么恰巧，我还以为某位暗影之主又被哪位美人勾走魂了呢♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "12": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "shorter",
+      "wait": "normal",
+      "fade_in": "shorter"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "莫娜一副什么都不在乎的表情\\一大早就开始读行程了.",
+      "background": "bg086_f",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "2204121"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "……所以说，亲自摸透了巴托里与契约者的全部底牌，就准备回我身边报到了吗？",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "真是的，整天让人心痒痒的，明明知道我最在意您的安全嘛。",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "哪怕只是为了让我少操半分心，往后出门可都要带上我哦~？♡",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "tempt"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "听上去可不像是在抱怨，倒像某位首席助理在吃醋查岗啊。",
+      "char": "c000_01",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "查岗什么的……真是伤心~ 那分明是莫娜对 Master 独一份的偏爱嘛~♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "distance": "normal",
+      "facial": "shy",
+      "screen_effect": "none"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "守护在您左右本来就是助手最幸福的特权吧？\\放心，莫娜永远只站在您这边。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "看着您表面从容不迫、暗中把全局握在掌心的模样，莫娜真是越看越着迷……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "不过外头风冷，今天侦查到这里就好，我们一起回家吧？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "至于家里那位鬼灵精达菲……搞不好正憋着什么黏人大招等您回去哄她呢♡",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "joy"
+    },
+    "23": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

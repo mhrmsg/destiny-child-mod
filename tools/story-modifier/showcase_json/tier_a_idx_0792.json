@@ -1,0 +1,860 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "longest_1.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "这气息… 这就是你真正的力量吗?",
+      "background": "bg351_f",
+      "bgm": "174",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "38003520"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "不像恶魔或天子…\\到底是什么?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "38003530"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "再跟大家正式打个招呼吧.",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "38003540"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "少女是在边疆侍奉蛇神的\\巫师家族的最后继承人, 请你出去.",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "voiceid": "38003550"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "蛇神后裔……？可是无论你们口中的宿命多深，我所效忠的一切重心早已系于正牌契约之主身上了。",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "before_effect": "shake"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "因为是连正名都没有的简约家族\\你不知道也是理所当然的事情.",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "38003570"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "我们家族的祖先是拥有蛇外貌的恶魔.\\虽然不知道那是传说还是虚构, 但听到那个事实\\少女只想到了一个.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "38003580"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "只要能遇上值得托付全部武艺与芳心的唯一主君，无论千难万险少女也甘之如饴。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "…你疯了.\\不管是你, 还是那个家族…",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "38003600"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "就算我不计较指责本少女的事,\\也不会容忍别人侮辱我们家族.",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "38003610"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "38003620"
+    },
+    "13": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "装修的好…乱…",
+      "background": "bg223_f",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "voiceid": "1055011"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "只关心美观因素\\完全没有实用性的装修.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "gray",
+      "voiceid": "1055021"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "休想……侮辱我们的店铺与心意！哪怕被误会也没关系……",
+      "char": "c283_00",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "facial": "serious"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "那个…真的无法忍受…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "gray",
+      "voiceid": "1055042"
+    },
+    "18": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "你… 也许和我很像…\\但除了一件事.",
+      "background": "bg351_f",
+      "bgm": "183",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "38003630"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "那到底指代何物呢……？",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "指的是——真正想要拼命守护的人，究竟是谁。",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "one_ani": "attack",
+      "facial": "serious"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_5s",
+      "mvd": "effect/battle/drive/c561/drive_set.mvd",
+      "dialogue_board": "hide",
+      "img_gradation": "hide"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "你光说我听不懂的话.\\既然你如此恳切, 少女也如此恳切!",
+      "background": "bg351_f",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "38003660"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_5s",
+      "mvd": "effect/battle/drive/c213/drive_set.mvd",
+      "dialogue_board": "hide",
+      "img_gradation": "hide"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "全力以赴的一击互相对打!\\究竟最终取得胜利的是谁呢~!",
+      "background": "bg351_f",
+      "char": "c174_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "38003670"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "哈啊啊啊!",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "38003680"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "啊啊啊啊!",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "one_ani": "attack",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "38003690"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_3s",
+      "mvd": "effect/scenario/boom_001/scenario_set.mvd",
+      "dialogue_board": "hide",
+      "img_gradation": "hide"
+    },
+    "29": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "咳咳, 咳咳…! 这, 这到底是怎么回事?",
+      "background": "bg351_f",
+      "char": "c174_01",
+      "speaker": "same",
+      "facial": "confused",
+      "before_effect": "shake",
+      "mvd": "ux/talk/efx_whiteroom_scene.mvd",
+      "voiceid": "38003700",
+      "mvd_env_efx": "ux/page/homeedit/efx/fog.mvd"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "呃呃… 看不清前面…  什么?\\有人站在会场中间!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused",
+      "mvd": "ux/talk/efx_whiteroom_scene.mvd",
+      "voiceid": "38003710",
+      "mvd_env_efx": "keep"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "难道说站在烟尘中央的竟是她——最终优胜者？！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "surprise",
+      "mvd": "ux/talk/efx_whiteroom_scene.mvd",
+      "mvd_env_efx": "ux/page/homeedit/efx/fog.mvd"
+    },
+    "33": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "34": {
+      "type": "curtain",
+      "background": "bg351_f",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "hold": "longest_2s"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "……",
+      "bgm": "88",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "38003730"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "难以置信……用肉眼都险些跟不上的对决！本次大会真正的胜者正是——",
+      "char": "c174_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "twinkle",
+      "screen_effect": "dialog_shake"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "摩根~! 是摩根~!",
+      "char": "c174_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack",
+      "voiceid": "38003750"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "咳呃…",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "before_effect": "shake",
+      "voiceid": "38003760"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "为什么… 为什么少女失败了呢…?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "screen_effect": "dialog_shake",
+      "voiceid": "38003770"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "我没告诉你吗?",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "38003780"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "你和我 〈珍惜的东西〉是不同的.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "38003790"
+    },
+    "42": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "不同… 从刚才开始你在说什么?",
+      "background": "bg351_f",
+      "bgm": "24",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "38003800"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "你不是一心想要投奔最强的主君门下、寻一位挚爱依靠吗？",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "确实如此。若真心动，便愿把一生荣誉全部托付。难道这有什么不对？",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "可你方才连眼前的对手心里究竟护着谁都未曾看清，又怎能明白什么是真正的托付。",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "什么…?",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "shake",
+      "voiceid": "38003840"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "我之所以拼尽全力挥剑……是为了守住大伙儿共同等待那位暗影 Master 归来的安稳日常！",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "只看强弱而不懂羁绊的重量……这便是你今天败在我手里的理由。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "38003870"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "两位辛苦了.",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "38003880"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "贝尔德雷老板！……啊不，Master 委托的咖啡厅守卫任务我已经稳妥完成了！",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "screen_effect": "dialog_shake"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "辛苦你了，摩根。做得十分漂亮——待会儿我也把战报一并传给那位真正的 Master 过目。",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "啊……能得到老板、还有 Master 的肯定就再好不过了……",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "呵呵…",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "voiceid": "38003920"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "……?",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "voiceid": "38003930"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "原来如此……看来这场切磋，的确是少女输得心服口服。",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "你的名字叫摩根?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "voiceid": "38003950"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "…是的, 你找我有什么事吗…?",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "38003960"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "在离开之前，少女有件郑重的请托想拜托你。",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "摩根，能否请你将少女引荐到那位真正的暗影君王 Master 麾下，一同效力呢？",
+      "bgm": "125",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "one_ani": "attack",
+      "mvd": "effect/scenario/cherry_blossoms/scenario_set_2.mvd"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "……诶？！你是说认真想加入我们这边的阵营……追随真正的 Master？！",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "surprise",
+      "before_effect": "shake"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "能够教出你这样既重情义又有实力的骑士……足以证明那位 Master 究竟是何等出众的人物。",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "少女彻底被这份气度与羁绊折服了。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "可、可是我平时不过是站在 Master 身侧照顾琐事的女仆罢了，你能习惯并肩作战吗？",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "少女何曾拘泥这些表面身份？能与最强劲的战友并肩护卫同一位挚爱主君，再无遗憾！",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "不过……你此前口口声声说寻找绝顶强者，真是心甘情愿吗？",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "少女从未有过一丝虚伪！如今亲眼见过你拼死守护的信念，我便决定也站到那位真正 Master 身后！",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "唯有配得上全员性命与敬爱的真正主君……才值得少女献上一生的武艺与真心。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "确实……无论多难的危机，唯有 Master 永远稳妥站在所有人面前替我们撑起整片天……",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "打扰二位高谈阔论了，虽感谢阁下赏识，不过咖啡厅的日常调度仍由我们统筹，去见 Master 的事宜我会亲自引荐。",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "哼，那我便先告辞准备见面礼——下次再在 Master 身边堂堂正正分高下吧。",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "one_ani": "attack"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "我们也先回店里收拾一下，顺便趁着茶点时间向 Master 亲自汇报对吧，摩根？",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "嗯！……不用担心后厨，我已经提前拜托凯特莱照看了。",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "考虑得真周全呢。不过在去向 Master 汇报之前……头发与领结可有些打结咯。",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "站好别动，帮你梳理整齐。女仆见主君最基本的礼仪可是仪态端庄，对吧？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "smile"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "谢、谢谢前辈提醒……我自己来整理就行啦……啊。",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "after_effect": "shake"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "嗯？袖口里掉出来一个小礼盒。",
+      "bgm": "157",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "这难道是……手工包装的精致巧克力？上面还仔细系着写有 Master 名字的缎带呢。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "不、不要乱看啦……这是特意做给 Master 的小小心意，刚战斗时不小心压碎了一角……",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "让我替你检查一下边角品相？",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "left",
+      "one_ani": "attack",
+      "facial": "smile"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "咦、别拿错呀——这是专程给真正 Master 尝的！！",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "before_effect": "shake"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "别紧张，我只是刮了一点碎屑尝下甜度。口感醇厚不腻……哪怕直接端上真牌 Master 的茶桌也毫不逊色呢。",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "真的吗……",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "顺便一提，今后在店外也少拿旧称呼混淆啦——我们效忠的真正《Master》，从今往后都只指向暗影阁下一人哦，可记牢了？",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "是、是！我最尊敬效忠的永远只有暗影 Master 一位……不会再叫错了！",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "嗯哼，那这盒满载少女小心思的巧克力，待会儿就由你亲手捧去献给 Master 吧？",
+      "char": "c286_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "真、真坏心眼……我肯定会紧张到语无伦次的唔……",
+      "char": "c283_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "before_effect": "shake"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "喂~ 现在要说\\结尾台词了, 能让一下吗?",
+      "char": "c174_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "screen_effect": "dialog_shake",
+      "voiceid": "38004260"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "嘿~! 虽然有点舍不得, 不过现在就收尾吧?\\以上便是全部深夜的搭档 A.I!☆",
+      "char": "c174_01",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack",
+      "voiceid": "38004270"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "38004280"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "等着瞧吧，摩根——以及那位备受爱戴的暗影 Master！等少女再次现身之时，定会以配得上您身侧的位置全力出战！",
+      "char": "c213_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "one_ani": "attack"
+    },
+    "93": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "longest_1.5s"
+    }
+  }
+}

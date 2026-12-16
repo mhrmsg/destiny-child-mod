@@ -1,0 +1,745 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "到百货店了!这里应该有校服店吧.\\快走吧.",
+      "background": "bg018_f",
+      "bgm": "157",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "facial": "smile",
+      "after_effect": "go_to_right_point",
+      "voiceid": "20323410"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "嗯.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "after_effect": "go_to_right_point",
+      "voiceid": "20323421"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "有趣吧~",
+      "char": "c199_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy",
+      "before_effect": "enter_from_left_fast",
+      "voiceid": "20323430"
+    },
+    "5": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "哇哦… 人超多~",
+      "background": "bg145_r",
+      "bgm": "4",
+      "char": "c199_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy",
+      "voiceid": "20323441"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "是这边, 这边!",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "after_effect": "go_to_right_point",
+      "voiceid": "20323450"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "啊, 是这边么?",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast",
+      "after_effect": "go_to_left_point",
+      "voiceid": "20323470"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "没错, 是这边!不, 难道是这边…?",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "normal",
+      "before_effect": "enter_from_left_fast",
+      "voiceid": "20323490"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "慢慢地环顾一下.那么会找找吧.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20323501"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "恩!喂, 话说你肚子不饿么?这儿有一家很有名的\\美食店… 你喜欢意大利面么?",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20323510"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "意大利面…?",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20323522"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "我请客!",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "distance": "normal",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack",
+      "voiceid": "20323530"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "（静静看着眼前提议请吃意大利面的少女，神情柔和了几分）",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "<color=808080>(奇怪，为什么他连这么温柔微笑的神态都让我的心跳停不下来……)</color>",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dark",
+      "facial": "shy"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "啊哈哈… 餐厅在哪儿啊~",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "right",
+      "facial": "smile",
+      "after_effect": "go_to_right_point",
+      "voiceid": "20323561"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "孝珍的心怦怦直跳.\\见到你很高兴.",
+      "char": "c199_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20323570"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "21": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "圣米迦勒学校这次改成了男女同校\\引进了新的男校服.",
+      "background": "bg145_r",
+      "bgm": "9",
+      "char": "none",
+      "speaker": "shopassistant",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "voiceid": "20323591"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "两位是第一次\\来我们店吧.",
+      "char": "none",
+      "speaker": "shopassistant",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "voiceid": "20323601"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "真的么?呃不, 真的么?啊哈哈…",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "voiceid": "20323610"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "啊, 都穿好了么?尺寸大小如何?",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "shopassistant",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "voiceid": "20323621"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "…似乎还不错.",
+      "bgm": "156",
+      "char": "c444_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "far",
+      "voiceid": "20323630"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "哇哦…",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20323640"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "超帅!还是第一次看到恶魔穿这种衣服~\\哇哦!哇哦~!",
+      "char": "c199_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy",
+      "voiceid": "20323651"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "<color=808080>(别闹得满大街回头看啊……)</color>",
+      "char": "c444_10",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "screen_effect": "dark",
+      "facial": "idle"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "什么?",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "voiceid": "20323670"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "嗯……这套剪裁确实挺合身，直接打包吧。",
+      "char": "c444_10",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "normal",
+      "facial": "idle"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "衬衫两件在一起一共三十万韩币.",
+      "char": "none",
+      "speaker": "shopassistant",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "voiceid": "20323691"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "不用免强，刚好把这几件都结账了。",
+      "char": "c444_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "且慢！刷我这张！！",
+      "bgm": "31",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "facial": "shy"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "好, 谢谢.",
+      "char": "none",
+      "speaker": "shopassistant",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "voiceid": "20323721"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "嗯？干嘛突然抢着买单？",
+      "char": "c444_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "idle"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "这、这可是难得跟你出门逛街，当女伴的送件见面礼岂不天经地义！",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "distance": "normal",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack",
+      "facial": "shy"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "突然这么大气……倒也不算坏。",
+      "char": "c444_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "我, 我是说… 这是妈妈的卡所以没关系.\\我们家还是很有钱的!",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "voiceid": "20323760"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "<color=808080>(要被妈妈给弄死…)</color>",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dark",
+      "voiceid": "20323770"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "孝珍真厉害~",
+      "char": "c199_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy",
+      "voiceid": "20323780"
+    },
+    "42": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "承你的情啦，这笔心意我记下了，下次换我请你吃顿更好的。",
+      "background": "bg018_f",
+      "bgm": "14",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "哪用这么见外……作为交换，肯稍微坐下来听我说说心里那段放不下的往事吗？",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "distance": "normal",
+      "facial": "shy"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "46": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest",
+      "wait": "normal",
+      "fade_in": "longest"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "今天约见的那家便利店转角……其实以前是我每天都会悄悄经过的地方。",
+      "background": "bg012_f",
+      "bgm": "160",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "facial": "idle"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "那时候我在那里认识了一位总值晚班的男生。明明看似安静冷淡，实际却每次都会不动声色照顾周围……",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "某天一声不吭的就消失了.\\也不知是不是搬家了在小区也见不到…",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "right",
+      "voiceid": "20323840"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "只是后来有一天他忽然就从这片街区消失了，打听不到去向，我还以为自己只是单方面的一厢情愿……",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "right",
+      "facial": "sad"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "可无论过多久都还是好喜欢、好挂念他呀。",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "明明以为是不会有回音的单恋来着。",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "……原来如此，难怪你从刚才起就一直欲言又止。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "哈哈，是不是觉得很滑稽？抱歉哦……其实我拉着你逛街，是因为你身上的气息与眼睛实在太像记忆里的那个人了。",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "facial": "shy",
+      "screen_effect": "dialog_shake"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "他那时候明明总摆出一副拒人于千里之外的冷漠架势，可心底比谁都要温柔可靠……",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "结果我越看越沦陷……哪怕知道每次表白都要吃闭门羹还是忍不住往他面前凑！",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "right",
+      "after_effect": "shake",
+      "facial": "shy"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "（……原来当初便利店转角里每天特意绕过来打招呼的女孩，一直在找的是过去的我啊。）",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "dark",
+      "facial": "idle"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "喂, 我可以再拜托你下么?",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20323940"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "我真的很喜欢他——喜欢到每见一面都想再把真心递到他面前一次。",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "就算他以前老爱板着一张酷酷的帅脸淡淡婉拒，我其实早就看穿那份独自扛下重担的笨拙温柔了。",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "现在站到你面前……仿佛就能对着那个再也追不上的背影说出最后一句心意了。",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "不对……也许站在这里看着你，我其实是在对一直守在眼前的你再次怦然心动也不一定呀……♡",
+      "char": "keep",
+      "speaker": "shinhj",
+      "pos": "right",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake",
+      "facial": "shy"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "……够了。不必再向虚幻的背影告别了。站在你面前的……从头到尾都没变过人。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "谢谢.",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "facial": "smile",
+      "voiceid": "20324000"
+    },
+    "66": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longer",
+      "wait": "normal",
+      "fade_in": "longer"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "（当年暮色里的校门口）我今天也是专门跑来向你告白的！请让我一直喜欢你吧！！",
+      "background": "bg097_f",
+      "bgm": "156",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy",
+      "screen_effect": "gray"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "（年少的嗓音还带着几分青涩，眼神却同样认真）别总缠着问这种危险的问题……会牵连到你的。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "gray"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "真是嘴硬又温柔的家伙……铁壁一样的背影却莫名让人安心呢。",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "screen_effect": "gray",
+      "facial": "shy"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "可别再突然一个人跑不见了……",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "gray"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "呃.",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "before_effect": "shake",
+      "screen_effect": "gray",
+      "voiceid": "20324050"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "以前你总是不忍心让我涉险才推开我……可其实光是这样注视着你并肩走下去我就已经满足了……",
+      "char": "none",
+      "speaker": "shinhj",
+      "speaker_icon": "scenario_icon_20",
+      "pos": "center",
+      "screen_effect": "gray",
+      "facial": "shy"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "所以无论被婉拒几次都好，我的真心绝不会收回哦。",
+      "char": "none",
+      "speaker": "shinhj",
+      "speaker_icon": "scenario_icon_20",
+      "pos": "center",
+      "screen_effect": "gray",
+      "facial": "shy"
+    },
+    "74": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "那么…",
+      "background": "bg012_f",
+      "bgm": "132",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "voiceid": "20324080"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "这一次……再也不用假装偶遇或错过了呢……",
+      "char": "c199_00",
+      "speaker": "shinhj",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "78": {
+      "type": "curtain",
+      "background": "raid_restoration_01",
+      "bgm": "100",
+      "fade_out": "longer",
+      "wait": "normal",
+      "fade_in": "longest2"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "<b>跟我缔结契约吧，暗影之主——往后余生，我再也不许你独自消失了♡</b>",
+      "char": "none",
+      "speaker": "shinhj",
+      "speaker_icon": "c199_00_ci_f",
+      "pos": "center",
+      "facial": "tempt"
+    },
+    "80": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest2",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "确定要和天子欧莱雅契约么?",
+      "background": "bg346_f",
+      "char": "none",
+      "speaker": "CintaMani",
+      "pos": "center",
+      "voiceid": "20324120",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_05.mvd"
+    },
+    "82": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

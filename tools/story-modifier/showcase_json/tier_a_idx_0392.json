@@ -1,0 +1,671 @@
+{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "还在生闷气吗，伊皮斯姐姐？",
+      "background": "bg254_f",
+      "bgm": "18",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "哼，真是好本事的一群丫头……东躲西藏这么久，捉迷藏到这里总算该收尾了。",
+      "char": "c377_89",
+      "speaker": "same",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack",
+      "facial": "angry"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "你们犯了四个罪行.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "2009031"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "不仅擅自打乱了典礼布置，还把本姑娘辛苦定下的花嫁测试搅成一团，这笔账可没那么好算！",
+      "char": "keep",
+      "speaker": "same",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack",
+      "facial": "serious"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "罪行的代价, 在你们死之前 \\我不会善罢甘休的…",
+      "char": "keep",
+      "speaker": "same",
+      "screen_effect": "dialog_shake",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "2009051"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "……慢着，先冷静讲道理，典礼混乱可不是我挑起的。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "好像是紧急状况了.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2009071"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "还好兴奋过度没有发挥原本的实力 \\真是万幸…",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2009082"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "小Master放心，希尔德穿了新娘装战力可是全满哦~ 一切交给我嘛♡",
+      "char": "c374_01",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dialog_shake",
+      "facial": "joy"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "伊皮斯虽然气势逼人，可比起之前强硬绑架新娘的时候，语气里却隐约透出一丝动摇。",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "facial": "idle"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "仿佛站在对立面的她自己，内心也正经历着某种不为人知的挣扎。",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "facial": "idle"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "说到底……伊皮斯小姐，其实真正缺乏直面心意勇气的，是你自己才对吧。",
+      "bgm": "126",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "少在那里信口胡说，你懂什么？",
+      "char": "c377_89",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "口口声声说要把最适合当新娘的女孩推向幸福舞台，可伊皮斯你自己的心意又放在了哪里呢？",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "那个…",
+      "char": "c377_89",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2009152"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "为什么总急着替别人操办虚幻婚礼，却从来不敢想——其实你自己也能站在心仪的 Master 面前成为花嫁呀。",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "闭嘴……自古以来唯有最耀眼、最出众的女子才配站在那位尊贵的主宰身侧披上白纱……",
+      "char": "c377_89",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "莫非在你心里，觉得自己还不够格去喜欢 Master 吗？",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "所以才故意借着新娘戒指的试炼，逃避正视那份早就在心底悄悄萌芽的悸动对不对？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "idle"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "额额… 你, 你知道什么… ",
+      "char": "c377_89",
+      "speaker": "same",
+      "pos": "left",
+      "one_ani": "attack",
+      "voiceid": "2009201"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "我也知道!因为… \\跟你一样的那个戒指, 我不是也带过吗?",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2009211"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "我和希尔德不一样我是个胆小鬼.\\… 没有勇气喜欢什么人,\\也绝对不会幸福… 我一直这么认为.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2009221"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "然而我带了新娘戒指之后, \\只是表面变了, 其他的没有什么不同.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2009231"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "最初大家都以为只是戒指在强行制造爱意，直到亲手戴上才看穿——它根本强加不了丝毫虚伪情感。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "希尔德戴上它时满嘴都是《要成为 Master 最可爱的新娘》，其实全因她心里本就满溢着只对 Master 的偏爱呀！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "伊皮斯小姐，真正让心意混乱的不是戒指——是你自己明明动了心，却只敢躲在婚礼司仪的身份背后徘徊吧？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "哈，说了半天原来全是嘴硬不敢坦白啊！",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "哈哈~ 女孩子嘛，越在意的人越容易兜圈子呢 Master♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "tempt"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "……伊皮斯姐姐，如果你真心渴望幸福，就别再强迫自己去挑选什么替代新娘了。",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "这样的新娘究竟会幸福吗?\\而且伊皮斯的幸福在哪里?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2009301"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "伊皮斯, 我, 需要在学习学习\\自我肯定的方法.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2009311"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "哼！轮得到你们这帮丫头教本小姐怎么做？！本小姐向来自信得很，只不过……总觉得由我率先开口低头太掉价罢了！",
+      "char": "c377_89",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shy"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "…哈哈哈!果然… 原来如此!",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2009332"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "你真是个奇怪的孩子.\\…为什么这样笑?",
+      "char": "c377_89",
+      "speaker": "same",
+      "voiceid": "2009346"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "可如果大家都在堂堂正正追随同一位心爱的 Master，根本没必要互相隐瞒心事呀！",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "只要鼓起勇气面向心里那个人的方向伸出手，答案早就摆在眼前啦！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "坦率面向心意……把心交给唯一的人……",
+      "char": "c377_89",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "如果有勇气能正视自己内心的话… \\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "voiceid": "2009392"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "哈哈……原来是我一直戴着面具自欺欺人了。管它什么司仪还是考验者——",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "从头到尾我都只是渴望有人能看穿我的骄傲，真正握住我的手而已啊。这次，算是你赢了，普莫纳。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "这枚新娘戒指真正回应的，从不是冰冷的仪轨，而是发自内心只想陪伴挚爱 Master 一生的赤诚誓言。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "……父辈将这份重宝传承给我，本意并非让我站在礼堂门外嫉妒别人，而是让我去找到那个唯一值得我倾心的归宿……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "答案其实早就近在咫尺，我却差点把它推远。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "你点醒了我藏在最深处的念想。既然连我自己都瞒不住这颗加速跳动的心……",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "往后还请多看我几眼吧，Master……不、不是以敌手身份，而是作为唯独您有资格牵手的新娘候补。",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "shy",
+      "distance": "near"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "我的骄傲、我的花嫁之心，全部押在您身上了♡",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "tempt"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "怎么突然话题一百八十度转弯直冲着我表白了？！……行、行吧，有勇气坦白倒也不赖。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "诶诶，等等——连伊皮斯姐姐也直接正面加入新娘争夺战了吗？！那我的先手优势岂不是很危险！",
+      "char": "c338_01",
+      "speaker": "same",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "facial": "shy"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "哎呦~ 亲爱的 Master！希尔德可是绝不接受排在后面的！\\不管别人怎么抢，今天我先跟您在这里把专属婚誓许下好不好嘛~♥",
+      "char": "c374_01",
+      "speaker": "same",
+      "one_ani": "attack",
+      "facial": "kiss",
+      "distance": "near"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "莫娜姐姐，别光站着看戏！快帮人家拉着 Master 合影当证人呀♥",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "喂喂，一个个全都披着白纱扑过来像什么话——先容我喘口气啊！",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "嘻嘻，机会难得，莫娜可也要先占个最靠近 Master 心口的好位置呢♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "连最可靠的首席助理都要凑热闹来贴贴是吧！",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "none",
+      "one_ani": "attack",
+      "facial": "smile"
+    },
+    "54": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "longer",
+      "hold": "longer"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "哈啊… \\休假全都泡汤了.\\新娘戒指也没有那么厉害.",
+      "background": "bg175_f",
+      "bgm": "8",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "voiceid": "2009571"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "那也很有趣不是吗?\\看了好~多可爱的新娘.\\…而且, 有趣的爱情喜剧好像也开始了.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2009581"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "爱情喜剧吗…?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2009591"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "那、那个，伊皮斯姐姐！刚才我说那么多只是想替你鼓起勇气，倒、倒真不是帮你瞬间变成情敌冠军的呀！",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_right_fast",
+      "facial": "shy"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "嗯？我一向言出必行。既然看清自己想当只属于 Master 的唯一花嫁，那自然要立刻行动。",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "enter_from_right_fast",
+      "facial": "smile"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "完、完全沟通不在一个频道上啊！刚刚还是我好心戴上戒指替你解心结呢……",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shy"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "……要是早知道你坦率起来这么直球，我也要加把劲抢先牵住 Master 的手才行啦！",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "呵呵，放心好了。普莫纳妹妹那份纯情，我也都替你好好看在眼里哦。",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "因为新娘戒指是相爱的恋人之间 \\互相誓约的戒指.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2009651"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "正因希尔德和普莫纳心里都满满装满了对同一位 Master 的深情，新娘戒指的光芒才会如此耀眼。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "至于从前迷惘独行的我，如今既然也已经找到了光芒的方向，自然再也不会松手。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "tempt"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "……真是的，结果变成了大家都拼命向着 Master 冲刺嘛……",
+      "char": "c338_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "这不都要多亏了你方才那一番坦率的点拨，才让固执的我彻底豁然开朗吗。",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "既然本能与理智都认定同一片光芒，那接下来向 Master 证明我才是最佳新娘人选，自然顺理成章。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "tempt"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "可别以为我会把第一名拱手相让哦，小普莫纳？",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "哪、哪有怕你的意思……！要比拼谁最偏爱 Master 的话，我也是绝对不会认输的！",
+      "char": "c338_01",
+      "speaker": "same",
+      "distance": "near",
+      "one_ani": "attack",
+      "facial": "shy"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "哈哈哈……说得好。既然都要全力以赴奔向最敬爱的 Master——",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "那么就让我们各自拼尽魅力，看看最后究竟是谁能把这枚真心戒指套进归属吧♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "tempt"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "哼、到时候谁拿第一还不一定呢~！",
+      "char": "c338_01",
+      "speaker": "same",
+      "before_effect": "go_to_left_fast",
+      "facial": "shy"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "哎呀呀……结果不仅化解了伊皮斯的怨念，反倒给 Master 又招回一员猛将级的绝世花嫁呀♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "这下可热闹咯——整个据点马上都要充满穿着婚纱追着 Master 跑的少女们了。",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "亲爱的 Master 的花嫁席位~♥ 希尔德先提前预订正中间那一格好不好嘛~♥",
+      "char": "c374_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "kiss"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "大家都这么开朗可爱，后院气氛一下子甜度爆表呢~ Master 也别躲着啦♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "既然大家都换上了纯白礼服……不知某位首席助理是不是也早就在衣柜里备好了那一套呢？",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "tempt"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "莫娜穿的话当然只会穿给最偏心的 Master 一个人偷偷看咯~♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "嘴上占尽便宜，到时候最不肯让步的明明就是你吧。",
+      "char": "c002_01",
+      "speaker": "same",
+      "facial": "pretense"
+    },
+    "81": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

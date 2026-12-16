@@ -1,0 +1,1374 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "我回来了.",
+      "background": "bg423_f",
+      "bgm": "14",
+      "char": "c503_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "来了?我赶走了那个叫雪熙的人.",
+      "char": "c504_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "被赶走了...?怎么...",
+      "char": "c503_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "说来话长.啊,然后我决定了.",
+      "char": "c504_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "到那个海岸边的小镇上建一个新秘密基地吧.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "<color=808080>(怎么回事?只要和莎曼签约成功\\</color><color=808080>就多亏了感恩... 太好了.呼呼…)</color>",
+      "char": "c503_01",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "dark"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "是个好主意.小姐.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "啊哈哈.事情是不是一下子就解决了?\\没意思.噗哈哈.",
+      "char": "c504_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "<color=808080>(糊涂东西.啧.)</color>",
+      "char": "c503_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt",
+      "screen_effect": "dark"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "都是小姐的能力.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "噗,但是福尔基斯?",
+      "char": "c504_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "啊,我打听了一下村里还有一个莎曼\\所以处理完莎曼在祠堂里等着.",
+      "char": "c503_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "是么?太好了.\\在那边建个秘密基地就行了.",
+      "char": "c504_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "是的.小姐.",
+      "char": "c503_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "他一个人能处理莎曼吗?",
+      "char": "c504_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "别担心.即使办\\不到, 小姐也定下了那个地方为窝点",
+      "char": "c503_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "小姐去那儿有什么事\\不能做.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "噗哈哈.那倒是.\\哈~累了睡一会儿再动吧.",
+      "char": "c504_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "是.",
+      "char": "c503_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "<color=808080>(赞德拉甘塔由福尔基斯处理,我只要处理好福尔基斯\\</color><color=808080>我的计划大概能完成.呼呼…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt",
+      "screen_effect": "dark"
+    },
+    "22": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "longer_1s"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "<b>《几日后》</b>",
+      "background": "bg431_f",
+      "bgm": "9",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "啊~好无聊…、、祠堂里的酒缸都空了,现在干什么呢...",
+      "char": "c507_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "……\\……",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "enter_from_left_fast"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "嗯?来了吗?\\今天怎么来得这么晚~",
+      "char": "c507_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "你的Master好像抛弃了你.\\被关在这里几天都杳无音信.",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "切.连产生感情的时间都没有的人.",
+      "char": "c507_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sigh"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "...情?即使和他们在一起很久,恶魔之类的人\\也不会有那种感情.你只是个败兵.",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "我太无聊了…\\你知道被关在这里有多郁闷吗?",
+      "char": "c507_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "虽然村民们还没有去找雪熙,\\但很快就会去找雪熙的.",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "那时会有很多人来到祠堂.\\然后那天是你的最后一天.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "你要杀我?\\说谎.要杀的话早就杀了吧~",
+      "char": "c507_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "不能就这么杀了我吧?\\虽然如此,但我出生在这个村子的万神那里.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "只是现在而已.\\我救了你,还得有你的事要做.",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "知道了.那能不能让他们\\去拿点酒啊?",
+      "char": "c507_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "哈…",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "<color=808080>(那语气… 真的很碍眼.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "<color=808080>(再加上是雪熙出生的天子,)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "<color=808080>(和我见过的天子不一样\\</color><color=808080>酒量还不错.能感受到味道吗.）</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "<color=808080>(反正出问题的时候不累\\</color><color=808080>有办法勾引是好的吧.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "走了.\\老实待着.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "after_effect": "go_to_left_point"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "啊呀…!再等一会儿~!\\我说!喂!",
+      "char": "c507_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sigh",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "44": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "你有听到那个传闻么?",
+      "background": "bg430_f",
+      "bgm": "142",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "什么？",
+      "char": "none",
+      "speaker": "people1",
+      "speaker_icon": "scenario_icon_44",
+      "pos": "center"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "雪熙菩萨最终还是逃跑了,\\我就知道会这样.",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "不会吧…只是暂时去哪里了吧.",
+      "char": "none",
+      "speaker": "people1",
+      "speaker_icon": "scenario_icon_44",
+      "pos": "center"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "大祭开始了,如果看不到万神就逃跑了!\\还有前几天在村子外围的酒吧见过,",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "喝得酩酊大醉,和某个女人说话.\\问能不能,让她离开岛...",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "哎呀,所以真的离开了吗?",
+      "char": "none",
+      "speaker": "people1",
+      "speaker_icon": "scenario_icon_44",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "听说有人马上就离开了酒馆,\\但是也有人说有点苦恼.",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "反正到现在还没有出现...",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "咳嗯...",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "村,村长...!",
+      "char": "none",
+      "speaker": "people1",
+      "speaker_icon": "scenario_icon_44",
+      "pos": "center"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "村里有很多人在听.\\大家小心说话.",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "知道了!",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "那不要在这里喋喋不休,去\\帮忙做点料理吧.",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "知道了!",
+      "char": "none",
+      "speaker": "people1",
+      "speaker_icon": "scenario_icon_44",
+      "pos": "center"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "村长,您好.\\一晚上没什么事吗?",
+      "bgm": "42",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "before_effect": "enter_from_left_fast"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "您来了啊,村长.",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "比起担心大祭典\\正在顺利进行.",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "真是万幸.\\神妈妈说什么时候回来呢.",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "64": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "<b>《与福尔基斯的战斗结束后》</b>",
+      "background": "bg432_f",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "gray"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "这座祠堂以后会成为你的监狱,\\会成为你的坟墓.",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "但现在还不是时候.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "好吧, 好吧.算了.",
+      "char": "c507_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sigh"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "不管怎样我们两个都如愿以偿了,\\没什么可看的了吧?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sigh"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "啊吼,天气这么热还是喝点酒吧.\\那你要么守护村子,要么去找恶魔杀了他…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "总之辛苦你了!加油!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "哈啊……",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "<color=808080>(那个态度… 真是不满意.\\</color><color=808080>要用更强力的咒术吗…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "<color=808080>(不对.咒术太强的话不该把恶魔\\</color><color=808080>拉进来.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "<color=808080>(触动了像飞蛾一样的恶魔们的心\\</color><color=808080>没好处.现在还需要集中力量.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "但是,用这种方式结算\\是不是太旧了?",
+      "char": "c507_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "麻烦的结界是什么…\\我一开始就不想从这里出去.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "再加上这样麻酥酥的程度的话,恶魔一次\\就可以突破了…不要白费力气了~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "<color=808080>(在人类眼里看不到那个麻烦的家伙.\\</color><color=808080>应该认为是万幸吗.)</color>",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "将,将军...!这都是怎么回事?这些果实\\都是什么,为什么祠堂里的树都是湿的?",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "…村子可能会很危险.",
+      "bgm": "144",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "嗯?雪熙宝杀大人菩萨,\\雪熙菩萨在哪里…?",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "…...\\请呼唤神母.",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "84": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "听说女儿出家了,一回来就\\一起来.",
+      "background": "bg430_f",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "原来如此.进来的路很危险\\请告诉我要特别小.",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "现在我们小区也铺上了道路\\没有那么危险了.",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "不是那种危险.请告诉村民们\\也要小心陌生人.",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "会有什么事吗.\\请不要太担心.",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "更让人担心的是雪熙菩萨.\\村里的人之间逃跑的传闻...",
+      "char": "none",
+      "speaker": "village_head",
+      "speaker_icon": "scenario_icon_42",
+      "pos": "center"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "<color=808080>(如果雪熙和恶魔签约的事实被曝光的话\\</color><color=808080>会有更大的混乱.)</color>",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "<color=808080>(而且还是我的推测… 不确定…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "是个无处可去的孩子,\\只是去兜风而已.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "我会在村子内外寻找的.\\请不要太担心.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "95": {
+      "type": "talk",
+      "dialogue": "雪熙菩萨不见了还那么笑,\\是不是太奇怪了?",
+      "char": "none",
+      "speaker": "people1",
+      "speaker_icon": "scenario_icon_44",
+      "pos": "center"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "难道…难道?",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "97": {
+      "type": "talk",
+      "dialogue": "哎,即便如此也不知道我们接受的恩惠\\会这样吗?",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "98": {
+      "type": "talk",
+      "dialogue": "和雪熙菩萨天天吵架啊.",
+      "char": "none",
+      "speaker": "people1",
+      "speaker_icon": "scenario_icon_44",
+      "pos": "center"
+    },
+    "99": {
+      "type": "talk",
+      "dialogue": "嗯…我虽然不喜欢雪熙菩萨,\\但如果在我们村对雪熙菩萨造成伤害的话",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "100": {
+      "type": "talk",
+      "dialogue": "再也不能踏进这个村子了.\\没地方可去的那人会那么做吗?",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center"
+    },
+    "101": {
+      "type": "talk",
+      "dialogue": "也有人说为什么不能收留黑头野兽.\\你知道吗?想一个人占领这个村子...",
+      "char": "none",
+      "speaker": "people1",
+      "speaker_icon": "scenario_icon_44",
+      "pos": "center"
+    },
+    "102": {
+      "type": "talk",
+      "dialogue": "……\\……",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "103": {
+      "type": "talk",
+      "dialogue": "应该能听到吧.安静.",
+      "char": "none",
+      "speaker": "people2",
+      "speaker_icon": "scenario_icon_45",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "104": {
+      "type": "talk",
+      "dialogue": "<color=808080>(…对于村民来说雪熙只是单纯的巫婆\\</color><color=808080>那以上的存在.)</color>",
+      "char": "c508_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "105": {
+      "type": "talk",
+      "dialogue": "<color=808080>(就算是有名无实的人为了村子里人的安定\\</color><color=808080>须知之者.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "106": {
+      "type": "talk",
+      "dialogue": "<color=808080>(神妈妈回来的话就去找雪熙\\</color><color=808080>去村子外围看看.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "107": {
+      "type": "curtain",
+      "background": "bg053_f",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "hold": "longest_2s"
+    },
+    "108": {
+      "type": "talk",
+      "dialogue": "<b>《全国灵魂罗曼联合会活动现场》</b>",
+      "background": "bg091_f",
+      "bgm": "14",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center"
+    },
+    "109": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "sound": "sfx_Incoming_call",
+      "timeout_forced": "longest_3s"
+    },
+    "110": {
+      "type": "talk",
+      "dialogue": "为什么又.",
+      "char": "c318_00",
+      "speaker": "Bari_contractor",
+      "pos": "center"
+    },
+    "111": {
+      "type": "talk",
+      "dialogue": "放假了不在家呆一会儿,\\你老去哪儿?",
+      "char": "none",
+      "speaker": "Bari_contractor_mom",
+      "speaker_icon": "scenario_icon_43",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "112": {
+      "type": "talk",
+      "dialogue": "因为今天有社团活动.\\我马上就去.",
+      "char": "c318_00",
+      "speaker": "Bari_contractor",
+      "pos": "center",
+      "facial": "sigh"
+    },
+    "113": {
+      "type": "talk",
+      "dialogue": "回来后得跟妈妈去个地方.",
+      "char": "none",
+      "speaker": "Bari_contractor_mom",
+      "speaker_icon": "scenario_icon_43",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "114": {
+      "type": "talk",
+      "dialogue": "哪儿?",
+      "char": "c318_00",
+      "speaker": "Bari_contractor",
+      "pos": "center"
+    },
+    "115": {
+      "type": "talk",
+      "dialogue": "我要去找雪熙.\\好像有事.",
+      "char": "none",
+      "speaker": "Bari_contractor_mom",
+      "speaker_icon": "scenario_icon_43",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "116": {
+      "type": "talk",
+      "dialogue": "去那个偏僻的地方?\\要去的话妈妈一个人去.我不去.",
+      "char": "c318_00",
+      "speaker": "Bari_contractor",
+      "pos": "center",
+      "facial": "confused"
+    },
+    "117": {
+      "type": "talk",
+      "dialogue": "你要一个人在祠堂里吗?\\不行.",
+      "char": "none",
+      "speaker": "Bari_contractor_mom",
+      "speaker_icon": "scenario_icon_43",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "118": {
+      "type": "talk",
+      "dialogue": "我去一会儿就回来,你来收拾行李吧.",
+      "char": "none",
+      "speaker": "Bari_contractor_mom",
+      "speaker_icon": "scenario_icon_43",
+      "pos": "center",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "119": {
+      "type": "talk",
+      "dialogue": "啊~妈妈!\\呃…挂了…",
+      "char": "c318_00",
+      "speaker": "Bari_contractor",
+      "pos": "center",
+      "facial": "irritation"
+    },
+    "120": {
+      "type": "talk",
+      "dialogue": "欢迎光临…用塔罗牌帮你看恋爱运气…\\欢迎光临…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky",
+      "before_effect": "enter_from_left_fast"
+    },
+    "121": {
+      "type": "talk",
+      "dialogue": "喂!",
+      "char": "c318_00",
+      "speaker": "Bari_contractor",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation"
+    },
+    "122": {
+      "type": "talk",
+      "dialogue": "为什么…我现在真的在尽力\\宣传中…?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "123": {
+      "type": "talk",
+      "dialogue": "不是那个意思,\\你到底什么时候介绍那位?",
+      "char": "c318_00",
+      "speaker": "Bari_contractor",
+      "pos": "right"
+    },
+    "124": {
+      "type": "talk",
+      "dialogue": "那个…虽然说今天会来...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "125": {
+      "type": "talk",
+      "dialogue": "我从明天开始到假期结束为止\\好像要下乡了.",
+      "char": "c318_00",
+      "speaker": "Bari_contractor",
+      "pos": "right",
+      "facial": "sigh"
+    },
+    "126": {
+      "type": "talk",
+      "dialogue": "今天一定要来.\\打电话看看.",
+      "char": "keep",
+      "speaker": "Bari_contractor",
+      "pos": "right"
+    },
+    "127": {
+      "type": "talk",
+      "dialogue": "呃…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "128": {
+      "type": "talk",
+      "dialogue": "我会替你接电话的,\\你快联系.",
+      "char": "c318_00",
+      "speaker": "Bari_contractor",
+      "pos": "right"
+    },
+    "129": {
+      "type": "talk",
+      "dialogue": "如果你不介绍她,",
+      "char": "keep",
+      "speaker": "Bari_contractor",
+      "pos": "right"
+    },
+    "130": {
+      "type": "talk",
+      "dialogue": "接收申请栏上写上你的名字!\\那你知道成为情侣之前不能回家吧?",
+      "char": "keep",
+      "speaker": "Bari_contractor",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation"
+    },
+    "131": {
+      "type": "talk",
+      "dialogue": "呃...知道了...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "132": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "sound": "sfx_phonevib_long",
+      "timeout_forced": "longest_3s"
+    },
+    "133": {
+      "type": "talk",
+      "dialogue": "拜托...接啊...拜托...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "134": {
+      "type": "talk",
+      "dialogue": "小Master~♡电话要着火了~",
+      "bgm": "31",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "pretense",
+      "before_effect": "enter_from_right_fast"
+    },
+    "135": {
+      "type": "talk",
+      "dialogue": "莫娜啊~!\\原来你来了,丽莎!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "136": {
+      "type": "talk",
+      "dialogue": "哎呀,那么想见我吗?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "137": {
+      "type": "talk",
+      "dialogue": "什么想见啊.又为了让我一个人做而推卸责任\\是怕你不来才这样的吧…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "138": {
+      "type": "talk",
+      "dialogue": "这是我组织的社团活动,当然要来了.\\为什么会这么伤心呢?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "139": {
+      "type": "talk",
+      "dialogue": "对Master感兴趣的女学生\\让我介绍莫娜.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense"
+    },
+    "140": {
+      "type": "talk",
+      "dialogue": "如果Master接到难以拒绝的请求\\会不会很难过?不像恶魔一样.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "141": {
+      "type": "talk",
+      "dialogue": "呃…好久没见了,怎么了…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "142": {
+      "type": "talk",
+      "dialogue": "哎呀,Master终于也成了\\柔软的校园情侣了吗~?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "pretense"
+    },
+    "143": {
+      "type": "talk",
+      "dialogue": "和那个学生签约了吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "144": {
+      "type": "talk",
+      "dialogue": "贝尔德莱你只想和我签约吗..",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "145": {
+      "type": "talk",
+      "dialogue": "呼呼…\\这就是Master上大学的原因~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "146": {
+      "type": "talk",
+      "dialogue": "所以...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "147": {
+      "type": "talk",
+      "dialogue": "不行~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "teach"
+    },
+    "148": {
+      "type": "talk",
+      "dialogue": "我会说什么!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "before_effect": "none"
+    },
+    "149": {
+      "type": "talk",
+      "dialogue": "《现在已经签了一定程度的合约,回去的话\\不行吗?》这样说来着啊~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "150": {
+      "type": "talk",
+      "dialogue": "呃...被发现了...",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "151": {
+      "type": "talk",
+      "dialogue": "莫娜,我觉得Master不上大学\\比较好.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "152": {
+      "type": "talk",
+      "dialogue": "真的?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "153": {
+      "type": "talk",
+      "dialogue": "哎呀,怎么回事.\\丽莎站在Master这边...",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "154": {
+      "type": "talk",
+      "dialogue": "不是那样的.之前的情况大概是通过阿尔夫\\听说的.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "155": {
+      "type": "talk",
+      "dialogue": "啊哈哈...是,是吗...?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "pretense"
+    },
+    "156": {
+      "type": "talk",
+      "dialogue": "再加上首都大学的灵魂浪漫有可能是\\萨满教研究所.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "157": {
+      "type": "talk",
+      "dialogue": "啊…那个也听到了啊.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah"
+    },
+    "158": {
+      "type": "talk",
+      "dialogue": "因为有千太阳教授,所以我们\\非常放心.这是我们不细心的错误.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "159": {
+      "type": "talk",
+      "dialogue": "呃...嗯…不应该那么道歉的…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "160": {
+      "type": "talk",
+      "dialogue": "呼…总之短期内学校还是\\休学比较好~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sigh"
+    },
+    "161": {
+      "type": "talk",
+      "dialogue": "那我现在可以不去学校了吗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "162": {
+      "type": "talk",
+      "dialogue": "是的.但是在结束周边整理之前\\应该留在这里.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "163": {
+      "type": "talk",
+      "dialogue": "整理周边?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "164": {
+      "type": "talk",
+      "dialogue": "知道Master身份的\\人类.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "165": {
+      "type": "talk",
+      "dialogue": "知道Master身份的人类?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "confused"
+    },
+    "166": {
+      "type": "talk",
+      "dialogue": "据阿尔夫说大学里有一群人用胡萝卜召唤\\Master.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation"
+    },
+    "167": {
+      "type": "talk",
+      "dialogue": "哎呀,捣蛋鬼小大小姐~到底我们不在的\\这段时间在做什么呢~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "pretense"
+    },
+    "168": {
+      "type": "talk",
+      "dialogue": "今天再签10份契约吧~!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "teach"
+    },
+    "169": {
+      "type": "talk",
+      "dialogue": "啊...！不行…!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none"
+    },
+    "170": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    }
+  }
+}

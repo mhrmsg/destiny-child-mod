@@ -1,0 +1,499 @@
+{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "锡安啊─!",
+      "background": "bg176_f",
+      "bgm": "28",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "shake"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "欢迎观临~!",
+      "char": "c152_00",
+      "speaker": "same_full",
+      "pos": "left"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "门推轻点儿行不行，再这么毛毛躁躁的，小心又把橱窗摆件撞倒了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "before_effect": "none"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "咦！亲爱的 Master 居然本尊就在这里呀？！太巧了吧——",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "twinkle"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "不然呢，我刚才一直坐在窗边喝水呢，是你风风火火没看清。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "少责备人家嘛，我有超级重磅的心动好消息要第一时间汇报哦~！",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "行，看在你这么兴奋的份上，坐下来慢慢说。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "那个……上个月新开的滨海乐园泳池，我不是一直蹲点琢磨怎么邂逅最心仪的同伴嘛……\\其实我早就彻底锁定目标啦！",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "锁、锁定心动目标……？莫非是要去约会吗……",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center",
+      "facial": "surprise"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "嗯，听她铺垫，估计又是憋了个大胆出游计划。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "那个人长得超——帅气的，性格还特别沉稳温柔、超宠着天子……嘿嘿，简直越看越心动呢♡",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "哦？听这形容标准倒是挺高，总算学会看清真正靠谱的对象了？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "那当然！为了这个周末能顺顺利利达成理想约会目标，我连穿搭行程都暗暗预演好几遍了！",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "况且那位大人物平时人气超高、身边老是围着一大群风格各异的美女们……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "一不小心稍微偷懒不黏紧一点的话，注意力就要被别的丫头片子抢走咯！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "所以绝对不能白白等着排队，必须趁这周主动发起海滨单独约会攻势试探真心才行对不对？！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "tempt"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "要是能亲自把人拐到海边独处一天……怎么想都是稳赚不赔吧！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "哼哼，我这回势在必得！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "听上去劲头倒是十足，祝你这周末顺顺利利约到人咯？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "那还用说！正因为这个周末就是决胜日——我急需能一举拿捏住 Master 目光的必胜夏装，特地拉着锡安替我把把关呀！",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "shy",
+      "distance": "near"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "……等会儿。你口中那个颜值出众、人气高到要防着情敌抢走的周末约会对象……难不成是指我吗？！",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "诶呀？怎么突然自己反应过来还脸红了呀……平时明明装得那么沉着呢♡",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "facial": "tempt"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "少拿我打趣，真约这周末的话可别挑些太危险的地方。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "就选择一个适合约会环境的衣服就行了吧?",
+      "char": "c152_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "行吧，既然后天我也正好闲着……说吧，你想约我去哪片海滩？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "果然还是要约在夕阳洒满水面的私人蔚蓝海湾呀~！",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "海边夜风挺凉的……若是要一直待到傍晚散步，晚间搭配的层次感可马虎不得呀。",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "嗯?",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "啊, 对不起.\\实际上我一直在做时尚有关的工作…",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "虽然算不上造型师…",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "我倒是可以\\给你一些建议.",
+      "char": "keep",
+      "speaker": "same_full"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "真的吗?你真的在做时尚方面的工作?",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "太帅了─!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "你真是个绝世气质大美人！身段高挑穿什么都像时装杂志封面！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "twinkle"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "能听到专家的指教\\我真是太高兴了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "那就拜托你了─!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "当然。我帮你.",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "毕竟换作谁想要向最心仪的那个人倾诉心动……都会想把最好看的一面展现出来吧。",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "center",
+      "facial": "shy"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "原来如此.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "当然.嗯，我是奈斯.",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "我叫凯瑟琳.",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "凯瑟琳─ 这名字真好听─",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "谢谢…",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "啊, 对了.我问过你约会时间吧?",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "我可是早早就计划好了：白天牵手逛街买甜品，傍晚去沙滩吹海风听浪声——",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "这挺好的.",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "如果时机成熟，倒是可以去海里…",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "海里…?\\你想在晚上在海里游泳?",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "喂喂，不许私自加什么深海潜水环节啊，夜里下海太危险了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "你，绝对不能做那些事!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "为什么─?夜海多漂亮哦─ 闪亮闪亮的…",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "普通人在黑暗海况下容易呛水着凉，好好在沙滩上陪我走走不就够浪漫了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "真好……从清晨一直并肩散步到星月垂落海面……（悄悄心动了呢）",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center",
+      "facial": "shy"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "若、若是换这套清凉优雅的长裙配披肩，您觉得……Master 会不会觉得心动呢……？",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "center",
+      "facial": "shy"
+    },
+    "55": {
+      "type": "curtain",
+      "background": "keep",
+      "bgm": "keep",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "现在这种风格跟这个道具\\倒是蛮配的…",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "今年很流行这个颜色.\\这个道具怎么样?",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "哇─!真漂亮!",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "你没事吧?",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "决定好了！！这身绝对能让我最爱慕的 Master 移不开视线一天一夜♡",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy",
+      "distance": "near"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "希望周末的天气能好一些.",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "额─ 要是下雨了，全身都会湿透\\那还不如直接泡水里了...",
+      "char": "c158_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "嗯?",
+      "char": "c420_01",
+      "speaker": "same_full",
+      "pos": "center"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "放心吧，只要你想去，周末的天空我替你守着放晴就是。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "65": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

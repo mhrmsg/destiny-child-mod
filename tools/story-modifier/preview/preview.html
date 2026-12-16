@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天命之子 · ML 剧情与演出独立沙盒预览工坊</title>
+<style>
+  :root {
+    --bg: #0b0a10;
+    --panel: #13121b;
+    --panel-2: #191824;
+    --border: rgba(230, 185, 92, 0.24);
+    --border-strong: rgba(230, 185, 92, 0.55);
+    --gold: #e6b95c;
+    --gold-soft: #f5d88b;
+    --rose: #f472b6;
+    --crimson: #ef4444;
+    --emerald: #34d399;
+    --cyan: #38bdf8;
+    --violet: #a78bfa;
+    --text: #f3f1f7;
+    --muted: #9893ab;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top right, #1d152e 0%, #0b0a10 55%);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: rgba(15, 14, 22, 0.94);
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #e6b95c, #b7791f);
+    color: #140f06;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-soft);
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--emerald);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: rgba(52, 211, 153, 0.08);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+  }
+  .tab-btn {
+    background: var(--panel-2);
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--border); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(230,185,92,0.22), rgba(230,185,92,0.08));
+    color: var(--gold-soft);
+    border-color: var(--border-strong);
+    box-shadow: 0 0 14px rgba(230,185,92,0.14);
+  }
+  .header-stats {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .stat-pill b { color: var(--gold); }
+
+  /* Main layout */
+  .layout {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+  }
+  aside {
+    width: 320px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+  .side-filters {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .side-pills {
+    display: flex;
+    gap: 5px;
+  }
+  .side-pill {
+    flex: 1;
+    background: var(--panel-2);
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 5px 4px;
+    font-size: 11px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .side-pill.active {
+    background: rgba(230,185,92,0.18);
+    color: var(--gold-soft);
+    border-color: var(--border-strong);
+    font-weight: 700;
+  }
+  .search-input {
+    width: 100%;
+    background: #0e0d14;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 7px 10px;
+    font-size: 12px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--gold); }
+  .script-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 8px;
+  }
+  .script-item {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    margin-bottom: 5px;
+    background: rgba(255,255,255,0.02);
+    transition: all 0.14s ease;
+  }
+  .script-item:hover { background: rgba(230,185,92,0.07); border-color: rgba(230,185,92,0.2); }
+  .script-item.active {
+    background: rgba(230,185,92,0.14);
+    border-color: var(--border-strong);
+  }
+  .script-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .idx-tag { font-size: 11px; color: var(--gold); font-weight: 700; }
+  .badge {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .badge-branch { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; border: 1px solid rgba(244,114,182,0.4); }
+  .badge-tiera { background: rgba(230, 185, 92, 0.18); color: var(--gold-soft); border: 1px solid rgba(230,185,92,0.35); }
+  .badge-tierb { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+  .script-title { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .script-chars { font-size: 11px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Workspace */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px 16px;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .view-panel { display: none; flex: 1; flex-direction: column; min-height: 0; gap: 10px; }
+  .view-panel.active { display: flex; }
+
+  /* Toolbar above theater */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    flex-shrink: 0;
+  }
+  .script-head-info { display: flex; flex-direction: column; gap: 2px; max-width: 55%; }
+  .script-head-title { font-size: 15px; font-weight: 700; color: var(--gold-soft); }
+  .script-head-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .mode-switch {
+    display: inline-flex;
+    background: #0d0c13;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 4px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mode-btn.active.orig { background: rgba(239,68,68,0.22); color: #fca5a5; }
+  .mode-btn.active.ml { background: linear-gradient(135deg, rgba(230,185,92,0.34), rgba(52,211,153,0.2)); color: var(--gold-soft); }
+
+  /* Theater viewport */
+  .theater-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: #07060b;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .stage-viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: #09080f;
+  }
+  .stage-bg {
+    position: absolute;
+    inset: -12px;
+    width: calc(100% + 24px);
+    height: calc(100% + 24px);
+    object-fit: cover;
+    transition: filter 0.35s ease, transform 0.35s ease, opacity 0.3s ease;
+    opacity: 0.72;
+  }
+  .stage-bg.fx-dark { filter: brightness(0.45) contrast(1.1); }
+  .stage-bg.fx-gray { filter: grayscale(0.92) brightness(0.75); }
+  .stage-viewport.fx-shake { animation: shakeAnim 0.42s ease; }
+  @keyframes shakeAnim {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-8px, 4px); }
+    40% { transform: translate(8px, -4px); }
+    60% { transform: translate(-6px, -3px); }
+    80% { transform: translate(5px, 3px); }
+  }
+  .stage-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8,7,14,0.35) 0%, rgba(8,7,14,0.12) 45%, rgba(8,7,14,0.85) 100%);
+    pointer-events: none;
+  }
+
+  /* Telemetry HUD top of stage */
+  .stage-hud {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .hud-group { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+  .hud-pill {
+    background: rgba(12, 11, 18, 0.84);
+    border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(6px);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 11px;
+    color: var(--text);
+  }
+  .hud-pill.gold { border-color: var(--border-strong); color: var(--gold-soft); }
+  .hud-pill.changed { border-color: rgba(52,211,153,0.55); color: var(--emerald); background: rgba(16, 40, 32, 0.85); }
+
+  /* Character Stage Slots */
+  .stage-slots {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: end;
+    padding: 42px 24px 12px;
+    gap: 16px;
+    pointer-events: none;
+  }
+  .char-slot {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 100%;
+    transition: transform 0.36s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.28s ease;
+  }
+  .char-card {
+    pointer-events: auto;
+    width: 245px;
+    max-width: 100%;
+    background: linear-gradient(160deg, rgba(27,24,40,0.92), rgba(14,13,20,0.95));
+    border: 2px solid rgba(255,255,255,0.14);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .char-card.active-speaker {
+    border-color: var(--gold);
+    box-shadow: 0 0 28px rgba(230, 185, 92, 0.28);
+  }
+  .char-card.dimmed { opacity: 0.45; transform: scale(0.92); }
+  /* Distance zoom scales */
+  .dist-far .char-card.active-speaker { transform: scale(0.82); }
+  .dist-normal .char-card.active-speaker { transform: scale(1.0); }
+  .dist-near .char-card.active-speaker { transform: scale(1.13) translateY(-6px); }
+  .dist-face .char-card.active-speaker { transform: scale(1.24) translateY(-10px); border-color: #f472b6; box-shadow: 0 0 34px rgba(244,114,182,0.34); }
+  .dist-toonear .char-card.active-speaker { transform: scale(1.33) translateY(-14px); border-color: #fb7185; box-shadow: 0 0 42px rgba(251,113,133,0.42); }
+
+  .char-role-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .role-mc_male { background: rgba(230,185,92,0.22); color: var(--gold-soft); border: 1px solid var(--gold); }
+  .role-swapped_female { background: rgba(167,139,250,0.22); color: #ddd6fe; border: 1px solid var(--violet); }
+  .role-female { background: rgba(56,189,248,0.18); color: #bae6fd; border: 1px solid var(--cyan); }
+  .role-npc { background: rgba(148,163,184,0.18); color: #cbd5e1; border: 1px solid #64748b; }
+
+  .char-name-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .char-name { font-size: 16px; font-weight: 800; color: #fff; }
+  .char-id { font-size: 11px; color: var(--muted); font-family: monospace; }
+  .char-skin { font-size: 11px; color: var(--gold); margin-top: 2px; }
+  .char-persona { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.4; max-height: 48px; overflow: hidden; }
+  .char-staging-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .st-chip {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.07);
+    color: #e2e8f0;
+  }
+  .st-chip.facial-shy, .st-chip.facial-kiss { background: rgba(244,114,182,0.24); color: #fbcfe8; border: 1px solid rgba(244,114,182,0.45); }
+  .st-chip.facial-serious, .st-chip.facial-smile, .st-chip.facial-joy, .st-chip.facial-twinkle { background: rgba(230,185,92,0.22); color: #fde68a; border: 1px solid rgba(230,185,92,0.4); }
+  .st-chip.facial-tempt { background: rgba(167,139,250,0.26); color: #e9d5ff; border: 1px solid rgba(167,139,250,0.5); }
+  .st-chip.facial-cry, .st-chip.facial-pain, .st-chip.facial-shock, .st-chip.facial-unfair { background: rgba(239,68,68,0.24); color: #fecaca; border: 1px solid rgba(239,68,68,0.45); }
+
+  /* Branch overlay */
+  .branch-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 6, 12, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 12;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+  }
+  .branch-overlay.active { display: flex; }
+  .branch-header { font-size: 14px; color: var(--gold-soft); font-weight: 700; letter-spacing: 0.5px; }
+  .branch-choice {
+    width: min(640px, 92%);
+    background: linear-gradient(135deg, rgba(34,27,54,0.96), rgba(20,17,30,0.96));
+    border: 2px solid var(--border-strong);
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .branch-choice:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, rgba(230,185,92,0.28), rgba(244,114,182,0.2));
+    border-color: #f9a8d4;
+  }
+
+  /* Dialogue Box */
+  .dialogue-box {
+    background: rgba(14, 13, 21, 0.96);
+    border-top: 2px solid var(--border-strong);
+    padding: 14px 20px 16px;
+    flex-shrink: 0;
+    min-height: 142px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .dlg-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .speaker-plate {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, rgba(230,185,92,0.24), transparent);
+    border-left: 4px solid var(--gold);
+    padding: 4px 14px 4px 10px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gold-soft);
+  }
+  .dlg-text {
+    font-size: 17px;
+    line-height: 1.65;
+    color: #f8f7fb;
+    min-height: 54px;
+  }
+  .dlg-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ctrl-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .btn {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--gold); color: var(--gold-soft); }
+  .btn.primary {
+    background: linear-gradient(135deg, #e6b95c, #c58f2e);
+    color: #161005;
+    border-color: #f5d88b;
+    font-weight: 800;
+  }
+  .phase-pill {
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .phase-pill.active { color: var(--gold-soft); border-color: var(--gold); background: rgba(230,185,92,0.16); }
+
+  /* Diff View & Locale View */
+  .scroll-card {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .diff-row {
+    display: grid;
+    grid-template-columns: 78px 1fr 1fr;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 10px 6px;
+    align-items: start;
+  }
+  .diff-row.is-changed { background: rgba(52, 211, 153, 0.04); }
+  .diff-key { font-size: 12px; font-weight: 700; color: var(--gold); font-family: monospace; }
+  .diff-cell {
+    background: rgba(9, 8, 15, 0.65);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .diff-cell.orig-changed { border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.05); }
+  .diff-cell.ml-changed { border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.06); }
+  .diff-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .mini-tag { font-size: 10px; padding: 1px 6px; border-radius: 4px; background: rgba(255,255,255,0.08); color: var(--muted); }
+  .mini-tag.mod { background: rgba(230,185,92,0.22); color: var(--gold-soft); }
+
+  .locale-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    flex-wrap: wrap;
+  }
+  select.select-box {
+    background: #0e0d14;
+    border: 1px solid rgba(255,255,255,0.14);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">ML SANDBOX</span>
+    <div>
+      <div class="brand-title">《天命之子》ML 剧情与演出导演重制预览工坊</div>
+    </div>
+    <span class="brand-sub">现网只读隔离 · 沙盒预览</span>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('theater')">🎭 剧场演出模式</button>
+    <button class="tab-btn" onclick="switchTab('diff')">⚡ 逐句 & 演出 Diff</button>
+    <button class="tab-btn" onclick="switchTab('locale')">📜 Locale 文本对照</button>
+  </div>
+  <div class="header-stats" id="headerStats">加载中...</div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="side-filters">
+      <div class="side-pills">
+        <button class="side-pill active" id="pillA" onclick="setListMode('A')">⭐ Tier A 精修</button>
+        <button class="side-pill" id="pillB" onclick="setListMode('B')">✨ Tier B 高改</button>
+        <button class="side-pill" id="pillALL" onclick="setListMode('ALL')">🔍 全部 3754</button>
+      </div>
+      <input class="search-input" id="searchBox" placeholder="搜索序号(如233/39)/角色(弗雷/洛奇)/台词..." oninput="onSearchInput()">
+    </div>
+    <div class="script-list" id="scriptList"></div>
+  </aside>
+
+  <main>
+    <!-- Tab 1: Visual Novel Player -->
+    <section class="view-panel active" id="view-theater">
+      <div class="toolbar">
+        <div class="script-head-info">
+          <div class="script-head-title" id="theaterTitle">选择左侧脚本开始播放</div>
+          <div class="script-head-sub" id="theaterSummary"></div>
+        </div>
+        <div class="mode-switch">
+          <button class="mode-btn orig" id="btnModeOrig" onclick="setPlayVersion('orig')">原版演出</button>
+          <button class="mode-btn active ml" id="btnModeMl" onclick="setPlayVersion('ml')">ML 导演重制版</button>
+        </div>
+      </div>
+
+      <div class="theater-wrap">
+        <div class="stage-viewport" id="stageViewport">
+          <img class="stage-bg" id="stageBg" src="/bg/bg089_f" alt="bg">
+          <div class="stage-scrim"></div>
+
+          <div class="stage-hud">
+            <div class="hud-group" id="hudLeft"></div>
+            <div class="hud-group" id="hudRight"></div>
+          </div>
+
+          <div class="stage-slots" id="stageSlots">
+            <div class="char-slot" id="slot-left"></div>
+            <div class="char-slot" id="slot-center"></div>
+            <div class="char-slot" id="slot-right"></div>
+          </div>
+
+          <div class="branch-overlay" id="branchOverlay">
+            <div class="branch-header">✨ 原生剧情交互分支 · 请选择您的行动（支持 jump_phase 真实跳转）</div>
+            <div id="branchButtons" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;"></div>
+          </div>
+        </div>
+
+        <div class="dialogue-box">
+          <div class="dlg-top">
+            <div class="speaker-plate" id="speakerPlate">旁白</div>
+            <div class="ctrl-group" id="phasePills"></div>
+          </div>
+          <div class="dlg-text" id="dialogueText"></div>
+          <div class="dlg-controls">
+            <div class="ctrl-group">
+              <button class="btn" onclick="prevStep()">◀ 上一句</button>
+              <button class="btn primary" onclick="nextStep()">下一句 ▶</button>
+              <button class="btn" id="autoBtn" onclick="toggleAuto()">⏯ 自动播放</button>
+              <button class="btn" onclick="restartScript()">↺ 重置剧情</button>
+            </div>
+            <div class="ctrl-group" style="font-size:12px;color:var(--muted)" id="stepCounter">0 / 0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Script Diff -->
+    <section class="view-panel" id="view-diff">
+      <div class="toolbar">
+        <div class="script-head-info">
+          <div class="script-head-title" id="diffTitle">逐句台词与演出参数对照</div>
+          <div class="script-head-sub" id="diffSub"></div>
+        </div>
+        <div class="ctrl-group">
+          <label style="font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;">
+            <input type="checkbox" id="diffOnlyChanged" checked onchange="renderDiffView()"> 仅显示有改动的步骤（含台词/表情/镜头/震动/分支）
+          </label>
+        </div>
+      </div>
+      <div class="scroll-card" id="diffContainer"></div>
+    </section>
+
+    <!-- Tab 3: Locale Diffs -->
+    <section class="view-panel" id="view-locale">
+      <div class="locale-toolbar">
+        <select class="select-box" id="localeTableFilter" onchange="loadLocaleDiffs()">
+          <option value="ALL">全部已改造词表</option>
+          <option value="CHAT_">CHAT_ (角色战斗/契约/好感台词)</option>
+          <option value="CHAT_SPA_">CHAT_SPA_ (温泉纯爱互动)</option>
+          <option value="CHARACTER_PROFILE_DESC_">CHARACTER_PROFILE_DESC_ (档案传记)</option>
+          <option value="CHARACTER_NAME_SKIN_DESC">CHARACTER_NAME_ & 皮肤描述</option>
+          <option value="HECATE_BOOK">HECATE_BOOK (剧情图鉴摘要)</option>
+          <option value="CHARACTER_DESCRIPTION_">CHARACTER_DESCRIPTION_ (图鉴简述)</option>
+          <option value="SPEAKER_NAMES">SPEAKER_NAMES (说话者名称)</option>
+          <option value="HECATE_GROUP">HECATE_GROUP (章节名误译修复)</option>
+        </select>
+        <input class="search-input" style="max-width:340px;" id="localeSearchBox" placeholder="搜索 Key 或关键词（如 莱奥 / 弗雷 / Master / 2005）" oninput="loadLocaleDiffs()">
+        <span style="font-size:12px;color:var(--muted)" id="localeCountInfo"></span>
+      </div>
+      <div class="scroll-card" id="localeDiffContainer"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const STATE = {
+  bootstrap: null,
+  listMode: 'A',
+  currentIdx: 233,
+  pair: null,
+  version: 'ml',
+  phase: 'phase1',
+  stepPos: 0,
+  resolvedSteps: {},
+  autoTimer: null,
+};
+
+function escHtml(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderRichText(raw) {
+  if (!raw || raw === '\u3000') return '<span style="color:var(--muted)">（等待选项 / 无台词演出过渡）</span>';
+  let s = escHtml(raw).replace(/\\\\/g, '<br>').replace(/\\n/g, '<br>').replace(/\\/g, '<br>');
+  // Restore safe <b>, </b>, <color=XXXXXX>, </color>
+  s = s.replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>');
+  s = s.replace(/&lt;color=([0-9a-fA-F]{6,8})&gt;/g, (_, hex) => `<span style="color:#${hex.slice(0,6)}">`);
+  s = s.replace(/&lt;\/color&gt;/g, '</span>');
+  return s;
+}
+
+function resolveRoleDisplay(charCode, speakerKey) {
+  const b = STATE.bootstrap;
+  let charName = '';
+  let roleType = 'npc';
+  let skinName = '';
+  let persona = '';
+  if (charCode && charCode !== 'none') {
+    const base = charCode.split('_')[0];
+    const meta = b.role_meta[base] || {};
+    roleType = meta.role_type || 'female';
+    charName = meta.name || charCode;
+    skinName = b.skin_names[charCode] || '';
+    persona = meta.persona || '';
+  }
+  let displaySpeaker = '旁白';
+  if (speakerKey && speakerKey !== 'none') {
+    if (speakerKey === 'same' || speakerKey === 'same_full') {
+      displaySpeaker = charName || charCode || '旁白';
+    } else {
+      displaySpeaker = b.speaker_aliases[speakerKey] || speakerKey;
+    }
+  } else if (charName) {
+    displaySpeaker = charName;
+  }
+  return { charName, roleType, skinName, persona, displaySpeaker };
+}
+
+function roleLabelText(t) {
+  if (t === 'mc_male') return '唯一男主 · Master';
+  if (t === 'swapped_female') return '已性转女性化角色';
+  if (t === 'female') return '原版女性角色';
+  return 'NPC / 旁白';
+}
+
+function buildResolvedTimeline(doc) {
+  const res = {};
+  for (const [pName, pDict] of Object.entries(doc || {})) {
+    if (!pDict || typeof pDict !== 'object') continue;
+    const keys = Object.keys(pDict).sort((a, b) => Number(a) - Number(b));
+    let activeChar = 'none';
+    let activeBg = 'bg089_f';
+    let activeBgm = '9';
+    let activePos = 'center';
+    let activeFacial = 'idle';
+    let activeDist = 'normal';
+    const arr = [];
+    for (const k of keys) {
+      const a = pDict[k];
+      if (!a || typeof a !== 'object') continue;
+      if (a.background && a.background !== 'keep' && a.background !== 'back') activeBg = a.background;
+      if (a.bgm && a.bgm !== 'keep' && a.bgm !== '100') activeBgm = a.bgm;
+      if (a.type === 'talk') {
+        const ch = a.char || 'none';
+        if (ch !== 'keep') {
+          activeChar = ch;
+          activeFacial = a.facial || 'idle';
+        } else if (a.facial) {
+          activeFacial = a.facial;
+        }
+        if (a.pos) activePos = a.pos;
+        if (a.distance) activeDist = a.distance;
+        arr.push({
+          stepKey: k,
+          raw: a,
+          type: 'talk',
+          char: activeChar,
+          speaker: a.speaker || 'same',
+          pos: a.pos || activePos,
+          distance: a.distance || activeDist || 'normal',
+          facial: a.facial || activeFacial || 'idle',
+          bg: (a.background && a.background !== 'keep' && a.background !== 'back') ? a.background : activeBg,
+          bgm: activeBgm,
+          screen_effect: a.screen_effect || 'none',
+          before_effect: a.before_effect || 'none',
+          after_effect: a.after_effect || 'none',
+          voiceid: a.voiceid || '',
+          branch: a.branch || null,
+        });
+      } else if (a.type === 'jump_phase') {
+        arr.push({ stepKey: k, type: 'jump_phase', target: a.target, raw: a, bg: activeBg, bgm: activeBgm });
+      }
+    }
+    res[pName] = arr;
+  }
+  return res;
+}
+
+async function init() {
+  const r = await fetch('/api/bootstrap');
+  STATE.bootstrap = await r.json();
+  const s = STATE.bootstrap.stats;
+  document.getElementById('headerStats').innerHTML = `
+    <span class="stat-pill">Tier A 精修 <b>${s.tier_a_count}</b></span>
+    <span class="stat-pill">全量升级 <b>${s.total_modified_scripts}</b> / ${s.total_scripts}</span>
+    <span class="stat-pill">Locale 修改 <b>${s.locale_total_modified}</b> 条</span>
+    <span class="stat-pill">实景背景 <b>${s.bg_count}</b> 张</span>
+  `;
+  renderSidebar();
+  await selectScript(233);
+  await loadLocaleDiffs();
+}
+
+function setListMode(m) {
+  STATE.listMode = m;
+  document.querySelectorAll('.side-pill').forEach(el => el.classList.remove('active'));
+  document.getElementById('pill' + m).classList.add('active');
+  onSearchInput();
+}
+
+let searchTimer = null;
+function onSearchInput() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(async () => {
+    const q = document.getElementById('searchBox').value.trim();
+    if (!q && STATE.listMode !== 'ALL') {
+      renderSidebar();
+      return;
+    }
+    const r = await fetch(`/api/search?tier=${encodeURIComponent(STATE.listMode)}&q=${encodeURIComponent(q)}&limit=120`);
+    const data = await r.json();
+    renderSidebarItems(data.results || []);
+  }, 150);
+}
+
+function renderSidebar() {
+  const b = STATE.bootstrap;
+  const items = STATE.listMode === 'A' ? b.tier_a : b.tier_b_top;
+  renderSidebarItems(items);
+}
+
+function renderSidebarItems(items) {
+  const box = document.getElementById('scriptList');
+  if (!items.length) {
+    box.innerHTML = '<div style="padding:16px;color:var(--muted);font-size:12px;">没有匹配的脚本</div>';
+    return;
+  }
+  box.innerHTML = items.map(it => {
+    const active = it.idx === STATE.currentIdx ? 'active' : '';
+    const badge = it.has_branch
+      ? '<span class="badge badge-branch">互动分支</span>'
+      : (it.tier === 'A' ? '<span class="badge badge-tiera">Tier A</span>' : '<span class="badge badge-tierb">Tier B</span>');
+    const chars = (it.chars || []).slice(0,4).map(c => (STATE.bootstrap.role_meta[c.split('_')[0]] || {}).name || c).join(' · ');
+    return `
+      <div class="script-item ${active}" onclick="selectScript(${it.idx})">
+        <div class="script-item-top">
+          <span class="idx-tag">#${it.idx} · ${escHtml(it.category)}</span>
+          ${badge}
+        </div>
+        <div class="script-title">${escHtml(it.title)}</div>
+        <div class="script-chars">${escHtml(chars || '旁白/无立绘')}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function selectScript(idx) {
+  stopAuto();
+  STATE.currentIdx = idx;
+  const r = await fetch(`/api/script?idx=${idx}`);
+  STATE.pair = await r.json();
+  STATE.phase = 'phase1';
+  STATE.stepPos = 0;
+  document.getElementById('theaterTitle').textContent = `#${idx} · ${STATE.pair.meta.title}`;
+  document.getElementById('theaterSummary').textContent = STATE.pair.meta.summary || 'Tier B 上下文智能性别校准与演出同步脚本';
+  document.getElementById('diffTitle').textContent = `#${idx} · ${STATE.pair.meta.title}（原版 vs ML 对比）`;
+  document.getElementById('diffSub').textContent = STATE.pair.meta.summary || '';
+  renderSidebarHighlight();
+  renderTheaterStep();
+  renderDiffView();
+}
+
+function renderSidebarHighlight() {
+  onSearchInput();
+}
+
+function setPlayVersion(v) {
+  stopAuto();
+  STATE.version = v;
+  document.getElementById('btnModeOrig').classList.toggle('active', v === 'orig');
+  document.getElementById('btnModeMl').classList.toggle('active', v === 'ml');
+  STATE.phase = 'phase1';
+  STATE.stepPos = 0;
+  renderTheaterStep();
+}
+
+function jumpToPhase(pName) {
+  STATE.phase = pName;
+  STATE.stepPos = 0;
+  renderTheaterStep();
+}
+
+function renderTheaterStep() {
+  if (!STATE.pair) return;
+  const doc = STATE.version === 'ml' ? STATE.pair.ml : STATE.pair.original;
+  const timeline = buildResolvedTimeline(doc);
+  const phases = Object.keys(timeline).sort((a,b) => Number(a.replace('phase','')) - Number(b.replace('phase','')));
+  if (!timeline[STATE.phase]) STATE.phase = phases[0] || 'phase1';
+  let steps = timeline[STATE.phase] || [];
+
+  // Phase pills
+  document.getElementById('phasePills').innerHTML = phases.map(p =>
+    `<button class="phase-pill ${p === STATE.phase ? 'active' : ''}" onclick="jumpToPhase('${p}')">${p}</button>`
+  ).join('');
+
+  if (!steps.length) return;
+  if (STATE.stepPos >= steps.length) STATE.stepPos = steps.length - 1;
+  if (STATE.stepPos < 0) STATE.stepPos = 0;
+
+  let cur = steps[STATE.stepPos];
+  if (cur.type === 'jump_phase') {
+    const tgt = 'phase' + cur.target;
+    if (timeline[tgt]) {
+      STATE.phase = tgt;
+      STATE.stepPos = 0;
+      steps = timeline[tgt];
+      cur = steps[0];
+    }
+  }
+
+  // Stage background & FX
+  const bgEl = document.getElementById('stageBg');
+  const vpEl = document.getElementById('stageViewport');
+  bgEl.src = `/bg/${encodeURIComponent(cur.bg || 'bg089_f')}`;
+  bgEl.className = 'stage-bg';
+  if (cur.screen_effect === 'dark') bgEl.classList.add('fx-dark');
+  if (cur.screen_effect === 'gray') bgEl.classList.add('fx-gray');
+
+  vpEl.classList.remove('fx-shake');
+  if (cur.screen_effect === 'shake' || cur.screen_effect === 'dialog_shake' || cur.before_effect === 'shake' || cur.before_effect === 'shake_weak') {
+    void vpEl.offsetWidth;
+    vpEl.classList.add('fx-shake');
+  }
+
+  // HUD telemetry
+  const hudLeft = [
+    `<span class="hud-pill gold">模式: ${STATE.version === 'ml' ? 'ML 导演重制版' : '现网原版'}</span>`,
+    `<span class="hud-pill">背景: ${escHtml(cur.bg)}</span>`,
+    `<span class="hud-pill">BGM: #${escHtml(cur.bgm)}</span>`,
+  ];
+  const hudRight = [
+    `<span class="hud-pill">景别: <b>${escHtml(cur.distance)}</b></span>`,
+    `<span class="hud-pill">表情: <b>${escHtml(cur.facial)}</b></span>`,
+  ];
+  if (cur.screen_effect !== 'none') hudRight.push(`<span class="hud-pill">滤镜/震动: ${escHtml(cur.screen_effect)}</span>`);
+  if (cur.before_effect !== 'none') hudRight.push(`<span class="hud-pill">进场: ${escHtml(cur.before_effect)}</span>`);
+  if (cur.voiceid) {
+    hudRight.push(`<span class="hud-pill">Voice: ${escHtml(cur.voiceid)}</span>`);
+  } else if (STATE.version === 'ml') {
+    hudRight.push(`<span class="hud-pill changed">已解绑冲突语音</span>`);
+  }
+  document.getElementById('hudLeft').innerHTML = hudLeft.join('');
+  document.getElementById('hudRight').innerHTML = hudRight.join('');
+
+  // Character Slot card
+  ['left', 'center', 'right'].forEach(posKey => {
+    const slot = document.getElementById('slot-' + posKey);
+    slot.className = 'char-slot';
+    if (cur.char && cur.char !== 'none' && posKey === (cur.pos || 'center')) {
+      slot.classList.add('dist-' + (cur.distance || 'normal'));
+      const rinfo = resolveRoleDisplay(cur.char, cur.speaker);
+      slot.innerHTML = `
+        <div class="char-card active-speaker">
+          <span class="char-role-badge role-${rinfo.roleType}">${roleLabelText(rinfo.roleType)}</span>
+          <div class="char-name-row">
+            <span class="char-name">${escHtml(rinfo.charName)}</span>
+            <span class="char-id">${escHtml(cur.char)}</span>
+          </div>
+          ${rinfo.skinName ? `<div class="char-skin">服装: ${escHtml(rinfo.skinName)}</div>` : ''}
+          <div class="char-staging-row">
+            <span class="st-chip facial-${escHtml(cur.facial)}">表情: ${escHtml(cur.facial)}</span>
+            <span class="st-chip">机位: ${escHtml(cur.distance)}</span>
+            <span class="st-chip">站位: ${escHtml(posKey)}</span>
+          </div>
+          ${rinfo.persona ? `<div class="char-persona">${escHtml(rinfo.persona)}</div>` : ''}
+        </div>
+      `;
+    } else {
+      slot.innerHTML = '';
+    }
+  });
+
+  // Speaker & Dialogue
+  const rinfo = resolveRoleDisplay(cur.char, cur.speaker);
+  document.getElementById('speakerPlate').textContent = rinfo.displaySpeaker;
+  document.getElementById('dialogueText').innerHTML = renderRichText(cur.raw.dialogue || '');
+  document.getElementById('stepCounter').textContent = `${STATE.phase} · 第 ${STATE.stepPos + 1} / ${steps.length} 幕 (step ${cur.stepKey})`;
+
+  // Interactive Branch Overlay
+  const overlay = document.getElementById('branchOverlay');
+  const btnWrap = document.getElementById('branchButtons');
+  if (cur.branch) {
+    stopAuto();
+    overlay.classList.add('active');
+    const opts = Object.entries(cur.branch);
+    btnWrap.innerHTML = opts.map(([bk, bv]) => `
+      <button class="branch-choice" onclick="selectBranch('${bv.target}')">
+        👉 ${escHtml(bv.selection)} <span style="float:right;font-size:12px;color:var(--gold)">→ phase${escHtml(bv.target)}</span>
+      </button>
+    `).join('');
+  } else {
+    overlay.classList.remove('active');
+    btnWrap.innerHTML = '';
+  }
+}
+
+function selectBranch(targetPhaseNum) {
+  STATE.phase = 'phase' + targetPhaseNum;
+  STATE.stepPos = 0;
+  renderTheaterStep();
+}
+
+function nextStep() {
+  if (!STATE.pair) return;
+  const doc = STATE.version === 'ml' ? STATE.pair.ml : STATE.pair.original;
+  const timeline = buildResolvedTimeline(doc);
+  const steps = timeline[STATE.phase] || [];
+  if (steps[STATE.stepPos] && steps[STATE.stepPos].branch) return; // wait for choice click
+
+  if (STATE.stepPos + 1 < steps.length) {
+    STATE.stepPos++;
+    const nxt = steps[STATE.stepPos];
+    if (nxt.type === 'jump_phase' && timeline['phase' + nxt.target]) {
+      STATE.phase = 'phase' + nxt.target;
+      STATE.stepPos = 0;
+    }
+    renderTheaterStep();
+  } else {
+    // Advance naturally to next sequential phase if present
+    const curNum = Number(STATE.phase.replace('phase', ''));
+    const nextP = 'phase' + (curNum + 1);
+    if (timeline[nextP] && timeline[nextP].length) {
+      STATE.phase = nextP;
+      STATE.stepPos = 0;
+      renderTheaterStep();
+    } else {
+      stopAuto();
+    }
+  }
+}
+
+function prevStep() {
+  stopAuto();
+  if (STATE.stepPos > 0) {
+    STATE.stepPos--;
+    renderTheaterStep();
+  }
+}
+
+function restartScript() {
+  stopAuto();
+  STATE.phase = 'phase1';
+  STATE.stepPos = 0;
+  renderTheaterStep();
+}
+
+function toggleAuto() {
+  if (STATE.autoTimer) {
+    stopAuto();
+  } else {
+    document.getElementById('autoBtn').textContent = '⏸ 暂停自动';
+    STATE.autoTimer = setInterval(nextStep, 2200);
+  }
+}
+function stopAuto() {
+  if (STATE.autoTimer) {
+    clearInterval(STATE.autoTimer);
+    STATE.autoTimer = null;
+  }
+  const btn = document.getElementById('autoBtn');
+  if (btn) btn.textContent = '⏯ 自动播放';
+}
+
+function renderDiffView() {
+  if (!STATE.pair) return;
+  const onlyChanged = document.getElementById('diffOnlyChanged').checked;
+  const origDoc = STATE.pair.original;
+  const mlDoc = STATE.pair.ml;
+  const allPhases = Array.from(new Set([...Object.keys(origDoc), ...Object.keys(mlDoc)]))
+    .sort((a,b) => Number(a.replace('phase','')) - Number(b.replace('phase','')));
+
+  const rowsHtml = [];
+  const fields = ['facial', 'distance', 'pos', 'screen_effect', 'before_effect', 'after_effect', 'voiceid'];
+
+  for (const p of allPhases) {
+    const op = origDoc[p] || {};
+    const mp = mlDoc[p] || {};
+    const allKeys = Array.from(new Set([...Object.keys(op), ...Object.keys(mp)])).sort((a,b) => Number(a) - Number(b));
+    for (const k of allKeys) {
+      const oa = op[k];
+      const ma = mp[k];
+      if ((oa && oa.type !== 'talk' && !oa.branch) && (ma && ma.type !== 'talk' && ma.type !== 'jump_phase')) continue;
+      if (oa && oa.type === 'curtain' && (!ma || ma.type === 'curtain')) continue;
+
+      const oDlg = oa ? (oa.dialogue || (oa.type === 'jump_phase' ? `[jump -> phase${oa.target}]` : '')) : '（新增步骤）';
+      const mDlg = ma ? (ma.dialogue || (ma.type === 'jump_phase' ? `[jump -> phase${ma.target}]` : '')) : '（已合并/删除）';
+      const changedFields = fields.filter(f => (oa ? (oa[f] || '') : '') !== (ma ? (ma[f] || '') : ''));
+      const branchAdded = Boolean(ma && ma.branch && !(oa && oa.branch));
+      const changed = (oDlg !== mDlg) || changedFields.length > 0 || branchAdded || !oa || !ma;
+      if (onlyChanged && !changed) continue;
+
+      const makeTags = (act, highlight) => {
+        if (!act) return '';
+        const tags = [];
+        if (act.char) tags.push(`<span class="mini-tag">角色:${escHtml(act.char)}</span>`);
+        for (const f of fields) {
+          if (act[f]) {
+            const cls = (highlight && changedFields.includes(f)) ? 'mini-tag mod' : 'mini-tag';
+            tags.push(`<span class="${cls}">${f}:${escHtml(act[f])}</span>`);
+          }
+        }
+        if (act.branch) {
+          tags.push(`<span class="mini-tag mod">分支选项:${Object.values(act.branch).map(x=>escHtml(x.selection)).join(' / ')}</span>`);
+        }
+        return `<div class="diff-meta">${tags.join('')}</div>`;
+      };
+
+      rowsHtml.push(`
+        <div class="diff-row ${changed ? 'is-changed' : ''}">
+          <div class="diff-key">${escHtml(p)}<br>#${escHtml(k)}</div>
+          <div class="diff-cell ${changed ? 'orig-changed' : ''}">
+            <div>${renderRichText(oDlg)}</div>
+            ${makeTags(oa, false)}
+          </div>
+          <div class="diff-cell ${changed ? 'ml-changed' : ''}">
+            <div>${renderRichText(mDlg)}</div>
+            ${makeTags(ma, true)}
+          </div>
+        </div>
+      `);
+    }
+  }
+  document.getElementById('diffContainer').innerHTML = rowsHtml.length
+    ? rowsHtml.join('')
+    : '<div style="padding:24px;color:var(--muted);text-align:center;">该脚本为原版保持一致脚本，未触发文本或演出改写。</div>';
+}
+
+async function loadLocaleDiffs() {
+  const table = document.getElementById('localeTableFilter').value;
+  const q = document.getElementById('localeSearchBox').value.trim();
+  const r = await fetch(`/api/locale_diffs?table=${encodeURIComponent(table)}&q=${encodeURIComponent(q)}&limit=300`);
+  const data = await r.json();
+  const rows = data.diffs || [];
+  document.getElementById('localeCountInfo').textContent = `当前展示 ${rows.length} 条对照记录`;
+  document.getElementById('localeDiffContainer').innerHTML = rows.map(row => `
+    <div class="diff-row is-changed">
+      <div class="diff-key">${escHtml(row.table_name)}<br><span style="color:var(--muted);font-size:10px">${escHtml(row.key)}</span></div>
+      <div class="diff-cell orig-changed">${renderRichText(row.before)}</div>
+      <div class="diff-cell ml-changed">${renderRichText(row.after)}<div class="diff-meta"><span class="mini-tag mod">${escHtml(row.reason)}</span></div></div>
+    </div>
+  `).join('') || '<div style="padding:20px;color:var(--muted)">没有匹配的词表记录</div>';
+}
+
+function switchTab(name) {
+  stopAuto();
+  document.querySelectorAll('.tab-btn').forEach((b, idx) => {
+    const names = ['theater', 'diff', 'locale'];
+    b.classList.toggle('active', names[idx] === name);
+  });
+  document.querySelectorAll('.view-panel').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextStep(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); prevStep(); }
+  else if (e.key.toLowerCase() === 't') { setPlayVersion(STATE.version === 'ml' ? 'orig' : 'ml'); }
+});
+
+init();
+</script>
+</body>
+</html>

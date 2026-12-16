@@ -1,0 +1,291 @@
+{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "Master~ 最狡猾的 Master~ 你知不知道一个古老的小秘密呀？",
+      "background": "bg086_f",
+      "bgm": "12",
+      "char": "c003_01",
+      "speaker": "same",
+      "facial": "joy",
+      "distance": "near"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "你这小丫头今天又兜什么圈子呢，老老实实直说不好么？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "哼哼~ 既然您这么想知道，达菲就勉为其难亲口教教您吧♡",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "是吧,其实狐狸讨厌酸葡萄!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "…什么意思?这么突然…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "是莫娜姐姐读的书里这么说的.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "《小狐狸明明馋得流口水，却嘴硬说：那串葡萄太高太酸，反正本来也没打算摘嘛~》",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "什么啊…伊索寓言吗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "怎么样，总是故作淡定的 Master 听懂这则寓言在打趣谁了么？",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "你绕这么大圈子拿伊索寓言调侃我，就为了问我为什么还按兵不动？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "况且这故事真正的笑点，分明是指那些沉不住气、看不清时机就乱跳的鲁莽鬼，",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "真正聪明的狐狸，可是懂得等葡萄熟透自己落进手里，顺带挑最甜的那颗品尝呢。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "嘴上说得倒是头头是道，听起来像某位藏在暗处蓄势待发的隐居主宰嘛。",
+      "char": "c234_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "就是就是！明明心里比谁都护着大家，表面还要装作一副与世无争的神秘样子！",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "怎么，你心里偷着数落我的账本里还攒了好几条呢？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "哪有！达菲这颗小心脏里，自始至终可就只装得下您一个偏爱的 Master 嘛~",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "distance": "near"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "嘿，谁说是拖延懒散了？我这叫稳扎稳打的暗影战术。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "哼，偏偏这套看似漫不经心的沉稳劲儿，往往才叫敌手摸不着底细。",
+      "char": "c234_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "时机不到自然不必急于抢摘青涩果实，看准最甜那颗一举拿下才省力。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "难怪面对大局丝毫不乱——原来您心中早已有十足把握，是我刚才看走眼了。",
+      "char": "c234_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "倒是有几分大将风度嘛，Master！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "screen_effect": "none",
+      "facial": "smile"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "不愧是我们最最靠谱的大魔王候补~ 超级帅气~♡",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "victory"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "别乱捧我，这局势可还得真刀真枪拼到底呢。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "放心好啦，既然您已胸有成竹，我赫拉克勒斯这身傲人武力也绝不白费。",
+      "char": "c234_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "但是!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "别总是搭讪.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sigh"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "既然看清了您的气度，今后有任何棘手强敌拦在前面，就尽管交由我替 Master 一并扫清吧。",
+      "char": "c234_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "你的任务是什么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "磨砺并印证我的绝对实力——这便是我追随在沉稳王者左右的唯一宿命！",
+      "char": "c234_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "反倒是那些四处横冲直撞却没有头脑的候补生，迟早会亲手葬送自己。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "稀里糊涂!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "正是如此。稳住步调、收服最可靠的王牌，才是最后捧走所有胜利果实的赢家。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "故意按兵不动养精蓄锐对吧？还真是深藏不露的狡猾战略家呢，Master♡",
+      "char": "c234_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "既避无谓消耗，又能顺理成章抱走最甜美的胜果——何乐而不为。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "那么下次亲自去摘那串最甜的果实之时……请务必带上我站在最前排为您开路吧，Master♡",
+      "char": "c234_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "36": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

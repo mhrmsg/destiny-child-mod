@@ -1,0 +1,906 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "bg389_f",
+      "bgm": "174",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "hold": "longer_1s"
+    },
+    "2": {
+      "type": "curtain",
+      "background": "bg400_f",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "hold": "longer_1s"
+    },
+    "3": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "好不容易逃了出来.",
+      "background": "bg119_f",
+      "char": "c433_02",
+      "speaker": "same",
+      "facial": "serious",
+      "before_effect": "enter_from_left_fast"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(手忙脚乱地跑出来了.)</color>",
+      "char": "c433_02",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "可能是因为刚才闹得沸沸扬扬的缘故.",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "serious"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "难道是因为放松了紧张泄气了吗…\\太累了... 休息一会儿再走吧…",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "serious"
+    },
+    "8": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "……",
+      "background": "bg119_f",
+      "bgm": "164",
+      "char": "c433_02",
+      "speaker": "same",
+      "distance": "normal",
+      "facial": "serious"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "跟前辈解除契约后, 虽然有过多次危险的事情,\\但这么可怕的事情还是第一次…",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "从伊芙身上流出的那股奇怪的气息...\\很可怕.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "肯定不只是毁了人.\\天子或者恶魔之类的家伙们…… 因为被骗了…",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "normal",
+      "facial": "serious"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "魔王争霸战竟如此可怕.\\前辈真的是不适合魔王争夺战的恶魔啊…",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "normal",
+      "facial": "serious"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "前辈...应该是死了吧?\\解除契约的那天… 应该是死了吧.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "发生如此奇怪而可怕的事情,\\简直是魔王争霸战...... 解除契约是…\\不能做其他解释啊…",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "那么强大的伊芙也… 变得很奇怪…",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "normal",
+      "facial": "serious"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(感觉心里涌来一股热气.\\</color><color=a0a0a0>在身体里有点哽咽…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(这种感情...是第一次…\\</color><color=a0a0a0>气喘吁吁... 心中充满悲伤的想法…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(无法呼吸…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "",
+      "bgm": "144",
+      "char": "keep",
+      "speaker": "none",
+      "distance": "normal",
+      "facial": "serious",
+      "before_effect": "shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(哎呀?)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "keep",
+      "speaker": "none",
+      "distance": "normal",
+      "facial": "serious",
+      "before_effect": "shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(话...说不出来了…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "keep",
+      "speaker": "none",
+      "distance": "normal",
+      "facial": "serious",
+      "before_effect": "shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(先…回去… 幸运的是巧克力道具和材料\\</color><color=a0a0a0>没事…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(现在才开始想那有什么用…\\</color><color=a0a0a0>…比起扔掉更好吧…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "27": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(家里什么都没有啊… 埃里希顿又去哪里了…\\</color><color=a0a0a0>到底思想和行动是不可预测的…)</color>",
+      "background": "bg148_f",
+      "char": "c433_02",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(我不在家的时候 让我在家待一会儿…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "keep",
+      "speaker": "none",
+      "distance": "normal",
+      "facial": "serious",
+      "before_effect": "shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(依旧说不出话来…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(怎么也... 魔力再也撑不住了…\\</color><color=a0a0a0>身体... 倒下了…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "33": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(巧克力味…)</color>",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "今天也是~ 开心的~ 一天~♥",
+      "background": "bg148_f",
+      "bgm": "157",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "♥爱情~♥甜蜜~♥甜蜜~♥爱情~♥\\♥相爱~♥的话~♥幸福~",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(埃里希顿…?)</color>",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "keep",
+      "speaker": "none",
+      "pos": "right",
+      "facial": "serious",
+      "before_effect": "shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(依旧…说不出话来…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "起来了?",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "买了巧克力材料和工具.\\因为你在睡觉, 所以我做了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "不管怎么叫醒都不起来…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(我本来想做的…)</color>",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(甜蜜浓郁的牛奶巧克力香气…… 无论何时闻起来\\</color><color=a0a0a0>都很好……但是中间能感受到的草本香... 是什么呢?)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "甜甜的牛奶巧克力香味和能感受到\\特别香味的巧克力?",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "那是加了特制的灵丹妙药!\\特意围为了帕克赫特做的.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "帕克赫特 最近不是生病了嘛.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(生病?我…?)</color>",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "我跟凯特莱学的!\\说爱情不只是甜蜜幸福.",
+      "bgm": "160",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "苦涩 折磨 甚至痛苦.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "有时那种痛苦太严重了…\\因为胸口闷闷得难受…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "脑子里什么想法都想不出来,\\吃不下去, 甚至呼吸困难.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "c433_02",
+      "speaker": "none",
+      "pos": "right",
+      "facial": "serious",
+      "before_effect": "shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "帕克赫特, 我不是爱魔法师嘛.所以才会累吧?\\是凯特莱说的.因为爱而得的病\\可能会死掉.",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "c433_02",
+      "speaker": "none",
+      "pos": "right",
+      "facial": "serious",
+      "before_effect": "shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "因爱而得的病,\\相思病没有治疗药物.",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "应该自己治疗,\\爱情越深就越无法自拔.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "虽然没有治疗剂,\\但是有能活下来的药.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "忘却的妙药.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "smile"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "说只有那种药才能避免死亡.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "smile"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "c433_02",
+      "speaker": "none",
+      "pos": "right",
+      "facial": "serious",
+      "before_effect": "shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "我, 不想让帕克赫特死.帕克赫特\\是魔法师之后感谢我的朋友.",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "凯特莱绝对没告诉我妙药的配方\\所以偷偷偷了它, 没想到会这么有帮助.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "对了, 在寻找妙药的材料的时候杰米娜也看到了?\\成为了药草精灵.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "没想到杰米娜那么强……\\实在无法战胜 只偷了草药.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "杰米娜怎么追过来... 为了甩开很辛苦!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "c433_02",
+      "speaker": "none",
+      "pos": "right",
+      "facial": "serious",
+      "before_effect": "shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "我心中有魔法师.\\所以总是和魔法师在一起.\\无论何时.",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "但是凯特莱就是这样.大部分人都说做不到.\\身边没有就没有了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "70": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "太爱了却再也见不到的绝望.",
+      "background": "bg086_f",
+      "char": "c435_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "idle",
+      "screen_effect": "gray"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "我爱的心永远无法挽回的挫折.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "angry",
+      "screen_effect": "gray"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "是那些消极的想法酿成的病.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "idle",
+      "screen_effect": "gray"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "再也见不到, 再也听不到话\\在我心里能说没关系的是…\\可能只有你.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "idle",
+      "screen_effect": "gray"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "只要能尝到爱情的甜蜜 所有人\\都会幸福吧.大部分不能那样做.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "idle",
+      "screen_effect": "gray"
+    },
+    "76": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "虽然我无法理解…",
+      "background": "bg148_f",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "normal",
+      "facial": "serious"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "c433_02",
+      "speaker": "none",
+      "pos": "right",
+      "facial": "serious",
+      "before_effect": "shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "吃这个巧克力吧.会好起来的.",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "凯特莱就这样.这个妙药是任何爱情的伤口\\都能克服的飞跃.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(看着天真烂漫地说出无语的\\</color><color=a0a0a0>埃里希顿)</color>",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(想着要去给凯特莱发火,\\</color><color=a0a0a0>我明白了为什么说不出话来.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(我… <b>真的</b> 想哭.)</color>",
+      "bgm": "180",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "sad",
+      "screen_effect": "dark"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "嗬… 嗬…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "cry"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(我是傲慢无礼的天子.胆小内向的契约者的\\</color><color=a0a0a0>出生于自卑情结的天子.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "cry",
+      "screen_effect": "dark"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(所以我要做自己想做的事情,\\</color><color=a0a0a0>如果做不到想做的就哭出来得到它.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "cry",
+      "screen_effect": "dark"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(对我来说, 悲伤只是满足欲望的工具.\\</color><color=a0a0a0>帕克赫特的词典里没有真正的悲伤.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "cry",
+      "screen_effect": "dark"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(但是, 现在让我心如刀绞的这份感情,\\</color><color=a0a0a0>只是想哭而已.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "cry",
+      "screen_effect": "dark"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "<color=a0a0a0>(因为失去了前辈.也许我们再也…\\</color><color=a0a0a0>见不到面了.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "cry",
+      "screen_effect": "dark"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "嗬… 嗬… 嗬…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "cry"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "没关系, 帕克赫特.会好起来的…",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "我不想… 忘记前辈...\\就算我死了… 我不想忘记…",
+      "char": "c433_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "cry"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "忘不掉的话…\\似乎无法活下去…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "cry"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "我来帮你, 帕克赫特.",
+      "char": "c516_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "95": {
+      "type": "talk",
+      "dialogue": "总有一天捉迷藏结束后找到魔法师的话,",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "如果再次与我们见面的话,",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "97": {
+      "type": "talk",
+      "dialogue": "我记得魔法师,\\我把你介绍给魔法师.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "98": {
+      "type": "talk",
+      "dialogue": "帕克赫特肯定,\\能和魔法师再次坠入爱河.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "smile"
+    },
+    "99": {
+      "type": "talk",
+      "dialogue": "像牛奶巧克力一样甜蜜温柔的爱情.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "joy"
+    },
+    "100": {
+      "type": "talk",
+      "dialogue": "因为爱情是甜蜜的.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "joy"
+    },
+    "101": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    }
+  }
+}

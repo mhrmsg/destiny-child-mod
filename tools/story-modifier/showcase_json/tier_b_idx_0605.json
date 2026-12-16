@@ -1,0 +1,1228 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "hold": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "<b>《几小时后, 鲁伯斯的据点.》</b>",
+      "char": "none",
+      "speaker": "none",
+      "dialogue_board": "center"
+    },
+    "3": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shortest_0.1s"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "哈!",
+      "background": "bg391_f",
+      "bgm": "32",
+      "char": "c361_10",
+      "speaker": "hero",
+      "pos": "left",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20805810"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "哼!",
+      "char": "c289_10",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack",
+      "voiceid": "20805820"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/dagger_counter/scenario_set.mvd"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "哎呀啊─!",
+      "background": "bg391_f",
+      "char": "c405_01",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack",
+      "voiceid": "20805831"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "longer_1s",
+      "mvd": "effect/battle/sfx_story_sword_002.mvd"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "停下来.",
+      "background": "bg391_f",
+      "bgm": "100",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20805840"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "哈啊, 哈啊…!",
+      "bgm": "24",
+      "char": "c361_10",
+      "speaker": "hero",
+      "pos": "left",
+      "facial": "angry",
+      "before_effect": "shake",
+      "voiceid": "20805850"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "没想到这么快就说服了.",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20805860"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "<color=808080>(真不是一般人啊?)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "dark",
+      "voiceid": "20805870"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "快点把办法告诉我.\\究竟怎么做才能阻止洛奇?",
+      "char": "c361_10",
+      "speaker": "hero",
+      "pos": "left",
+      "facial": "angry",
+      "voiceid": "20805880"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "是啊, 准备好像结束了.",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20805890"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/c339_davi_sommon_001/scenario_set.mvd"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "那就确认一下是不是如期待的那样?",
+      "background": "bg391_f",
+      "bgm": "131",
+      "char": "c024_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "far",
+      "one_ani": "attack",
+      "voiceid": "20805900"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "该死…",
+      "char": "c361_10",
+      "speaker": "hero",
+      "pos": "left",
+      "distance": "near",
+      "facial": "angry",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20805910"
+    },
+    "18": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "<b>大约 30分钟以后.</b>",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "none",
+      "dialogue_board": "center"
+    },
+    "20": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shortest_0.1s"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "立马去洛奇所在的地方啊?",
+      "background": "bg391_f",
+      "bgm": "52",
+      "char": "c292_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20805920"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "是啊.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "20805930"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "在那之前先把这个拿走吧.这是你的手机.\\为了以防万一就带着了.",
+      "char": "c289_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "normal",
+      "voiceid": "20805940"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "…谢谢.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "20805951"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "这说的是哪的话.",
+      "char": "c289_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20805960"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "go_to_left_point"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_1.5s"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "那个小鬼能对付洛奇吗?",
+      "background": "bg391_f",
+      "bgm": "129",
+      "char": "c289_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20805970"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "不.我都输给洛奇了.",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20805980"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "可是为什么要给我那把 <color=ff9900><b>矛</b></color>呢?",
+      "char": "c292_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20805991"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "32": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer_1s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shortest_0.1s"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "<b>不久前.</b>",
+      "char": "none",
+      "speaker": "none",
+      "dialogue_board": "center"
+    },
+    "34": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shortest_0.1s"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "打算袖手旁观到什么时候?",
+      "background": "bg301_f",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20610950"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "我不能判断.",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "left",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20610960"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "既使二哥把事情搞砸了\\你也会这么说嘛?",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20610970"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "至少还没耽误吧.",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20610980"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "马上就会那样.",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20610990"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "……是要我挑拨两姐妹打架么?",
+      "bgm": "144",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "left",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20611000"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "就算是亲兄弟也要追究失败的责任.\\毁坏如意珠的瞬间就是她的失败.",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "我们不是为了母亲而存在的人么?\\该我动身了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20611020"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "不要浪费时间, 姐姐.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20611030"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "…是的, 兄弟啊.\\我能为你做什么呢?",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20611040"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "请将 <color=ff7480>朗吉努斯之枪</color>给我.",
+      "bgm": "164",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20611050"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "原来是要当个审判官.\\可是很遗憾, 她的要求我无法满足.",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "left",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "因为我们是母亲的亲人.毕竟已病入膏肓\\就像那些枯树枝只能清除掉不能再生长了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20806010"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "那些话…",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20806020"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "我给你仿照朗吉努斯的矛制成的 <b><color=ff9900>复制品</color></b>.",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20806030"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "这是给洛奇反省自己的罪恶的\\好机会.这样你应该满意了吧?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20806040"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "…你知道我在寻找朗吉努斯的矛\\吗?",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20806050"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "我有<color=ff7480>母亲</color>的启示.",
+      "bgm": "66",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "left",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20806060"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "给我复制品也是\\母亲的意思?",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20806070"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "还有一件事.去找<color=ff7480>能够代替你的人</color>.不用你的手\\用别人的手粘上洛奇的血,",
+      "char": "c023_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20806080"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "就算兄弟之间打架\\母亲也会睁一只眼闭一只眼的.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20806090"
+    },
+    "56": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "这是<color=ff7480><b>罗西费雷</b></color>的意思.",
+      "background": "bg391_f",
+      "bgm": "164",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20806100"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "…知道了.",
+      "char": "c292_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "20812801"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "你们就继续监视Master.\\关于他的事必须一个不落地都向我报告.",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "20806110"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "好的!",
+      "char": "none",
+      "speaker": "Luin_Durandal",
+      "pos": "center",
+      "voiceid": "20806120"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "<color=808080>(没想到她居然拥有卡杜修斯.\\</color><color=808080>看来不能再浮皮潦草地对待了.)</color>",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "dark"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "<color=808080>(如果我的命运中必须要面对这一切,\\</color><color=808080>那我只好守护小姐姐的命运…)</color>",
+      "background": "bg391_f",
+      "char": "c024_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dark",
+      "voiceid": "20806140"
+    },
+    "63": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shortest_0.1s"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "就在从鲁伯斯的据点\\出来打开手机的电源后.",
+      "char": "none",
+      "speaker": "none",
+      "dialogue_board": "center"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "bg064_f",
+      "char": "none",
+      "speaker": "none",
+      "sound": "sfx_massage",
+      "timeout_block_forced": "longest_1.5s"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "sound": "sfx_phonevib",
+      "timeout_block_forced": "longest_2s"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "sound": "sfx_phonevib",
+      "timeout_block_forced": "longest_2s"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "未接来电… 难道他知道我不在了所以出来找我?\\连莫图瑟拉…",
+      "background": "bg064_f",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "dark",
+      "voiceid": "20806151"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "…?阿罗汉这些文字…",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "voiceid": "20806160"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "\\\\\\\\我是欧莱雅!\\阿罗汉太忙了所以派我来.\\现在他正在跟伊芙战斗.\\伊芙现在变得很奇怪, 而且她正在让人类感染萨拉夫\\蠕虫.\\快点过来治疗伊芙!",
+      "background": "back",
+      "bgm": "174",
+      "char": "none",
+      "speaker": "none",
+      "voiceid": "20806170",
+      "dialogue_board": "top"
+    },
+    "71": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "shorter_0.3s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shorter_0.3s"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "raid_woundedwinnerpt1_03_09",
+      "char": "none",
+      "speaker": "none",
+      "sound": "fx_beepnoise",
+      "timeout_forced": "longest_3s",
+      "mvd_env_efx": "effect/scenario/flame/scenario_set.mvd"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_3s",
+      "mvd_efx_cover": "effect/scenario/white_out_01/scenario_set.mvd",
+      "mvd_env_efx": "keep",
+      "img_gradation": "hide"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "伊芙…!",
+      "background": "bg064_f",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused",
+      "screen_effect": "none",
+      "mvd": "ux/talk/efx_whiteout_scene_resume.mvd",
+      "voiceid": "20806180"
+    }
+  },
+  "phase2": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "174",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "同一时间.\\伊芙暴走的市中心.",
+      "char": "none",
+      "speaker": "none",
+      "dialogue_board": "center"
+    },
+    "3": {
+      "type": "curtain",
+      "background": "bg390_f",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "longer_1s",
+      "hold": "longer_1s"
+    },
+    "4": {
+      "type": "curtain",
+      "background": "bg400_f",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s",
+      "fade_in": "longer_1s",
+      "hold": "longest_1.5s"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "<color=808080>(在Master到来之前无论如何都要坚持住,\\</color><color=808080>谁知她这么强大…)</color>",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "screen_effect": "dark",
+      "one_ani": "attack",
+      "voiceid": "20805020"
+    },
+    "6": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "shorter_0.3s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shorter_0.3s"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "敌人的行动, 攻击的轨道.\\提前预测敌人的行动.",
+      "background": "bg390_f",
+      "char": "c362_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20804150"
+    },
+    "8": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shortest_0.1s"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "<color=808080>(这并不是单纯的提前预测.\\</color><color=808080>而是提前可以看到我的行动.)</color>",
+      "background": "bg400_f",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "before_effect": "shake",
+      "screen_effect": "dark",
+      "voiceid": "20805030"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "<color=808080>(这样下去对我十分不利.\\</color><color=808080>看来不能再心软只能去战斗.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "screen_effect": "dark",
+      "voiceid": "20805040"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "<color=808080>(只能打开科莫菲尔德…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "screen_effect": "dark",
+      "voiceid": "20805050"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "哈啊啊─!",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20805060"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "keep",
+      "speaker": "none",
+      "pos": "left",
+      "facial": "angry",
+      "timeout_block_forced": "longest_3s",
+      "mvd_efx_cover": "effect/scenario/white_out_01/scenario_set.mvd",
+      "img_gradation": "hide"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "bg311_f",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_3s",
+      "mvd": "ux/talk/efx_whiteout_scene_resume.mvd",
+      "img_gradation": "hide"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "阿罗汉的宇宙场.\\<color=ff9900><b>九遠實成(九遠實成)的如來(如來)</b></color>",
+      "background": "bg311_f",
+      "char": "none",
+      "speaker": "none",
+      "dialogue_board": "center"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "……",
+      "background": "bg311_f",
+      "char": "c463_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "affair",
+      "after_effect": "go_to_right_fast",
+      "timeout_forced": "longer_1s"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "far",
+      "facial": "affair",
+      "before_effect": "enter_from_right_fast",
+      "timeout_forced": "longest_1.5s"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "keep",
+      "speaker": "none",
+      "pos": "center",
+      "distance": "near",
+      "facial": "affair",
+      "timeout_forced": "longer_1s",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back_red",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_3s",
+      "mvd": "effect/scenario/saraf_warm/scenario_set.mvd",
+      "img_gradation": "hide"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "咳呃…!",
+      "background": "bg311_f",
+      "bgm": "175",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pain",
+      "before_effect": "shake",
+      "voiceid": "20805070",
+      "mvd_env_efx": "effect/scenario/flame/scenario_set.mvd"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "科莫菲尔德的火…!",
+      "char": "c442_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20805080",
+      "mvd_env_efx": "keep"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "<color=808080>(难道萨拉夫蠕虫已经到了科莫菲尔德…!)</color>",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pain",
+      "screen_effect": "dark",
+      "voiceid": "20805090",
+      "mvd_env_efx": "keep"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "<color=808080>(呃呃… 好痛苦…!\\</color><color=808080>虽然一直在苦苦修行, 但这样的痛苦…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pain",
+      "before_effect": "shake",
+      "screen_effect": "dark",
+      "voiceid": "20805100",
+      "mvd_env_efx": "keep"
+    },
+    "24": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shortest_0.1s"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "<color=808080>(成为僵尸的人全都要经历这样的痛苦…)</color>",
+      "background": "raid_irreversible_01",
+      "char": "none",
+      "speaker": "arahant",
+      "speaker_icon": "c464_01_ci_f",
+      "screen_effect": "dark",
+      "voiceid": "20805111",
+      "mvd_env_efx": "effect/scenario/flame/scenario_set.mvd"
+    },
+    "26": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shortest_0.1s"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "background": "bg311_f",
+      "char": "c463_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "affair",
+      "before_effect": "enter_from_right_fast",
+      "timeout_forced": "longest_1.5s",
+      "mvd_env_efx": "effect/scenario/flame/scenario_set.mvd"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "<color=808080>(那个恶魔也…)</color>",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pain",
+      "screen_effect": "dark",
+      "voiceid": "20805130",
+      "mvd_env_efx": "keep"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "<color=808080>(一定要忍住…\\</color><color=808080>伊芙… 一定要阻止她…!)</color>",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pain",
+      "screen_effect": "dark",
+      "one_ani": "attack",
+      "voiceid": "20805140",
+      "mvd_env_efx": "keep"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_7s",
+      "mvd": "effect/battle/drive/c464/drive_set.mvd",
+      "img_gradation": "hide"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "……",
+      "background": "bg311_f",
+      "char": "c463_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "affair",
+      "before_effect": "go_to_right_fast",
+      "timeout_forced": "longer_1s",
+      "mvd_env_efx": "effect/scenario/flame/scenario_set.mvd"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "<color=808080>(咳呃… 集中力已经下降…!)</color>",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pain",
+      "before_effect": "shake",
+      "screen_effect": "dark",
+      "voiceid": "20805151",
+      "mvd_env_efx": "keep"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c463_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "far",
+      "facial": "affair",
+      "before_effect": "enter_from_right_fast",
+      "timeout_forced": "longest_1.5s",
+      "mvd_env_efx": "keep"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "keep",
+      "speaker": "none",
+      "pos": "center",
+      "distance": "near",
+      "facial": "affair",
+      "timeout_forced": "longer_1s",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "mvd_env_efx": "keep"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "longest_2s",
+      "mvd": "effect/scenario/hurt_blood_002/scenario_set.mvd"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "<b>啊啊啊─!</b>",
+      "background": "bg311_f",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "normal",
+      "facial": "pain",
+      "before_effect": "shake",
+      "screen_effect": "shake",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "20805160",
+      "mvd_env_efx": "effect/scenario/flame/scenario_set.mvd"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "阿罗汉!",
+      "char": "c442_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20805170",
+      "mvd_env_efx": "keep"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "bg311_f",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "longest_1.5s",
+      "mvd_efx_cover": "effect/scenario/cracked_glass/scenario_set.mvd"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "bg390_f",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_3s",
+      "mvd": "ux/talk/efx_whiteout_scene_resume.mvd",
+      "img_gradation": "hide"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "......",
+      "background": "bg390_f",
+      "char": "c463_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "far",
+      "before_effect": "enter_from_right_fast",
+      "timeout_forced": "longest_1.5s"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "!!",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pain",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20805181"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "<color=808080>(最后, 还是变成这样…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pain",
+      "screen_effect": "dark",
+      "voiceid": "20805191"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "<color=808080>(Master…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "pain",
+      "screen_effect": "dark",
+      "voiceid": "20805201"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "......",
+      "char": "c463_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "far",
+      "facial": "affair",
+      "timeout_forced": "longer_1s"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "keep",
+      "speaker": "none",
+      "pos": "center",
+      "distance": "near",
+      "facial": "affair",
+      "timeout_forced": "longer_1s",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_1.5s",
+      "mvd": "effect/battle/sfx_story_sword_002.mvd"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_3s",
+      "mvd_efx_cover": "effect/scenario/white_out_01/scenario_set.mvd"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "......",
+      "background": "bg390_f",
+      "bgm": "188",
+      "char": "c361_10",
+      "speaker": "hero",
+      "distance": "far",
+      "facial": "angry",
+      "one_ani": "attack",
+      "mvd": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "Master…",
+      "char": "c464_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "smile",
+      "voiceid": "20805210"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "c463_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "far",
+      "facial": "affair",
+      "before_effect": "enter_from_right_fast",
+      "screen_effect": "dialog_shake",
+      "timeout_forced": "longest_1.5s"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "真没想到会这样相见, 伊芙.",
+      "char": "c361_10",
+      "speaker": "hero",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "voiceid": "20805222"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "c463_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "affair",
+      "timeout_forced": "longest_1.5s"
+    },
+    "53": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "hold": "normal_0.5s"
+    }
+  }
+}

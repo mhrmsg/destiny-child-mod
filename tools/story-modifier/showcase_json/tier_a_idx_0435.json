@@ -1,0 +1,848 @@
+{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "心意我知道了… \\但是没接到Master的妖精 \\所以无法跟着.",
+      "background": "bg164_f",
+      "bgm": "9",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "sigh",
+      "voiceid": "2004011"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "听说希尔德穿上婚纱跑到神秘岛屿去了？行，那我们直接登岛把她带回来吧。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "one_ani": "attack"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "不过传闻那座岛上有古怪规定，原本只收到了全女性新娘宾客的邀请函呢……",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "是呀，希尔德姐姐的请帖名单里写了莫娜姐姐、丽莎姐姐还有我……大家都是女孩子呢……",
+      "char": "c139_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "哼嗯…",
+      "char": "c001_01",
+      "speaker": "same",
+      "facial": "serious",
+      "voiceid": "2004051"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "嗯, 也不是完全没有办法是吧?",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "smile",
+      "voiceid": "2004062"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "莫,莫非…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "2004071"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "啊啊啊~",
+      "char": "c001_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "teach",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "2004081"
+    },
+    "9": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "<color=ff0000><b>休想拿那种搞笑伪装套在我身上~！！</b></color>",
+      "background": "bg164_f",
+      "bgm": "20",
+      "char": "none",
+      "speaker": "hero",
+      "screen_effect": "dialog_shake",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "facial": "serious"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "莫, 莫娜姐姐… 这个… ",
+      "char": "c139_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004101"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "哎呀呀~ 哪怕只披着礼服外套也帅得别有一番风味呢，Master♡ 今天的行动代号就叫《直捣礼堂夺回芳心》~",
+      "char": "c001_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "tempt"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "<color=ff0000><b>免谈——直接正门突破不就行了！！</b></color>",
+      "char": "c000_01",
+      "speaker": "hero",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "one_ani": "attack",
+      "mvd": "ux/battle/sfx_enchant.mvd|boom_start",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "facial": "serious"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "哎呀?不久前, 还是说想见希尔德\\的可爱Master!",
+      "char": "c001_01",
+      "speaker": "same",
+      "facial": "teach",
+      "voiceid": "2004132"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "现在可以进入新娘的岛屿了, \\不是很好吗~?",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "smile",
+      "voiceid": "2004142"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "莫娜说对了.\\肯定是, 叫了正在休息的我,\\是不是想去救希尔德?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004152"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "这个衣服 \\才是救希尔德最好的选择.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "2004161"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "在挑选最好新娘的婚礼中,\\婚纱不就是珍真正的战斗服吗~?\\你是连入场资格都不想获得吗?",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2004171"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "进入敌阵的时候 \\喊着《我恶魔!》进入的恶魔, \\和具备《入场资格》的恶魔…",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2004182"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "两人中谁才是笨蛋?",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "pretense",
+      "voiceid": "2004192"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "用伪装偷偷溜进去哪有正大光明宣誓主权带感。",
+      "char": "c000_01",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "换上我这身暗影礼装就够体面了，何必非得搞奇奇怪怪的变装戏码。",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "facial": "idle"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "说的好像是入场资格!\\就算下雨也要把它撕成碎片!",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2004221"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "哎呦~\\这是保护色.",
+      "bgm": "9",
+      "char": "c001_01",
+      "speaker": "same",
+      "voiceid": "2004232"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "Master!我们什么时候才能随心所欲的行动?\\即使有时候能有趣的行动起来, \\但不作战的时候也不能行动~?",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2004241"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "依我看，无论伊皮斯摆出多大排场，敢当面动我们的人，正牌主君亲自去接回人就是最强的宣示！",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "如果运气好能让伊皮斯满意,\\还能归还希尔德 \\这不是一举两得吗?",
+      "char": "keep",
+      "speaker": "same",
+      "voiceid": "2004262"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "没错，今天我亲自过去，把失控的新娘一个不落地接回家。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "自信心过度的样子看起来不错~",
+      "char": "c001_01",
+      "speaker": "same",
+      "facial": "pretense",
+      "voiceid": "2004281"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "哎呦, 真是爱不释手的人.\\来, 决定好的话现在出发吧.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "victory",
+      "voiceid": "2004292"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "因为在我们的立场来看像希尔德一样重要的战斗力\\不能落入其他恶魔的手里.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004302"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "哦哦… 好吧, 得快点.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004312"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "嗯?不是!?很奇怪啊?!想想看, \\你比我的新娘分数还高啊?!\\你穿婚纱会更有利!",
+      "bgm": "12",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "2004322"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "那就难了.\\也许会引起战斗,\\因为那种衣服真的很碍事.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004331"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "少打趣我啦，真遇到正面强敌，我这当 Master 的可不会让你们独自顶在最前面。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "还不是说实话~!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004352"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "莫娜?那个婚礼, 是自助吗?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "voiceid": "2004361"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "啊!打听一下吧?额额~ 好讨厌排骨汤~ \\喜欢伊皮斯不是会丢脸的人~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "pretense",
+      "voiceid": "2004372"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "…那里是其他文化圈的国家… \\这种苦恼… 是没用的想法… \\…不是的…",
+      "char": "c139_01",
+      "speaker": "same",
+      "voiceid": "2004381"
+    },
+    "40": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "41": {
+      "type": "curtain",
+      "background": "bg062_f",
+      "fade_out": "longer",
+      "wait": "longer",
+      "fade_in": "longer"
+    },
+    "42": {
+      "type": "curtain",
+      "background": "bg061_f",
+      "fade_out": "longer",
+      "wait": "longest",
+      "fade_in": "longer"
+    },
+    "43": {
+      "type": "curtain",
+      "background": "bg255_f",
+      "fade_out": "longer",
+      "wait": "longer",
+      "fade_in": "longer",
+      "hold": "longer"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "来, 只想着用脚后跟站起来就可以了…\\一~ 二… 啊.\\… 起不来… ",
+      "background": "bg255_f",
+      "bgm": "9",
+      "char": "c139_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_slow",
+      "voiceid": "2004392"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "普莫纳，站稳了吗？跟紧我步伐就行，别让那些藤蔓缠住了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "…… ",
+      "char": "c139_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "go_to_left_point",
+      "timeout_forced": "longer",
+      "voiceid": "2004411"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "开玩笑的… \\一定帮我抓住.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004422"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "……反复无常….",
+      "char": "c139_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_left_fast",
+      "voiceid": "2004432"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "呵呵… 哈哈哈哈… ~!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004441"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "…我… 代替… ",
+      "char": "c139_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004451"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "嗯?你说什么, 普莫纳?\\声音太小了没听见.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004461"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "做不到的话… 我来当新娘吧?\\我也穿上… 白色的衣服,\\在腰上系上蝴蝶结… ",
+      "char": "c139_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004471"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "傻丫头，哪用得着你替我顶在前面？……乖，往我身后退半步。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "既然以这副模样来到了这里, 就要看到最后…!\\不能藏在天子身后.\\来, 去找希尔德吧.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004491"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "其他恶魔的领域说不定会很危险.\\跟我来…!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004501"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "哎呦喂, 真稳重~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "voiceid": "2004512"
+    },
+    "57": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "嗯?有一种不寻常的能量.\\好像哪里有杂物…",
+      "background": "bg254_f",
+      "bgm": "126",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004522"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "伊~皮~斯~！婚礼到底还开不开场呀？人家的心上人到底什么时候才登场嘛~♥",
+      "char": "c374_01",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack",
+      "mvd": "ux/battle/sfx_enchant.mvd|boom_start",
+      "facial": "joy"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "呵呵，别急嘛，很快就会让你见到真正配得上花嫁的舞台了。",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "哼哼哼~ 嫉妒~？才不是呢！反正今天希尔德就要只为了最喜欢的小 Master 步入礼堂~♥",
+      "char": "c374_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "放心吧，真正盛大的誓约仪式还需要最后一点点准备——我的小月亮、小公主。",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "我不要~ 现在赶紧办吧, \\为什么要等明天呢?",
+      "char": "c374_01",
+      "speaker": "same",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "2004571"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "像个小女孩一样急不可耐地撒娇固然可爱……不过再稍等片刻，真正的主角马上就到。",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "只等待婚礼就行了, \\为什么要纠结这么过程~?\\希尔德, 我不能再等了~!",
+      "char": "c374_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004591"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "额额… 那,说是以前的故事吧?\\虽然现在不能去外面吵吵, \\但在婚礼之前你听听还是好的.",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004602"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "好的~ 伊皮斯的故事我都喜欢…",
+      "char": "c374_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004611"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "烈火焚烧的火地狱下,\\是一个历史悠久的恶魔家族.",
+      "background": "bg254_f",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004621"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "原本的传闻说，只有心怀偏执的恶魔才会试图把最美的新娘锁进高塔孤芳自赏……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "因为这个社会是弱肉强食\\所以恶魔们粗暴又卑鄙 \\从不羡慕别人.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004641"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "可传闻往往忽略了……真正的<b>命运花嫁</b>从来只属于唯一真心相爱之人。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "而且, 这个新娘… \\一瞬间制服了凶狠的恶魔,\\并拘束了它成了魔王城堡的大梁.",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "voiceid": "2004662"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "哎呦, 真帅…♥\\希尔德会把恶魔当成顶梁柱的~",
+      "char": "c374_01",
+      "speaker": "same",
+      "distance": "near",
+      "one_ani": "attack",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "2004671"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "估计那个家族, \\和你一样爱着强大的新娘 \\说不定已经被刻印了.",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004681"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "而最初交到我手上的<b>新娘戒指</b>……也从不是用来捆绑谁的枷锁，而是等待真命天子唤醒的信物。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "命运…♥ 希尔德也喜欢这句话~ \\但是伊皮斯, 希尔德已经互换了戒指 \\穿上了礼服了啊?",
+      "char": "c374_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004702"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "婚礼已经结束了吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004711"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "不是的.希尔德, 现在还留有重要的意识.",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004721"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "重要的意识…?",
+      "char": "c374_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004731"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "能够承受住新娘戒指全部魔力的人……唯有向心中挚爱献上无悔誓约的真心之人。",
+      "char": "c377_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "像你这般单纯却热忱地向着心上人奔赴的新娘，本应拥有最幸福的未来——而不是困在我这套虚幻考题里……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sad"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "…那么我得再装饰一下岛屿.\\你能安静的等我到那个时候吗?\\再等我一下, 我的月光.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004761"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "我不能等你了~\\在我数到10之前一定要回来啊~?",
+      "char": "c374_01",
+      "speaker": "same",
+      "distance": "near",
+      "one_ani": "attack",
+      "voiceid": "2004771"
+    },
+    "84": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "那位就是恶魔伊皮斯.\\没听说参加了魔王争夺战啊.\\怎么看都感觉像是半路出家的恶魔啊~?",
+      "background": "bg255_f",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004781"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "刚好伊皮斯不在位置上, 趁现在赶紧 \\带走希尔德.如果能不争吵 \\的带走希尔德就好了.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004792"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "(…恶魔… 伊皮斯…)\\(怎么会说<b>那种话</b>呢?)",
+      "char": "c139_01",
+      "speaker": "same",
+      "screen_effect": "dark",
+      "voiceid": "2004801"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "嘿嘿… 事情比想象中解决的顺利.\\看, 希尔德!现在回去吧!",
+      "background": "bg254_f",
+      "bgm": "31",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "enter_from_left_fast",
+      "voiceid": "2004811"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "不管那家伙之前搞了什么鬼试炼，先把陷入幻境迷糊状态的希尔德接清醒再说！",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "呜呜…?",
+      "char": "c374_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004831"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "希尔德…?",
+      "bgm": "keep",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004841"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "啊… 恶魔, 别靠近… \\…希尔德姐姐, 现在有点奇怪…",
+      "char": "c139_01",
+      "speaker": "same",
+      "before_effect": "enter_from_right_fast",
+      "voiceid": "2004852"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "你说奇怪?什么… 我不知道啊?\\跟平常的希尔德… 一样吗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "2004861"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "希尔德平常不也是个性的朋友吗?\\只看表面有很大的差异.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004872"
+    },
+    "95": {
+      "type": "talk",
+      "dialogue": "…虽然有一点, 不一样… \\看恶魔的眼神… 有点…",
+      "char": "c139_01",
+      "speaker": "same",
+      "voiceid": "2004882"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "希尔德!",
+      "char": "c000_01",
+      "speaker": "same",
+      "one_ani": "attack",
+      "voiceid": "2004891"
+    },
+    "97": {
+      "type": "talk",
+      "dialogue": "啊.别太着急了…!",
+      "char": "c139_01",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "2004901"
+    },
+    "98": {
+      "type": "talk",
+      "dialogue": "哎呀？那道熟悉却又格外耀眼的身影……\\<b>等等！</b> 莫非终于赶到礼堂的……正是希尔德日思夜想的小 Master 本人吗？！",
+      "bgm": "16",
+      "char": "c374_01",
+      "speaker": "same",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "facial": "shy"
+    },
+    "99": {
+      "type": "talk",
+      "dialogue": "居然穿成这么帅气的礼装才终于出现在人家面前……害希尔德等了好久好久！今天可不许轻易放过你哦~♥",
+      "char": "keep",
+      "speaker": "same",
+      "one_ani": "attack",
+      "facial": "tempt"
+    },
+    "100": {
+      "type": "talk",
+      "dialogue": "总算眼神恢复焦距了吗，希尔德？连我换个发型差点都没认出来是吧。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "101": {
+      "type": "talk",
+      "dialogue": "哼哼！不管是谁想跟希尔德抢今天与 Master 的初吻，本小姐绝对一个都不放过！",
+      "char": "c374_01",
+      "speaker": "same",
+      "one_ani": "attack",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "facial": "joy"
+    },
+    "102": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

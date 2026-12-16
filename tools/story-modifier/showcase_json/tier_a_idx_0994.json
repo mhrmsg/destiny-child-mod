@@ -1,0 +1,711 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "hold": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "仔细听好了，亲爱的 Master……你在某个宿命交错的瞬间，已经握住了扭转过去、现在与未来的权柄♡",
+      "background": "bg498_f",
+      "bgm": "195",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "你说的现实是事实发生在\\〈过去〉.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense",
+      "voiceid": "30006680",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "你在现实中不仅和我吵架,\\对阿罗汉的事, 对助手的事\\都很难解决.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "voiceid": "30006690",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "所以我一直往过去发信息, 向在被我\\夺走如意珠之前的你无论如何都传递了\\未来的记忆, 成功了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "voiceid": "30006700",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "不要说谎. 我不记得了.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "30006710",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "所以你被我抓住拉进来的时候,\\把莫娜, 丽莎, 达菲推开了.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "voiceid": "30006720",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "而且当我夺走如意珠的时候也被夺走了,\\虽然那么痛苦, 但没有抵抗\\乖乖地夺走了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "voiceid": "30006730",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "不, 反而帮了我. 所以我\\比想象中更快地吸收了所有的如意珠.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "30006740",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "虽然弗雷伊很快就打破结界进来了,\\但一切都已经结束了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "30006750",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "说到底，这座乐园难道不正是你凭私心编织出的幻梦吗？",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "也许是吧~ 那又有什么关系呢？只要能把您永远留在我看得见的身边，这里就是唯一的现实♡",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "tempt",
+      "one_ani": "attack",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "我耗尽心血以如意珠重塑整片大地，第一时间便将您亲手奉作仅次于我的执政主宰……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "甚至连桀骜的弗雷与伊芙我都一并纳入掌控，只为您扫平一切后顾之忧。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "放手吧，洛奇。假象再美好，我也必须亲手走回属于大家的现实。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "真是固执得让人又恨又爱呀，Master……这里明明满溢着只属于您的幸福呢！",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sulky",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "Master, 你不想见我们?",
+      "bgm": "144",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd",
+      "voiceid": "30006820",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "别用这种幻影动摇我——我知道你们都在等我回去。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "听说在那边的世界里\\我们被困在冰冷的冬眠期. 我不喜欢冷.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd",
+      "voiceid": "30006841",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "丽莎，我知道真实世界的你们一定在相信着我。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "可恶的 Master，要是离开这个温柔的梦，外面连我们都可能保护不了吧！",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd",
+      "facial": "cry"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "不会的……我向你们保证，无论付出什么代价都不会丢下达菲。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "Master. 拜托别再幻想那个 〈这里是梦〉了. 这是现实.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "30006880",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "如果那边是现实这里是梦想,\\Master从梦中醒来的瞬间, 我们就会消失.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "30006891",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "达菲不想消失.",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "cry",
+      "voiceid": "30006900",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "莫娜、丽莎、达菲……我从来没打算和你们中的任何一人诀别。",
+      "bgm": "174",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "留下吧，Master~ 在我为您亲手准备的理想乡里，哪怕相伴度过千年万载，一切都会化作最甜蜜的真实。",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "tempt",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "如你所说如果记忆总量是问题的话,\\如果你在这里住久了, 这里只会成为现实.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy",
+      "voiceid": "30006930",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "我也不太喜欢洛奇魔王,\\但现在可以说历史上人类和恶魔是最幸福的时代.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile",
+      "voiceid": "30006940",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "哇, 面对本人没有说不出口的话.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "30006950",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "抱歉, 陛下.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "superangry",
+      "voiceid": "30006960",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "没关系. 继续说.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile",
+      "voiceid": "30006970",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "Master, 洛奇创造的这个世界\\简直是人间乐园. 特别是恶魔们\\没有这个理想的世界.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "teach",
+      "voiceid": "30006980",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "在这里No.3人执行官Master就更不用说了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "pretense",
+      "voiceid": "30006990",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "如果我是No.3, No.2是谁.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "30007000",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "行政官伊芙是No.2.\\行政官在有事时继承我的力量和权能.",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious",
+      "voiceid": "30007010",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "听你这么说, 看来你现在开始\\承认这个地方了?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "30007020",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "你在算计些什么，洛奇……你比谁都清楚这不是长久之计。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "笨蛋……因为从最初见到您的那一刻起，我就只想把您彻底据为己有啊♡",
+      "bgm": "129",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "shy",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd",
+      "distance": "near"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "你不是一开始只打算利用我来承载如意珠的力量吗？",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "哎呀，被揭穿啦~ 不过那早就只是微不足道的借口了。如今您才是我最无可替代、唯独想紧紧拥入怀里的挚爱呀♡",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "tempt",
+      "one_ani": "attack",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "少说这种迷惑人心的甜蜜话术。\\现实里大家遭受的一切痛苦，可不会凭空一笔勾销。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "那是旧世界的残酷罢了，不是在这里。\\在那里您操劳得连头发都要熬白了……",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sulky",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "而只要您肯留在我身边，每个人都能露出笑容……您也理应被我好好宠爱才对啊♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "tempt",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "难道您心里……就没有一丝想只属于我、留在这里的悸动吗？♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "shy",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "……（哪怕是最疯狂的执念，也是真情实感的重量）",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "留下来陪我好不好，Master？不只是您的助手们，连我整颗心与全部王权都交到您手上……",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "Master, 我们一起生活吧.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "voiceid": "30007130",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "不仅是莫娜、丽莎和达菲……其实伊芙和许许多多同伴，全都在一心仰慕、盼望着 Master 呢♡",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "达菲才不是敬仰那种客套话呢……达菲是真心超级最喜欢最离不开 Master 啦~！",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "正因为如此，我才更不能辜负与阿罗汉、与所有等待着我的人许下的誓言。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "好了, 对尼勒提的处分\\就无限期推迟吧. 当然, 因为她的力量我不能放了她…",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "30007170",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "这次攻占伦敦成功攻陷\\驱魔师大本营时, 阿罗汉必须生擒.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "voiceid": "30007180",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "我们可以花时间慢慢说服\\尼勒提和阿罗汉不是吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pretense",
+      "voiceid": "30007190",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "所以……抱歉了，洛奇。真实世界中等待我带回家的羁绊，我一个也不会放弃。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "<color=808080>渐渐感觉到精神被蚕食了.\\</color><color=808080>这不只是噩梦.</color>",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "30007210",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_08.mvd"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "<color=808080>洛奇和我做了同样的觉悟梦.\\</color><color=808080>是萨洛斯说的 〈同步〉吗?</color>",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "30007220",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_08.mvd"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "<color=808080>但是,助手们也活着… 就像洛奇说的真的\\</color><color=808080>充满了幸福感… 即使只是住在这里…</color>",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "30007230",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_08.mvd"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "Master, 你该起床了.\\我们到目的地了.",
+      "bgm": "173",
+      "char": "none",
+      "speaker": "salus",
+      "speaker_icon": "c538_01_ci_f",
+      "screen_effect": "shake",
+      "voiceid": "30007240",
+      "mvd_env_efx": "ux/page/homeedit/efx/ornament.mvd"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "萨洛斯？终于到现实世界的这一刻了吗。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "Master, 起来吧.",
+      "char": "none",
+      "speaker": "salus",
+      "speaker_icon": "c538_01_ci_f",
+      "screen_effect": "shake",
+      "voiceid": "30007260",
+      "mvd_env_efx": "ux/page/homeedit/efx/ornament.mvd"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "该死… 快好了…",
+      "char": "c224_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "voiceid": "30007270",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "Master, 我们该分开了?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "surprise",
+      "voiceid": "30007280",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "最终还是这样走了吗?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shock",
+      "voiceid": "30007291",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "达菲, 消失了?",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "shock",
+      "voiceid": "30007300",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "等着吧……等我平定外头的风波，总有一天会让你也能在真实的光明下露出会心一笑。",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_03.mvd"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_5s",
+      "mvd_efx_cover": "effect/scenario/white_out_01/scenario_set.mvd"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "bg157_f",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest_5s",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "Master, 起床吧. 睁开眼睛.",
+      "char": "c538_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "30007320"
+    },
+    "70": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    }
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "generated_at": "2026-12-07 22:07:35",
+  "lines": [
+    {
+      "id": "19",
+      "fn": "19.ogg",
+      "scene": "情绪爆发 / 开局苏醒惊呼",
+      "zh": "呼…呼…这是什么!?"
+    },
+    {
+      "id": "25",
+      "fn": "25.ogg",
+      "scene": "冷静独白 / 序幕内心旁白",
+      "zh": "世界被欲望填满了。"
+    },
+    {
+      "id": "36",
+      "fn": "36.ogg",
+      "scene": "互动对话 / 质问莫娜",
+      "zh": "什么魔王争夺战，你在说什么啊？呀，别动那个！"
+    }
+  ],
+  "controls": [
+    {
+      "key": "ORIG",
+      "name": "原版男主原声 (对照)",
+      "desc": "未改动的韩版客户端原声备份（voice_orig_backup），高音偏少年感、情绪活跃但偏稚嫩。",
+      "clips": {
+        "19": {
+          "wav": "audio/ORIG_19.wav",
+          "ogg": "audio/ORIG_19.ogg",
+          "metrics": {
+            "dur": 2.71,
+            "f0_med": 224.6,
+            "f0_iqr": 83.9,
+            "centroid": 3695.0,
+            "hi_2k_8k_pct": 7.0,
+            "mean_db": -22.18,
+            "active_db": -16.9,
+            "peak_db": -2.44
+          }
+        },
+        "25": {
+          "wav": "audio/ORIG_25.wav",
+          "ogg": "audio/ORIG_25.ogg",
+          "metrics": {
+            "dur": 2.1,
+            "f0_med": 176.6,
+            "f0_iqr": 39.4,
+            "centroid": 1931.0,
+            "hi_2k_8k_pct": 1.4,
+            "mean_db": -17.68,
+            "active_db": -16.28,
+            "peak_db": -2.04
+          }
+        },
+        "36": {
+          "wav": "audio/ORIG_36.wav",
+          "ogg": "audio/ORIG_36.ogg",
+          "metrics": {
+            "dur": 5.04,
+            "f0_med": 231.0,
+            "f0_iqr": 102.8,
+            "centroid": 2383.0,
+            "hi_2k_8k_pct": 2.6,
+            "mean_db": -14.25,
+            "active_db": -12.85,
+            "peak_db": -1.27
+          }
+        }
+      }
+    },
+    {
+      "key": "OLD",
+      "name": "旧版闷声 (客户端现状对照)",
+      "desc": "此前使用 c024 郑载宪 + 粗暴 asetrate 压频 + 二次重采样得到的旧版，低频浑浊且高频泛音被切掉。",
+      "clips": {
+        "19": {
+          "wav": "audio/OLD_19.wav",
+          "ogg": "audio/OLD_19.ogg",
+          "metrics": {
+            "dur": 2.74,
+            "f0_med": 123.5,
+            "f0_iqr": 53.8,
+            "centroid": 1989.0,
+            "hi_2k_8k_pct": 2.9,
+            "mean_db": -16.24,
+            "active_db": -11.86,
+            "peak_db": -2.31
+          }
+        },
+        "25": {
+          "wav": "audio/OLD_25.wav",
+          "ogg": "audio/OLD_25.ogg",
+          "metrics": {
+            "dur": 2.24,
+            "f0_med": 139.6,
+            "f0_iqr": 40.3,
+            "centroid": 1209.0,
+            "hi_2k_8k_pct": 3.6,
+            "mean_db": -13.18,
+            "active_db": -12.17,
+            "peak_db": -1.83
+          }
+        },
+        "36": {
+          "wav": "audio/OLD_36.wav",
+          "ogg": "audio/OLD_36.ogg",
+          "metrics": {
+            "dur": 5.38,
+            "f0_med": 132.7,
+            "f0_iqr": 55.2,
+            "centroid": 1251.0,
+            "hi_2k_8k_pct": 2.9,
+            "mean_db": -13.18,
+            "active_db": -12.23,
+            "peak_db": -1.89
+          }
+        }
+      }
+    }
+  ],
+  "schemes": [
+    {
+      "key": "A",
+      "name": "方案 A · 冷峻锐利剑锋型",
+      "style_tag": "冷峻锐利 · 锋芒压迫感",
+      "char_ref": "弗雷 (c051)",
+      "va_name": "朴星泰 (박성태)",
+      "ref_files": [
+        "c051_story2.ogg"
+      ],
+      "max_f0_guard": 175.0,
+      "target_f0_high": 160.0,
+      "eq_filter": "highpass=f=85,equalizer=f=2800:t=q:w=1.2:g=1.2,highshelf=f=4200:g=2.0",
+      "desc": "完全弃用 asetrate，原速送入 IndexTTS-2.5 s2mel；仅对 >175 Hz 激昂高音做共振峰保持型微调，咬字锐利、锋芒感强，适合霸气冷峻的剑锋程肖宇。",
+      "ref_wav": "audio/A_REF.wav",
+      "ref_ogg": "audio/A_REF.ogg",
+      "ref_metrics": {
+        "dur": 6.27,
+        "f0_med": 168.7,
+        "f0_iqr": 106.7,
+        "centroid": 2200.0,
+        "hi_2k_8k_pct": 12.3,
+        "mean_db": -16.17,
+        "active_db": -13.88,
+        "peak_db": 0.73
+      },
+      "avg_f0": 160.5,
+      "avg_centroid": 2960.0,
+      "avg_hi_pct": 16.6,
+      "clips": {
+        "19": {
+          "wav": "audio/A_19.wav",
+          "ogg": "audio/A_19.ogg",
+          "metrics": {
+            "dur": 2.61,
+            "f0_med": 151.5,
+            "f0_iqr": 75.3,
+            "centroid": 4033.0,
+            "hi_2k_8k_pct": 21.6,
+            "mean_db": -18.72,
+            "active_db": -14.45,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        },
+        "25": {
+          "wav": "audio/A_25.wav",
+          "ogg": "audio/A_25.ogg",
+          "metrics": {
+            "dur": 2.12,
+            "f0_med": 155.9,
+            "f0_iqr": 48.5,
+            "centroid": 2570.0,
+            "hi_2k_8k_pct": 15.0,
+            "mean_db": -13.9,
+            "active_db": -12.94,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        },
+        "36": {
+          "wav": "audio/A_36.wav",
+          "ogg": "audio/A_36.ogg",
+          "metrics": {
+            "dur": 4.78,
+            "f0_med": 174.0,
+            "f0_iqr": 120.6,
+            "centroid": 2277.0,
+            "hi_2k_8k_pct": 13.1,
+            "mean_db": -13.32,
+            "active_db": -12.27,
+            "peak_db": -0.5,
+            "rb_ratio": 0.76
+          }
+        }
+      }
+    },
+    {
+      "key": "B",
+      "name": "方案 B · 优雅清冽智性型",
+      "style_tag": "优雅清冽 · 冷静沉稳",
+      "char_ref": "影子弥达斯 (c132_10)",
+      "va_name": "崔载昊 (최재호)",
+      "ref_files": [
+        "c132_10_true2.ogg",
+        "c132_10_story2.ogg"
+      ],
+      "max_f0_guard": 170.0,
+      "target_f0_high": 152.0,
+      "eq_filter": "highpass=f=85,equalizer=f=250:t=q:w=1.1:g=-1.2,highshelf=f=4000:g=2.2",
+      "desc": "零 asetrate 原速直转 + 共振峰保持稳音高，声线清冽克制、咬字从容优雅，最接近觉醒后期游刃有余、运筹帷幄的暗影君王气质。",
+      "ref_wav": "audio/B_REF.wav",
+      "ref_ogg": "audio/B_REF.ogg",
+      "ref_metrics": {
+        "dur": 10.5,
+        "f0_med": 144.5,
+        "f0_iqr": 54.1,
+        "centroid": 1927.0,
+        "hi_2k_8k_pct": 7.4,
+        "mean_db": -19.87,
+        "active_db": -17.28,
+        "peak_db": -2.77
+      },
+      "avg_f0": 147.1,
+      "avg_centroid": 2849.0,
+      "avg_hi_pct": 7.6,
+      "clips": {
+        "19": {
+          "wav": "audio/B_19.wav",
+          "ogg": "audio/B_19.ogg",
+          "metrics": {
+            "dur": 2.58,
+            "f0_med": 138.1,
+            "f0_iqr": 96.7,
+            "centroid": 4409.0,
+            "hi_2k_8k_pct": 8.3,
+            "mean_db": -19.27,
+            "active_db": -14.06,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        },
+        "25": {
+          "wav": "audio/B_25.wav",
+          "ogg": "audio/B_25.ogg",
+          "metrics": {
+            "dur": 2.1,
+            "f0_med": 149.5,
+            "f0_iqr": 55.5,
+            "centroid": 2148.0,
+            "hi_2k_8k_pct": 7.2,
+            "mean_db": -13.66,
+            "active_db": -12.74,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        },
+        "36": {
+          "wav": "audio/B_36.wav",
+          "ogg": "audio/B_36.ogg",
+          "metrics": {
+            "dur": 4.78,
+            "f0_med": 153.8,
+            "f0_iqr": 94.8,
+            "centroid": 1989.0,
+            "hi_2k_8k_pct": 7.2,
+            "mean_db": -13.37,
+            "active_db": -12.37,
+            "peak_db": -0.5,
+            "rb_ratio": 0.778
+          }
+        }
+      }
+    },
+    {
+      "key": "C",
+      "name": "方案 C · 热血干脆王者型",
+      "style_tag": "热血干脆 · 少年王者",
+      "char_ref": "幻影杜兰达 (c289)",
+      "va_name": "金英灿 (김영찬)",
+      "ref_files": [
+        "c289_story1.ogg"
+      ],
+      "max_f0_guard": 175.0,
+      "target_f0_high": 158.0,
+      "eq_filter": "highpass=f=85,highshelf=f=4500:g=1.8",
+      "desc": "高频明亮度最高（2~8 kHz 泛音占比 >20%），零 asetrate 原速迁移，语调果断英气、充满活力与少年王者气场，彻底告别发闷老气。",
+      "ref_wav": "audio/C_REF.wav",
+      "ref_ogg": "audio/C_REF.ogg",
+      "ref_metrics": {
+        "dur": 6.34,
+        "f0_med": 156.0,
+        "f0_iqr": 85.0,
+        "centroid": 2157.0,
+        "hi_2k_8k_pct": 20.9,
+        "mean_db": -15.81,
+        "active_db": -14.37,
+        "peak_db": -0.05
+      },
+      "avg_f0": 151.4,
+      "avg_centroid": 3115.0,
+      "avg_hi_pct": 12.4,
+      "clips": {
+        "19": {
+          "wav": "audio/C_19.wav",
+          "ogg": "audio/C_19.ogg",
+          "metrics": {
+            "dur": 2.59,
+            "f0_med": 137.5,
+            "f0_iqr": 77.5,
+            "centroid": 4861.0,
+            "hi_2k_8k_pct": 16.2,
+            "mean_db": -17.64,
+            "active_db": -13.17,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        },
+        "25": {
+          "wav": "audio/C_25.wav",
+          "ogg": "audio/C_25.ogg",
+          "metrics": {
+            "dur": 2.11,
+            "f0_med": 148.9,
+            "f0_iqr": 61.4,
+            "centroid": 2422.0,
+            "hi_2k_8k_pct": 10.3,
+            "mean_db": -13.51,
+            "active_db": -12.5,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        },
+        "36": {
+          "wav": "audio/C_36.wav",
+          "ogg": "audio/C_36.ogg",
+          "metrics": {
+            "dur": 4.79,
+            "f0_med": 167.7,
+            "f0_iqr": 103.9,
+            "centroid": 2061.0,
+            "hi_2k_8k_pct": 10.8,
+            "mean_db": -13.33,
+            "active_db": -12.3,
+            "peak_db": -0.5,
+            "rb_ratio": 0.76
+          }
+        }
+      }
+    },
+    {
+      "key": "D",
+      "name": "方案 D · 磁性清爽暗影型",
+      "style_tag": "磁性低沉 · 清爽通透",
+      "char_ref": "未知塔纳托斯 (c067)",
+      "va_name": "李江源 (이경원)",
+      "ref_files": [
+        "c067_true2.ogg",
+        "c067_skill.ogg"
+      ],
+      "max_f0_guard": 170.0,
+      "target_f0_high": 148.0,
+      "eq_filter": "highpass=f=85,equalizer=f=260:t=q:w=1.2:g=-1.8,equalizer=f=3500:t=q:w=1.2:g=2.6",
+      "desc": "中低音极具磁性却绝不压闷：先削去 260 Hz 厚重低频再提亮 3.5 kHz 咬字齿音，配合共振峰保持稳控，呈现低而不哑的暗影魅惑青年音。",
+      "ref_wav": "audio/D_REF.wav",
+      "ref_ogg": "audio/D_REF.ogg",
+      "ref_metrics": {
+        "dur": 7.88,
+        "f0_med": 139.7,
+        "f0_iqr": 34.5,
+        "centroid": 1745.0,
+        "hi_2k_8k_pct": 5.6,
+        "mean_db": -20.7,
+        "active_db": -18.56,
+        "peak_db": -2.91
+      },
+      "avg_f0": 146.8,
+      "avg_centroid": 2772.0,
+      "avg_hi_pct": 10.3,
+      "clips": {
+        "19": {
+          "wav": "audio/D_19.wav",
+          "ogg": "audio/D_19.ogg",
+          "metrics": {
+            "dur": 2.58,
+            "f0_med": 142.9,
+            "f0_iqr": 66.5,
+            "centroid": 4061.0,
+            "hi_2k_8k_pct": 18.0,
+            "mean_db": -18.77,
+            "active_db": -14.21,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        },
+        "25": {
+          "wav": "audio/D_25.wav",
+          "ogg": "audio/D_25.ogg",
+          "metrics": {
+            "dur": 2.11,
+            "f0_med": 144.5,
+            "f0_iqr": 43.1,
+            "centroid": 2361.0,
+            "hi_2k_8k_pct": 7.1,
+            "mean_db": -13.48,
+            "active_db": -12.48,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        },
+        "36": {
+          "wav": "audio/D_36.wav",
+          "ogg": "audio/D_36.ogg",
+          "metrics": {
+            "dur": 4.79,
+            "f0_med": 152.9,
+            "f0_iqr": 92.7,
+            "centroid": 1893.0,
+            "hi_2k_8k_pct": 5.9,
+            "mean_db": -13.31,
+            "active_db": -12.33,
+            "peak_db": -0.5,
+            "rb_ratio": 0.76
+          }
+        }
+      }
+    },
+    {
+      "key": "E",
+      "name": "方案 E · 程肖宇本尊原配零降频直出",
+      "style_tag": "原配本尊 · 100%零降频",
+      "char_ref": "地上的阿提斯 (c125)",
+      "va_name": "闵胜雨 (민승우 · 程肖宇韩配本人!)",
+      "ref_files": [
+        "c125_story1.ogg",
+        "c125_true1.ogg",
+        "c125_drive.ogg"
+      ],
+      "max_f0_guard": 9999.0,
+      "target_f0_high": 9999.0,
+      "eq_filter": "highpass=f=80,highshelf=f=4000:g=2.0",
+      "desc": "惊喜彩蛋：《天命之子》c125 原配正是《我独自升级》动画程肖宇韩配声优闵胜雨本人！100% 不用 asetrate 也不用任何移调，完整保留原演出全部情绪张力与高频泛音，纯由 IndexTTS-2.5 s2mel 零样本直出！",
+      "ref_wav": "audio/E_REF.wav",
+      "ref_ogg": "audio/E_REF.ogg",
+      "ref_metrics": {
+        "dur": 8.97,
+        "f0_med": 124.1,
+        "f0_iqr": 55.0,
+        "centroid": 2143.0,
+        "hi_2k_8k_pct": 22.5,
+        "mean_db": -20.17,
+        "active_db": -18.02,
+        "peak_db": -1.84
+      },
+      "avg_f0": 164.3,
+      "avg_centroid": 2823.0,
+      "avg_hi_pct": 10.5,
+      "clips": {
+        "19": {
+          "wav": "audio/E_19.wav",
+          "ogg": "audio/E_19.ogg",
+          "metrics": {
+            "dur": 2.63,
+            "f0_med": 148.8,
+            "f0_iqr": 91.1,
+            "centroid": 4031.0,
+            "hi_2k_8k_pct": 16.0,
+            "mean_db": -16.42,
+            "active_db": -12.11,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        },
+        "25": {
+          "wav": "audio/E_25.wav",
+          "ogg": "audio/E_25.ogg",
+          "metrics": {
+            "dur": 2.13,
+            "f0_med": 147.6,
+            "f0_iqr": 34.1,
+            "centroid": 2118.0,
+            "hi_2k_8k_pct": 8.0,
+            "mean_db": -13.62,
+            "active_db": -12.7,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        },
+        "36": {
+          "wav": "audio/E_36.wav",
+          "ogg": "audio/E_36.ogg",
+          "metrics": {
+            "dur": 4.79,
+            "f0_med": 196.4,
+            "f0_iqr": 114.4,
+            "centroid": 2319.0,
+            "hi_2k_8k_pct": 7.4,
+            "mean_db": -13.27,
+            "active_db": -12.26,
+            "peak_db": -0.5,
+            "rb_ratio": 1.0
+          }
+        }
+      }
+    }
+  ]
+}

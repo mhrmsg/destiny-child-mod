@@ -1,0 +1,102 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "bg006_f",
+      "bgm": "8",
+      "fade_out": "shortest",
+      "wait": "shorter",
+      "fade_in": "shorter"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "与诱惑媚魔莫娜在人界展开的共同生活。",
+      "char": "none",
+      "speaker": "none"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "别人或许羡慕不来，可这位动不动就贴近撒娇的小恶魔助手，有时还真是黏人到让人没辙。",
+      "char": "none",
+      "speaker": "none"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "偏偏只要涉及争夺战的每一步棋，她又比谁都要护主靠谱。",
+      "char": "none",
+      "speaker": "none"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "呼……今天的阳光倒是格外暖和啊。",
+      "char": "c000_01",
+      "speaker": "same",
+      "facial": "smile",
+      "pos": "left"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "哎呀~ Master 今天心情看起来相当从容嘛！我还以为你会怕热喊累呢♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "这点重量算得了什么——倒是莫娜你再往我背上靠过来，小心重心真全压进怀里了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "嘻嘻~这叫随时随地紧贴最喜欢的 Master 嘛♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "话虽这么说，她靠过来时的份量与心跳确实一点都不含糊。",
+      "char": "none",
+      "speaker": "none"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "就这样一边回应着莫娜毫无掩饰的亲昵玩笑、并肩漫步前行，不知不觉间……",
+      "char": "none",
+      "speaker": "none"
+    },
+    "11": {
+      "type": "curtain",
+      "background": "bg012_f",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "longer"
+    },
+    "12": {
+      "type": "curtain",
+      "background": "bg035_f",
+      "fade_out": "normal",
+      "wait": "shorter",
+      "fade_in": "longest"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "前方似乎出现了一处被异常魔力笼罩的未知角落。",
+      "background": "bg035_f",
+      "char": "none",
+      "speaker": "none"
+    },
+    "14": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal"
+    }
+  }
+}

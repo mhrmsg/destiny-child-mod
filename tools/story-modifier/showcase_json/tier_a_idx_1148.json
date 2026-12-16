@@ -1,0 +1,125 @@
+{
+  "phase1": {
+    "1": {
+      "type": "timebrief",
+      "background": "bg086_f",
+      "bgm": "9",
+      "date": "2016-10-11",
+      "time": "11:15",
+      "location": "home1"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "让我仔细看看这份关于 <color=ff9900>魔王争夺战</color> 的规则手册。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "真认真呢~♡\\那我就考考亲爱的 Master，您知道 <color=ff9900>契约者</color> 和 <color=ff9900>天子</color> 是什么关系吗？",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "让人类契约者的灵魂与魔力交融……从而诞生的专属战力吗？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "哇哈~♡ 一点就透呢！不愧是暗影君王，比想象中敏锐得多嘛~♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "<color=ff9900>契约者</color>跟Master签约, \\代价是人类 <color=ff9900>提供</color> <color=ff9900>灵魂</color>♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle",
+      "voiceid": "114055"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "问题来了!\\<color=ff9900>如果恶魔的力量</color>与 <color=ff9900>灵魂</color>结合呢~?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense",
+      "voiceid": "114065"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "也就是说……只要收集越多的灵魂与信赖，就越能打造出无敌阵容对吧。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "是的~♡ <color=ff0000>不管用什么方法</color>\\聚集各种天子的恶魔最后会成为魔王.结束!",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle",
+      "voiceid": "114085"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "<color=ff9900>天子</color>不代表小孩子, \\<b>而是人类欲望和灵魂在与恶魔力量相见后诞生</b> 的恶魔.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "114122"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "所有天子都有自己的个性和属性.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "114132"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "那莫娜老师，要是有人敢半路偷懒弃权会怎么样？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "这可是登顶魔王宝座的大事，Master 可绝对不许开溜哦~♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "tempt"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "现在就跟紧我，先去把温柔可人的德米泰勒收进麾下吧♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "15": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal"
+    }
+  }
+}

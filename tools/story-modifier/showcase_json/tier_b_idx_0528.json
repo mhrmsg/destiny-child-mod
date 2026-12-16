@@ -1,0 +1,1192 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_2s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "……",
+      "background": "bg294_f",
+      "bgm": "55",
+      "char": "c469_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "enter_from_left_fast",
+      "auto_dim": "off"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "来得真早啊.",
+      "char": "c022_01",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "嗯.",
+      "char": "c469_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "auto_dim": "off"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "就像我说的那样, 我可以联系的天子都\\聚集起来了.",
+      "char": "c022_01",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "在… 哪里啊?没有人啊.",
+      "char": "c469_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "auto_dim": "off"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "一部分在看放送.",
+      "char": "c022_01",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "不是... 亲自来的吗?\\和约定...不一样啊.",
+      "char": "c469_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "auto_dim": "off"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "别担心.亲自来的天子们\\在这Universe里隐藏的房间里.",
+      "char": "c022_01",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "大家对Master, 对亚里亚\\都不信任.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "像我这样有感情的人也很多啊.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "所以用在这里看不到的结构\\建成了隐藏着的房间.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "知道电影里出现的魔法镜吗?\\ 只能在一侧看到的镜子一样的东西.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "auto_dim": "off"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "啊...好像在跟Master一起看的刑警电影里见过.",
+      "char": "c469_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle",
+      "auto_dim": "off"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "和那个差不多的Universe单品是和普塔一起制作的.虽然找材料很困难.",
+      "char": "c022_01",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "大家都聚在那里看着这里.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "虽然看不到亚里亚.\\可以来的天子现在都到了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "<color=808080>(兰佩的话看来是真的…)</color>",
+      "char": "c469_01",
+      "speaker": "Aria",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "dark",
+      "auto_dim": "off"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "<color=808080>(玛雅乌尔成为了很了不起的存在啊…)</color>",
+      "char": "keep",
+      "speaker": "Aria",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "dark",
+      "auto_dim": "off"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "那我也会去那边的房间, 好好说说看.",
+      "char": "c022_01",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "我一个人在这里?",
+      "char": "c469_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "auto_dim": "off"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "不是想要那个吗?",
+      "char": "c022_01",
+      "speaker": "same",
+      "pos": "right",
+      "after_effect": "go_to_right_point",
+      "auto_dim": "off"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "<color=808080>(玛雅乌尔瞬间消失了.\\</color><color=808080>进了隐藏的房间啊.)</color>",
+      "char": "c469_01",
+      "speaker": "Aria",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "dark",
+      "auto_dim": "off"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "<color=808080>(真在这边根本看不见.)</color>",
+      "char": "keep",
+      "speaker": "Aria",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "dark",
+      "auto_dim": "off"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "<color=808080>(我以为会准备一些讨厌的事情…\\</color><color=808080>原来是这样的啊.)</color>",
+      "char": "keep",
+      "speaker": "Aria",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "dark",
+      "auto_dim": "off"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "<color=808080>(但是玛雅乌尔,\\</color><color=808080>如果早知道我会慌张 那就大错特错了.)</color>",
+      "char": "keep",
+      "speaker": "Aria",
+      "distance": "near",
+      "facial": "angry",
+      "screen_effect": "dark",
+      "auto_dim": "off"
+    },
+    "27": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "longer_1s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s",
+      "auto_dim": "off"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "大家都听见我的话了吧?正如玛雅乌尔所说, 我既听不见\\你们也看不见你们…",
+      "background": "bg294_f",
+      "char": "c469_01",
+      "speaker": "same",
+      "pos": "center",
+      "auto_dim": "off"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "我想你们能听到我的话.",
+      "char": "keep",
+      "speaker": "same",
+      "auto_dim": "off"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "聚集在这里的我们通过视频应该都看到了Master\\活着回来的样子.",
+      "char": "keep",
+      "speaker": "same",
+      "auto_dim": "off"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "到底是怎么回事呢, 担心过的\\心, 难过或惊慌过的心吧.",
+      "char": "keep",
+      "speaker": "same",
+      "auto_dim": "off"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "我也一样.",
+      "char": "keep",
+      "speaker": "same",
+      "auto_dim": "off"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "幸亏我见到了和Master一起度过的\\〈人〉听到了故事.",
+      "char": "keep",
+      "speaker": "same",
+      "auto_dim": "off"
+    },
+    "34": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "她的名字叫阿罗汉.",
+      "background": "bg252_f",
+      "bgm": "71",
+      "char": "c252_00",
+      "speaker": "Aria",
+      "speaker_icon": "c469_01_ci_f",
+      "screen_effect": "gray"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "阿罗汉非常\\坦率地对我讲了Master的故事.",
+      "char": "keep",
+      "speaker": "Aria",
+      "speaker_icon": "c469_01_ci_f",
+      "screen_effect": "gray"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "Master发生了什么事情,\\为什么回来也没有找到我们.",
+      "char": "keep",
+      "speaker": "Aria",
+      "speaker_icon": "c469_01_ci_f",
+      "screen_effect": "gray"
+    },
+    "38": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "听了她的话, 我强烈地想跟你们分享我\\听到的故事.",
+      "background": "bg294_f",
+      "char": "c469_01",
+      "speaker": "same",
+      "auto_dim": "off"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "keep",
+      "speaker": "none",
+      "timeout_forced": "longest_3s",
+      "mvd_efx_cover": "effect/scenario/white_out_01/scenario_set.mvd",
+      "auto_dim": "off",
+      "img_gradation": "hide"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "不过大家都知道, 我不太\\会说话.",
+      "background": "bg225_f",
+      "char": "keep",
+      "speaker": "same",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "<color=808080>(背景…变了?\\</color><color=808080>不, 集中精神吧.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "玛雅乌尔对我说没有头绪没有说服力\\也没有意思.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "那句话应该是对的.\\我说的是落空.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "但是听说在这里如果我敞开心扉传达的话,\\就会反映我的想法和感情.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "我要唱歌, 讲我们Master的故事.\\装满我的真心.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "<color=808080>(不知怎么的, 总能感觉到不知所措的感情.\\</color><color=808080>玛雅乌尔的心?或者隐藏房间的其他人?)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "<color=808080>(因为是Universe吗?与现实明显不同.\\</color><color=808080>对感情变得敏感, 感到心灵的能量.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "<color=808080>(谁也没想到\\</color><color=808080>我会为了说服大家而唱歌吧.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "<color=808080>(我开始唱歌了.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "",
+      "bgm": "100",
+      "char": "keep",
+      "speaker": "none",
+      "timeout_forced": "longest_2s",
+      "mvd_efx_cover": "effect/scenario/white_out_01/scenario_set.mvd",
+      "img_gradation": "hide"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "<color=808080>(麦伊斯特鲁和Fabulous+的大家帮了忙.)</color>",
+      "background": "bg269_f",
+      "bgm": "168",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "<color=808080>(因为没有时间 所以不能制作新曲,\\</color><color=808080>唱着老歌, 投射了魔力.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "<color=808080>(从阿罗汉那里听到的故事中承载着魔力,\\</color><color=808080>像使用迷惑技能一样, 装在歌里送.)</color>",
+      "background": "raid18_loki_02",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "<color=808080>(对人无济于事, 但听众是天子.\\</color><color=808080>再加上魔力和心态增大的Universe的话…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "<color=808080>(集中精力唱歌, 投射魔力吧,\\</color><color=808080>周围的背景也变了.)</color>",
+      "background": "raid18_loki_01",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "<color=808080>(这就是 兰佩 所说的 </color><color=ff9900>\"情感 重要\"</color><color=808080>的\\</color><color=808080>意思吗?)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "<color=808080>(甚至连我也… 感到\\</color><color=808080>由感情而变化.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_forced": "longest_3s",
+      "mvd": "effect/scenario/metamorphosis_01/scenario_set.mvd"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "<color=808080>(直到玛雅尔联系我为止, 几天几夜\\</color><color=808080>熬夜进行了准备和练习.)</color>",
+      "background": "raid_reincarnation_02",
+      "char": "c469_10",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "<color=808080>(刚开始唱歌的时候, 不知怎么的,又害羞又紧张\\</color><color=808080> 我听起来也发出了颤抖的声音.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "<color=808080>(但是很快就开始投入唱歌了.)</color>",
+      "background": "raid_restoration_03",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "<color=808080>(从阿罗汉那里听到的Master的感情,\\</color><color=808080>Master感受到的痛苦, 绝望和负罪感…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "<color=808080>(再加上我的感情, 解约时的失落感,\\</color><color=808080>挣扎生存的恐惧.)</color>",
+      "background": "raid_irreversible_01",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "<color=808080>(我听到的感觉和歌声融为一体\\</color><color=808080>传达出来了.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "<color=808080>(如果不是Universe的话 这种感情的\\</color><color=ff9900>共鸣感(共鳴感)</color><color=808080>是制造不出来的.)</color>",
+      "background": "bg384_f",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "<color=808080>(明显感觉到.这就是我的一生\\</color><color=808080>最棒的演出.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "<color=808080>(也许我为了这一瞬间注定要成为想成为歌手\\</color><color=808080>的天子.)</color>",
+      "background": "bg389_f",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "<color=808080>(越往后感情越高涨\\</color><color=808080>到达高潮,)</color>",
+      "background": "raid_woundedwinnerpt3_02",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "<color=808080>(不一会儿歌就唱完了.)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "71": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "呃… 啊…",
+      "background": "bg225_f",
+      "char": "c469_10",
+      "speaker": "same",
+      "pos": "left",
+      "mvd_efx_cover": "ux/talk/efx_whiteout_scene_resume.mvd"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "<color=808080>(传达了吗?我的心?\\</color><color=808080>阿罗汉讲述的Master的故事?)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "<color=808080>(怎么没有反应啊?难道没有人吗?\\</color><color=808080>全都走了吗?这里只有我一个人吗?)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "<color=808080>(仿佛永远一样的瞬间过去了.\\</color><color=808080>当我想到是不是都错了的时候,)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "<color=808080>(听到了掌声.)</color>",
+      "bgm": "74",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "真是了不起.真的是一场很精彩的演出.",
+      "char": "c167_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "比想象中更值得听.",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "因为感情太原样了 所以挨训了.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "!!",
+      "char": "c469_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "surprise",
+      "before_effect": "shake"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "个子高长得帅的新形象的Master\\塑造孩子的技术也不错吧…?",
+      "char": "c422_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_right_fast"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "千万别说奇怪的话.\\在你身边的话耳朵要烂了.",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_right_fast"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "以为死亡能让我们分开…\\又失败了吗…",
+      "char": "c067_02",
+      "speaker": "same",
+      "before_effect": "enter_from_right_fast"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "幸亏你来了.",
+      "char": "c214_01",
+      "speaker": "same",
+      "before_effect": "enter_from_right_fast"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "你看, 达令不是忘记我们吗\\不是经常说嘛?",
+      "char": "c354_01",
+      "speaker": "same",
+      "before_effect": "enter_from_right_fast"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "但欧莱雅却甩开我们\\拥抱了Master?",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "大家…!",
+      "char": "c469_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "surprise"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "那么个子高变帅的Master现在\\在哪里呢?",
+      "char": "c422_01",
+      "speaker": "same"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "你没好好听歌吗.\\现在不是说疼吗.",
+      "char": "c434_02",
+      "speaker": "same"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "那么现在不能续约吗?\\从挖苦恶魔那里逃走的人生也很麻烦…",
+      "char": "c167_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "织布魔鬼们, 处决不就得了嘛.",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "并不是所有人都像 〈达娜〉那样无知.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "大家… 谢谢了…",
+      "char": "c469_10",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "cry"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "听了… 我的歌… 谢谢… 真的…",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "face",
+      "facial": "cry"
+    },
+    "95": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "现在镇定下来了吗.",
+      "background": "bg294_f",
+      "bgm": "187",
+      "char": "c434_02",
+      "speaker": "same",
+      "facial": "serious",
+      "auto_dim": "off"
+    },
+    "97": {
+      "type": "talk",
+      "dialogue": "嗯...谢谢, 勒达.",
+      "char": "c469_10",
+      "speaker": "same",
+      "pos": "left",
+      "auto_dim": "off"
+    },
+    "98": {
+      "type": "talk",
+      "dialogue": "不, 我, 并不是为了得到表扬而准备\\手帕, 只是作为一个淑女的人…",
+      "char": "c434_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy",
+      "auto_dim": "off"
+    },
+    "99": {
+      "type": "talk",
+      "dialogue": "但是真的, 以后会怎么做呢?",
+      "char": "c167_01",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "100": {
+      "type": "talk",
+      "dialogue": "如果Master还生病, 也不在韩国的话……\\我们依旧是没有Master的天子嘛.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "101": {
+      "type": "talk",
+      "dialogue": "像现在一样躲在Universe里不就行了嘛?",
+      "char": "c422_01",
+      "speaker": "same",
+      "facial": "angry",
+      "auto_dim": "off"
+    },
+    "102": {
+      "type": "talk",
+      "dialogue": "进入Universe的恶魔们总是\\越来越多…… 时间越久越危险.",
+      "char": "c053_01",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "103": {
+      "type": "talk",
+      "dialogue": "那个... 我有一个提议.",
+      "char": "c469_10",
+      "speaker": "same",
+      "pos": "left",
+      "auto_dim": "off"
+    },
+    "104": {
+      "type": "talk",
+      "dialogue": "说说看.",
+      "char": "c183_01",
+      "speaker": "same",
+      "pos": "right",
+      "auto_dim": "off"
+    },
+    "105": {
+      "type": "talk",
+      "dialogue": "其实把你们聚在一起\\也是为了说这句话…",
+      "char": "c469_10",
+      "speaker": "same",
+      "pos": "left",
+      "auto_dim": "off"
+    },
+    "106": {
+      "type": "talk",
+      "dialogue": "是刚才说的 〈阿罗汉〉的提议.\\直到Master痊愈回来为止…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "auto_dim": "off"
+    },
+    "107": {
+      "type": "talk",
+      "dialogue": "我们, 不上学吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "auto_dim": "off"
+    },
+    "108": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "109": {
+      "type": "talk",
+      "dialogue": "<b>〈不久前, 雅里亚见到阿罗汉时〉</b>",
+      "char": "none",
+      "speaker": "none",
+      "dialogue_board": "center"
+    },
+    "110": {
+      "type": "talk",
+      "dialogue": "学校吗?",
+      "background": "bg252_f",
+      "bgm": "193",
+      "char": "c045_12",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "111": {
+      "type": "talk",
+      "dialogue": "嗯.塞恩特米迦勒虽然成为了阿什兰,\\但学校是不会变的.",
+      "char": "c252_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "112": {
+      "type": "talk",
+      "dialogue": "但是这跟解约的天子们的保护\\有什么关系?",
+      "char": "c045_12",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "113": {
+      "type": "talk",
+      "dialogue": "阿什兰本是驱魔师培训基地, 有抵御外来恶魔的\\联系.",
+      "char": "c252_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "angry"
+    },
+    "114": {
+      "type": "talk",
+      "dialogue": "衰落的时候, 任何恶魔都会进来,\\我和尼勒蒂, 卡拉拉特里修补了联系.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "angry"
+    },
+    "115": {
+      "type": "talk",
+      "dialogue": "如果不是一般的强悍恶魔 绝对无法轻易\\进入.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "angry"
+    },
+    "116": {
+      "type": "talk",
+      "dialogue": "而且阿什兰里面总是会有实力强大的选手.\\为了守护我们所有人.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "117": {
+      "type": "talk",
+      "dialogue": "为此在去见老师的路上.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "118": {
+      "type": "talk",
+      "dialogue": "但是我们也有差异… 是恶魔的侍从,\\不会结账吧?",
+      "char": "c045_12",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "119": {
+      "type": "talk",
+      "dialogue": "穿上莫图瑟拉做的校服就没事了.\\即使是在欧莱雅也那样上学过.",
+      "char": "c252_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "120": {
+      "type": "talk",
+      "dialogue": "校服可以隐藏魔力让人觉得像人一样.\\用那个在学校里可以和人们一起生活.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "121": {
+      "type": "talk",
+      "dialogue": "欧莱雅在学校结交了很多人类朋友.\\也许大家都能过得很开心.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "122": {
+      "type": "talk",
+      "dialogue": "等一下, 我有点慌张…",
+      "char": "c045_12",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry"
+    },
+    "123": {
+      "type": "talk",
+      "dialogue": "为了制造阿什兰和尼尔蒂商量的时候\\就想到了.",
+      "char": "c252_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "124": {
+      "type": "talk",
+      "dialogue": "恶魔, 天子, 人类都可以在一起的地方.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "125": {
+      "type": "talk",
+      "dialogue": "我想建立一个可以和Master, 欧莱雅, 其他天子或者Master的\\朋友们一起的地方.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "126": {
+      "type": "talk",
+      "dialogue": "本来想等Master好了再叫Master把天子带回来\\但见亚里亚了…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "127": {
+      "type": "talk",
+      "dialogue": "计划可以提前了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "smile"
+    },
+    "128": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_2s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "129": {
+      "type": "talk",
+      "dialogue": "<b>〈几天后, 莫图瑟拉的回放 Lab〉</b>",
+      "char": "none",
+      "speaker": "none",
+      "dialogue_board": "center"
+    },
+    "130": {
+      "type": "talk",
+      "dialogue": "让我看看...今天从哪里接到订单呢…",
+      "background": "bg243_f",
+      "bgm": "194",
+      "char": "c315_02",
+      "speaker": "same"
+    },
+    "131": {
+      "type": "talk",
+      "dialogue": "哦…塞恩特米迦勒, 不, 在阿什兰订购校服吧.\\是阿罗汉加进去的吗?",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "132": {
+      "type": "talk",
+      "dialogue": "不是啊.订购者…校监卡拉拉特里?\\卡拉拉特里是教导主任吗?",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "confused"
+    },
+    "133": {
+      "type": "talk",
+      "dialogue": "订货内容是…装有魔力棒符咒的特殊型校服…\\除了欧莱雅 看来还有谁进去?",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "confused"
+    },
+    "134": {
+      "type": "talk",
+      "dialogue": "但是...这到底是几套啊?\\一, 二, 三, 四… 呃?怎么会怎么多?",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "confused"
+    },
+    "135": {
+      "type": "talk",
+      "dialogue": "再加上全部赊账?\\不是 有人挖地做生意吗…",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "136": {
+      "type": "talk",
+      "dialogue": "搞不定了.这个得追究一下了…",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "137": {
+      "type": "talk",
+      "dialogue": "幸亏还来得及呢.",
+      "char": "none",
+      "speaker": "mayauel",
+      "speaker_icon": "c022_01_ci_F",
+      "sound": "sfx_massage",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_04.mvd"
+    },
+    "138": {
+      "type": "talk",
+      "dialogue": "嗯?",
+      "char": "c315_02",
+      "speaker": "same",
+      "facial": "confused"
+    },
+    "139": {
+      "type": "talk",
+      "dialogue": "刚才从阿什兰订购的校服,\\全部赞助结算.",
+      "char": "none",
+      "speaker": "mayauel",
+      "speaker_icon": "c022_01_ci_F",
+      "sound": "sfx_massage",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_04.mvd"
+    },
+    "140": {
+      "type": "talk",
+      "dialogue": "真的吗?但是材料里有珍贵的护身符\\相当贵…",
+      "char": "c315_02",
+      "speaker": "methuselah",
+      "speaker_icon": "c315_01_ci_f",
+      "facial": "smile",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_04.mvd"
+    },
+    "141": {
+      "type": "talk",
+      "dialogue": "钱没关系.",
+      "char": "none",
+      "speaker": "mayauel",
+      "speaker_icon": "c022_01_ci_F",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_04.mvd"
+    },
+    "142": {
+      "type": "talk",
+      "dialogue": "是…还收硬币吗?\\现金嫌麻烦…",
+      "char": "none",
+      "speaker": "mayauel",
+      "speaker_icon": "c022_01_ci_F",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_04.mvd"
+    },
+    "143": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_2s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    }
+  }
+}

@@ -1,0 +1,1436 @@
+{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "我给你机会了哦.\\即便如此还是愿意搭理那个女人也没办法.",
+      "background": "bg292_f",
+      "bgm": "6",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "丽莎, 好像平白无故的惹恼了…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "还有些气息.\\无精打采的.",
+      "char": "c002_01",
+      "speaker": "same"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "说起来容易!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "大伙都聚集好了?那么…",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "死!",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "one_ani": "attack"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "mvd": "effect/scenario/hurt_fire_002/scenario_set.mvd",
+      "bgm": "100"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "咳呃…!",
+      "background": "bg292_f",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "shake"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "你…!",
+      "char": "c429_01",
+      "speaker": "same",
+      "screen_effect": "dialog_shake"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "你好, 女王.好久不见?",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "你, 怎么办…?",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "我一离开就闹腾起来了.\\很辛苦吧?",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "我们女王\\并不喜欢吵闹.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "这位气势逼人的冰山大姐又是哪位？",
+      "bgm": "9",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "你是谁啊?",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "我知道那个枪手, 但你是第一次看见.\\那个可爱的小姐是你的女仆么?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "我是女仆丽莎.",
+      "char": "c002_01",
+      "speaker": "same"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "你认识我么?我认识你?",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "当然啊.你已经完全长大了.\\要不是我们女王早成为野兽的饭菜了.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "说谎!",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "我说过吧?做得好也是这个样子.\\现在也是.要是我没按时来会怎样?",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "哪怕她不在身边，也丝毫不成问题。\\况且这位沉稳可靠的 Master 一直在帮我照顾大家。",
+      "char": "c429_01",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "哦？就是这位看似随和其实深不可测的年轻人？",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "丽莎说得对，可不能白白卷进误会里……抱歉打断，其实我有几句话想解释清楚。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "喂，你!虽然不知道和千叶是什么关系,",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "我是千叶唯一的天子弗林斯.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "自称是天子?那就好.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "我像千叶和吉蒂内之间有些误会\\所以想解决一下.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "你的Master是想帮助你处于的困境\\难道不应该先说谢谢么?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "不需要你这家伙帮忙.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "一出来就用这么冲的口气，好歹先听把事情原委弄清吧？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "我还没说完呢!要不是那个女的\\我就死了是什么意思?",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "哈!原来恶魔们都听不懂话么?\\不是说了么.女王救了你.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "女王发现你受了伤倒在了山里\\于是对你进行了治疗.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "你觉得… 我会相信这话么?\\用什么理由来相信会帮忙同为候补生的人?",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "女王不是魔王候补生.\\已经放弃了魔王争霸战.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "哼.你以为我不懂用这样的方式来接近我\\然后从背后袭击我的家伙不是一两个?",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "因为我这样…!\\该死…… 就到此为止吧, 女王.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "无论你多么慈悲\\恶魔们都不会认得你.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "我没有要求过你懂.\\这是我想要做的事.不是知道么, 弗林斯.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "我并不知道.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "啊啊… 吉蒂内, 对不起.\\想等你醒来后再好好解释.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "在我暂时离开家的时候\\没想到你会消失.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "如果我在的话应该能立刻抓住的…",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "别说这样的话, 弗林斯.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "…我… 难道是说不是绑架我?",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "如果你不相信就亲自确认下你的身体.\\连个疤都没有赢过很干净.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "……为什么?",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "虽然不能理解,\\但是我真的很担心.",
+      "char": "c429_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "很多恶魔一旦沉溺于战斗与贪欲，理性便很容易被傲慢蒙蔽。",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "serious"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "所以忘了自己有危险\\只埋头做战斗的事.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "那样就会破坏自己.\\我无法再见到那些恶魔了.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "那是为了治疗在争霸战中受伤的恶魔们\\而来到人界的么?",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "哈… 真让人不解…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "我能理解.\\我认识的恶魔中一定有那样的恶魔.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "话虽直白，但她说的却在情在理。\\吉蒂内这次确实受了千叶不小的照拂。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "谢谢你的理解.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "其实当你把吉蒂内带回来时\\一眼就认出了她但是却不动声色.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "你也像吉蒂内一样\\担心误会后逃跑.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "在这样的天气随便活动的话会很危险.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "……知道了.",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "能, 能理解么?",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "好吧.伤口都好了, 而且刚才我进攻的时候\\也没动我一根指头.",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "啊啊, 吉蒂内.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "正如你所说恶魔这个族群是暴力的,\\贪婪的但也不是没有义气.",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "得到了帮助反而会误会\\还做了这种事没什么好说的.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "对不起.还有谢谢帮助我.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "在这种情况下虽说看起来有点俗……",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "看到了吧, 弗林斯?",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "哼.趾高气扬.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "哈啊…… 真是万幸.终于解开了误会.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sigh"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "恭喜你成功了.",
+      "char": "c002_01",
+      "speaker": "same"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "喂, 千叶.战斗也该结束了,\\现在不能回家了么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "再不回暖和屋子里去，大伙儿都要被这暴雪冻僵咯。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "75": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "76": {
+      "type": "curtain",
+      "background": "bg293_f",
+      "bgm": "14",
+      "wait": "normal"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "呼呼呼… 好暖和.身体疲惫.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "雪渐渐小了.\\马上就能出发去滑雪场了么.",
+      "char": "c002_01",
+      "speaker": "same"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "但是车坏了啊.连去的路都不知道.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "滑雪场?",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "嗯.先遣队的一行人应该已经到了.\\手机坏了联系不上…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "恐怕在担心吧?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "可能现在玩得正开心.\\Master不会在意的不用担心.",
+      "char": "c002_01",
+      "speaker": "same"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "好吧.给点安慰就好.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "说到滑雪场\\好像在说附近那个地方.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "吉蒂内.能把他们带到滑雪场么?",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "我?",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "在这附近活动过吧?\\应该很了解这里吧.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "对的.知道滑雪场在那儿.\\总是去来的.",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "好吧.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "知道了.千叶的拜托\\当然要答应了.",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "那么, 其他的请求也能接受么?",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "先说说吧!",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "暂时帮帮她.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "95": {
+      "type": "talk",
+      "dialogue": "我?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "由于你是候补生\\在争霸战期间不能拜托你帮忙.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "97": {
+      "type": "talk",
+      "dialogue": "多亏了 Master 亲自出面才化解了这场危机……说实话，我打心底十分仰慕和信赖他♡",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "shy",
+      "distance": "near"
+    },
+    "98": {
+      "type": "talk",
+      "dialogue": "哈哈，被千叶这么认真称赞，反倒让我也有点受宠若惊了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "99": {
+      "type": "talk",
+      "dialogue": "你好像有很多和我相似的地方.\\不, 你比我更优秀.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "100": {
+      "type": "talk",
+      "dialogue": "因为你有温暖的心和,\\守护那颗心的决断力.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "101": {
+      "type": "talk",
+      "dialogue": "多亏了这种决断力才得以与吉蒂内和解.\\真的谢谢你.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "102": {
+      "type": "talk",
+      "dialogue": "嘿嘿.费力又讨好.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "103": {
+      "type": "talk",
+      "dialogue": "我走了!",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "104": {
+      "type": "talk",
+      "dialogue": "弗林斯?要去那儿?\\不是回来了么?",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "105": {
+      "type": "talk",
+      "dialogue": "哼!",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center",
+      "after_effect": "go_to_right_point"
+    },
+    "106": {
+      "type": "talk",
+      "dialogue": "你这位徒弟……脾气还真是又倔强又嘴硬啊。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "107": {
+      "type": "talk",
+      "dialogue": "现在是说亲家话的时候么?",
+      "char": "c002_01",
+      "speaker": "same"
+    },
+    "108": {
+      "type": "talk",
+      "dialogue": "没必要非得全说出来吧.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "109": {
+      "type": "talk",
+      "dialogue": "呵呵.我们连这一点都很相似.",
+      "char": "c429_01",
+      "speaker": "same"
+    },
+    "110": {
+      "type": "talk",
+      "dialogue": "请别见怪呀，弗林斯虽然向来酷酷的，私底下其实最粘人护短，只是害羞不肯直说罢了。",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "111": {
+      "type": "talk",
+      "dialogue": "事实上发现吉蒂内时\\和弗林斯打的非常厉害.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "112": {
+      "type": "talk",
+      "dialogue": "本来我也因为照顾恶魔\\而有很多不满,",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "113": {
+      "type": "talk",
+      "dialogue": "因为吉蒂内的事情而爆发了.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "114": {
+      "type": "talk",
+      "dialogue": "结果, 弗林斯离家出走.\\她甚至说再也不回来了…",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "115": {
+      "type": "talk",
+      "dialogue": "就这样又回来了.",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "116": {
+      "type": "talk",
+      "dialogue": "虽然想要完全回到心中\\还需要一些时间…",
+      "char": "keep",
+      "speaker": "same"
+    },
+    "117": {
+      "type": "talk",
+      "dialogue": "既然彼此都那么在意，作为缔结羁绊的主君，亲口把话说开不就好了？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "118": {
+      "type": "talk",
+      "dialogue": "越是刻意哄她，那丫头反倒越要嘴硬端着呢……\\因为她在自尊上比谁都固执……",
+      "char": "c429_01",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "119": {
+      "type": "talk",
+      "dialogue": "她……？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "120": {
+      "type": "talk",
+      "dialogue": "天呐……你们两位女孩子难道之间曾经……",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "surprise"
+    },
+    "121": {
+      "type": "talk",
+      "dialogue": "哎呀，差点忘了说明。\\弗林斯曾是我最信赖的首席搭档，情同姐妹又格外较真。",
+      "char": "c429_01",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "122": {
+      "type": "talk",
+      "dialogue": "外人老爱把整天寸步不离守着我的她误当成严厉看守者，弄得像闹别扭的旧搭档一样……真是让 Master 见笑了。",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "shy"
+    },
+    "123": {
+      "type": "talk",
+      "dialogue": "……（原来只是性格极度护主的冷艳师妹啊）",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "124": {
+      "type": "talk",
+      "dialogue": "难怪一直被她尊敬地唤作《女王》呢。",
+      "char": "c002_01",
+      "speaker": "same",
+      "facial": "idle"
+    },
+    "125": {
+      "type": "talk",
+      "dialogue": "原来只是闹别扭的前任护卫搭档呀！我还以为真有什么误会呢~",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "126": {
+      "type": "talk",
+      "dialogue": "这样能让人安心了吗？呵呵……还请别放在心上。",
+      "char": "c429_01",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "127": {
+      "type": "talk",
+      "dialogue": "这…",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "128": {
+      "type": "talk",
+      "dialogue": "那太好啦！千叶这么温柔大度，将来可一定要找到只宠爱你一人的可靠依靠——就像 Master 这样嘛！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "129": {
+      "type": "talk",
+      "dialogue": "呵呵，能有 Master 在身旁照应，确实再安心不过呢♡",
+      "char": "c429_01",
+      "speaker": "same",
+      "facial": "shy"
+    },
+    "130": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "131": {
+      "type": "curtain",
+      "background": "bg238_f",
+      "wait": "normal"
+    },
+    "132": {
+      "type": "talk",
+      "dialogue": "停!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "133": {
+      "type": "talk",
+      "dialogue": "快点.时间耽误了很多.",
+      "char": "c002_01",
+      "speaker": "same"
+    },
+    "134": {
+      "type": "talk",
+      "dialogue": "是因为谁…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "135": {
+      "type": "talk",
+      "dialogue": "是这里么?",
+      "char": "c002_01",
+      "speaker": "same",
+      "after_effect": "go_to_left_point"
+    },
+    "136": {
+      "type": "talk",
+      "dialogue": "不是这里.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_right_fast"
+    },
+    "137": {
+      "type": "talk",
+      "dialogue": "弗林斯!不是走了么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "138": {
+      "type": "talk",
+      "dialogue": "只是出来兜兜风.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "139": {
+      "type": "talk",
+      "dialogue": "既然解开了当年和千叶的旧结，往后可不许再冷冰冰端着架子咯！",
+      "char": "c430_01",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "140": {
+      "type": "talk",
+      "dialogue": "什么鬼?",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "141": {
+      "type": "talk",
+      "dialogue": "像你这种死要面子的傲娇冰山怎么行~ 还得学学怎么在 Master 面前坦率撒娇才对嘛！",
+      "char": "c430_01",
+      "speaker": "same",
+      "facial": "tempt"
+    },
+    "142": {
+      "type": "talk",
+      "dialogue": "你是说你想死么?",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "143": {
+      "type": "talk",
+      "dialogue": "来!不要吵了!\\千叶也不想看到你们俩大吵大闹的样子.",
+      "char": "c000_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "idle"
+    },
+    "144": {
+      "type": "talk",
+      "dialogue": "哼.",
+      "char": "c430_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "145": {
+      "type": "talk",
+      "dialogue": "来, 跟上.这边是捷径.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center",
+      "after_effect": "go_to_right_point"
+    },
+    "146": {
+      "type": "talk",
+      "dialogue": "一起走!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "after_effect": "go_to_right_point"
+    },
+    "147": {
+      "type": "talk",
+      "dialogue": "确实……死要面子嘴硬不肯低头的笨丫头最容易错失良机了。",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "148": {
+      "type": "talk",
+      "dialogue": "因为是最差的呗.",
+      "char": "c430_01",
+      "speaker": "same"
+    },
+    "149": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "150": {
+      "type": "talk",
+      "dialogue": "哼，简直幼稚透顶。",
+      "background": "bg291_f",
+      "bgm": "9",
+      "char": "c048_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "151": {
+      "type": "talk",
+      "dialogue": "吵死了.事事不满, 非常的!",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "152": {
+      "type": "talk",
+      "dialogue": "身为赫赫有名的女恶魔，连像样一点的主君追随阵营都没稳住……",
+      "char": "c048_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "153": {
+      "type": "talk",
+      "dialogue": "惭愧的是无论在哪儿都不好说.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "154": {
+      "type": "talk",
+      "dialogue": "谁说都行?",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "155": {
+      "type": "talk",
+      "dialogue": "弗雷姐姐也会觉得窘迫吧？要是被丽莎甚至 Master 看见您现在这样……",
+      "char": "c048_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "156": {
+      "type": "talk",
+      "dialogue": "丽莎绝对不可以!",
+      "char": "c051_02",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "fury",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "157": {
+      "type": "talk",
+      "dialogue": "不去丽莎那里么?",
+      "char": "c048_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "158": {
+      "type": "talk",
+      "dialogue": "照这个样子怎么走?\\切… 恶魔说面子…",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "159": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "160": {
+      "type": "talk",
+      "dialogue": "额啊啊啊─!!",
+      "background": "bg291_f",
+      "bgm": "6",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "one_ani": "attack"
+    },
+    "161": {
+      "type": "talk",
+      "dialogue": "　",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "gray",
+      "mvd": "effect/battle/sfx_atk_skill_drive_fire_c003.mvd"
+    },
+    "162": {
+      "type": "talk",
+      "dialogue": "呜啊!",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "fury",
+      "before_effect": "shake",
+      "screen_effect": "gray"
+    },
+    "163": {
+      "type": "talk",
+      "dialogue": "滚开─!!",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "gray",
+      "one_ani": "attack"
+    },
+    "164": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "gray",
+      "mvd": "effect/battle/sfx_atk_skill_drive_fire_c003.mvd"
+    },
+    "165": {
+      "type": "talk",
+      "dialogue": "呀啊!",
+      "char": "c048_01",
+      "speaker": "same",
+      "before_effect": "shake",
+      "screen_effect": "gray"
+    },
+    "166": {
+      "type": "talk",
+      "dialogue": "涅班!快疯了!\\那家伙, 你头怎么了?",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "fury",
+      "screen_effect": "gray"
+    },
+    "167": {
+      "type": "talk",
+      "dialogue": "弗雷!这样下去我会死的!",
+      "char": "c048_01",
+      "speaker": "same",
+      "screen_effect": "gray"
+    },
+    "168": {
+      "type": "talk",
+      "dialogue": "我也会死的!\\该死, 哪儿有这么无知的家伙!",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "fury",
+      "screen_effect": "gray"
+    },
+    "169": {
+      "type": "talk",
+      "dialogue": "啊哈哈─!",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "screen_effect": "gray",
+      "one_ani": "attack"
+    },
+    "170": {
+      "type": "talk",
+      "dialogue": "哇啊啊!投降!投降─!",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "fury",
+      "screen_effect": "gray"
+    },
+    "171": {
+      "type": "talk",
+      "dialogue": "去死吧─!",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "left",
+      "distance": "near",
+      "screen_effect": "gray"
+    },
+    "172": {
+      "type": "talk",
+      "dialogue": "我输了, 这个无知的家伙~!!",
+      "char": "c051_02",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "fury",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "173": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "174": {
+      "type": "talk",
+      "dialogue": "如果继续战斗那家伙会死的我也会死的.\\呃呃… 害怕这是梦.",
+      "background": "bg291_f",
+      "bgm": "9",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "175": {
+      "type": "talk",
+      "dialogue": "小恶魔弗雷去哪儿了…\\拥有的只是虚张声势……",
+      "char": "c048_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "176": {
+      "type": "talk",
+      "dialogue": "你那张嘴…!哎呀, 浑身……",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "fury",
+      "after_effect": "shake"
+    },
+    "177": {
+      "type": "talk",
+      "dialogue": "要搀扶下么, 弗雷?",
+      "char": "c048_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "178": {
+      "type": "talk",
+      "dialogue": "啊别!",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "179": {
+      "type": "talk",
+      "dialogue": "那么我先走了?",
+      "char": "c048_01",
+      "speaker": "same",
+      "pos": "right",
+      "after_effect": "go_to_right_point"
+    },
+    "180": {
+      "type": "talk",
+      "dialogue": "喂!一起走!",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "181": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "182": {
+      "type": "curtain",
+      "background": "bg237_f",
+      "hold": "normal"
+    },
+    "183": {
+      "type": "talk",
+      "dialogue": "你和千叶……就打算一直这么冷战别扭下去吗？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "184": {
+      "type": "talk",
+      "dialogue": "烦人.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "185": {
+      "type": "talk",
+      "dialogue": "明明双方都那么关心彼此，早点顺着台阶和好不就好了？",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "186": {
+      "type": "talk",
+      "dialogue": "不懂就不要乱说.",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "187": {
+      "type": "talk",
+      "dialogue": "说到底，你心里根本一直都很在乎千叶这位重要之人吧。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "188": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "189": {
+      "type": "talk",
+      "dialogue": "再继续嘴硬孤零零跑出去吹冷风，吃亏的可还是你自己哦。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "190": {
+      "type": "talk",
+      "dialogue": "哼……瞧你这头头是道分析别人心事的模样，感情方面莫非意外地挺拿手？",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "tempt"
+    },
+    "191": {
+      "type": "talk",
+      "dialogue": "谈不上什么专家，只是顺着真心说话罢了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "192": {
+      "type": "talk",
+      "dialogue": "哈哈哈！没想到平时看起来懒散的大魔王候补，嘴上还挺懂女孩子的心思嘛？",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "joy"
+    },
+    "193": {
+      "type": "talk",
+      "dialogue": "那当然，不然怎么带得住一群性格各异的天子啊。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "194": {
+      "type": "talk",
+      "dialogue": "连最难琢磨的女王陛下都能聊得这么融洽……怪不得千叶对你另眼相看。",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "195": {
+      "type": "talk",
+      "dialogue": "既然早就放不下，早点回去道个歉吧。以后可也有我这个共同据点罩着你们呢。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "196": {
+      "type": "talk",
+      "dialogue": "少、少管闲事！本姑娘才不需要你顺路照顾！",
+      "char": "c110_01",
+      "speaker": "same",
+      "pos": "center",
+      "after_effect": "go_to_right_point",
+      "facial": "shy"
+    },
+    "197": {
+      "type": "talk",
+      "dialogue": "喂、走慢点啊傲娇冰山，前面冰坡路滑，别又独自迷路了！",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "198": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

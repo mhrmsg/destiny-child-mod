@@ -1,0 +1,328 @@
+{
+  "phase1": {
+    "1": {
+      "type": "talk",
+      "dialogue": "招惹敌人的本事倒是一点没减啊，芙蕾雅？\\没想到会独自跑到这种地方来。",
+      "background": "bg175_f",
+      "bgm": "18",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "right",
+      "before_effect": "enter_from_right_fast",
+      "facial": "smile"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "嘿嘿，手脚可真够快的嘛伊芙！\\你身后那位，想必也不是走走过场而已吧！",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "tempt"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "你家的暗影之主又藏哪儿看戏去了？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "后面跟着来呢.\\…啊.在苦恼要不要抛弃你.",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "851042"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "那个是丽莎的想法吧?\\真冷静.果然像是我的助手!",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "851051"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "不管是我还是下面那位，再不亮出底牌可就晚咯。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "看那下方，认识那位不速之客吗？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "…? \\ ",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "851082"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "……嗯哼.在等你吗…?\\跟长得一样很绅士呢…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "851093"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "…绅士?\\反正见没见过吧?",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "851101"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "……\\……第一次见到…",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "851112"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "看样子也是个借着掠夺天子到处树敌的家伙，真够张扬。",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "不知道是在炫耀还是不懂怎么操控.\\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "851132"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "你的天子…也在里面吗…?\\",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "851144"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "别提了，上次硬碰硬刚交手就差点翻船，连大将风范都差点丢光。",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "one_ani": "attack",
+      "facial": "sulky"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "因为丽莎离家出走…\\的缘故也没有机会挽回.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "851162"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "仅剩的只有涅班而已.\\",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "851172"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "可能涅班没有逃走的话\\我可能就在那里…了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "851182"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "…对…那确实很奇怪…\\",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "851191"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "又不是开百货市场，一次性驱使这么多天子究竟想干什么？",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "十有八九是个半吊子暴发户。趁那家伙还没反应过来，咱俩要不要先抢先手？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "tempt"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "为什么现在展现软弱的一面…?\\…要干也得自己干,我才不跟你一起干.",
+      "char": "c124_02",
+      "speaker": "same",
+      "pos": "right",
+      "voiceid": "851221"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "本小姐独自动手绰绰有余，用不着和傲慢的家伙联手。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "哼，听见了吧，暗影之主？藏在暗处也差不多该出来给我撑个场面了吧？",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack",
+      "distance": "near",
+      "facial": "sulky"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "行了，本就没有隐藏一辈子的打算。有我在，用不着两位大小姐替我操心。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "before_effect": "enter_from_left_fast",
+      "distance": "near"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "况且从刚才起就看穿全部陷阱的人，可不止你一个啊，弗雷。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "嘴硬什么呀……不过你此刻站在这里，还不是顺着本小姐的节奏走？",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "tempt"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "因为,我的天子涅班早就逃走了…\\伊芙还没有天子.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "851282"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "既然现在咱俩站在同一条线上，互相照应才是最聪明的赢法吧。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "怎么说？按原定作战拿下前面那伙人，还是趁现在由我带头冲？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "要按你的性子早冲下去了吧？偏偏还在等我开口——还真是口是心非啊。",
+      "char": "c000_01",
+      "speaker": "same",
+      "facial": "smile",
+      "before_effect": "none"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "谁、谁等你们了！！本小姐只是懒得吃亏而已！",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "dialog_shake",
+      "facial": "shy",
+      "distance": "near"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "懂，黑羽大小姐的面子最要紧。只是底下明显是个蓄谋已久的饵。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "对方故意把阵仗摆得这么嚣张……多半另有所图。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "正因对方巴不得别人不敢踩进陷阱，我们才更要正大光明地把局掀翻给他们看，笨蛋 Master！",
+      "char": "c051_02",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "none",
+      "facial": "joy"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "看来是个<b>好像是第一次见的面孔</b>, \\貌似是<b>在魔界也不出门的</b>家伙啊.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "voiceid": "851362"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "趁对手底气还没养全，直接正面粉碎才痛快——有你在背后掠阵，难不成还会怕？",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "tempt",
+      "distance": "near"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "……既然都说到这份上了，那就由我替你们开路吧。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "39": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

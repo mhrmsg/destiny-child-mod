@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; }
+  #glcanvas { width: 100%; height: 100%; object-fit: contain; cursor: grab; transform-origin: center center; }
+  #glcanvas:active { cursor: grabbing; }
+  #hint { position: fixed; bottom: 6px; left: 8px; font-family: system-ui, sans-serif; font-size: 11px; color: rgba(255,255,255,0.48); pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="glcanvas" width="1520" height="2534"></canvas>
+<div id="hint">滚轮缩放 · 拖拽平移 · 顶部可切换动作槽</div>
+<script src="/static/live2d.min.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const ver = params.get('ver') || 'cur';
+const vid = params.get('vid') || 'c000_01';
+const mtn = params.get('mtn') || '0';
+const cv = document.getElementById('glcanvas');
+
+cv.getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: true, alpha: true });
+
+let zoom = 1.0, panX = 0, panY = 0, dragging = false, sx = 0, sy = 0;
+function applyTransform() {
+  cv.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+}
+window.addEventListener('wheel', e => {
+  e.preventDefault();
+  zoom = Math.min(3.8, Math.max(0.30, zoom * (e.deltaY < 0 ? 1.1 : 0.91)));
+  applyTransform();
+}, { passive: false });
+cv.addEventListener('mousedown', e => { dragging = true; sx = e.clientX - panX; sy = e.clientY - panY; });
+window.addEventListener('mousemove', e => { if (dragging) { panX = e.clientX - sx; panY = e.clientY - sy; applyTransform(); } });
+window.addEventListener('mouseup', () => dragging = false);
+
+window.captureLive2DPng = function() {
+  return cv.toDataURL('image/png');
+};
+
+const bust = params.get('_') || Date.now();
+window.loadlive2d('glcanvas', `/api/l2d/${encodeURIComponent(ver)}/${encodeURIComponent(vid)}/model.json?mtn=${encodeURIComponent(mtn)}&_=${encodeURIComponent(bust)}`);
+</script>
+</body>
+</html>

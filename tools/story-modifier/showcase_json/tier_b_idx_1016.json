@@ -1,0 +1,936 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "镇定点…!这样的话两人都会死!",
+      "background": "bg106_f",
+      "bgm": "47",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "before_effect": "none",
+      "screen_effect": "none"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "就如恶魔所说那样放手吧.这样下去真的要死了.\\把遇到好人当成幸运好好生活.",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "one_ani": "attack"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "到最后还在嘚瑟.\\你算什么?我为什么总要听你的话?",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation",
+      "one_ani": "attack"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "不用多说.\\我要杀掉你.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "normal",
+      "mvd": "effect/scenario/blade_counter/scenario_set.mvd"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longer",
+      "mvd": "effect/scenario/boom_001/scenario_set.mvd"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "呃…",
+      "background": "bg106_f",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "pain",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "<color=808080>(奇怪呦, 虽然说要杀了我般跑来\\</color><color=808080>但并没有立即受到致命打击?)</color>",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "是想跟我较量?",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "有些后悔.",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "从来没有.",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "<color=808080>(与拉比的平常无情进攻风格不同.\\</color><color=808080>速度很慢而且在攻击前还提前告知…)</color>",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "战斗时竟然有别的想法\\难道是因为和我相比实力太差了?",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "irritation"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "<color=808080>(好吧.干脆不要躲开，挨揍吧.)</color>",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "<color=808080>(反正我不会杀拉比.\\</color><color=808080>当然也不可能揍接新Master…)</color>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "toonear",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "啊啊啊啊─!",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "longest2",
+      "mvd": "effect/battle/drive/c466/drive_set.mvd"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "shorter",
+      "mvd": "effect/scenario/hurt_blood_001/scenario_set.mvd"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "咳咳…",
+      "background": "back_red",
+      "char": "none",
+      "speaker": "Sunah",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    }
+  },
+  "phase2": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "呵呃…!",
+      "background": "bg106_f",
+      "bgm": "15",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "surprise"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "恩恩…",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pain",
+      "screen_effect": "dialog_shake"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "…!!",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right",
+      "screen_effect": "dialog_shake"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "死掉了么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "surprise"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "<color=808080>(拉比… 为什么没有反应…?\\</color><color=808080>真的希望我杀死么…)</color>",
+      "char": "none",
+      "speaker": "Sunah",
+      "pos": "center",
+      "facial": "pain",
+      "screen_effect": "dark"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "………",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "呜呜呜呜… 善雅!!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "face",
+      "facial": "cry",
+      "screen_effect": "dialog_shake"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "不要死…!呜呜呜… 我错了…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "cry",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "啊啊啊─ 我只是想找个憨憨的Master\\和你一起生活而已……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "cry",
+      "screen_effect": "dialog_shake"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "像… 憨憨…?\\难道是说我?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "我才不需要Master这玩意!",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "cry",
+      "screen_effect": "dialog_shake"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "<color=808080>(拉比… 但是… 我将Master…)</color>",
+      "char": "none",
+      "speaker": "Sunah",
+      "pos": "center",
+      "facial": "pain",
+      "screen_effect": "dark"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "这个傻子…!为什么不闪开!\\给我起来~!",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "cry"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "恶魔!快救救善雅!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "cry",
+      "screen_effect": "dialog_shake"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "你不是攻击了嘛!\\为什么要把我逼成这样…!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none",
+      "screen_effect": "none"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "你个笨蛋!如果不是你，谁来收拾我弄坏的屋子?\\我战斗被打晕的天子们又该给谁治疗…!",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "cry",
+      "screen_effect": "dialog_shake"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "弄坏家…?\\被打晕的天子… 们?!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "啊啊… 从一开始就不知道你受苦\\就说讨厌虐待你的Master…",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "cry"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "如果不能和你一起活着还有什么意义,\\所以应该说执着于寻找新Master…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "cry"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "呜呜呜…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "cry",
+      "screen_effect": "dialog_shake"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "<color=808080>(哈哈… 这样啊, 原来如此.\\</color><color=808080>对这么不懂事的孩子该如何是好… 哈哈…)</color>",
+      "char": "none",
+      "speaker": "Sunah",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pain",
+      "screen_effect": "dark"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "怎么办?死了?\\真的死了?不管怎样做点什么吧~!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "none"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "我不知道~ 啊啊啊… 救救我!这恶魔!",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "cry",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "我不是那样…!哈…\\要叫莫娜么?要叫丽莎么?嗯?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "别来来回回的晃，赶紧!",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation",
+      "screen_effect": "dialog_shake"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "不…!所以不要打架，用对话解决不好么…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "为什么非要逼着他不愿意\\做的这个使者呢, 不想做就别管了!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "fury",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "那好像是Master对莫娜阿姨说的话吧?",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "咳咳… 才, 才不是?!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky",
+      "screen_effect": "none"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "即使善雅不和我契约，两人不也是好友嘛.\\难道会因为各自主张而打架!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused",
+      "screen_effect": "none"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "切, 像善雅一样说着难懂的话.\\赶紧救活吧!",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "<color=808080>(竟然给这个小人选择权…\\</color><color=808080>既然是这人的话…)</color>",
+      "char": "none",
+      "speaker": "Sunah",
+      "screen_effect": "dark"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "咳咳…",
+      "bgm": "100",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "pain"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "嗯嗯!吓我一跳!",
+      "bgm": "31",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "before_effect": "none",
+      "screen_effect": "none"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "活, 活了?",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "before_effect": "shake"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "呵… 甘愿减寿十年…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "谢谢!恶魔!\\果然你适合做新Master!",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "难道我是什么天子急救箱?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "<color=808080>(好吧.既然是这人的话, 就算拉比不懂事\\</color><color=808080>说不定会放过… 只要这样做的话…)</color>",
+      "char": "none",
+      "speaker": "Sunah",
+      "screen_effect": "dark"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "<color=808080>(可以长久的和拉比在一起吧?)</color>",
+      "char": "none",
+      "speaker": "Sunah",
+      "screen_effect": "dark"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "…拉比.",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "咳咳… 那个… 如果杀掉就很难办了…\\每天都是你做的而我却不会…",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "就算是你要死的事能独自解决的话你就去死吧…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "哈哈哈.依然傲慢.",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "呼… 是啊, 这才像你.\\这次是我输了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "什么时候赢过… 切.",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "<color=808080>(现在你似乎成为我的\\</color><color=808080>新Master了, 拉比.哈哈哈…)</color>",
+      "char": "none",
+      "speaker": "Sunah",
+      "screen_effect": "dark"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "那么现在和恶魔契约吧?",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "…好吧, 契约.",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "喂… 我虽然还好…\\但最初就当我没意见么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "啊, 抱歉.以后会尽最大努力\\帮助Master.",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "请收下我吧.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "怎么感觉这么… 有负担… 哈哈!\\我是爱好和平的恶魔…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "只要不像今天这样打架就行…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "不参加魔王争霸战么?",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "也不是…\\哈哈…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "我不是说过我会带一个笨蛋恶魔来么.\\现在可以每天都不用出去训练了.",
+      "char": "c466_02",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "嘛，似乎是说不需要战斗来的?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "相比新Master一起生活的妖女阿姨\\似乎更厉害.就算成为魔王, 那个阿姨也会更厉害吧?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "拉比.不可以将心里话说出来噢.\\无论强弱我们都要保护Master.",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "据说对于弱小的恶魔\\有强大的助手, 是好事.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "这到底… 是称赞还是, 诋毁…\\哈哈…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    }
+  },
+  "phase3": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "不管怎样既然契约了两人\\那暂时不会有其它契约了吧?",
+      "background": "bg086_f",
+      "bgm": "9",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "你说什么呢, Master~♡\\当然要契约啊.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "不是说要找其它天子么?\\我在旁边帮你.",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "嗯… 那个名为善雅的天子对Master\\真的很有帮助.幸好找到了.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "pretense"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "可以期待一下.\\辛苦你了.莫娜.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "真是的~ 总之我们的Master\\是个运气很好的人~",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "我知道使唤善雅会死!",
+      "char": "c466_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "irritation",
+      "one_ani": "attack"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "既然这么担心的话那你来替吧…\\等等，要不你当善雅的Master如何?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "天子和天子无法契约.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "我当然也知道…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "sulky"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "Master, 似乎希望家里乱乱的.\\但是住处却能显露Master的人品…",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "房子要由人品脏~乱的天子来收拾.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "谁?是说我?",
+      "char": "c466_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "脸皮厚也得有个度吧!\\是啊就是说你!立即清扫!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "fury",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "咋滴, 要打架?不能因为是Master就原谅!",
+      "char": "c466_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "irritation",
+      "one_ani": "attack"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "拉比.要对Master礼貌.",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "angry"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "我管你是不是Master, 惹到我的都死定了~!!",
+      "char": "c466_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "irritation",
+      "one_ani": "attack"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "非要他们俩么?\\我想只要一个.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "不行!再也不会和善雅分开了!",
+      "char": "c466_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused",
+      "screen_effect": "dialog_shake"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "我也一定会遵守和你之间的信义.",
+      "char": "c465_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "谁能告诉我信义的意思?\\似乎只有我知道不对…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah"
+    },
+    "23": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest",
+      "wait": "normal"
+    }
+  }
+}

@@ -1,0 +1,1737 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "bg067_f",
+      "bgm": "64",
+      "fade_in": "normal",
+      "hold": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "《现在》",
+      "char": "none",
+      "speaker": "none"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "啊啊~ 昨天晚上惠郎姐妹\\就遇见了…",
+      "char": "c000_01",
+      "speaker": "same",
+      "facial": "confused"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "假装讲鬼故事来吓人.\\不对，是应该说是让恶魔吓一跳吧?",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "confused"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "多亏了你，本来我就很小的心脏变得更小了\\现在我得用老花镜了…",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "sigh"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "额… 不过我也挺高兴的.\\我喜欢跟姐妹们玩水枪大战.\\鬼故事… 是不是挺有意思?",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "现在这里已经没多少时间了，剩下的时间就自己散会步吧.",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "最近我周围有很多很吵的家伙\\我都没有私人空间了.",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "sulky"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "一个人的私人空间很重要~ 额~ 对吧.\\哈哈哈，自由最爽啦~!!",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "joy"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "…就在享受自己的幸福时光时.\\我突然感觉到一阵阴气，让我后背发麻.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "嗯…?!\\啊，怎么了?森林里好像\\有人… 这气息是什么?…啊，没错!!",
+      "bgm": "101",
+      "char": "c000_01",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "就是这个!一定要避开它!!\\赶紧回去，要是再往前走,\\我们肯定会像电视里的群演那样死掉!",
+      "char": "keep",
+      "speaker": "same",
+      "facial": "smile"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "…但是Master一般都不死吧?\\呵呵呵…",
+      "char": "c416_01",
+      "speaker": "same",
+      "distance": "near"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "啊，吓死我了啊啊啊啊啊!\\惠郎?!你什么时候跑我身后去了!",
+      "char": "c000_01",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "smile",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "是被我们姐妹打的时候吗…?",
+      "bgm": "114",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "原来你从一开始就跟着是们了!\\我以为是鬼呢!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "呵呵呵… 哈~ 噶~ 别这样嘛.\\我要给你特殊服务，你想不想跟我约会呀…?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "约，约会?!你，你怎么提起…约会这事了!\\你为什么要带我\\去那么阴森的地方啊?!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "我们约会的场所就是那吗…?\\额呵呵呵…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "哎呀！不要!我可不想成为临时演员!\\群演肯定会在下一幕死去的~!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "等约会结束了，我就会跟我喜欢的人告白…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "嗯啊?!你是要告诉我不要立死亡的flag吗?!\\那不是电影中要死的人说的话吗!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "…反正迟早都要说，这是你说的.",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "什么?!是我立下的死亡flag?!\\那我就告诉你，不要随便说我会死这种话，别立flag!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "呵呵呵… 真有意思…\\昨晚的吃惊的反应太有意思了…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "我求你，不要总惊吓别人…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "你是恶魔… 怎么能总被人吓着呢?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "抱歉，这是我说错了!别再吓恶魔了!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "呵呵呵… 那可不行.\\我还有事要拜托你呢…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "我刚说你别吓我了\\你就来求我?你到底要求我做什么\\会吓着我的事啊…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "那个… 这是抵达后的喜悦…♡\\呃… 我肯定会给你惊喜的…呵呵呵…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "我不要!!我要走了.\\放开我!你… 你放开我?你力气怎么那么大?!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "我以为你很普通…\\难不成你有很强的力量…?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "才不会！你要是知道了你肯定会伤心,\\绝对不是这样的!!\\我们很少会输给达菲，这只是个意外!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "…这种情况下\\我也很不安… 真的能去找这个男人吗…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "但是只有Master最值得依靠了…\\唉… 这样总比没有好吧… 呵呵呵…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "你怎么净说这种丧气话!\\你就放了我吧，我谢谢你了~!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "我虽然拼死抵抗，但是\\惠郎的胳膊简直似的就像焊接在上面了似的…\\然后我就被拖进树林深处了.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "绑架啊!这是绑架!\\你把我带到这么阴森的地方\\到底是要干什么!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "额…这是好事…?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "可能我说这些话让你不爽, 你就像\\平时那样就好了，老师.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "喂，搞什么啊… 你这一脸认真的模样…\\你是不是很喜欢惹人\\生气啊…?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "恩恩!\\好吧… 你带我来这里究竟是为了什么?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "你怎么又说这事了…?\\你怎么这么不听话…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "很遗憾，我知道比武力我是\\肯定不会赢了你的!\\我赢不了，你就高兴了是不!!你还有话要说吧?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "你说这话什么意思…??\\感觉这话听起来怪怪的…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "嗯… 呵呵呵… 好吧,\\你要是不想逃跑，我就放了你.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "就是现在，跑啊!!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense",
+      "after_effect": "go_to_left_fast"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "我就知道会这样，所以在你腰上绑了绳索.",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "该死?!\\什么时候在我腰上绑了绳子!!\\…嗯，这没有绳子啊?!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "抓住啦~\\哈哈哈… 你，这个恶魔真弱啊…?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "我被骗了!\\我以为腰上有绳子，所以我才停下来!\\你居然是在骗我!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "哈哈~ 你就放弃吧\\你就不能好好为我们姐妹服务吗?呵呵呵…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "服，服务…?\\为了你们姐妹?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "…你到底想到了什么，怎么那么惊讶?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "恩？！没，没有！我什么也没想!\\我可是个绅士，我真的什么都没想啊!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "呵呵呵… 你还说你是绅士\\我觉得你这样就更不可信了…\\算了，我还是信了你吧…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "呃… 我好冤啊.\\无论我怎么说我是绅士\\可表情却一点都不像…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "说自己是绅士的人中\\怕是没有几个是正常人吧…?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "真是让人悲伤哦.\\...你说吧，你到底带我来这要干嘛?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "不管你想到了什么,\\你不会是想实现你的想法吧…?呵呵呵…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "你也太不把我当回事了吧!!\\我真的没有想别的!\\现在我的情况，已经很危急了不是吗!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "哎呦… 你真是让我吃惊哦…\\你，好像真的经历了不少危险的事呢…?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "抱歉，我一看见你的脸…\\我就会想起那种整日\\就知道意淫幻想的臭男人… 呵呵呵…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "你也太残忍了吧?!幻想是每个人的自由!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "你个可怜的男人，只能靠幻想\\来解决现实中的难事了… 呵呵，呵呵呵…\\太可怜了~ …反正我是这么想的，难道是我想错了.",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "我真是醉了，你这个女人为什么把我当成坏恶魔!\\…我真的不是这样的…?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "对不起，我开玩笑呢… 你的反应总是那么搞笑…\\所以，我就想没事就吓吓你…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "我们… 还是说正事吧.\\实际上… 这里是很著名的自杀圣地…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "啊啊啊啊啊啊啊!!!你想看着你的朋友自杀吗!!!\\你这是要杀人啊!我不是你朋友，我就是要杀人!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "我复活了….啊?你这笑声…\\又吓到我了!!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "呵呵… 真有意思…\\但是你好像跟死很有缘呢…\\你也知道… 这就是阴气很强的地方?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "嗯… 而且这股阴气带来的人\\或是恶魔，就都牺牲在这里…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "哎呀！你又开始说鬼故事了!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "错了，这是我调查你以后\\才知道的事.\\很久以前，这里就有这些传闻了…",
+      "bgm": "113",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "那，那个女的?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "恩，快看那边.\\远方那边的女人…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "那边…?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "当把目光转移在惠郎指着的地方时,\\看见那边恍惚\\有一个女人站在那边.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "那不是个平凡的女人.\\不知为什么… 她的身后好像\\有九个尾巴.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "难道，那个女人就是…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "没错… 她就是九尾狐.\\就是比利姐姐讲的鬼故事里的九尾狐…\\她是真实存在的…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "因为这一带有很多强大的阴气\\所以这里都是九尾狐的土地…\\因为那股强大的阴气，这里经常会出现各种怪现象.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "我想要拯救那个不幸的女人…\\太可怜了… 她的怨恨因为魔境现象\\而暴走，一直在经受着痛苦…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "我想要寻找能够消除她的\\怨恨的彼岸…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "这件事…\\你就是为了那个九尾狐,\\才带我来这个地方的啊…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "恩…\\你能…答应我的请求吗?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "嗯，当然…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "我是不会答应的!!!",
+      "bgm": "31",
+      "char": "keep",
+      "speaker": "same",
+      "distance": "near",
+      "facial": "fury",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "啊，为什么啊…?!",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "你忘了吗!\\你刚才已经说出来了!\\因为她已经因魔境现象暴走了!!这太危险了!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": "啊，你又开始跟我说这些废话…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "93": {
+      "type": "talk",
+      "dialogue": "就算没有魔境现象，让我去对付连我都能感受到\\那么重的气息的强大\\对手，这也太冒险了!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "94": {
+      "type": "talk",
+      "dialogue": "只要接近九尾狐，我肯定就会\\成为恐怖电影中的群众演员!\\瞬间就死翘翘了!肯定会的!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "95": {
+      "type": "talk",
+      "dialogue": "要是恐怖电影中的群演，都是一个人…\\很可怕…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "96": {
+      "type": "talk",
+      "dialogue": "咿啊啊!\\这是禁忌!这些事都不能说!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "97": {
+      "type": "talk",
+      "dialogue": "精神游离… 啊哈哈…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "98": {
+      "type": "talk",
+      "dialogue": "这时候我的精神游离!\\我要从这舞台上下去，去成为一个看客!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "99": {
+      "type": "talk",
+      "dialogue": "既然都来到这里了，你难道还要放弃舞台上的主角吗?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "100": {
+      "type": "talk",
+      "dialogue": "你应该会这么做吧?\\你根本就不是主演，就是被刀刺死的助演A!\\不对，连A都算不上, 就是C级助演!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "101": {
+      "type": "talk",
+      "dialogue": "你就不能体谅我…\\去帮助一下那可怜的女人?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "102": {
+      "type": "talk",
+      "dialogue": "我不太会用美人计,\\这次我也不会这样!这太危险了.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "103": {
+      "type": "talk",
+      "dialogue": "我看你…\\从一开始就在演戏…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "104": {
+      "type": "talk",
+      "dialogue": "你说九尾狐可怜?\\我看你心里好像不是这么想的?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "105": {
+      "type": "talk",
+      "dialogue": "你要是告诉我你是怎么想的.\\我也可以~ 假装很苦恼.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "106": {
+      "type": "talk",
+      "dialogue": "哇… 你让我离开这…?\\这有大恶魔唉… 这怎么行…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "107": {
+      "type": "talk",
+      "dialogue": "我不是?!你不是这意思吗?!!\\你能不能别开玩笑了?!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "108": {
+      "type": "talk",
+      "dialogue": "不是,等下.你怎么又摆出这种让人讨厌的表情.\\你不会真的误会我了吧?!\\我不是变态!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "109": {
+      "type": "talk",
+      "dialogue": "啊… 原来如此…\\我在想该怎么处理你.\\真是苦恼了好半天呢…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "110": {
+      "type": "talk",
+      "dialogue": "了结社会事件，和了结物理性事件\\究竟哪一种东西比较痛苦… 呵呵呵…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "111": {
+      "type": "talk",
+      "dialogue": "啊，你还是别说…这种可怕的话了!\\我说的话根本就不是那个意思!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "112": {
+      "type": "talk",
+      "dialogue": "啊啊，我知道了.嗯…\\你让我脱下虚伪的面具,\\让我说出我的真想法…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "113": {
+      "type": "talk",
+      "dialogue": "啊，好吧，就这样!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "114": {
+      "type": "talk",
+      "dialogue": "知道了。我可以坦白说…\\那个九尾狐要是毁了我们的民宿\\我们就挣不了钱了，你要帮我处理了那个麻烦的家伙.",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "115": {
+      "type": "talk",
+      "dialogue": "这是你自己的理由吧?!!\\九尾狐已经存在很久了,\\好像比你在这里的时间都长吧?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "116": {
+      "type": "talk",
+      "dialogue": "以九尾狐的立场来看，你就是在侵略别人的土地!\\所以会下令杀了你，这到底是什么鬼话!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "117": {
+      "type": "talk",
+      "dialogue": "你的意思…\\九尾狐好像一直都生活在这里…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "118": {
+      "type": "talk",
+      "dialogue": "我要按照这个国家的法律\\合法地拥有民房…?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "119": {
+      "type": "talk",
+      "dialogue": "呵呵呵… 九尾狐站的地方…\\这是我们姐妹的地盘…\\也就是说，入侵别人地盘的人是九尾狐.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "120": {
+      "type": "talk",
+      "dialogue": "啊…?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "121": {
+      "type": "talk",
+      "dialogue": "九尾狐都没有买过这片地，就开始占用这里,\\我们是通过合法途径买的这片地.\\你说说，这到底谁是入侵者?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "122": {
+      "type": "talk",
+      "dialogue": "呵呵呵… 你要是不满意，你就走法律途径…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "123": {
+      "type": "talk",
+      "dialogue": "呃呃啊… 恶魔居然用人类的法律…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "124": {
+      "type": "talk",
+      "dialogue": "我说错了吗…?\\要是说错了，我向你道歉，你说吧…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "125": {
+      "type": "talk",
+      "dialogue": "额…\\我倒是想反驳你\\可你都搬出法律来了，我也没法反驳了…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "126": {
+      "type": "talk",
+      "dialogue": "呵呵呵… 现在你会帮我吧…?\\毕竟我已经说了心里话…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "127": {
+      "type": "talk",
+      "dialogue": "嗯，好吧.\\谢谢你跟我说实话.\\那么…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "128": {
+      "type": "talk",
+      "dialogue": "我还是不能答应!!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "fury",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "129": {
+      "type": "talk",
+      "dialogue": "为什么啊?!",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "130": {
+      "type": "talk",
+      "dialogue": "本一开始就说了.\\你要是跟我说实话，我会假装~ 考虑一下的.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "131": {
+      "type": "talk",
+      "dialogue": "你这个恶魔…!\\原来你在骗我!",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "132": {
+      "type": "talk",
+      "dialogue": "嗯~ 我就是恶魔~.\\我可一句谎话都没说过哦~",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "133": {
+      "type": "talk",
+      "dialogue": "果然…原来刚才的话并不是出自你的真心\\而是想逃跑哦…\\逃不了就开始威胁我…!",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "134": {
+      "type": "talk",
+      "dialogue": "难道不是吗?!\\我就是不想去做这么危险的事!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "135": {
+      "type": "talk",
+      "dialogue": "反正！我要回去了.\\你要是那么担心九尾狐\\你就让三姐妹合作对付它就行了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "136": {
+      "type": "talk",
+      "dialogue": "九尾狐… 那可是拥有很多阴气的妖怪.所以\\就要有能打破它的结界\\的阳气之力.而你是男人，正好有阳气之力…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "137": {
+      "type": "talk",
+      "dialogue": "本来姐姐他们…\\不怎么担心九尾狐… 反倒想利用九尾狐…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "138": {
+      "type": "talk",
+      "dialogue": "我们虽然语言不通，可九尾狐\\拥有能迷惑人的力量…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "139": {
+      "type": "talk",
+      "dialogue": "姐姐们认为如果有能够控制那股强大的阴气的恶魔或\\天子, 就可以猜测水枪大战的胜负\\了…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "140": {
+      "type": "talk",
+      "dialogue": "啊啊… 没想到这么危险.\\这是真的… 姐姐们想得太简单了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "141": {
+      "type": "talk",
+      "dialogue": "你好好想想吧…?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "142": {
+      "type": "talk",
+      "dialogue": "在进行水枪大战之前，那个九尾狐\\也许会将我们的民宿\\夷为平地.真的是太危险了.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "143": {
+      "type": "talk",
+      "dialogue": "所以，我现在别说赚钱…了,\\而是要为了守护珍贵的民宿而\\追捕那个可恶的狐狸… 唉!希望你能解决掉那个狐狸.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "144": {
+      "type": "talk",
+      "dialogue": "原来如此…\\我知道你的处境…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "145": {
+      "type": "talk",
+      "dialogue": "现在你要帮忙吗?\\只要你一个男人，我需要你的阳气…\\求你了…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "146": {
+      "type": "talk",
+      "dialogue": "那我也不能答应你!!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "147": {
+      "type": "talk",
+      "dialogue": "你做点正经事吧!!\\帮帮我吧!!\\行不啊!我就是喜欢你拒绝我的样子!",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "148": {
+      "type": "talk",
+      "dialogue": "我真的是无力反驳你\\可是我真的不想去冒险.\\我毕竟是个男人~",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "149": {
+      "type": "talk",
+      "dialogue": "你最好也赶紧放弃这个地方\\换个地方去开民宿.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "150": {
+      "type": "talk",
+      "dialogue": "你以为卖了地就能有迁移费用了…?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "151": {
+      "type": "talk",
+      "dialogue": "嗯嗯…!你好好想想吧,\\得赶紧解决问题才是.当然了，除了我~",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "152": {
+      "type": "talk",
+      "dialogue": "啊，好吧!要是我需要男人的话，我\\有个认识的男人.\\我可以把他介绍给你.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "153": {
+      "type": "talk",
+      "dialogue": "那个男人不会就是\\弗雷伊吧，Master.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "154": {
+      "type": "talk",
+      "dialogue": "是,是.弗雷伊.\\那个家伙也是男人，她应该有阳气吧?\\你就把危险的任务交给她吧…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "joy"
+    },
+    "155": {
+      "type": "talk",
+      "dialogue": "…呃呃啊啊?!!丽莎?!\\你什么时候来的?!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "156": {
+      "type": "talk",
+      "dialogue": "我听见Master被人拖走的\\尖叫声所以才来到这…不对,\\我是在观察情况.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "157": {
+      "type": "talk",
+      "dialogue": "观察…\\嗯，就是观察.所有人吗…?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "158": {
+      "type": "talk",
+      "dialogue": "嗯~ 是的，我们的小Master~♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "159": {
+      "type": "talk",
+      "dialogue": "Master拉着我的样子太可笑了\\跟的都要累死了!\\现在还没被发现呢，你快点夸夸我，莫娜姐姐!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "160": {
+      "type": "talk",
+      "dialogue": "太棒了~ 我的达菲~♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "161": {
+      "type": "talk",
+      "dialogue": "如果一开始你就在看观察的话，你早就应该帮忙了!\\你听见了还不知道吗?那些危险的九尾狐…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "162": {
+      "type": "talk",
+      "dialogue": "嗯~ 这是讲强大的九尾狐做成天子的机会~♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "163": {
+      "type": "talk",
+      "dialogue": "将强大的九尾狐做成天子…\\这不是机会!!\\我们会被九尾狐杀死的!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "164": {
+      "type": "talk",
+      "dialogue": "Master你真逗~\\现在我们已经度过了很多次危机吧?\\现在这件事根本对Master来说不值一提♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "165": {
+      "type": "talk",
+      "dialogue": "这次我不会上当了!\\这次太危险了!\\我都能感受到那股阴险的气息，这得多危险??",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "166": {
+      "type": "talk",
+      "dialogue": "哎呦… 我们的Master被那个女人吃了.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "167": {
+      "type": "talk",
+      "dialogue": "呼，今天我是不会被你骗的!\\你男人的自尊心都没了!\\看来这个九尾狐真的很强大啊!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "168": {
+      "type": "talk",
+      "dialogue": "嗯~ 看来我们应该换个方法了.\\我们的Master已经长大了\\这个方法已经行不通了~♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "169": {
+      "type": "talk",
+      "dialogue": "真可惜.\\那可是盯着魔王争夺战的恶魔啊.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "170": {
+      "type": "talk",
+      "dialogue": "啊~ 我可是更热爱和平的\\小恶魔呀~",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "pretense"
+    },
+    "171": {
+      "type": "talk",
+      "dialogue": "嗯… 看来需要更强大的挑衅.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "172": {
+      "type": "talk",
+      "dialogue": "我们的Master连弗雷伊都不如?",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "173": {
+      "type": "talk",
+      "dialogue": "这激将法也太明显了吧…",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "174": {
+      "type": "talk",
+      "dialogue": "快点收回那句话啊啊啊啊!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "before_effect": "none",
+      "screen_effect": "none",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "175": {
+      "type": "talk",
+      "dialogue": "…我就知道，你被骗了?",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "176": {
+      "type": "talk",
+      "dialogue": "我找到了你无意中把\\弗雷伊当做对手的证据♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "177": {
+      "type": "talk",
+      "dialogue": "多忍着点吧!!\\但是我不能忍受我\\比那个平底锅还弱!!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "fury"
+    },
+    "178": {
+      "type": "talk",
+      "dialogue": "平底锅…\\这什么破玩笑啊…",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "179": {
+      "type": "talk",
+      "dialogue": "Master被我骗了!\\莫娜姐姐，你快夸夸我!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "180": {
+      "type": "talk",
+      "dialogue": "我们达菲真棒~♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "181": {
+      "type": "talk",
+      "dialogue": "我是不会被你挑唆的!\\哼!你快点把我不如\\弗雷伊的话给收回去!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "182": {
+      "type": "talk",
+      "dialogue": "下次要是想挑衅Master\\就提弗雷伊的名字就行了.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "183": {
+      "type": "talk",
+      "dialogue": "我们Master不如弗雷伊~\\要是没有平底锅，就没法炒的冷冻食品~",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "joy"
+    },
+    "184": {
+      "type": "talk",
+      "dialogue": "没，没有平底锅就没法炒的冷冻食品?!!\\你，你在侮辱我吗!!要是弗雷伊没了我\\就成了废人!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "185": {
+      "type": "talk",
+      "dialogue": "好，好啊.好，好啊!\\管它什么九尾狐，十尾狐，我一定要解决了它!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "186": {
+      "type": "talk",
+      "dialogue": "我是不会被你挑唆的.\\对了，你是说我不会被达菲挑唆吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "187": {
+      "type": "talk",
+      "dialogue": "嗯，是的!莫娜的意思是九尾狐会成为\\很厉害的天子!!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "188": {
+      "type": "talk",
+      "dialogue": "嗯~ 那是当然，我的小Master♡\\Master你从来没有被挑唆过~\\来吧~ 嗯，惠郎阁下?",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "189": {
+      "type": "talk",
+      "dialogue": "…早知道这么简单\\我一开始就应该来求你…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "190": {
+      "type": "talk",
+      "dialogue": "首先，谢谢你帮我…\\而且我会把我所调查的九尾狐的信息告诉你.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "191": {
+      "type": "talk",
+      "dialogue": "首先，九尾狐时很有名的妖怪\\它有很强的力量…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "192": {
+      "type": "talk",
+      "dialogue": "但是也不是说就没有办法对付它…\\就像之前比利姐姐讲的鬼故事似的…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "193": {
+      "type": "talk",
+      "dialogue": "因为世间确实有高僧的箭\\而这箭就是能打倒九尾狐的东西…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "194": {
+      "type": "talk",
+      "dialogue": "喂，你等一会.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "195": {
+      "type": "talk",
+      "dialogue": "什么…?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "196": {
+      "type": "talk",
+      "dialogue": "这箭存不存在先不谈\\我就问你，那个箭真的能击垮九尾狐吗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "197": {
+      "type": "talk",
+      "dialogue": "哎呦… Master你问到点子上了♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "198": {
+      "type": "talk",
+      "dialogue": "你认为Master怎么样…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "199": {
+      "type": "talk",
+      "dialogue": "…我知道.\\我怕是不能给出你确切的答案，我跟你道歉.",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "200": {
+      "type": "talk",
+      "dialogue": "你没必要道歉…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "201": {
+      "type": "talk",
+      "dialogue": "但是，却有必要一试…\\因为，九尾狐为了藏起那只箭\\用很强大的结界封印了它.",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "202": {
+      "type": "talk",
+      "dialogue": "封印…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "203": {
+      "type": "talk",
+      "dialogue": "表面的封印比内部的封印要弱很多,\\我应该能破了它.但是...",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "204": {
+      "type": "talk",
+      "dialogue": "但是里面的封印\\你是绝对打不开的，它的结界太厉害了.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "205": {
+      "type": "talk",
+      "dialogue": "嗯… 所以说才需要有阳气之力的男人来\\帮忙… 我就选择了你…\\呵呵呵… 你愿意不?",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "206": {
+      "type": "talk",
+      "dialogue": "附近的男人除了Master你\\就没别人了，你说我不选你选谁?",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "207": {
+      "type": "talk",
+      "dialogue": "嘘…要是Master听了这话\\Master那脆弱的精神又要崩溃了.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "208": {
+      "type": "talk",
+      "dialogue": "我都听见了，我已经都知道了!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "209": {
+      "type": "talk",
+      "dialogue": "怎么办… 九尾狐要是封印得很严实\\肯定是利用了什么工具…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "210": {
+      "type": "talk",
+      "dialogue": "但是… 我也不得不说\\… 我就是那个纯阳之人.\\你看我能打开九尾狐的封印吗?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "211": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "212": {
+      "type": "talk",
+      "dialogue": "……\\………",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "213": {
+      "type": "talk",
+      "dialogue": "……\\………\\…………",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "214": {
+      "type": "talk",
+      "dialogue": "……达，达菲会支持Master?",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "215": {
+      "type": "talk",
+      "dialogue": "在大家都保持沉默的时候\\达菲这一句话真的是太及时了……\\我也只有你了，唉.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "216": {
+      "type": "talk",
+      "dialogue": "嗯，嗯!\\你别哭,Master.\\达菲一直会陪着你的!",
+      "char": "c003_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "217": {
+      "type": "talk",
+      "dialogue": "大家要以达菲为榜样.\\有达菲在，我脆弱的精神就不会再崩溃了!",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "218": {
+      "type": "talk",
+      "dialogue": "哎呦… 我的达菲真亲切~♡\\姐姐们被Master训斥了~ 呵呵.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "219": {
+      "type": "talk",
+      "dialogue": "反正我就挺喜欢这样的.\\你最好想想该怎么解决\\九尾狐的问题.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "220": {
+      "type": "talk",
+      "dialogue": "太过分了…\\哈啊… 丽莎.\\你究竟是怎么想的?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "221": {
+      "type": "talk",
+      "dialogue": "很遗憾，我也没有什么好办法.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "222": {
+      "type": "talk",
+      "dialogue": "你很少会这样说.",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "223": {
+      "type": "talk",
+      "dialogue": "嗯~ 反正我们要是没有那支箭的帮助\\也不知道以我们的力量\\究竟能不能对抗九尾狐?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah"
+    },
+    "224": {
+      "type": "talk",
+      "dialogue": "赢了自然好，如果行不通\\我们就得迅速撤退去打破箭的封印.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah"
+    },
+    "225": {
+      "type": "talk",
+      "dialogue": "哈哈，这就是我刚才的想法\\可能不是很完善.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "haah"
+    },
+    "226": {
+      "type": "talk",
+      "dialogue": "…不是的，我觉得这想法挺好.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "227": {
+      "type": "talk",
+      "dialogue": "嗯呢~ 不过先了解敌人的能力\\也算是一种解决办法.",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "228": {
+      "type": "talk",
+      "dialogue": "...哎呦？你真想这么做吗?",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "229": {
+      "type": "talk",
+      "dialogue": "作战方法都是Master定的.\\不过行动之前要先后退\\危险性自然也很高.",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "230": {
+      "type": "talk",
+      "dialogue": "嗯~ Master~\\你就让九尾狐倒追你吧~♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "231": {
+      "type": "talk",
+      "dialogue": "你懂吗?\\只要他迷上Master\\所有事都迎刃而解了~ 呵呵.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "232": {
+      "type": "talk",
+      "dialogue": "啊… 你怎么净说这些废话…",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "irritation"
+    },
+    "233": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

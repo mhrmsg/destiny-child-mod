@@ -1,0 +1,82 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "bg019_f",
+      "bgm": "9",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "现在有两个助手, \\坎坷的命运被扭曲的人.",
+      "char": "none",
+      "speaker": "none",
+      "voiceid": "521012"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "最喜欢的 Master~♡\\那个小学生模样的新天子，您看怎么安顿好呀？",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "按规矩好好照料就行，我心里自有分寸。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "天子与契约者固然各有性格，不过我相信有 Master 坐镇，大家很快都会步入正轨。",
+      "char": "c002_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "idle"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "没错，一个个循序渐进收服就好了。",
+      "char": "c000_01",
+      "speaker": "same",
+      "facial": "smile",
+      "before_effect": "none"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "哎，丽莎嘴上这么说，背地里还不是同样寸步不离盯着我们 Master♡",
+      "char": "c001_01",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "tempt"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "天子们再怎么调皮，最后还不是全都被 Master 的温柔和器量拴得死死的嘛♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "行了行了，你们两个整天一唱一和，快出发干正事去吧。",
+      "char": "c000_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "10": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    }
+  }
+}

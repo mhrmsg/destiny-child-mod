@@ -1,0 +1,484 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "longest_1.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "那就开始吧?",
+      "background": "bg277_f",
+      "bgm": "196",
+      "char": "c414_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "不, 不要… 我不要~!!",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "呵呵呵…",
+      "char": "c415_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "<color=808080>(恐, 恐怖故事…)</color>",
+      "char": "c525_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "dark"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "<color=808080>(如果是恐怖故事…)</color>",
+      "char": "c576_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dark"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "很值得期待哦.",
+      "char": "c414_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "呃啊! 不行! 别过来! <b>救救我啊~!!!</b>",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "<color=808080>(好, 好期待.)</color>",
+      "char": "c525_10",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "screen_effect": "dark"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "<color=808080>(好朋友之间每晚都互相交流\\</color><color=808080>是那个故事吧?!)</color>",
+      "char": "c576_02",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "screen_effect": "dark"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "嘿嘿… 嘿嘿嘿…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "smile"
+    },
+    "12": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "规则很简单.",
+      "background": "bg277_f",
+      "char": "c414_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "我要在回去的时候讲一件\\怪事.",
+      "char": "c415_00",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "之后就灭了烛火.",
+      "char": "c414_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "为什么… 为什么又要听恐怖故事…",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "凯洛内~!!!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "screen_effect": "none",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "对, 对不起. 我的力量太强了,\\我犯了死罪. 我没学会\\调节力量的方法, 对不起.",
+      "char": "c576_02",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "far",
+      "facial": "shock"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "本应该呆在家里的, 不好意思白跑出来了.\\既然这样, 就用剖腹的方式来请求原谅…!",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "far",
+      "facial": "shock"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "原谅…! 在救你之前, 先享受一下这好待遇…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "far",
+      "facial": "smile"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "什么好待遇!",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "夜太短了，要说的话却又那么多.\\那从谁开始呢?",
+      "char": "c414_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "呵呵, 我知道很多那样的故事吧!",
+      "char": "c550_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "斯克鲁奇…? 我只相信你…",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "25": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "<b>…就在那时候, 鬼出现了!</b>",
+      "background": "bg277_f",
+      "bgm": "144",
+      "char": "c550_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "angry",
+      "screen_effect": "dialog_shake"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "鬼出现了?",
+      "char": "c482_10",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "confused"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "哇啊啊~!",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "screen_effect": "none"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": ".",
+      "char": "c418_01",
+      "speaker": "none",
+      "pos": "right",
+      "distance": "far",
+      "before_effect": "enter_from_right_fast",
+      "timeout_block_forced": "longest_2s",
+      "dialogue_board": "hide"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "……",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "惠郎, 你又是什么时候来的?!",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "嘘. 我们还在聊天呢. 安静点…",
+      "char": "c416_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "啊, 嗯.",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "…这不是谋杀案.",
+      "char": "c418_01",
+      "speaker": "same",
+      "pos": "right",
+      "distance": "far",
+      "after_effect": "go_to_right_point"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "shortest_0.1s",
+      "dialogue_board": "hide"
+    },
+    "37": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "斯克鲁奇… 再怎么说, 说一\\两个小时的恐怖故事也太过分了吧…",
+      "background": "bg277_f",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "嘿嘿, 那也很有趣吧?",
+      "char": "c550_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "…….\\……这是一个值得一听的故事.",
+      "char": "c417_10",
+      "speaker": "same",
+      "pos": "right",
+      "one_ani": "attack"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "呃, 嗯? 九尾狐. 你也卷入其中了吗?",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "下一个, 下一个故事! 我想快点听下一个故事!",
+      "char": "c372_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "one_ani": "attack"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "下一个故事是什么! 恐怖故事到此为止.",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "再听一个, Master~",
+      "char": "c370_01",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "不要, 我不听. 我不听!",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "好了, 那么下一个故事是…",
+      "char": "c414_00",
+      "speaker": "same",
+      "pos": "right"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "为什么随便开始吧?!",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "格里拉试一下怎么样?",
+      "char": "c550_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "我, 我…?",
+      "char": "c525_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "从刚才开始你好像就想说点什么, 对吧?",
+      "char": "c550_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "应, 应该不怎么可怕吧…",
+      "char": "c525_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "格里拉, 第一次也是最后一次, 拜托你了.",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "left"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "不可怕也没关系. 不, 我不想让你害怕\\请一定要告诉我那个故事.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile",
+      "screen_effect": "none"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "呜呜~ 大角, 是胆小鬼~",
+      "char": "c372_01",
+      "speaker": "same",
+      "pos": "center"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "格里拉, 拜托你了!",
+      "char": "c000_13",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "那,那么…",
+      "char": "c525_10",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "serious"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "<color=ff7480>'圣诞节的噩梦'</color> 故事…",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry"
+    },
+    "58": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "longest_1.5s"
+    }
+  }
+}

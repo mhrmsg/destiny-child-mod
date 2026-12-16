@@ -1,0 +1,1059 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "　",
+      "bgm": "175",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "shorter",
+      "mvd": "effect/scenario/hurt_beast_01/scenario_set.mvd"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>哈哈哈!早知道这么好玩\\</color><color=c32beb>就该早点吃掉…</color>",
+      "background": "bg313_f",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "shake",
+      "voiceid": "20506600"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack",
+      "timeout_block_forced": "normal",
+      "mvd": "effect/scenario/boom_001/scenario_set.mvd"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>哈哈!哈哈哈─!有肉体的家伙还真是好.\\</color><color=c32beb>碰到什么就砸什么.</color>",
+      "background": "bg313_f",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "center",
+      "before_effect": "shake",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20506610"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>不是的.大半都是胆小鬼有什么做不到?\\</color><color=c32beb>反正都是傻子.</color>",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "center",
+      "voiceid": "20506620"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>巴托丽特别是你.\\</color><color=c32beb>你是我见过的人中最蠢的家伙.</color>",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "voiceid": "20506630"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>所以会被我吃掉.\\</color><color=c32beb>可别太生气.</color>",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20506641"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>我考虑到你不正在从毁掉\\</color><color=c32beb>地下墓穴开始嘛?你很讨厌这里吧?</color>",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "center",
+      "distance": "face",
+      "voiceid": "20506650"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "shorter",
+      "mvd": "effect/scenario/dagger_counter/scenario_set.mvd",
+      "img_gradation": "hide"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "因为只有打碎地下才能轻易地将\\学校拆掉.",
+      "background": "bg313_f",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_left_fast",
+      "voiceid": "20506660"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>什么, 你… 来决定?呵呵… 哈哈哈!\\</color><color=c32beb>你可真是个人才?这也是爱的力量么?</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20506671"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>还真是让人烦厌呢.</color>",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "right",
+      "distance": "near",
+      "facial": "angry",
+      "voiceid": "20506680"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "你就是那个叫卡杜修斯的家伙?",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "before_effect": "enter_from_left_fast",
+      "voiceid": "20506690"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>这是谁啊…\\</color><color=c32beb>不是帅气的Master么?</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "before_effect": "shake",
+      "voiceid": "20506700"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "是怎么认识我的?",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused",
+      "voiceid": "20506710"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>现在是要做什么?</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "one_ani": "attack",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd",
+      "voiceid": "20506720"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "normal",
+      "mvd": "effect/scenario/hurt_beast_01/scenario_set.mvd"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "退下, Master!",
+      "background": "bg313_f",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack",
+      "voiceid": "20506730"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>这些孩子竟然把我当成了傻瓜?!</color>",
+      "background": "bg313_f",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "facial": "angry",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20506740"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "Master.\\确实不知道卡杜修斯呢?",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20506750"
+    },
+    "22": {
+      "type": "talk",
+      "dialogue": "失去了记忆.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused",
+      "voiceid": "20506760"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>你以为我会相信这种谎话么?!</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20506770"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "虽然不知道这期间发生了什么,\\但现在我的目的就只是拯救伊丽莎白.",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20506780"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "要帮忙我的话依然有效吧?",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20506790"
+    },
+    "26": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "174",
+      "fade_out": "shorter",
+      "wait": "normal"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "卡杜修斯?从来没听说过这种名字的圣物…\\也许是因为落入了恶魔之手.",
+      "background": "bg085_f",
+      "char": "c445_01",
+      "speaker": "same",
+      "pos": "center",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20506802",
+      "mvd_env_efx": "ux/page/homeedit/efx/tv.mvd"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "卡杜修斯是拥有自我判断自我\\发挥力量的圣物.",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20506810",
+      "mvd_env_efx": "keep"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "巴托丽没能战胜卡杜修斯的自我\\失去了主动权.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20506820",
+      "mvd_env_efx": "keep"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "关键是把卡杜修斯从巴托丽\\身上给弄下来.",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20506830",
+      "mvd_env_efx": "keep"
+    },
+    "31": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "175",
+      "fade_out": "shorter",
+      "wait": "normal"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "我也需要巴托丽.",
+      "background": "bg313_f",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "serious",
+      "voiceid": "20506840"
+    },
+    "33": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>是为了照巴托丽才跟那家伙契约的么?\\</color><color=c32beb>嘛, 比在巴托丽旁边时好多了.</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "facial": "angry",
+      "voiceid": "20506850"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "把伊丽莎白还给我.",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20506864"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>抱歉, 我俩该怎么说呢… 像是花和花托\\</color><color=c32beb>一样的关系?我是花, 而伊丽莎白是花托.</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "voiceid": "20506870"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>虽然花很重要,\\</color><color=c32beb>但是如果没有花托也不行.不是么?</color>",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "right",
+      "voiceid": "20506880"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>如果像得到巴托丽就只能勉强从\\</color><color=c32beb>伊丽莎白那里要了.</color>",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "right",
+      "distance": "near",
+      "voiceid": "20506890"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>但是没问题么?像伊丽莎白这种虚弱的恶魔\\</color><color=c32beb>一碰会立即死掉的…</color>",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "right",
+      "distance": "near",
+      "facial": "angry",
+      "voiceid": "20506900"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "我也那么说过.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20506921"
+    },
+    "41": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "174",
+      "fade_out": "shorter",
+      "wait": "normal",
+      "fade_in": "shorter"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "将刀插在心脏?\\这不就是杀掉的意思么.",
+      "background": "bg085_f",
+      "char": "c444_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "confused",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20506930",
+      "mvd_env_efx": "ux/page/homeedit/efx/tv.mvd"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "也许不会死.",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20506940",
+      "mvd_env_efx": "keep"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "就算再怎么厉害的恶魔将刀插到心脏上是会死的.",
+      "char": "c445_01",
+      "speaker": "same",
+      "pos": "center",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20506951",
+      "mvd_env_efx": "keep"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "可能吧.不是啊, 你说的没错.\\会死.尽管如此巴托丽还是拜托了我.",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "right",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20506961",
+      "mvd_env_efx": "keep"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "<b>救救自己.</b>",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20506970",
+      "mvd_env_efx": "keep"
+    },
+    "47": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "175",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "我会救伊丽莎白的.",
+      "background": "bg313_f",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "center",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20506980"
+    },
+    "49": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>说不通哇.\\</color><color=c32beb>总之就是个笨蛋.</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "facial": "idle",
+      "voiceid": "20506990"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>所以才总是生气!</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20507000"
+    },
+    "51": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "174",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "bg224_f",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "shake",
+      "sound": "sfx_boom",
+      "timeout_forced": "shortest"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "呀啊!",
+      "char": "none",
+      "speaker": "schoolgirl",
+      "speaker_icon": "scenario_icon_02_1",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20507012"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "什, 什么声音?",
+      "char": "none",
+      "speaker": "schoolgirl",
+      "speaker_icon": "scenario_icon_02_1",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20507021"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "孩子们, 冷静!快出去…",
+      "char": "none",
+      "speaker": "teacher",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "voiceid": "20507030"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": " ",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "screen_effect": "shake",
+      "sound": "sfx_boom",
+      "timeout_forced": "shortest"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "<b>啊啊啊─!</b>",
+      "char": "none",
+      "speaker": "same",
+      "pos": "center",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20507040"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "快到这边!\\在学校倒塌前赶紧移动!",
+      "char": "c445_11",
+      "speaker": "same",
+      "pos": "center",
+      "before_effect": "enter_from_left_fast",
+      "voiceid": "20507050"
+    },
+    "59": {
+      "type": "talk",
+      "dialogue": "卡拉特里老师?!",
+      "char": "none",
+      "speaker": "teacher",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20507060"
+    },
+    "60": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "<color=808080>(不安还嘈杂的声音)</color>",
+      "background": "bg034_f",
+      "char": "none",
+      "speaker": "students",
+      "pos": "center",
+      "voiceid": "20507070"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "怎么回事?",
+      "char": "none",
+      "speaker": "teacher",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "voiceid": "20507080"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "似乎受到了恶魔的袭击.",
+      "char": "c445_11",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20507090"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "嗯?恶魔?",
+      "char": "none",
+      "speaker": "teacher",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "screen_effect": "dialog_shake",
+      "voiceid": "20507100"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "学生们目前还没有接受驱魔训练吧?",
+      "char": "c445_11",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20507110"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "是的.协会现在还没有什么指示…",
+      "char": "none",
+      "speaker": "teacher",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "voiceid": "20507120"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "学生可能会受到动荡帮我照看下.\\我去查看下学校.",
+      "char": "c445_11",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20507130"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "独自没关系吧?",
+      "char": "none",
+      "speaker": "teacher",
+      "speaker_icon": "scenario_icon_03",
+      "pos": "center",
+      "voiceid": "20507140"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "你不必担心.\\因为还有援军.",
+      "char": "c445_11",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20507151"
+    },
+    "70": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal",
+      "fade_in": "normal"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "　",
+      "char": "none",
+      "speaker": "none",
+      "pos": "center",
+      "timeout_block_forced": "shorter",
+      "mvd": "effect/scenario/hurt_beast_01/scenario_set.mvd"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "咳呃…!",
+      "background": "bg313_f",
+      "bgm": "147",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "left",
+      "before_effect": "shake",
+      "voiceid": "20507160"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>不是说会犹豫嘛!这是, 什么.\\</color><color=c32beb>不就是为了吃掉我才把头伸进来的嘛?</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "facial": "angry",
+      "voiceid": "20507171"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>果然杀死心爱的女人内心有点?\\</color><color=c32beb>真是丑陋.</color>",
+      "char": "keep",
+      "speaker": "same_full",
+      "pos": "center",
+      "distance": "near",
+      "voiceid": "20507181"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "德蕾莎确实比其它天子都强.\\应该是多亏了《限定契约》.",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20507191"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "正如卡杜修斯所说德蕾莎还在犹豫.\\所以将巴托丽…",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20507201"
+    },
+    "77": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "shortest",
+      "mvd": "effect/battle/sfx_story_sword_002.mvd"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>什么?!</color>",
+      "background": "bg313_f",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "facial": "angry",
+      "before_effect": "shake",
+      "voiceid": "20507212"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "打算浪费时间到什么时候?",
+      "char": "c445_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "normal",
+      "before_effect": "enter_from_left_fast",
+      "voiceid": "20507220"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>哈!交了很多朋友呢?是啊从很久前开始\\</color><color=c32beb>就有很多喜欢你的家伙.</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "facial": "angry",
+      "voiceid": "20507230"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "真是个闹哄哄的家伙.",
+      "char": "c445_01",
+      "speaker": "same",
+      "pos": "center",
+      "voiceid": "20507244"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "把卡拉特里, 和卡杜修斯的脚绑到一起.",
+      "char": "c462_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "angry",
+      "voiceid": "20507250"
+    },
+    "83": {
+      "type": "talk",
+      "dialogue": "现在看来是下定了决心.",
+      "char": "c445_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile",
+      "voiceid": "20507262"
+    },
+    "84": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>德蕾莎!现在还藏在那个巫师背后?\\</color><color=c32beb>这样才能救公主吧?</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "distance": "near",
+      "facial": "angry",
+      "voiceid": "20507270"
+    },
+    "85": {
+      "type": "talk",
+      "dialogue": "吵死了!",
+      "char": "c445_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20507281"
+    },
+    "86": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest",
+      "mvd": "effect/scenario/c445_drive/scenario_set.mvd"
+    },
+    "87": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>闪开─!</color>",
+      "background": "bg313_f",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "right",
+      "facial": "angry",
+      "one_ani": "attack",
+      "voiceid": "20507290"
+    },
+    "88": {
+      "type": "talk",
+      "dialogue": "卡杜修斯挥刀仿佛要冲进\\卡拉特里的怀里.",
+      "background": "bg313_f",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20507300"
+    },
+    "89": {
+      "type": "talk",
+      "dialogue": "<color=c32beb>哈哈哈!</color>",
+      "char": "c294_10",
+      "speaker": "same_full",
+      "pos": "center",
+      "distance": "face",
+      "one_ani": "attack",
+      "voiceid": "20507310"
+    },
+    "90": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "shorter",
+      "mvd": "effect/scenario/hurt_beast_01/scenario_set.mvd"
+    },
+    "91": {
+      "type": "talk",
+      "dialogue": "卡杜修斯的刀划出了一道弧线.\\但是卡拉特里已经退到了后面.",
+      "background": "bg313_f",
+      "char": "none",
+      "speaker": "none",
+      "screen_effect": "dark",
+      "voiceid": "20507321"
+    },
+    "92": {
+      "type": "talk",
+      "dialogue": " ",
+      "background": "back",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "longest2",
+      "mvd": "effect/battle/drive/c462/drive_set.mvd"
+    }
+  },
+  "phase2": {
+    "1": {
+      "type": "talk",
+      "dialogue": "　",
+      "background": "back",
+      "bgm": "100",
+      "char": "none",
+      "speaker": "none",
+      "timeout_block_forced": "normal",
+      "mvd": "effect/scenario/hurt_blood_001/scenario_set.mvd"
+    },
+    "2": {
+      "type": "curtain",
+      "background": "raid_knightofrose_01",
+      "bgm": "181",
+      "fade_out": "shorter",
+      "wait": "normal",
+      "fade_in": "longer"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "啊啊......",
+      "char": "none",
+      "speaker": "batory",
+      "pos": "center",
+      "timeout_block_forced": "shorter",
+      "voiceid": "20507330",
+      "img_gradation": "hide"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "…… ……",
+      "char": "none",
+      "speaker": "teresa",
+      "pos": "center",
+      "timeout_block_forced": "shorter",
+      "voiceid": "20507340",
+      "img_gradation": "hide"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "德蕾… 莎…",
+      "char": "none",
+      "speaker": "batory",
+      "pos": "center",
+      "timeout_block_forced": "shorter",
+      "voiceid": "20507351",
+      "img_gradation": "hide"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "呜呜……",
+      "char": "none",
+      "speaker": "teresa",
+      "pos": "center",
+      "screen_effect": "dialog_shake",
+      "timeout_block_forced": "longest2",
+      "voiceid": "20507363",
+      "img_gradation": "hide"
+    },
+    "7": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "normal",
+      "wait": "normal"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "德蕾莎小姐姐.\\请成为我最初的《伴侣》.",
+      "background": "bg085_f",
+      "char": "c294_00",
+      "speaker": "same",
+      "pos": "right",
+      "timeout_block_forced": "shorter",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20505121",
+      "mvd_env_efx": "ux/page/homeedit/efx/tv.mvd"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "但是, 在那之前答应我一件事.",
+      "background": "bg085_f",
+      "char": "c295_00",
+      "speaker": "same",
+      "pos": "left",
+      "timeout_block_forced": "normal",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20505180",
+      "mvd_env_efx": "keep"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "无论何时, 无论什么情况下\\都是永远和我在一起的誓言.",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "timeout_block_forced": "longer",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20505200",
+      "mvd_env_efx": "keep"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "既使我说要一起也不相信我说的话.\\怎样才能相信我呢?",
+      "background": "bg195_f",
+      "char": "c295_10",
+      "speaker": "teresa",
+      "speaker_icon": "c295_00_ci_f",
+      "pos": "left",
+      "timeout_block_forced": "longer",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20503490",
+      "mvd_env_efx": "keep",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_07.mvd"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "当然有, 我们能做的也\\只有一直陪伴着直到最后.",
+      "background": "bg195_f",
+      "char": "c461_10",
+      "speaker": "same",
+      "pos": "right",
+      "timeout_block_forced": "longer",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20503500",
+      "mvd_env_efx": "keep"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "你到这里的时候我也不知道\\你有什么样的想法.我并不想知道这些.",
+      "background": "raid_knightofrose_04",
+      "char": "none",
+      "speaker": "teresa",
+      "timeout_block_forced": "normal",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20504681",
+      "mvd_env_efx": "keep"
+    },
+    "14": {
+      "type": "talk",
+      "dialogue": "本来可以逃跑的.忘记我\\按你说的那样也可以建造新的庭院.",
+      "background": "raid_knightofrose_05",
+      "char": "none",
+      "speaker": "teresa",
+      "timeout_block_forced": "longer",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20504720",
+      "mvd_env_efx": "keep"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "那也无所谓.逃跑也没关系.\\无论你走到哪里我都会跟随着你.",
+      "background": "raid_knightofrose_06",
+      "char": "none",
+      "speaker": "teresa",
+      "timeout_block_forced": "longest",
+      "mvd_post_effect": "ux/talk/ele_letterbox.mvd",
+      "voiceid": "20504840",
+      "mvd_env_efx": "keep"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "谢谢你, 德蕾莎.你… 救了… 我……",
+      "background": "raid_knightofrose_01",
+      "char": "none",
+      "speaker": "batory",
+      "pos": "center",
+      "timeout_block_forced": "longer",
+      "voiceid": "20507371",
+      "img_gradation": "hide"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "等一下, 巴托丽.会立即… 跟上…",
+      "char": "none",
+      "speaker": "teresa",
+      "pos": "center",
+      "timeout_block_forced": "longest",
+      "voiceid": "20507381",
+      "img_gradation": "hide"
+    },
+    "18": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_8s",
+      "wait": "normal"
+    }
+  }
+}

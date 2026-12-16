@@ -1,0 +1,724 @@
+{
+  "phase1": {
+    "1": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "2": {
+      "type": "talk",
+      "dialogue": "",
+      "background": "bg399_f",
+      "char": "none",
+      "speaker": "none",
+      "sound": "sfx_phonevib_long",
+      "timeout_forced": "longest_6s"
+    },
+    "3": {
+      "type": "talk",
+      "dialogue": "嗯… 你好.",
+      "bgm": "9",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "distance": "near"
+    },
+    "4": {
+      "type": "talk",
+      "dialogue": "终于接了, 终于接了!\\啊, 你知道我打了多少个电话?",
+      "char": "none",
+      "speaker": "pal",
+      "speaker_icon": "scenario_icon_03",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "5": {
+      "type": "talk",
+      "dialogue": "我睡着了… 什么事?\\难道, 研究又出错了?",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "facial": "confused"
+    },
+    "6": {
+      "type": "talk",
+      "dialogue": "呼… 等一下, 马上去.",
+      "char": "keep",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "distance": "near"
+    },
+    "7": {
+      "type": "talk",
+      "dialogue": "才不是论文出事呢大懒虫！人家是打电话来告诉你一个超级重磅的好消息~",
+      "char": "none",
+      "speaker": "pal",
+      "speaker_icon": "scenario_icon_03",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd",
+      "facial": "idle"
+    },
+    "8": {
+      "type": "talk",
+      "dialogue": "莫非… 指导教授终于…?",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "distance": "near",
+      "screen_effect": "dialog_shake"
+    },
+    "9": {
+      "type": "talk",
+      "dialogue": "少瞎猜啦！是给你牵线约了一位传说中气场强大又可靠的大人物见面，私人专约哦！",
+      "char": "none",
+      "speaker": "pal",
+      "speaker_icon": "scenario_icon_03",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd",
+      "facial": "idle"
+    },
+    "10": {
+      "type": "talk",
+      "dialogue": "这可是全魔界和学园都挤破头想要搭上线的超级契机……",
+      "char": "none",
+      "speaker": "pal",
+      "speaker_icon": "scenario_icon_03",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd",
+      "facial": "idle"
+    },
+    "11": {
+      "type": "talk",
+      "dialogue": "挂了.浪费睡觉时间.",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center"
+    },
+    "12": {
+      "type": "talk",
+      "dialogue": "喂喂~别说挂就挂啊！人家可是好不容易才帮你抢到的 Master 私下会面预约名额诶！",
+      "char": "none",
+      "speaker": "pal",
+      "speaker_icon": "scenario_icon_03",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd",
+      "facial": "idle"
+    },
+    "13": {
+      "type": "talk",
+      "dialogue": "……等一下，刚才你说那个预约对象是谁？",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "facial": "serious"
+    },
+    "14": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "shorter_0.3s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shorter_0.3s"
+    },
+    "15": {
+      "type": "talk",
+      "dialogue": "姨妈，总一个人宅在研究室熬夜可不行呀~！是时候去见见那位令大家心服口服的主宰大人啦！",
+      "background": "bg399_f",
+      "bgm": "20",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky",
+      "screen_effect": "gray",
+      "one_ani": "attack"
+    },
+    "16": {
+      "type": "talk",
+      "dialogue": "我为什么从 10岁的孩子那里听到这样的话呢…",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "left",
+      "before_effect": "shake",
+      "screen_effect": "gray"
+    },
+    "17": {
+      "type": "talk",
+      "dialogue": "如果我不唠叨的话\\就会觉得姨妈会一辈子一个人生活.",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sulky",
+      "screen_effect": "gray"
+    },
+    "18": {
+      "type": "talk",
+      "dialogue": "明明姨妈这么优秀又漂亮，为什么偏偏对这么重要的一次约见这么敷衍嘛！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky",
+      "screen_effect": "gray"
+    },
+    "19": {
+      "type": "talk",
+      "dialogue": "时间不足…",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "left",
+      "screen_effect": "gray"
+    },
+    "20": {
+      "type": "talk",
+      "dialogue": "那是狡辩!",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sulky",
+      "screen_effect": "gray",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "21": {
+      "type": "talk",
+      "dialogue": "额额恩…",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "left",
+      "before_effect": "shake",
+      "screen_effect": "gray"
+    },
+    "22": {
+      "type": "curtain",
+      "background": "back",
+      "fade_out": "shorter_0.3s",
+      "wait": "shorter_0.3s",
+      "fade_in": "shorter_0.3s"
+    },
+    "23": {
+      "type": "talk",
+      "dialogue": "喂?喂, 听的对么?",
+      "background": "bg399_f",
+      "char": "none",
+      "speaker": "pal",
+      "speaker_icon": "scenario_icon_03",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "24": {
+      "type": "talk",
+      "dialogue": "……行吧，发地址过来。既然是那位 Master 的约见，不去倒显得失礼。",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "25": {
+      "type": "talk",
+      "dialogue": "真的？！天呐太少见了，我还以为你一如既往会嫌麻烦呢……刚才真答应要去见 Master 啦？！",
+      "char": "none",
+      "speaker": "pal",
+      "speaker_icon": "scenario_icon_03",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd",
+      "facial": "idle"
+    },
+    "26": {
+      "type": "talk",
+      "dialogue": "哎呀, 这孩子怎么回事.你明明说知道了?\\如果拒绝的话以后可不会放过你?知道了吧?",
+      "char": "none",
+      "speaker": "pal",
+      "speaker_icon": "scenario_icon_03",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd"
+    },
+    "27": {
+      "type": "talk",
+      "dialogue": "好吧.留下相信的信息.\\现在困了…",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center"
+    },
+    "28": {
+      "type": "talk",
+      "dialogue": "可不许睡回笼觉误事咯~ 因为和 Master 约好的咖啡厅时间是今天下午一点正！",
+      "char": "none",
+      "speaker": "pal",
+      "speaker_icon": "scenario_icon_03",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd",
+      "facial": "idle"
+    },
+    "29": {
+      "type": "talk",
+      "dialogue": "……一点？！怎么排得这么紧凑？现在几点了？",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "screen_effect": "dialog_shake"
+    },
+    "30": {
+      "type": "talk",
+      "dialogue": "这… 现在就得准备了.\\你… 性子太急容易出错.",
+      "char": "keep",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "31": {
+      "type": "talk",
+      "dialogue": "呵呵呵，聊得投缘记得好好留下来陪人家用晚餐哦~ 先挂咯！",
+      "char": "none",
+      "speaker": "pal",
+      "speaker_icon": "scenario_icon_03",
+      "dialogue_theme": "ux/talk/form_theme/dialog_form_theme_02.mvd",
+      "facial": "idle"
+    },
+    "32": {
+      "type": "talk",
+      "dialogue": "真想揍你一顿…",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "screen_effect": "dialog_shake"
+    },
+    "33": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "34": {
+      "type": "talk",
+      "dialogue": "姨妈，今天真的要去见那位让人心动的大人物 Master 吗？",
+      "background": "bg399_f",
+      "bgm": "157",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "twinkle"
+    },
+    "35": {
+      "type": "talk",
+      "dialogue": "…你怎么知道?",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "left",
+      "facial": "confused",
+      "screen_effect": "dialog_shake"
+    },
+    "36": {
+      "type": "talk",
+      "dialogue": "刚刚听电话里提起来啦！快别慢吞吞的了，赶紧挑身最温柔好看的衣服出发呀！",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "joy"
+    },
+    "37": {
+      "type": "talk",
+      "dialogue": "算了, 那边有一套买的衣服.",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "left"
+    },
+    "38": {
+      "type": "talk",
+      "dialogue": "你不要忘了季节，现在还能穿么\\这种衣服?",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky",
+      "screen_effect": "dialog_shake"
+    },
+    "39": {
+      "type": "talk",
+      "dialogue": "最近买的.\\应该是, 去年 10月左右?",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "left"
+    },
+    "40": {
+      "type": "talk",
+      "dialogue": "这哪里是最近了!真是的, 不行.\\姨妈, 现在就去买新衣服吧.",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky",
+      "screen_effect": "dialog_shake",
+      "one_ani": "attack"
+    },
+    "41": {
+      "type": "talk",
+      "dialogue": "换不及复杂的了，约定的两点已经只剩不到两个小时——守时最重要。",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "distance": "near",
+      "facial": "idle"
+    },
+    "42": {
+      "type": "talk",
+      "dialogue": "你说什么?电话不是才刚打过么?\\约的时间是今天?",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "confused",
+      "before_effect": "shake"
+    },
+    "43": {
+      "type": "talk",
+      "dialogue": "她是个急性子.",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "left"
+    },
+    "44": {
+      "type": "talk",
+      "dialogue": "那也不是什么紧急情况,\\真是让人伤脑筋!",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "right",
+      "facial": "sulky"
+    },
+    "45": {
+      "type": "talk",
+      "dialogue": "真的是那位传闻中的暗影君王吗？姨妈，可千万别紧张得把茶泼人家身上了哦！",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "sulky"
+    },
+    "46": {
+      "type": "talk",
+      "dialogue": "起码不是说谎的人, 不用担心.",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "left"
+    },
+    "47": {
+      "type": "talk",
+      "dialogue": "不能随随便便就过去！要是把姨妈这么放着不管，独享那位大人物目光的绝佳机会可就飞啦。",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious",
+      "mvd_post_effect": "ux/talk/efx/efx_center_line.mvd"
+    },
+    "48": {
+      "type": "talk",
+      "dialogue": "所以~ 我会用其它衣服将阿姨\\收拾得漂漂亮亮!",
+      "char": "c468_00",
+      "speaker": "same",
+      "pos": "right",
+      "one_ani": "attack"
+    },
+    "49": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "50": {
+      "type": "talk",
+      "dialogue": "今天天气真好, 梅迪思也一起去就好了…\\额, 我不是契约者么?不是休息日嘛?",
+      "background": "bg396_f",
+      "bgm": "4",
+      "char": "c476_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near"
+    },
+    "51": {
+      "type": "talk",
+      "dialogue": "呼… 好不容易才摆脱出来.虽然谢谢你为我\\挑选衣服… 推荐的太轻飘飘了有点不自然.",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "right",
+      "facial": "confused",
+      "before_effect": "enter_from_left_fast"
+    },
+    "52": {
+      "type": "talk",
+      "dialogue": "抱歉啦新星……不过比起刻意迎合谁的夸张打扮，见 Master 时我还是更想穿这件最自在舒心的日常外套。",
+      "char": "keep",
+      "speaker": "Nephthys_contractor",
+      "pos": "right",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "53": {
+      "type": "talk",
+      "dialogue": "私人邀约？我家契约者竟然背着我约见哪位神秘主宰去了？",
+      "char": "c476_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "dialog_shake",
+      "facial": "surprise"
+    },
+    "54": {
+      "type": "talk",
+      "dialogue": "生怕错过缘分似的难得这么积极打扮，哼哼，那我倒要亲自站在旁边好好替她把把关咯。",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "tempt"
+    },
+    "55": {
+      "type": "talk",
+      "dialogue": "抱歉久等了，请问是权惠英小姐吗？我是代 Master 前来引路的侍从秘书——Master 已经在二楼露台专座等候您了。",
+      "char": "none",
+      "speaker": "woman",
+      "speaker_icon": "scenario_icon_02_4",
+      "facial": "smile"
+    },
+    "56": {
+      "type": "talk",
+      "dialogue": "啊，原来如此……劳烦带路。",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "57": {
+      "type": "talk",
+      "dialogue": "嗯、请问请跟我往这边走……",
+      "char": "none",
+      "speaker": "woman",
+      "speaker_icon": "scenario_icon_02_4",
+      "screen_effect": "dialog_shake",
+      "facial": "idle"
+    },
+    "58": {
+      "type": "talk",
+      "dialogue": "看这位小侍从小心翼翼带路引见的样子，那位座上的正主派头倒是挺讲究嘛~",
+      "char": "c476_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "idle"
+    },
+    "59": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "normal_0.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    },
+    "60": {
+      "type": "talk",
+      "dialogue": "……哈哈，没想到惠英小姐本人比档案照片还要温柔干练呢，刚才侍从差点茶杯都端不稳。",
+      "background": "bg396_f",
+      "bgm": "155",
+      "char": "none",
+      "speaker": "woman",
+      "speaker_icon": "scenario_icon_02_4",
+      "facial": "smile"
+    },
+    "61": {
+      "type": "talk",
+      "dialogue": "哪里，多谢关照。",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "62": {
+      "type": "talk",
+      "dialogue": "（一旁随行的内普蒂斯暗暗观察）没想到……连侍从都毕恭毕敬，坐在这里的果真是那位暗影之主本尊吗……",
+      "char": "none",
+      "speaker": "woman",
+      "speaker_icon": "scenario_icon_02_4",
+      "screen_effect": "dialog_shake",
+      "facial": "idle"
+    },
+    "63": {
+      "type": "talk",
+      "dialogue": "哼哼……原本还想帮契约者挑剔几句呢，如今看来……",
+      "char": "c476_01",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "tempt"
+    },
+    "64": {
+      "type": "talk",
+      "dialogue": "无论气度还是看人的分寸感，那位沉稳的 Master 好像比传闻还要叫人移不开眼啊……",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "65": {
+      "type": "talk",
+      "dialogue": "若是惠英肯好好抓住这份缘分，说不定我们往后就有了一位再可靠不过、最令人倾心的唯一 Master 咯♡",
+      "char": "keep",
+      "speaker": "same",
+      "pos": "center",
+      "distance": "near",
+      "facial": "tempt"
+    },
+    "66": {
+      "type": "talk",
+      "dialogue": "惠英小姐，Master 说楼下甜品刚出炉，特意让我先转告您：如果聊得投缘，晚些时候他亲自开车送您回去可好？",
+      "char": "none",
+      "speaker": "woman",
+      "speaker_icon": "scenario_icon_02_4",
+      "facial": "smile"
+    },
+    "67": {
+      "type": "talk",
+      "dialogue": "先请回禀 Master——请问二楼露台此刻方便吗，我想亲自同他当面聊聊。",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "distance": "near",
+      "facial": "serious"
+    },
+    "68": {
+      "type": "talk",
+      "dialogue": "咦？当然！Master 早就清场留出整晚私人茶叙时间了，原本还准备了两小时以上的夜景餐叙……",
+      "char": "none",
+      "speaker": "woman",
+      "speaker_icon": "scenario_icon_02_4",
+      "screen_effect": "dialog_shake",
+      "facial": "surprise"
+    },
+    "69": {
+      "type": "talk",
+      "dialogue": "好，请允许我稍后亲自向 Master 说明后续安排。",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "right",
+      "facial": "idle"
+    },
+    "70": {
+      "type": "talk",
+      "dialogue": "好、好的！",
+      "char": "none",
+      "speaker": "woman",
+      "speaker_icon": "scenario_icon_02_4",
+      "screen_effect": "dialog_shake",
+      "facial": "idle"
+    },
+    "71": {
+      "type": "talk",
+      "dialogue": "Master 还特别交代过，旁边那片湖畔长廊今晚夜景绝佳，随时欢迎惠英小姐前去散步……",
+      "char": "none",
+      "speaker": "woman",
+      "speaker_icon": "scenario_icon_02_4",
+      "screen_effect": "dialog_shake",
+      "facial": "smile"
+    },
+    "72": {
+      "type": "talk",
+      "dialogue": "谢谢体谅，我更喜欢坐在安静靠窗的位置同 Master 慢慢谈。",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "73": {
+      "type": "talk",
+      "dialogue": "那就完全照惠英小姐的意思办！若是今天还不够，明天后天 Master 也随时为您留出时间。",
+      "char": "none",
+      "speaker": "woman",
+      "speaker_icon": "scenario_icon_02_4",
+      "screen_effect": "dialog_shake",
+      "facial": "smile"
+    },
+    "74": {
+      "type": "talk",
+      "dialogue": "明天的安排我再同 Master 亲自定夺吧——不过，晚上这份露台邀请我收下了。",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "distance": "near",
+      "facial": "smile"
+    },
+    "75": {
+      "type": "talk",
+      "dialogue": "明白！那我先退下了，祝您和 Master 今晚愉快！",
+      "char": "none",
+      "speaker": "woman",
+      "speaker_icon": "scenario_icon_02_4",
+      "facial": "smile"
+    },
+    "76": {
+      "type": "talk",
+      "dialogue": "哎呀呀……别说这呆头契约者平时呆愣愣的，真面对 Master 的邀约，这小心思反应还挺快嘛♡",
+      "char": "c476_01",
+      "speaker": "same",
+      "pos": "left",
+      "one_ani": "attack",
+      "facial": "tempt"
+    },
+    "77": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longer_1s",
+      "wait": "normal_0.5s",
+      "fade_in": "longer_1s"
+    },
+    "78": {
+      "type": "talk",
+      "dialogue": "呼……明明嘴上故作镇定，刚才看到 Master 站在楼上微笑看过来时，心跳还是加快了不少呢……",
+      "background": "bg396_f",
+      "bgm": "9",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "right",
+      "screen_effect": "dialog_shake",
+      "facial": "shy"
+    },
+    "79": {
+      "type": "talk",
+      "dialogue": "况且他挑的那间临湖景观餐厅……看着就格外合我心意。",
+      "char": "keep",
+      "speaker": "Nephthys_contractor",
+      "pos": "right",
+      "facial": "smile"
+    },
+    "80": {
+      "type": "talk",
+      "dialogue": "哎呀？听听这藏不住的甜味儿——我家契约者莫非一见钟情彻底沦陷在 Master 怀里咯？",
+      "char": "c476_01",
+      "speaker": "same",
+      "pos": "left",
+      "screen_effect": "dialog_shake",
+      "facial": "tempt"
+    },
+    "81": {
+      "type": "talk",
+      "dialogue": "别乱取笑我……明天若能也带着新星一道去见那位温柔的 Master，小家伙应该也会格外高兴吧？",
+      "char": "c476_00",
+      "speaker": "Nephthys_contractor",
+      "pos": "center",
+      "distance": "near",
+      "facial": "shy"
+    },
+    "82": {
+      "type": "talk",
+      "dialogue": "真是的，满心只顾着帮家人着想，结果把自己对 Master 的小心意都摆到明面上来了……那我可也要紧跟上去当贴身天子才行♡",
+      "char": "c476_01",
+      "speaker": "same",
+      "pos": "left",
+      "facial": "smile"
+    },
+    "83": {
+      "type": "curtain",
+      "background": "back",
+      "bgm": "100",
+      "fade_out": "longest_1.5s",
+      "wait": "normal_0.5s",
+      "fade_in": "normal_0.5s"
+    }
+  }
+}
