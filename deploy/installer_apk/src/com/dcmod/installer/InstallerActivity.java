@@ -1152,7 +1152,31 @@ public class InstallerActivity extends Activity {
         for (File d : collectCandidateSearchDirs()) {
             scanDirRecursive(d, 0, 5, found);
         }
-        return found;
+        // If a complete all-in-one bundle (> 5 GB) is present, use ONLY that complete bundle
+        // and automatically ignore any leftover partial/incomplete dc_base_*.zip fragments!
+        File completeBundle = null;
+        for (File f : found.values()) {
+            if (f.length() > 5L * 1024L * 1024L * 1024L) {
+                if (completeBundle == null || f.length() > completeBundle.length()) {
+                    completeBundle = f;
+                }
+            }
+        }
+        if (completeBundle != null) {
+            Map<String, File> onlyFull = new LinkedHashMap<>();
+            onlyFull.put(completeBundle.getName(), completeBundle);
+            return onlyFull;
+        }
+        // Otherwise filter out clearly incomplete partial dc_base_* files (< 400 MB)
+        Map<String, File> cleaned = new LinkedHashMap<>();
+        for (Map.Entry<String, File> en : found.entrySet()) {
+            String low = en.getKey().toLowerCase(Locale.US);
+            if (low.startsWith("dc_base_") && en.getValue().length() < 400L * 1024L * 1024L) {
+                continue;
+            }
+            cleaned.put(en.getKey(), en.getValue());
+        }
+        return cleaned;
     }
 
     private void scanDirRecursive(File dir, int depth, int maxDepth, Map<String, File> found) {

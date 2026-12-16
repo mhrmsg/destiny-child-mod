@@ -232,16 +232,23 @@ public class WirelessAdbHelper {
         StringBuilder tailErr = new StringBuilder();
         try (AdbStream stream = mgr.openStream("exec:sh -c " + shQuote(cmd));
              java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(stream.openInputStream(), StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                if (cb != null && cb.isCancelled()) break;
-                if (line.contains("inflating:") || line.contains("extracting:")) {
-                    count++;
-                    if (cb != null && (count % 40 == 0)) {
-                        cb.onProgress(count, 0, line.trim());
+            try {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    if (cb != null && cb.isCancelled()) break;
+                    if (line.contains("inflating:") || line.contains("extracting:")) {
+                        count++;
+                        if (cb != null && (count % 40 == 0)) {
+                            cb.onProgress(count, 0, line.trim());
+                        }
+                    } else if (tailErr.length() < 800) {
+                        tailErr.append(line).append('\n');
                     }
-                } else if (tailErr.length() < 800) {
-                    tailErr.append(line).append('\n');
+                }
+            } catch (IOException eof) {
+                // libadb-android AdbStream.read() throws IOException("Stream closed.") on normal EOF!
+                if (eof.getMessage() == null || !eof.getMessage().contains("Stream closed")) {
+                    throw eof;
                 }
             }
         }
@@ -253,7 +260,7 @@ public class WirelessAdbHelper {
         return count;
     }
 
-    /** Run a command over ADB `exec:` (raw pipe, no PTY). */
+    /** Run a command over ADB `exec:` (raw pipe, no PTY), treating libadb's "Stream closed." as normal EOF. */
     public String runExec(String cmd) throws Exception {
         if (!mgr.isConnected()) {
             throw new IOException("无线调试未连接，请先完成配对与连接");
@@ -263,9 +270,16 @@ public class WirelessAdbHelper {
              InputStream is = stream.openInputStream()) {
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             byte[] buf = new byte[8192];
-            int n;
-            while ((n = is.read(buf)) != -1) {
-                bos.write(buf, 0, n);
+            try {
+                int n;
+                while ((n = is.read(buf)) != -1) {
+                    bos.write(buf, 0, n);
+                }
+            } catch (IOException eof) {
+                // libadb-android AdbStream.read() throws IOException("Stream closed.") when command exits!
+                if (eof.getMessage() == null || !eof.getMessage().contains("Stream closed")) {
+                    throw eof;
+                }
             }
             return bos.toString("UTF-8");
         }
