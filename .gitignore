@@ -36,3 +36,4 @@ tools/voice-viewer/audition/audio/
 *.bak
 .DS_Store
 Thumbs.db
+deploy/installer_apk/libs/

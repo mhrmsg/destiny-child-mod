@@ -5,6 +5,18 @@
 1. **方案一：本地 / 局域网部署**（Windows / Linux 单机或局域网运行，适合个人游玩与本地模拟器调试）
 2. **方案二：公网服务器部署**（任意 VPS + 5 容器隔离 Docker Compose + Cloudflare Tunnel 零开放端口 + Cloudflare R2 零出站流量托管 9 GB 游戏资源）
 
+> ### 给 AI 编程代理 / 自动化部署的 1-Shot 检查清单
+> 如果你是 AI 代理（Antigravity / Claude Code / Codex / Cursor）协助用户从零部署，只需先向用户确认以下 **4 项输入** 即可全自动跑通，无需额外猜路径：
+> 1. **部署模式**：本地单机（方案一）还是公网 VPS + Cloudflare（方案二）。
+> 2. **基础二进制路径**：原版纯净 `295.apk`、服务端 `destinychild-1.0-SNAPSHOT.jar`、基础数据库 `destinychild.sql`、以及客户端 `files/` 目录（均来自 Releases 或用户本地）。
+> 3. **公网域名与凭证（仅方案二）**：游戏主域名（如 `dc.example.com`）、R2 公开域名（如 `res.example.com`）、R2 API Token、Cloudflare Tunnel Token、VPS SSH 连接方式。
+> 4. **5 条强制防坑规则（实测血泪总结）**：
+>    - **绝对不要重打包 `295.apk`**（会触发 INCA AppGuard `Code:00000003`），必须原样内嵌进 `dc-installer`；
+>    - **服务端 JAR 必打 `deploy/java_patch/RespUtils.java` 补丁**，否则经 Nginx/Cloudflare 反代必报 `502`；
+>    - **构建 `dc-installer` 使用 `build_installer_apk.py`（v2.2.1）**，脚本会自动下载 5 个无线调试依赖 JAR/AAR，支持 Android 11–16 16 KB 对齐、无线调试内置配对及直写 `Os.chmod(0777/0666)` 权限修复；
+>    - **更新 R2 上的安装器 APK 时务必更换带版本号文件名**（如 `dc-installer-v2.2.1.apk`），并同步改 `deploy/admin/dc_admin.py` 中的下载链接，避免 Cloudflare Edge 缓存旧文件；
+>    - **玩家装完资源准备开玩前，务必关闭手机「开发者选项 / 无线调试 / USB 调试」**，否则 INCA AppGuard 会弹出安全策略错误 `00000018`。
+
 ---
 
 ## 目录文件一览
@@ -203,27 +215,30 @@ jar uf0 /path/to/destinychild-1.0-SNAPSHOT.jar BOOT-INF/classes/com/destinychild
 #### 为什么不能直接魔改 `295.apk`？
 原版 `295.apk` 内置 **INCA AppGuard** 完整性校验（`assets/appguard/sign.axml` + `sign.mf` + `libstub.so`）。任何对原包 `AndroidManifest.xml`、`classes*.dex` 或内置资源的重打包都会在启动时触发 `Code:00000003` 强制退出。
 
-因此我们采用**完全合规的整合安装器方案**：保持 `295.apk` 逐字节原样不变，将其以 `ZIP_STORED` 方式内置进独立的 `dc-installer.apk` 安装器。玩家只需下载这一个 APK：
-- 安装器先离线释放并引导系统安装纯净 `295.apk`；
-- 再从你的 Cloudflare R2 断点续传下载 7 个资源分包并自动 SHA-256 校验解压；
-- 装完后即可安全卸载安装器，只保留《天命之子》游戏本体。
+因此我们采用**完全合规的整合安装器方案（v2.2.1）**：保持 `295.apk` 逐字节原样不变，将其以 `ZIP_STORED` 方式内置进独立的 `dc-installer` 安装器。玩家只需下载这一个 APK（约 60.8 MB）：
+- **离线装本体**：先离线释放并引导系统安装纯净 `295.apk`；
+- **4 种高速资源通道**：支持 **12 线程断点续传直下 R2**、**百度/夸克网盘单个 9.1 GB 完整 ZIP64 包**、**全盘自动扫描本地压缩包**、以及**电脑局域网高速拉取**；
+- **Android 11–16 全自动写入与权限自愈**：
+  - 内置官方 TLSv1.3 + SPAKE2 无线调试客户端（`libadb-android` + `spake2` + Google `Conscrypt`），支持通知栏直接填 6 位配对码 + 原始二进制 `exec:tar -xf -` 流式写入（规避 `toybox unzip` 4 GB ZIP64 截断）；
+  - 同时兼容允许 `MANAGE_EXTERNAL_STORAGE` 直写 `Android/data` 的机型（如荣耀 MagicOS Android 16），对直写与无线双通道统一执行 **`0777` 目录 / `0666` 文件权限修复与跨 UID 可读校验**，彻底避免字体变方框乱码与卡漫画页（`FileNotExist:ux/default/login_agreement.mvd`）；
+- **装完可卸载**：全部完成后可安全卸载安装器，手机只保留《天命之子》本体，**关闭无线调试/开发者选项**即可畅玩。
 
-#### 构建步骤（需 JDK 17 + Android SDK build-tools）
-1. 修改 `deploy/installer_apk/src/com/dcmod/installer/InstallerActivity.java` 顶部 4 个域名常量，将 `dc.example.com` 和 `res.example.com` 替换为你的域名。
+#### 构建步骤（需 JDK 17 + Android SDK build-tools，依赖自动下载）
+1. 修改 `deploy/installer_apk/src/com/dcmod/installer/InstallerActivity.java` 顶部域名常量，将 `dc.example.com` 和 `res.example.com` 替换为你的域名；并同步修改 `deploy/admin/dc_admin.py` 中的下载链接版本号。
 2. 生成一次自己的签名证书（如尚未创建）：
    ```bash
    keytool -genkeypair -v -keystore release.jks -alias dc \
        -keyalg RSA -keysize 2048 -validity 10000
    ```
-3. 构建整合安装器：
+3. 一键构建整合安装器（脚本会自动从 Maven Central / Google Maven / JitPack 下载 5 个无线调试依赖并打包 16 KB 对齐的 `.so`）：
    ```bash
    python deploy/installer_apk/build_installer_apk.py \
        --game-apk ./destiny-child-2.9.5.apk \
        --ks ./release.jks --ks-alias dc --ks-pass YOUR_KEYSTORE_PASSWORD \
-       --out ./deploy/dc-installer.apk
+       --out ./deploy/dc-installer-v2.2.1.apk
    ```
-4. 同步修改 `deploy/scripts/dc-pc-installer.bat` 中的 `https://res.example.com` 为你的 R2 域名，然后把以下 3 个文件一并上传至 R2 存储桶根目录：
-   - `dc-installer.apk`（安卓整合安装器）
+4. 同步修改 `deploy/scripts/dc-pc-installer.bat` 中的 `https://res.example.com` 为你的 R2 域名，然后把以下文件上传至 R2 存储桶根目录（**每次发布新版安装器请使用新版本号文件名**，避免 Cloudflare 边缘缓存旧包）：
+   - `dc-installer-v2.2.1.apk`（安卓整合安装器）
    - `destiny-child-2.9.5.apk`（纯净原版游戏本体，作回退与 PC 脚本使用）
    - `dc-pc-installer.bat`（Windows / 模拟器 / USB 真机一键 ADB 安装脚本）
 
@@ -295,6 +310,9 @@ jar uf0 /path/to/destinychild-1.0-SNAPSHOT.jar BOOT-INF/classes/com/destinychild
 | :--- | :--- | :--- |
 | 公网登录游戏报 `502 Bad Gateway` | 服务端 JAR 未打 `RespUtils.java` 补丁，重复发送 `Transfer-Encoding: chunked` | 按步骤 2 编译替换 `RespUtils.class` 后重启 `dc-server` |
 | 游戏内登录弹窗白屏/黑屏或超时 | 使用了旧版 `pack.pck`，在 HTTPS 域名后强行拼接了 `:8888` 端口 | 替换为本仓库 `assets/05_packs/pack.pck` 最新版 |
-| 启动游戏弹出 `Code:00000003` | 对 `295.apk` 进行了重打包/修改，触发 INCA AppGuard 校验 | 始终使用未修改的原版 `295.apk`（通过 `dc-installer.apk` 或 `dc-pc-installer.bat` 安装） |
-| Android 11+ 手机提示无法直写 `Android/data` | 安卓分区存储（Scoped Storage）系统限制 | 安装器会自动回退下载至 `Download/DestinyChildMod/`，用 MT 管理器 / ZArchiver 解压到 `Android/data/com.NextFloor.DestinyChild/files/`，或连接电脑运行 `dc-pc-installer.bat` 一键写入 |
+| 启动游戏弹出 `Code:00000003` | 对 `295.apk` 进行了重打包/修改，触发 INCA AppGuard 完整性校验 | 始终使用未修改的原版 `295.apk`（通过 `dc-installer` 或 `dc-pc-installer.bat` 安装） |
+| 游玩时弹出 `检测到异常/违反安全策略 00000018` | INCA AppGuard 检测到手机仍开启着「开发者选项 / 无线调试 / USB 调试」或后台悬浮调试工具 | 装完游戏数据后，进入手机设置关闭 **无线调试、USB 调试与开发者选项总开关**，重启游戏即可 |
+| 游戏内加载页中文变方框乱码、一直卡在漫画界面（服务端报 `FileNotExist:ux/default/login_agreement.mvd`） | Android 11–16 下由外部安装器或 `adb shell` 解压的子目录默认权限为 `2770 / 0770 / 0660`，导致游戏 UID 无权读取 `font/` 和 `ux/` | 使用 **`v2.2.1+`** 安装器（内置 `Os.chmod(0777/0666)` 与 `tar 0777` 目录头自动修复），或清除游戏应用数据后用新版重装 |
+| 更新 R2 上的 `dc-installer.apk` 后浏览器仍下载到旧版 | Cloudflare Edge 对同名静态对象存在默认边缘缓存 | 每次发版改用带版本号文件名（如 `dc-installer-v2.2.1.apk`），并同步更新 `dc_admin.py` 中的落地页链接 |
+| Android 11–16 手机无法直写 `Android/data` | 安卓分区存储（Scoped Storage）系统限制 | 在 `v2.2.1` 安装器内点击「第 2 步：开启自动安装」用 6 位无线调试配对码全自动写入，或连接电脑运行 `dc-pc-installer.bat` |
 | 公网打开 `/admin` 返回 `404` | 正常安全防护设计，防止公网未授权访问管理接口 | 请使用步骤 6 的 `ssh -L 8888:127.0.0.1:18888` 本地转发访问 |

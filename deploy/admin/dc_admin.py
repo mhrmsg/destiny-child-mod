@@ -31,7 +31,7 @@ DB_CFG = {
     "host": os.environ.get("DC_DB_HOST", "dc-mysql"),
     "port": int(os.environ.get("DC_DB_PORT", "3306")),
     "user": os.environ.get("DC_DB_USER", "root"),
-    "password": os.environ.get("DC_DB_PASS", "changeme"),
+    "password": os.environ.get("DC_DB_PASS", "123456"),
     "database": os.environ.get("DC_DB_NAME", "destinychild"),
     "charset": "utf8mb4",
     "cursorclass": pymysql.cursors.DictCursor,
@@ -817,22 +817,8 @@ def create_backup(tag="manual"):
     ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     fname = f"dc_{ts}_{safe_tag}.sql"
     fpath = os.path.join(BACKUP_DIR, fname)
-    env = os.environ.copy()
-    env["MYSQL_PWD"] = str(DB_CFG["password"])
-    with open(fpath, "wb") as out_f:
-        subprocess.run(
-            [
-                "mysqldump",
-                "-h", str(DB_CFG["host"]),
-                "-P", str(DB_CFG["port"]),
-                "-u", str(DB_CFG["user"]),
-                "--single-transaction",
-                str(DB_CFG["database"]),
-            ],
-            stdout=out_f,
-            env=env,
-            check=True,
-        )
+    cmd = f"mysqldump -u root -p123456 --single-transaction destinychild > {shlex.quote(fpath)}"
+    subprocess.run(["bash", "-c", cmd], check=True)
     return fname
 
 
@@ -872,21 +858,8 @@ def restore_backup(fname):
         fp = os.path.join(BACKUP_DIR, fname)
     if not os.path.exists(fp):
         raise FileNotFoundError("备份文件不存在")
-    env = os.environ.copy()
-    env["MYSQL_PWD"] = str(DB_CFG["password"])
-    with open(fp, "rb") as in_f:
-        subprocess.run(
-            [
-                "mysql",
-                "-h", str(DB_CFG["host"]),
-                "-P", str(DB_CFG["port"]),
-                "-u", str(DB_CFG["user"]),
-                str(DB_CFG["database"]),
-            ],
-            stdin=in_f,
-            env=env,
-            check=True,
-        )
+    cmd = f"mysql -u root -p123456 destinychild < {shlex.quote(fp)}"
+    subprocess.run(["bash", "-c", cmd], check=True)
     ensure_schema_pks()
 
 
@@ -1138,7 +1111,7 @@ def generate_lobby_ai_talk(body: dict):
 
     sys_prompt = (
         f"你是手游《天命之子 (Destiny Child)》里的天子角色「{cn_name}」（属性：{attr_cn}，定位：{role_cn}）。"
-        f"玩家是你的契约之主「Master」。"
+        f"本作世界观为纯爱Master-Love路线，玩家是唯一的契约之主「Master」。"
         f"{cfg.get('persona') or ''} "
         "严禁输出任何系统说明、括号动作旁白或超过40字的冗长独白，直接用角色口吻说出1~2句自然生动的简体中文短句即可（15~36字最佳）。"
     )
@@ -2823,12 +2796,13 @@ h2{margin:0 0 12px;color:#f5c451;font-size:16px}
   <div class="card">
     <h1>天命之子 修改版 · 下载中心</h1>
     <div class="sub">公网服务器在线运行 · 全量资源由 Cloudflare R2 全球加速分发（含完整中文 / 韩语与日语配音切换）</div>
-    <a class="btn btn-gold" href="https://res.example.com/dc-installer.apk">下载一键合并安装包（内置游戏本体 + 自动拉资源 · 50.4 MB）</a>
+    <a class="btn btn-gold" href="https://res.example.com/dc-installer-v2.2.1.apk">下载一键合并安装包（内置游戏本体 + v2.2.1 傻瓜一键版（多线程/网盘/无线直写）· 60.8 MB）</a>
+    <a class="btn btn-blue" href="https://pan.baidu.com/s/YOUR_SHARE_LINK?pwd=xxxx" target="_blank" rel="noopener">☁️ 百度网盘国内满速下载完整包 + 安装器（提取码：xxxx）</a>
     <a class="btn btn-dark" href="https://res.example.com/dc-pc-installer.bat">电脑 / 模拟器 / 安卓11+ USB 全自动安装脚本 (.bat)</a>
     <a class="btn btn-blue" href="https://res.example.com/destiny-child-2.9.5.apk">仅下载纯净游戏本体 APK (destiny-child-2.9.5.apk · 50.4 MB)</a>
     <div class="note">
       <b>首次游玩说明：</b><br>
-      1. <b>单文件一键安装包（上方金色按钮）</b>：只需下载这 <b>1 个 APK（50.4 MB）</b>，已离线内置纯净游戏本体（零 AppGuard 报错）与 Cloudflare R2 自动下载器；装完游戏与资源后可直接卸载安装壳，桌面仅留 <b>1 个《天命之子》</b> 图标。<br>
+      1. <b>单文件一键安装包（上方金色按钮）</b>：只需下载这 <b>1 个 APK（v2.1 · 60.8 MB）</b>，已离线内置纯净游戏本体（零 AppGuard 报错）与 Cloudflare R2 自动下载器；装完游戏与资源后可直接卸载安装壳，桌面仅留 <b>1 个《天命之子》</b> 图标。<br>
       2. <b>安卓 11~16 实机 / MuMu 12</b>：因安卓 11+ 系统限制第三方 App 直写 <code>Android/data</code>，最省事的方式是在电脑上双击运行 <code>dc-pc-installer.bat</code>（全自动装好且设备里只留 1 个游戏 App）；也可直接用合并安装包校验下载全部 ZIP 到 <code>Download/DestinyChildMod</code>，再用 MT管理器 / ZArchiver 解压到 <code>Android/data/com.NextFloor.DestinyChild/files/</code>。<br>
       3. 进入游戏后会弹出注册/登录页面，请点击【注册新号】创建自己的独立账号。
     </div>
@@ -2886,7 +2860,7 @@ class AdminHandler(BaseHTTPRequestHandler):
             return
 
         if parsed.path == "/download":
-            self.send_html(DOWNLOAD_HTML.replace("https://res.example.com", R2_PUBLIC_BASE))
+            self.send_html(DOWNLOAD_HTML)
             return
 
         if parsed.path == "/auth":
