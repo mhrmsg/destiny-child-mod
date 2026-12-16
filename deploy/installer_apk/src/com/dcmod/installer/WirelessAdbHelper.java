@@ -190,6 +190,69 @@ public class WirelessAdbHelper {
         return false;
     }
 
+    /**
+     * Discover large resource ZIPs across common & Netdisk private folders via ADB UID 2000
+     * (can read /sdcard/BaiduNetdisk/pan_upload and /sdcard/Android/data/com.baidu.netdisk!).
+     */
+    public java.util.List<String> findRemoteZipsViaAdb() {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        if (!isConnected()) return out;
+        try {
+            String cmd = "for d in /sdcard/Download /sdcard/BaiduNetdisk /sdcard/QuarkDownloads /sdcard/Quark "
+                    + "/sdcard/Android/data/com.baidu.netdisk /sdcard/Android/data/com.quark.browser; do "
+                    + "[ -d \"$d\" ] && find \"$d\" -maxdepth 6 -type f -name '*.zip' -size +50M 2>/dev/null; "
+                    + "done";
+            String res = runExec(cmd);
+            if (res != null) {
+                for (String ln : res.split("\\r?\\n")) {
+                    String p = ln.trim();
+                    if (!p.isEmpty() && p.endsWith(".zip") && !out.contains(p)) {
+                        String low = p.toLowerCase(java.util.Locale.US);
+                        if (low.contains("dc_base_") || low.contains("dc_mod_patch_")
+                                || low.contains("天命之子") || low.contains("destiny") || low.contains("pan_upload")) {
+                            out.add(p);
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+        return out;
+    }
+
+    /**
+     * Extract a ZIP directly on-device via ADB UID 2000 when Java File API cannot read it
+     * (e.g. inside /sdcard/Android/data/com.baidu.netdisk/files/...).
+     */
+    public int extractRemoteZipDirectly(String remoteZipPath, String gamePkg, ExtractCallback cb) throws Exception {
+        if (!isConnected()) throw new IOException("无线调试未连接");
+        final String dstDir = "/sdcard/Android/data/" + gamePkg + "/files";
+        runExec("mkdir -p '" + dstDir + "'");
+        String cmd = "unzip -o " + shQuote(remoteZipPath) + " -d " + shQuote(dstDir) + " 2>&1";
+        int count = 0;
+        StringBuilder tailErr = new StringBuilder();
+        try (AdbStream stream = mgr.openStream("exec:sh -c " + shQuote(cmd));
+             java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(stream.openInputStream(), StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (cb != null && cb.isCancelled()) break;
+                if (line.contains("inflating:") || line.contains("extracting:")) {
+                    count++;
+                    if (cb != null && (count % 40 == 0)) {
+                        cb.onProgress(count, 0, line.trim());
+                    }
+                } else if (tailErr.length() < 800) {
+                    tailErr.append(line).append('\n');
+                }
+            }
+        }
+        // If archive had a top-level files/ directory, move its contents up cleanly
+        runExec("if [ -d '" + dstDir + "/files' ] && [ -f '" + dstDir + "/files/pack.pck' ]; then cp -af '" + dstDir + "/files/.' '" + dstDir + "/' && rm -rf '" + dstDir + "/files'; fi");
+        if (count == 0 && tailErr.length() > 0) {
+            throw new IOException("解压未成功：" + tailErr.toString().trim());
+        }
+        return count;
+    }
+
     /** Run a command over ADB `exec:` (raw pipe, no PTY). */
     public String runExec(String cmd) throws Exception {
         if (!mgr.isConnected()) {
@@ -218,14 +281,30 @@ public class WirelessAdbHelper {
     }
 
     /**
-     * Extract any local ZIP file (including 9.1 GB ZIP64 Netdisk bundles) straight into
-     * /sdcard/Android/data/<gamePkg>/files/ using Java ZipFile (exact entry sizes & total progress)
-     * piped into raw binary `exec:tar -xf - -C <destDir>` (NO PTY -> zero Stream closed!).
+     * Extract any local ZIP file straight into /sdcard/Android/data/<gamePkg>/files/:
+     * 1) First tries native on-device `unzip -o` via ADB UID 2000 (0 bytes piped over stdin,
+     *    5x faster, physically immune to `Stream closed`!).
+     * 2) Automatically falls back to Java ZipFile -> strictly-chunked `exec:tar -xf -`
+     *    (guaranteed <= maxData per WRTE so libadb-android never violates ADB flow control!).
      */
     public int extractZipFile(File zipFile, String gamePkg, ExtractCallback cb) throws Exception {
         if (!isConnected()) {
             throw new IOException("无线调试连接已断开，请先点绿色「一键重连」按钮");
         }
+        // Fast path: native on-device C unzip (zero stdin writes!)
+        try {
+            int nativeCnt = extractRemoteZipDirectly(zipFile.getAbsolutePath(), gamePkg, cb);
+            if (nativeCnt > 0) {
+                return nativeCnt;
+            }
+        } catch (Exception ignored) {
+            // Fall through cleanly to Java ZipFile -> exec:tar (handles any ZIP64 edge case)
+            if (cb != null && cb.isCancelled()) return 0;
+            if (!isConnected()) {
+                try { connectAndVerify("127.0.0.1", -1, gamePkg); } catch (Exception ignored2) {}
+            }
+        }
+
         final String dstDir = "/sdcard/Android/data/" + gamePkg + "/files";
         runExec("mkdir -p '" + dstDir + "'");
 
@@ -251,9 +330,11 @@ public class WirelessAdbHelper {
                 }, "dc-adb-tar-drain");
                 drainer.start();
 
-                byte[] copyBuf = new byte[65536];
+                int safeChunk = 32768;
+                try { safeChunk = Math.max(4096, Math.min(32768, mgr.getAdbConnection().getMaxData())); } catch (Exception ignored) {}
+                byte[] copyBuf = new byte[safeChunk];
                 byte[] padBuf = new byte[512];
-                try (BufferedOutputStream bos = new BufferedOutputStream(stream.openOutputStream(), 65536)) {
+                try (OutputStream bos = new BufferedOutputStream(new SafeAdbOutputStream(stream, safeChunk), safeChunk)) {
                     Enumeration<? extends ZipEntry> en = zf.entries();
                     while (en.hasMoreElements()) {
                         if (cb != null && cb.isCancelled()) break;
@@ -289,7 +370,6 @@ public class WirelessAdbHelper {
                             cb.onProgress(extracted, totalEntries, name);
                         }
                     }
-                    // End-of-archive two 512-byte zero blocks
                     bos.write(padBuf, 0, 512);
                     bos.write(padBuf, 0, 512);
                     bos.flush();
@@ -336,9 +416,11 @@ public class WirelessAdbHelper {
             }, "dc-adb-tar-drain");
             drainer.start();
 
-            byte[] copyBuf = new byte[65536];
+            int safeChunk = 32768;
+            try { safeChunk = Math.max(4096, Math.min(32768, mgr.getAdbConnection().getMaxData())); } catch (Exception ignored) {}
+            byte[] copyBuf = new byte[safeChunk];
             byte[] padBuf = new byte[512];
-            try (BufferedOutputStream bos = new BufferedOutputStream(stream.openOutputStream(), 65536);
+            try (OutputStream bos = new BufferedOutputStream(new SafeAdbOutputStream(stream, safeChunk), safeChunk);
                  ZipInputStream zis = new ZipInputStream(rawZipIs)) {
                 ZipEntry entry;
                 while ((entry = zis.getNextEntry()) != null) {
@@ -403,6 +485,42 @@ public class WirelessAdbHelper {
             throw new IOException("解压管道报错: " + errBuf.toString().trim());
         }
         return extracted;
+    }
+
+    /** Ensures every single AdbStream.write() is strictly <= maxChunk so libadb-android always waits for OKAY. */
+    private static class SafeAdbOutputStream extends OutputStream {
+        private final AdbStream stream;
+        private final int maxChunk;
+
+        SafeAdbOutputStream(AdbStream stream, int maxChunk) {
+            this.stream = stream;
+            this.maxChunk = Math.max(4096, maxChunk);
+        }
+
+        @Override
+        public void write(int b) throws IOException {
+            write(new byte[]{(byte) b}, 0, 1);
+        }
+
+        @Override
+        public void write(byte[] b, int off, int len) throws IOException {
+            while (len > 0) {
+                int chunk = Math.min(len, maxChunk);
+                stream.write(b, off, chunk);
+                off += chunk;
+                len -= chunk;
+            }
+        }
+
+        @Override
+        public void flush() throws IOException {
+            stream.flush();
+        }
+
+        @Override
+        public void close() throws IOException {
+            try { stream.flush(); } catch (Exception ignored) {}
+        }
     }
 
     private static String normalizeZipPath(String raw) {

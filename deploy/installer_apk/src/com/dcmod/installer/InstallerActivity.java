@@ -1037,7 +1037,7 @@ public class InstallerActivity extends Activity {
         try {
             Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             i.addCategory(Intent.CATEGORY_OPENABLE);
-            i.setType("application/zip");
+            i.setType("*/*");
             startActivityForResult(i, REQ_PICK_LOCAL_ZIP);
         } catch (Exception e) {
             try {
@@ -1142,24 +1142,44 @@ public class InstallerActivity extends Activity {
 
     private Map<String, File> scanLocalZips() {
         Map<String, File> found = new LinkedHashMap<>();
+        String custom = etLocalDir != null ? etLocalDir.getText().toString().trim() : "";
+        if (!custom.isEmpty()) {
+            File cf = new File(custom);
+            if (cf.isFile() && cf.getName().toLowerCase(Locale.US).endsWith(".zip")) {
+                found.put(cf.getName(), cf);
+            }
+        }
         for (File d : collectCandidateSearchDirs()) {
-            File[] files = d.listFiles();
-            if (files == null) continue;
-            Arrays.sort(files);
-            for (File f : files) {
-                if (!f.isFile()) continue;
-                String name = f.getName();
-                String low = name.toLowerCase(Locale.US);
-                if (!low.endsWith(".zip") || low.startsWith(".tmp_")) continue;
-                if (low.startsWith("dc_base_") || low.startsWith("dc_mod_patch_")
-                        || low.contains("天命之子") || low.contains("destiny-child") || low.contains("destinychild")) {
-                    if (!found.containsKey(name) || f.length() > found.get(name).length()) {
-                        found.put(name, f);
-                    }
+            scanDirRecursive(d, 0, 5, found);
+        }
+        return found;
+    }
+
+    private void scanDirRecursive(File dir, int depth, int maxDepth, Map<String, File> found) {
+        if (dir == null || depth > maxDepth || !dir.isDirectory()) return;
+        File[] files = dir.listFiles();
+        if (files == null) return;
+        Arrays.sort(files);
+        for (File f : files) {
+            if (f.isDirectory()) {
+                String dn = f.getName();
+                if (!dn.startsWith(".") && !"Android".equals(dn)) {
+                    scanDirRecursive(f, depth + 1, maxDepth, found);
+                }
+                continue;
+            }
+            if (!f.isFile()) continue;
+            String name = f.getName();
+            String low = name.toLowerCase(Locale.US);
+            if (!low.endsWith(".zip") || low.startsWith(".tmp_")) continue;
+            if (low.startsWith("dc_base_") || low.startsWith("dc_mod_patch_")
+                    || low.contains("天命之子") || low.contains("destiny-child") || low.contains("destinychild")
+                    || f.length() > 500L * 1024L * 1024L) {
+                if (!found.containsKey(name) || f.length() > found.get(name).length()) {
+                    found.put(name, f);
                 }
             }
         }
-        return found;
     }
 
     private void scanLocalSourcesUi() {
@@ -1383,11 +1403,6 @@ public class InstallerActivity extends Activity {
             @Override
             public void run() {
                 try {
-                    Map<String, File> found = scanLocalZips();
-                    if (found.isEmpty()) {
-                        throw new IOException("还没找到网盘下好的压缩包！请确认下载完成，或点上面「手动选压缩包」选中它。");
-                    }
-
                     boolean directOk = canWriteDirectlyToGameDir();
                     boolean adbOk = !directOk && isAdbReady();
                     boolean safOk = !directOk && !adbOk && hasWorkingSafWrite();
@@ -1395,21 +1410,47 @@ public class InstallerActivity extends Activity {
                     File targetDir = directOk ? getGameFilesDir() : getFallbackDownloadDir();
                     if (!targetDir.exists()) targetDir.mkdirs();
 
+                    setUi("正在全盘搜索已下载的资源压缩包...", "扫描下载目录 / 百度网盘 / 夸克网盘及子文件夹...", -1);
+                    Map<String, File> found = scanLocalZips();
+
+                    // Also search via Wireless ADB (finds files inside /sdcard/Android/data/com.baidu.netdisk/ too!)
+                    List<String> remoteOnlyPaths = new ArrayList<>();
+                    if (adbOk) {
+                        for (String rp : adbHelper.findRemoteZipsViaAdb()) {
+                            File rf = new File(rp);
+                            String fn = rf.getName();
+                            if (!found.containsKey(fn)) {
+                                if (rf.isFile() && rf.canRead()) {
+                                    found.put(fn, rf);
+                                } else {
+                                    remoteOnlyPaths.add(rp);
+                                }
+                            }
+                        }
+                    }
+
+                    if (found.isEmpty() && remoteOnlyPaths.isEmpty()) {
+                        throw new IOException("还没找到网盘下好的压缩包！\n① 请先点顶部「允许访问手机文件」权限；\n② 或点「直接挑选文件」手动选中你下载好的 .zip 压缩包！");
+                    }
+
                     List<File> zips = new ArrayList<>(found.values());
+                    int totalZips = zips.size() + remoteOnlyPaths.size();
                     if (!directOk && !adbOk && !safOk) {
                         writeConfigTxt(targetDir, DEFAULT_SERVER_ADDR);
-                        setUi("✅ 已找到压缩包（" + zips.size() + " 个）！",
+                        setUi("✅ 已找到压缩包（" + totalZips + " 个）！",
                                 "请先点上面的「第 2 步：点我开启自动安装」输一次 6 位数字，再点金色按钮就能自动装进游戏！",
                                 1000);
                         return;
                     }
 
-                    for (int i = 0; i < zips.size(); i++) {
+                    int stepIdx = 0;
+                    for (File z : zips) {
                         if (cancelled) return;
-                        File z = zips.get(i);
+                        stepIdx++;
                         final String fn = z.getName();
-                        final int curIdx = i + 1, tot = zips.size();
-                        setUi(String.format(Locale.US, "正在自动装入第 %d/%d 个压缩包...", curIdx, tot), "离线高速安装中，请保持前台", (i * 1000) / Math.max(1, tot));
+                        final int curIdx = stepIdx, tot = totalZips;
+                        appendLog("[Local] 准备装入: " + z.getAbsolutePath());
+                        setUi(String.format(Locale.US, "正在自动装入第 %d/%d 个压缩包...", curIdx, tot), "离线高速安装中，请保持前台", (stepIdx - 1) * 1000 / Math.max(1, tot));
                         if (directOk) {
                             extractZipDirect(z, targetDir, curIdx, tot, fn);
                         } else if (adbOk) {
@@ -1429,6 +1470,20 @@ public class InstallerActivity extends Activity {
                                 @Override public boolean isCancelled() { return cancelled; }
                             });
                         }
+                    }
+
+                    for (String rp : remoteOnlyPaths) {
+                        if (cancelled) return;
+                        stepIdx++;
+                        final int curIdx = stepIdx, tot = totalZips;
+                        appendLog("[ADB-Local] 透扫百度/夸克私有目录装入: " + rp);
+                        setUi(String.format(Locale.US, "正在自动装入网盘压缩包 (%d/%d)...", curIdx, tot), "直接读取网盘目录解压中，请保持前台...", -1);
+                        adbHelper.extractRemoteZipDirectly(rp, GAME_PKG, new WirelessAdbHelper.ExtractCallback() {
+                            @Override public void onProgress(int count, int totalFiles, String lastFile) {
+                                setUi(String.format(Locale.US, "正在自动装入网盘压缩包 (%d/%d)...", curIdx, tot), "已装入 " + count + " 个文件...", -1);
+                            }
+                            @Override public boolean isCancelled() { return cancelled; }
+                        });
                     }
 
                     writeConfigAllModes(directOk, adbOk, saf, targetDir, DEFAULT_SERVER_ADDR);
