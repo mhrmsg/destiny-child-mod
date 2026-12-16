@@ -1,0 +1,15 @@
+# Docker / public deployment config (copy to application.yaml)
+spring:
+  datasource:
+    url: jdbc:mysql://dc-mysql:3306/destinychild?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: ${DC_DB_USER:root}
+    password: ${DC_DB_PASS:changeme}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false
+season:
+  raid: 49
+  world: 27
+  level_max: 0
+  five_star_rate: 20

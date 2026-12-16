@@ -5,10 +5,27 @@ __pycache__/
 .venv/
 venv/
 
-# Local secrets & environment overrides
+# Local secrets, credentials & environment overrides
 .env
 .env.*
 !.env.example
+.r2.env
+**/.env
+**/.r2.env
+!**/.env.example
+!**/.r2.env.example
+*.jks
+*.keystore
+*.pem
+*.key
+
+# Local deploy runtime artifacts & large binaries
+deploy/r2_parts/
+deploy/*.apk
+deploy/destinychild-*.jar
+deploy/application.yaml
+deploy/sql/01_live_full.sql
+deploy/datapack/datapack_manifest.json
 
 # Local tool runtime caches & temporary outputs
 tools/model-viewer/.cache/

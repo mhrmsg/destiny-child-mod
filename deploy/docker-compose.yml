@@ -1,0 +1,113 @@
+services:
+  dc-mysql:
+    image: mysql:8.0
+    container_name: dc-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DC_DB_PASS}
+      MYSQL_DATABASE: destinychild
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --innodb-buffer-pool-size=128M
+      - --max-connections=150
+      - --skip-name-resolve
+    volumes:
+      - dc_mysql_data:/var/lib/mysql
+      - ./sql/01_live_full.sql:/docker-entrypoint-initdb.d/01_live_full.sql:ro
+      - ./sql/02_clean_players.sql:/docker-entrypoint-initdb.d/02_clean_players.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - dc-net
+
+  dc-server:
+    image: eclipse-temurin:17-jre
+    container_name: dc-server
+    restart: unless-stopped
+    depends_on:
+      dc-mysql:
+        condition: service_healthy
+    working_dir: /app
+    environment:
+      TZ: Asia/Shanghai
+      DC_DB_USER: root
+      DC_DB_PASS: ${DC_DB_PASS}
+    command:
+      - java
+      - -Xms256m
+      - -Xmx1024m
+      - -XX:+UseG1GC
+      - -Dfile.encoding=UTF-8
+      - -jar
+      - /app/destinychild-1.0-SNAPSHOT.jar
+      - --spring.config.location=file:/app/application.yaml
+    volumes:
+      - ./destinychild-1.0-SNAPSHOT.jar:/app/destinychild-1.0-SNAPSHOT.jar:ro
+      - ./application.yaml:/app/application.yaml:ro
+    ports:
+      # Bind admin port strictly to loopback; access remotely via SSH tunnel only!
+      - "127.0.0.1:18888:8888"
+    networks:
+      - dc-net
+
+  dc-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile.admin
+    container_name: dc-admin
+    restart: unless-stopped
+    depends_on:
+      dc-mysql:
+        condition: service_healthy
+      dc-server:
+        condition: service_started
+    # Shares loopback with dc-server so Java's 127.0.0.1:8888 auth calls stay internal
+    network_mode: "service:dc-server"
+    environment:
+      TZ: Asia/Shanghai
+      DC_SERVER_DIR: /app
+      DC_DB_HOST: dc-mysql
+      DC_DB_PORT: "3306"
+      DC_DB_USER: root
+      DC_DB_PASS: ${DC_DB_PASS}
+      DC_DB_NAME: destinychild
+      DC_PUBLIC_MODE: ${DC_PUBLIC_MODE:-1}
+      DC_R2_PUBLIC_BASE: ${DC_R2_PUBLIC_BASE:-https://res.example.com}
+    volumes:
+      - ./admin:/app/admin:ro
+      - ./datapack:/app/datapack
+      - ./application.yaml:/app/application.yaml:ro
+
+  dc-gateway:
+    image: nginx:alpine
+    container_name: dc-gateway
+    restart: unless-stopped
+    depends_on:
+      - dc-server
+      - dc-admin
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - dc-net
+
+  dc-cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: dc-cloudflared
+    restart: unless-stopped
+    depends_on:
+      - dc-gateway
+    command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
+    networks:
+      - dc-net
+
+volumes:
+  dc_mysql_data:
+
+networks:
+  dc-net:
+    driver: bridge
