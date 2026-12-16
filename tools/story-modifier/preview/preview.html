@@ -326,7 +326,7 @@
   .hud-pill.gold { border-color: var(--border-strong); color: var(--gold-soft); }
   .hud-pill.changed { border-color: rgba(52,211,153,0.55); color: var(--emerald); background: rgba(16, 40, 32, 0.85); }
 
-  /* Character Stage Slots */
+  /* Character Stage Slots (Real Live2D / Transparent Sprite VN Stage) */
   .stage-slots {
     position: relative;
     z-index: 4;
@@ -335,66 +335,136 @@
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     align-items: end;
-    padding: 42px 24px 12px;
-    gap: 16px;
+    padding: 0 10px;
     pointer-events: none;
   }
   .char-slot {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    height: 100%;
-    transition: transform 0.36s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.28s ease;
-  }
-  .char-card {
-    pointer-events: auto;
-    width: 245px;
-    max-width: 100%;
-    background: linear-gradient(160deg, rgba(27,24,40,0.92), rgba(14,13,20,0.95));
-    border: 2px solid rgba(255,255,255,0.14);
-    border-radius: 14px;
-    padding: 12px 14px;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
-    backdrop-filter: blur(8px);
-    transition: all 0.3s ease;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+    overflow: visible;
+    transition: opacity 0.28s ease, filter 0.28s ease;
   }
-  .char-card.active-speaker {
-    border-color: var(--gold);
-    box-shadow: 0 0 28px rgba(230, 185, 92, 0.28);
+  .char-slot.slot-active { z-index: 6; opacity: 1; filter: none; }
+  .char-slot.slot-dimmed { z-index: 3; opacity: 0.74; filter: brightness(0.55) saturate(0.8); }
+  .char-slot.slot-dimmed .char-visual-box { transform: scale(0.92); }
+  /* Distance zoom scales ONLY the character visual box so badges never clip! */
+  .char-slot.slot-active.dist-far .char-visual-box { transform: scale(0.84); }
+  .char-slot.slot-active.dist-normal .char-visual-box { transform: scale(1.0); }
+  .char-slot.slot-active.dist-near .char-visual-box { transform: scale(1.12) translateY(3%); }
+  .char-slot.slot-active.dist-face .char-visual-box { transform: scale(1.26) translateY(9%); }
+  .char-slot.slot-active.dist-toonear .char-visual-box { transform: scale(1.38) translateY(14%); }
+  .char-slot.anim-shake .char-visual-box { animation: charShake 0.42s ease; }
+  .char-slot.anim-enter-left .char-visual-box { animation: enterLeft 0.35s ease; }
+  .char-slot.anim-enter-right .char-visual-box { animation: enterRight 0.35s ease; }
+  @keyframes charShake {
+    0%, 100% { translate: 0 0; }
+    20% { translate: -10px 3px; }
+    40% { translate: 10px -3px; }
+    60% { translate: -7px -2px; }
+    80% { translate: 6px 2px; }
   }
-  .char-card.dimmed { opacity: 0.45; transform: scale(0.92); }
-  /* Distance zoom scales */
-  .dist-far .char-card.active-speaker { transform: scale(0.82); }
-  .dist-normal .char-card.active-speaker { transform: scale(1.0); }
-  .dist-near .char-card.active-speaker { transform: scale(1.13) translateY(-6px); }
-  .dist-face .char-card.active-speaker { transform: scale(1.24) translateY(-10px); border-color: #f472b6; box-shadow: 0 0 34px rgba(244,114,182,0.34); }
-  .dist-toonear .char-card.active-speaker { transform: scale(1.33) translateY(-14px); border-color: #fb7185; box-shadow: 0 0 42px rgba(251,113,133,0.42); }
+  @keyframes enterLeft {
+    from { translate: -80px 0; opacity: 0.2; }
+    to { translate: 0 0; opacity: 1; }
+  }
+  @keyframes enterRight {
+    from { translate: 80px 0; opacity: 0.2; }
+    to { translate: 0 0; opacity: 1; }
+  }
 
+  .char-visual-box {
+    position: relative;
+    width: 112%;
+    height: 88%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+    transition: transform 0.38s cubic-bezier(0.2, 0.85, 0.25, 1);
+    transform-origin: center 65%;
+  }
+  .l2d-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    pointer-events: none;
+    display: block;
+  }
+  .char-sprite-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 10px 24px rgba(0,0,0,0.65));
+    pointer-events: none;
+    display: block;
+  }
+
+  /* Compact non-obstructive floating emotion bubble + mini nameplate */
+  .char-fx-bubble {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(15, 13, 24, 0.9);
+    border: 1.5px solid var(--gold);
+    color: var(--gold-soft);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .char-fx-bubble.facial-shy, .char-fx-bubble.facial-kiss {
+    background: rgba(88, 20, 56, 0.9); border-color: #f472b6; color: #fbcfe8;
+  }
+  .char-fx-bubble.facial-tempt {
+    background: rgba(59, 25, 92, 0.9); border-color: #a78bfa; color: #e9d5ff;
+  }
+  .char-fx-bubble.facial-cry, .char-fx-bubble.facial-pain, .char-fx-bubble.facial-shock, .char-fx-bubble.facial-unfair {
+    background: rgba(90, 20, 24, 0.9); border-color: #f87171; color: #fecaca;
+  }
+  .char-mini-tag {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(12, 11, 19, 0.84);
+    border: 1px solid rgba(230, 185, 92, 0.42);
+    backdrop-filter: blur(6px);
+    font-size: 11px;
+    color: #fff;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+  .char-mini-tag .mini-id { color: var(--muted); font-family: monospace; font-size: 10px; }
   .char-role-badge {
     display: inline-block;
     font-size: 10px;
     font-weight: 700;
-    padding: 2px 7px;
+    padding: 1px 6px;
     border-radius: 999px;
-    margin-bottom: 6px;
   }
   .role-mc_male { background: rgba(230,185,92,0.22); color: var(--gold-soft); border: 1px solid var(--gold); }
   .role-swapped_female { background: rgba(167,139,250,0.22); color: #ddd6fe; border: 1px solid var(--violet); }
   .role-female { background: rgba(56,189,248,0.18); color: #bae6fd; border: 1px solid var(--cyan); }
   .role-npc { background: rgba(148,163,184,0.18); color: #cbd5e1; border: 1px solid #64748b; }
 
-  .char-name-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
-  .char-name { font-size: 16px; font-weight: 800; color: #fff; }
-  .char-id { font-size: 11px; color: var(--muted); font-family: monospace; }
-  .char-skin { font-size: 11px; color: var(--gold); margin-top: 2px; }
-  .char-persona { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.4; max-height: 48px; overflow: hidden; }
-  .char-staging-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 8px;
-  }
   .st-chip {
     font-size: 11px;
     padding: 2px 7px;
@@ -602,9 +672,18 @@
           <div class="script-head-title" id="theaterTitle">选择左侧脚本开始播放</div>
           <div class="script-head-sub" id="theaterSummary"></div>
         </div>
-        <div class="mode-switch">
-          <button class="mode-btn orig" id="btnModeOrig" onclick="setPlayVersion('orig')">原版演出</button>
-          <button class="mode-btn active ml" id="btnModeMl" onclick="setPlayVersion('ml')">ML 导演重制版</button>
+        <div class="ctrl-group" style="gap:10px;align-items:center;">
+          <div class="mode-switch" title="切换角色模型渲染模式">
+            <button class="mode-btn active ml" id="btnModelL2d" onclick="setModelMode('l2d')">✨ Live2D 动态</button>
+            <button class="mode-btn orig" id="btnModelPng" onclick="setModelMode('png')">🖼️ 静态立绘</button>
+          </div>
+          <label style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;cursor:pointer;" title="切到原版演出时，同步显示未性转/改版前的 .orig 原始模型">
+            <input type="checkbox" id="chkOrigModel" checked onchange="renderTheaterStep()"> 原版切回旧模型
+          </label>
+          <div class="mode-switch">
+            <button class="mode-btn orig" id="btnModeOrig" onclick="setPlayVersion('orig')">原版演出</button>
+            <button class="mode-btn active ml" id="btnModeMl" onclick="setPlayVersion('ml')">ML 导演重制版</button>
+          </div>
         </div>
       </div>
 
@@ -694,11 +773,36 @@ const STATE = {
   currentIdx: 233,
   pair: null,
   version: 'ml',
+  modelMode: 'l2d',
   phase: 'phase1',
   stepPos: 0,
   resolvedSteps: {},
   autoTimer: null,
 };
+
+const FACIAL_LABELS = {
+  idle: '🙂 平静', serious: '😎 沉稳', smile: '😊 微笑', joy: '😄 开心',
+  shy: '😳 害羞', kiss: '💋 亲吻', tempt: '😏 魅惑', twinkle: '✨ 星星眼',
+  sulky: '😤 傲娇鼓嘴', victory: '✌️ 自信', teach: '☝️ 认真说明',
+  angry: '😠 生气', fury: '🔥 震怒', superangry: '💢 暴怒', superfury: '⚡ 狂怒',
+  confused: '💦 慌乱', shock: '😱 惊吓', surprise: '😮 惊讶',
+  cry: '😢 哭泣', sad: '😔 失落', sigh: '😮‍💨 叹气', pain: '😖 吃痛',
+  unfair: '🥺 委屈', irritation: '😒 烦躁', haah: '😩 喘气', pretense: '🎭 装傻',
+  nonsense: '🤨 无语', affair: '💕 暧昧',
+};
+
+function setModelMode(mode) {
+  STATE.modelMode = mode;
+  document.getElementById('btnModelL2d').classList.toggle('active', mode === 'l2d');
+  document.getElementById('btnModelPng').classList.toggle('active', mode === 'png');
+  // Force rebuild slots when switching render mode
+  ['left', 'center', 'right'].forEach(p => {
+    const el = document.getElementById('slot-' + p);
+    el.dataset.renderKey = '';
+    el.innerHTML = '';
+  });
+  renderTheaterStep();
+}
 
 function escHtml(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -759,12 +863,23 @@ function buildResolvedTimeline(doc) {
     let activePos = 'center';
     let activeFacial = 'idle';
     let activeDist = 'normal';
+    let slotState = { left: null, center: null, right: null };
     const arr = [];
     for (const k of keys) {
       const a = pDict[k];
       if (!a || typeof a !== 'object') continue;
+      if (a.type === 'curtain') {
+        slotState = { left: null, center: null, right: null };
+      }
       if (a.background && a.background !== 'keep' && a.background !== 'back') activeBg = a.background;
       if (a.bgm && a.bgm !== 'keep' && a.bgm !== '100') activeBgm = a.bgm;
+      if (a.hide_char) {
+        for (const sp of ['left', 'center', 'right']) {
+          if (slotState[sp] && (a.hide_char === 'all' || slotState[sp].char === a.hide_char || sp === a.hide_char)) {
+            slotState[sp] = null;
+          }
+        }
+      }
       if (a.type === 'talk') {
         const ch = a.char || 'none';
         if (ch !== 'keep') {
@@ -775,15 +890,33 @@ function buildResolvedTimeline(doc) {
         }
         if (a.pos) activePos = a.pos;
         if (a.distance) activeDist = a.distance;
+        const posNow = a.pos || activePos || 'center';
+        if (activeChar && activeChar !== 'none') {
+          // If same base character moved from another slot, vacate old slot
+          const baseNow = activeChar.split('_')[0];
+          for (const sp of ['left', 'center', 'right']) {
+            if (sp !== posNow && slotState[sp] && slotState[sp].char.split('_')[0] === baseNow) {
+              slotState[sp] = null;
+            }
+          }
+          slotState[posNow] = {
+            char: activeChar,
+            speaker: a.speaker || 'same',
+            facial: a.facial || activeFacial || 'idle',
+            distance: a.distance || activeDist || 'normal',
+            one_ani: a.one_ani || '',
+          };
+        }
         arr.push({
           stepKey: k,
           raw: a,
           type: 'talk',
           char: activeChar,
           speaker: a.speaker || 'same',
-          pos: a.pos || activePos,
+          pos: posNow,
           distance: a.distance || activeDist || 'normal',
           facial: a.facial || activeFacial || 'idle',
+          one_ani: a.one_ani || '',
           bg: (a.background && a.background !== 'keep' && a.background !== 'back') ? a.background : activeBg,
           bgm: activeBgm,
           screen_effect: a.screen_effect || 'none',
@@ -791,6 +924,11 @@ function buildResolvedTimeline(doc) {
           after_effect: a.after_effect || 'none',
           voiceid: a.voiceid || '',
           branch: a.branch || null,
+          slots: {
+            left: slotState.left ? { ...slotState.left } : null,
+            center: slotState.center ? { ...slotState.center } : null,
+            right: slotState.right ? { ...slotState.right } : null,
+          },
         });
       } else if (a.type === 'jump_phase') {
         arr.push({ stepKey: k, type: 'jump_phase', target: a.target, raw: a, bg: activeBg, bgm: activeBgm });
@@ -967,31 +1105,64 @@ function renderTheaterStep() {
   document.getElementById('hudLeft').innerHTML = hudLeft.join('');
   document.getElementById('hudRight').innerHTML = hudRight.join('');
 
-  // Character Slot card
+  // Real Live2D / Sprite Multi-Character Stage with zero-flicker iframe reuse!
+  const useOrigModel = (STATE.version === 'orig') && document.getElementById('chkOrigModel')?.checked;
+  const modelVer = useOrigModel ? 'orig' : 'cur';
+  const curSlots = cur.slots || { left: null, center: null, right: null };
+
   ['left', 'center', 'right'].forEach(posKey => {
     const slot = document.getElementById('slot-' + posKey);
-    slot.className = 'char-slot';
-    if (cur.char && cur.char !== 'none' && posKey === (cur.pos || 'center')) {
-      slot.classList.add('dist-' + (cur.distance || 'normal'));
-      const rinfo = resolveRoleDisplay(cur.char, cur.speaker);
+    const info = curSlots[posKey];
+    if (!info || !info.char || info.char === 'none') {
+      slot.className = 'char-slot';
+      slot.dataset.renderKey = '';
+      slot.innerHTML = '';
+      return;
+    }
+    const isActive = (cur.char && cur.char !== 'none' && posKey === (cur.pos || 'center'));
+    const mtnIdx = (isActive && cur.one_ani === 'attack') ? '1' : '0';
+    const renderKey = `${STATE.modelMode}|${modelVer}|${info.char}|${mtnIdx}`;
+    const rinfo = resolveRoleDisplay(info.char, info.speaker);
+
+    // Update slot classes smoothly (camera distance zoom + dim/highlight + shake/enter animations)
+    const cls = ['char-slot', isActive ? 'slot-active' : 'slot-dimmed'];
+    if (isActive) {
+      cls.push('dist-' + (cur.distance || 'normal'));
+      if (cur.before_effect && cur.before_effect.includes('shake')) cls.push('anim-shake');
+      else if (cur.before_effect && cur.before_effect.includes('enter_from_left')) cls.push('anim-enter-left');
+      else if (cur.before_effect && cur.before_effect.includes('enter_from_right')) cls.push('anim-enter-right');
+    }
+    slot.className = cls.join(' ');
+
+    // Only rebuild the Live2D iframe / img when character/version/mode/motion actually changes!
+    if (slot.dataset.renderKey !== renderKey) {
+      slot.dataset.renderKey = renderKey;
+      const visualHtml = STATE.modelMode === 'l2d'
+        ? `<iframe class="l2d-iframe" src="/l2d-frame?ver=${encodeURIComponent(modelVer)}&vid=${encodeURIComponent(info.char)}&mtn=${mtnIdx}"></iframe>`
+        : `<img class="char-sprite-img" src="/char-img/${encodeURIComponent(modelVer)}/${encodeURIComponent(info.char)}.png" alt="${escHtml(info.char)}">`;
       slot.innerHTML = `
-        <div class="char-card active-speaker">
+        <div class="char-fx-bubble" style="display:none"></div>
+        <div class="char-visual-box">${visualHtml}</div>
+        <div class="char-mini-tag" title="${escHtml(rinfo.persona || '')}">
           <span class="char-role-badge role-${rinfo.roleType}">${roleLabelText(rinfo.roleType)}</span>
-          <div class="char-name-row">
-            <span class="char-name">${escHtml(rinfo.charName)}</span>
-            <span class="char-id">${escHtml(cur.char)}</span>
-          </div>
-          ${rinfo.skinName ? `<div class="char-skin">服装: ${escHtml(rinfo.skinName)}</div>` : ''}
-          <div class="char-staging-row">
-            <span class="st-chip facial-${escHtml(cur.facial)}">表情: ${escHtml(cur.facial)}</span>
-            <span class="st-chip">机位: ${escHtml(cur.distance)}</span>
-            <span class="st-chip">站位: ${escHtml(posKey)}</span>
-          </div>
-          ${rinfo.persona ? `<div class="char-persona">${escHtml(rinfo.persona)}</div>` : ''}
+          <b>${escHtml(rinfo.charName)}</b>
+          <span class="mini-id">${escHtml(info.char)}</span>
         </div>
       `;
-    } else {
-      slot.innerHTML = '';
+    }
+
+    // Update floating emotion bubble on active speaker
+    const fxEl = slot.querySelector('.char-fx-bubble');
+    if (fxEl) {
+      if (isActive) {
+        const fKey = cur.facial || 'idle';
+        const fTxt = FACIAL_LABELS[fKey] || fKey;
+        fxEl.className = `char-fx-bubble facial-${fKey}`;
+        fxEl.textContent = `${fTxt} · ${cur.distance || 'normal'}`;
+        fxEl.style.display = 'block';
+      } else {
+        fxEl.style.display = 'none';
+      }
     }
   });
 

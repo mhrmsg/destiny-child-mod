@@ -1,12 +1,15 @@
 @echo off
 chcp 65001 >nul
+cd /d "%~dp0"
 echo ============================================================
-echo   《天命之子》ML 剧情与演出导演重制版 · 独立沙盒预览工坊
-echo   * 全程仅只读访问沙盒输出与游戏背景图，绝不改动现网文件 *
+echo   Destiny Child ML Story ^& Staging Preview Studio
+echo   Read-only sandbox preview (zero impact on live game)
 echo ============================================================
-python "%~dp0preview_server.py" --port 8765
-if errorlevel 1 (
-  echo.
-  echo 启动失败，请确认本机已安装 Python 3 并检查端口 8765 是否被占用。
-  pause
+set "PY=python"
+if exist "D:\code\software\conda\python.exe" (
+  set "PY=D:\code\software\conda\python.exe"
+  set "PATH=D:\code\software\conda;D:\code\software\conda\Library\bin;D:\code\software\conda\Scripts;%PATH%"
 )
+"%PY%" "%~dp0preview_server.py" --port 8765
+echo.
+pause
