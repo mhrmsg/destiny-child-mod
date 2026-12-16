@@ -525,7 +525,16 @@ public class InstallerActivity extends Activity {
         btnLaunch.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { launchGame(); }
         });
-        card.addView(btnLaunch, marginLp(dp, 0, 10));
+        card.addView(btnLaunch, marginLp(dp, 0, 8));
+
+        // Instant 0.1s Server Switch Button (writes config.txt ONLY, zero permission traversal!)
+        Button btnQuickSwitch = makeBtn("⚡ 仅切换极速服（秒完，免扫权限）", "#1E4B6E", "#E6F4FF", dp);
+        btnQuickSwitch.setTextSize(13f);
+        btnQuickSwitch.setMinimumHeight((int) (40 * dp));
+        btnQuickSwitch.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { switchServerOnlyAction(); }
+        });
+        card.addView(btnQuickSwitch, marginLp(dp, 0, 10));
 
         // Collapsible "More Tools" (keeps manual pairing fallback, SAF, MT/ZA, logs neatly tucked away!)
         LinearLayout footRow = new LinearLayout(this);
@@ -620,7 +629,7 @@ public class InstallerActivity extends Activity {
         btnMt.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openFileManagerHelper(); }
         });
-        Button btnCfg = makeBtn("修复权限 / 切极速服", "#2A3348", "#D7E3F8", dp);
+        Button btnCfg = makeBtn("修复目录权限", "#2A3348", "#D7E3F8", dp);
         btnCfg.setTextSize(11.5f);
         btnCfg.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { writeConfigTxtAction(); }
@@ -643,7 +652,7 @@ public class InstallerActivity extends Activity {
         logTv.setTypeface(Typeface.MONOSPACE);
         logTv.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
         logTv.setBackground(roundRect("#0A0D15", "#1C2438", 8 * dp, 1));
-        logTv.setText("[Ready] 安装器 v2.2.2 已就绪（新加坡直连极速服 + Android 11-16 权限自愈）\n");
+        logTv.setText("[Ready] 安装器 v2.2.3 已就绪（0.1秒极速切服 + Android 11-16 权限自愈）\n");
         card.addView(logTv, marginLp(dp, 2, 0));
 
         root.addView(card, new LinearLayout.LayoutParams(
@@ -1021,10 +1030,11 @@ public class InstallerActivity extends Activity {
         return f.canRead();
     }
 
-    private static int fixDirectTreePermissions(File root) {
+    private int fixDirectTreePermissions(File root, boolean showProgress) {
         if (root == null || !root.exists()) return 0;
         chmodPath(root, 0777);
         int count = 0;
+        long lastUi = 0;
         java.util.ArrayDeque<File> stack = new java.util.ArrayDeque<>();
         stack.push(root);
         while (!stack.isEmpty()) {
@@ -1038,6 +1048,14 @@ public class InstallerActivity extends Activity {
                 } else {
                     chmodPath(c, 0666);
                     count++;
+                    if (showProgress) {
+                        long now = System.currentTimeMillis();
+                        if (now - lastUi >= 400) {
+                            final int cNow = count;
+                            setUi("正在修复游戏目录权限...", "已处理 " + cNow + " 个文件（仅在卡漫画/乱码时需要）", -1);
+                            lastUi = now;
+                        }
+                    }
                 }
             }
         }
@@ -1158,24 +1176,66 @@ public class InstallerActivity extends Activity {
         }
     }
 
+    private void switchServerOnlyAction() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (canWriteDirectlyToGameDir()) {
+                        File gdir = getGameFilesDir();
+                        writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
+                        appendLog("[极速切服] Direct 写入 config.txt -> " + DEFAULT_SERVER_ADDR);
+                        setUi("🎉 已秒切极速服！", "仅更新了 config.txt（未扫描资源目录）；玩前请确认关闭「开发者选项/无线调试」（防 00000018），直接点绿色按钮开玩！", 1000);
+                        toast("✅ 已秒切极速服，直接启动游戏！");
+                    } else if (isAdbReady()) {
+                        adbHelper.writeConfigTxt(GAME_PKG, DEFAULT_SERVER_ADDR, DEFAULT_PATCH_HOST);
+                        appendLog("[极速切服] ADB 写入 config.txt -> " + DEFAULT_SERVER_ADDR);
+                        setUi("🎉 已秒切极速服！", "仅更新了 config.txt；玩前请确认关闭「开发者选项/无线调试」（防 00000018），直接点绿色按钮开玩！", 1000);
+                        toast("✅ 已秒切极速服，直接启动游戏！");
+                    } else if (hasWorkingSafWrite()) {
+                        String content = "{\n\"server_addr\":\"" + DEFAULT_SERVER_ADDR + "\",\n\"patch_addr\":\"" + DEFAULT_PATCH_HOST + "\"\n}\n";
+                        new SafExtractor(getContentResolver(), safTreeUri).writeTextFile("config.txt", content);
+                        appendLog("[极速切服] SAF 写入 config.txt -> " + DEFAULT_SERVER_ADDR);
+                        setUi("🎉 已秒切极速服！", "已更新 config.txt，直接点绿色按钮启动游戏！", 1000);
+                        toast("✅ 已秒切极速服！");
+                    } else {
+                        File dir = getFallbackDownloadDir();
+                        dir.mkdirs();
+                        writeConfigTxt(dir, DEFAULT_SERVER_ADDR);
+                        setUi("需要目录访问权限才能写入配置", "请先授予「所有文件访问权限」或完成「第 2 步」后再点切服", 0);
+                        toast("请先授予文件权限或完成第 2 步后再点切服");
+                    }
+                } catch (Exception e) {
+                    toast("切服失败：" + e.getMessage());
+                }
+            }
+        }, "dc-switch").start();
+    }
+
     private void writeConfigTxtAction() {
         new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
                     if (canWriteDirectlyToGameDir()) {
-                        setUi("正在修复游戏目录权限与服务器配置...", "约 2 秒完成（解决乱码/卡漫画界面）", -1);
                         File gdir = getGameFilesDir();
-                        int fixedFiles = fixDirectTreePermissions(gdir);
                         writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
+                        if (verifyDirectGameDataReadable(gdir)) {
+                            appendLog("[Direct-修复] 抽检关键文件权限已正常，跳过全盘扫描，已更新 config.txt");
+                            setUi("🎉 服务器配置与目录权限均正常！", "已秒更服务器配置，关键文件权限校验通过（无需扫描全盘文件）；直接点绿色按钮开玩！", 1000);
+                            toast("✅ 权限本来就正常，已秒更配置！");
+                            return;
+                        }
+                        setUi("正在修复游戏目录权限...", "检测到权限异常，正在逐个修复（完成后自动更新状态）", -1);
+                        int fixedFiles = fixDirectTreePermissions(gdir, true);
                         boolean readable = verifyDirectGameDataReadable(gdir);
                         appendLog("[Direct-修复] fixedFiles=" + fixedFiles + " readable=" + readable);
                         if (readable && fixedFiles >= 80000) {
-                            setUi("🎉 权限与极速线路已就绪！", "已切换到新加坡直连服并修好 " + fixedFiles + " 个文件权限；玩前请关闭「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
+                            setUi("🎉 权限与极速线路已就绪！", "已切换到目标服并修好 " + fixedFiles + " 个文件权限；玩前请关闭「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
                             toast("✅ 权限与配置已修复，直接启动游戏！");
                         } else {
-                            setUi("已修复服务器配置，但游戏数据还不完整", "当前检测到 " + fixedFiles + " 个文件，请点金色按钮安装完整资源包", 500);
-                            toast("配置已修复，当前文件数：" + fixedFiles);
+                            setUi("已更新服务器配置，但游戏数据还不完整", "当前检测到 " + fixedFiles + " 个文件，请点金色按钮安装完整资源包", 500);
+                            toast("配置已更新，当前文件数：" + fixedFiles);
                         }
                     } else if (isAdbReady()) {
                         setUi("正在修复游戏目录权限与服务器配置...", "约 2 秒完成（解决卡漫画/文件无法读取）", -1);
@@ -1605,15 +1665,23 @@ public class InstallerActivity extends Activity {
                     // installer, fix all permissions in ~2 seconds instead of re-extracting 9.1 GB!
                     if (zips.size() == 1 && remoteOnlyPaths.isEmpty() && zips.get(0).length() > 5_000_000_000L) {
                         if (directOk) {
-                            setUi("正在检查已有游戏数据与目录权限...", "若已完整解压将 2 秒自动修复权限（解决乱码/卡漫画），免重复等待", -1);
                             File gdir = getGameFilesDir();
-                            int fixedFiles = fixDirectTreePermissions(gdir);
-                            boolean readable = verifyDirectGameDataReadable(gdir);
-                            appendLog("[Direct-检查] files=" + fixedFiles + " readable=" + readable);
-                            if (readable && fixedFiles >= 80000) {
+                            if (verifyDirectGameDataReadable(gdir)) {
                                 writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
-                                setUi("🎉 已切换新加坡极速服并修复权限！", "检测到 " + fixedFiles + " 个文件完整可读；玩前请先关闭手机「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
+                                appendLog("[Direct-检查] 已有游戏数据权限正常，已秒更 config.txt");
+                                setUi("🎉 游戏数据已就绪并切至极速服！", "关键文件校验通过，已跳过重复解压与扫描；玩前请关闭「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
                                 return;
+                            }
+                            if (new File(gdir, "pack.pck").length() > 1000000L) {
+                                setUi("正在修复已有游戏目录权限...", "检测到旧版权限异常，正在修复（免重复解压 9.1 GB）", -1);
+                                int fixedFiles = fixDirectTreePermissions(gdir, true);
+                                boolean readable = verifyDirectGameDataReadable(gdir);
+                                appendLog("[Direct-检查] files=" + fixedFiles + " readable=" + readable);
+                                if (readable && fixedFiles >= 80000) {
+                                    writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
+                                    setUi("🎉 已切换极速服并修复权限！", "检测到 " + fixedFiles + " 个文件完整可读；玩前请先关闭手机「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
+                                    return;
+                                }
                             }
                         } else if (adbOk) {
                             setUi("正在检查已有游戏数据与目录权限...", "若已完整解压将 2 秒自动修复，免重复等待", -1);
@@ -1921,7 +1989,7 @@ public class InstallerActivity extends Activity {
         }
         if (!cancelled && zipFile.length() > 5_000_000_000L) {
             if (!verifyDirectGameDataReadable(destRoot)) {
-                fixDirectTreePermissions(destRoot);
+                fixDirectTreePermissions(destRoot, true);
                 if (!verifyDirectGameDataReadable(destRoot)) {
                     throw new IOException("完整包解压后权限校验未通过，请改用无线调试模式重装");
                 }
