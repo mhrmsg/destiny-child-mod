@@ -68,7 +68,8 @@ public class InstallerActivity extends Activity {
     private static final String GAME_APK_URL = "https://res.example.com/destiny-child-2.9.5.apk";
     private static final String MANIFEST_PRIMARY = "https://dc.example.com/api/datapack/manifest";
     private static final String MANIFEST_FALLBACK = "https://res.example.com/manifest.json";
-    private static final String DEFAULT_SERVER_ADDR = "https://dc.example.com/GameServer/";
+    private static final String DEFAULT_SERVER_ADDR = "http://direct.example.com/GameServer/";
+    private static final String FALLBACK_SERVER_ADDR = "https://dc.example.com/GameServer/";
     private static final String DEFAULT_PATCH_HOST = "res.example.com";
     private static final String DEFAULT_R2_BASE = "https://res.example.com";
     private static final String STATE_FILE = ".dc_r2_installed.json";
@@ -88,6 +89,7 @@ public class InstallerActivity extends Activity {
     private static final String PREF_CUSTOM_BASE = "custom_base";
     private static final String PREF_LOCAL_DIR = "local_dir";
     private static final String PREF_SAF_URI = "saf_tree_uri";
+    private static final String PREF_SERVER_ADDR = "server_addr";
 
     private SharedPreferences prefs;
     private Handler ui;
@@ -128,6 +130,7 @@ public class InstallerActivity extends Activity {
     private EditText etPairPort;
     private EditText etPairCode;
     private EditText etConnPort;
+    private EditText etServerAddr;
 
     private int currentMode = MODE_CLOUD;
     private int dlThreads = 12;
@@ -525,16 +528,7 @@ public class InstallerActivity extends Activity {
         btnLaunch.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { launchGame(); }
         });
-        card.addView(btnLaunch, marginLp(dp, 0, 8));
-
-        // Instant 0.1s Server Switch Button (writes config.txt ONLY, zero permission traversal!)
-        Button btnQuickSwitch = makeBtn("⚡ 仅切换极速服（秒完，免扫权限）", "#1E4B6E", "#E6F4FF", dp);
-        btnQuickSwitch.setTextSize(13f);
-        btnQuickSwitch.setMinimumHeight((int) (40 * dp));
-        btnQuickSwitch.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { switchServerOnlyAction(); }
-        });
-        card.addView(btnQuickSwitch, marginLp(dp, 0, 10));
+        card.addView(btnLaunch, marginLp(dp, 0, 10));
 
         // Collapsible "More Tools" (keeps manual pairing fallback, SAF, MT/ZA, logs neatly tucked away!)
         LinearLayout footRow = new LinearLayout(this);
@@ -568,6 +562,60 @@ public class InstallerActivity extends Activity {
         // Collapsible More Tools Panel
         panelMore = makeSubPanel(dp);
         panelMore.setVisibility(View.GONE);
+
+        // Server Switch / Custom Server Section (0.1s config.txt write, zero permission scan!)
+        TextView tvSrvTip = new TextView(this);
+        tvSrvTip.setText("🌐 服务器切换 / 自定义服务器（0.1 秒生效，免重装）：");
+        tvSrvTip.setTextColor(Color.parseColor("#B6D4F5"));
+        tvSrvTip.setTextSize(12f);
+        tvSrvTip.setTypeface(Typeface.DEFAULT_BOLD);
+        panelMore.addView(tvSrvTip, marginLp(dp, 0, 5));
+
+        LinearLayout srvRow = new LinearLayout(this);
+        srvRow.setOrientation(LinearLayout.HORIZONTAL);
+        etServerAddr = makeEditText(dp, getActiveServerAddr(), "http://你的服务器/GameServer/");
+        etServerAddr.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        Button btnApplySrv = makeBtn("秒切", "#1E6B52", "#FFFFFF", dp);
+        btnApplySrv.setTextSize(12f);
+        btnApplySrv.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                String norm = normalizeServerAddr(etServerAddr.getText().toString());
+                etServerAddr.setText(norm);
+                prefs.edit().putString(PREF_SERVER_ADDR, norm).apply();
+                switchServerOnlyAction(norm);
+            }
+        });
+        LinearLayout.LayoutParams lpSrvEt = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2.2f);
+        lpSrvEt.rightMargin = (int) (5 * dp);
+        srvRow.addView(etServerAddr, lpSrvEt);
+        srvRow.addView(btnApplySrv, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.75f));
+        panelMore.addView(srvRow, marginLp(dp, 0, 5));
+
+        LinearLayout srvPresetRow = new LinearLayout(this);
+        srvPresetRow.setOrientation(LinearLayout.HORIZONTAL);
+        Button btnPresetDirect = makeBtn("⚡ 切默认直连服", "#1E4B6E", "#E6F4FF", dp);
+        btnPresetDirect.setTextSize(11.5f);
+        btnPresetDirect.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                etServerAddr.setText(DEFAULT_SERVER_ADDR);
+                prefs.edit().putString(PREF_SERVER_ADDR, DEFAULT_SERVER_ADDR).apply();
+                switchServerOnlyAction(DEFAULT_SERVER_ADDR);
+            }
+        });
+        Button btnPresetFallback = makeBtn("🛡️ 切备用 HTTPS", "#2A3348", "#D7E3F8", dp);
+        btnPresetFallback.setTextSize(11.5f);
+        btnPresetFallback.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                etServerAddr.setText(FALLBACK_SERVER_ADDR);
+                prefs.edit().putString(PREF_SERVER_ADDR, FALLBACK_SERVER_ADDR).apply();
+                switchServerOnlyAction(FALLBACK_SERVER_ADDR);
+            }
+        });
+        LinearLayout.LayoutParams lpSrvP1 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
+        lpSrvP1.rightMargin = (int) (5 * dp);
+        srvPresetRow.addView(btnPresetDirect, lpSrvP1);
+        srvPresetRow.addView(btnPresetFallback, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
+        panelMore.addView(srvPresetRow, marginLp(dp, 0, 10));
 
         TextView tvManTip = new TextView(this);
         tvManTip.setText("如果手机没弹出通知栏输入框，可以把「无线调试」弹窗里的 5 位端口和 6 位配对码直接填这里：");
@@ -652,7 +700,7 @@ public class InstallerActivity extends Activity {
         logTv.setTypeface(Typeface.MONOSPACE);
         logTv.setPadding((int) (10 * dp), (int) (8 * dp), (int) (10 * dp), (int) (8 * dp));
         logTv.setBackground(roundRect("#0A0D15", "#1C2438", 8 * dp, 1));
-        logTv.setText("[Ready] 安装器 v2.2.3 已就绪（0.1秒极速切服 + Android 11-16 权限自愈）\n");
+        logTv.setText("[Ready] 安装器 v2.2.4 已就绪（工具内支持自定义服务器秒切 + 权限自愈）\n");
         card.addView(logTv, marginLp(dp, 2, 0));
 
         root.addView(card, new LinearLayout.LayoutParams(
@@ -1176,34 +1224,55 @@ public class InstallerActivity extends Activity {
         }
     }
 
-    private void switchServerOnlyAction() {
+    private static String normalizeServerAddr(String raw) {
+        if (raw == null) return DEFAULT_SERVER_ADDR;
+        String s = raw.trim();
+        if (s.isEmpty()) return DEFAULT_SERVER_ADDR;
+        if (!s.startsWith("http://") && !s.startsWith("https://")) {
+            s = "http://" + s;
+        }
+        while (s.endsWith("/")) s = s.substring(0, s.length() - 1);
+        if (!s.toLowerCase(Locale.US).endsWith("/gameserver")) {
+            s = s + "/GameServer";
+        }
+        return s + "/";
+    }
+
+    private String getActiveServerAddr() {
+        if (prefs == null) return DEFAULT_SERVER_ADDR;
+        String saved = prefs.getString(PREF_SERVER_ADDR, "");
+        return (saved != null && !saved.trim().isEmpty()) ? normalizeServerAddr(saved) : DEFAULT_SERVER_ADDR;
+    }
+
+    private void switchServerOnlyAction(final String targetServerAddr) {
+        final String addr = normalizeServerAddr(targetServerAddr);
         new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
                     if (canWriteDirectlyToGameDir()) {
                         File gdir = getGameFilesDir();
-                        writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
-                        appendLog("[极速切服] Direct 写入 config.txt -> " + DEFAULT_SERVER_ADDR);
-                        setUi("🎉 已秒切极速服！", "仅更新了 config.txt（未扫描资源目录）；玩前请确认关闭「开发者选项/无线调试」（防 00000018），直接点绿色按钮开玩！", 1000);
-                        toast("✅ 已秒切极速服，直接启动游戏！");
+                        writeConfigTxt(gdir, addr);
+                        appendLog("[极速切服] Direct 写入 config.txt -> " + addr);
+                        setUi("🎉 已秒切服务器！", "当前地址：" + addr + "\n仅更新了 config.txt（未扫描资源目录）；玩前请确认关闭「开发者选项/无线调试」（防 00000018），直接启动游戏！", 1000);
+                        toast("✅ 已秒切服务器，直接启动游戏！");
                     } else if (isAdbReady()) {
-                        adbHelper.writeConfigTxt(GAME_PKG, DEFAULT_SERVER_ADDR, DEFAULT_PATCH_HOST);
-                        appendLog("[极速切服] ADB 写入 config.txt -> " + DEFAULT_SERVER_ADDR);
-                        setUi("🎉 已秒切极速服！", "仅更新了 config.txt；玩前请确认关闭「开发者选项/无线调试」（防 00000018），直接点绿色按钮开玩！", 1000);
-                        toast("✅ 已秒切极速服，直接启动游戏！");
+                        adbHelper.writeConfigTxt(GAME_PKG, addr, DEFAULT_PATCH_HOST);
+                        appendLog("[极速切服] ADB 写入 config.txt -> " + addr);
+                        setUi("🎉 已秒切服务器！", "当前地址：" + addr + "\n玩前请确认关闭「开发者选项/无线调试」（防 00000018），直接启动游戏！", 1000);
+                        toast("✅ 已秒切服务器，直接启动游戏！");
                     } else if (hasWorkingSafWrite()) {
-                        String content = "{\n\"server_addr\":\"" + DEFAULT_SERVER_ADDR + "\",\n\"patch_addr\":\"" + DEFAULT_PATCH_HOST + "\"\n}\n";
+                        String content = "{\n\"server_addr\":\"" + addr + "\",\n\"patch_addr\":\"" + DEFAULT_PATCH_HOST + "\"\n}\n";
                         new SafExtractor(getContentResolver(), safTreeUri).writeTextFile("config.txt", content);
-                        appendLog("[极速切服] SAF 写入 config.txt -> " + DEFAULT_SERVER_ADDR);
-                        setUi("🎉 已秒切极速服！", "已更新 config.txt，直接点绿色按钮启动游戏！", 1000);
-                        toast("✅ 已秒切极速服！");
+                        appendLog("[极速切服] SAF 写入 config.txt -> " + addr);
+                        setUi("🎉 已秒切服务器！", "当前地址：" + addr + "\n已更新 config.txt，直接点绿色按钮启动游戏！", 1000);
+                        toast("✅ 已秒切服务器！");
                     } else {
                         File dir = getFallbackDownloadDir();
                         dir.mkdirs();
-                        writeConfigTxt(dir, DEFAULT_SERVER_ADDR);
-                        setUi("需要目录访问权限才能写入配置", "请先授予「所有文件访问权限」或完成「第 2 步」后再点切服", 0);
-                        toast("请先授予文件权限或完成第 2 步后再点切服");
+                        writeConfigTxt(dir, addr);
+                        setUi("需要目录访问权限才能写入配置", "请先授予「所有文件访问权限」或完成「第 2 步」后再点秒切", 0);
+                        toast("请先授予文件权限或完成第 2 步后再点秒切");
                     }
                 } catch (Exception e) {
                     toast("切服失败：" + e.getMessage());
@@ -1213,16 +1282,17 @@ public class InstallerActivity extends Activity {
     }
 
     private void writeConfigTxtAction() {
+        final String addr = getActiveServerAddr();
         new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
                     if (canWriteDirectlyToGameDir()) {
                         File gdir = getGameFilesDir();
-                        writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
+                        writeConfigTxt(gdir, addr);
                         if (verifyDirectGameDataReadable(gdir)) {
-                            appendLog("[Direct-修复] 抽检关键文件权限已正常，跳过全盘扫描，已更新 config.txt");
-                            setUi("🎉 服务器配置与目录权限均正常！", "已秒更服务器配置，关键文件权限校验通过（无需扫描全盘文件）；直接点绿色按钮开玩！", 1000);
+                            appendLog("[Direct-修复] 抽检关键文件权限已正常，跳过全盘扫描，已更新 config.txt -> " + addr);
+                            setUi("🎉 服务器配置与目录权限均正常！", "当前地址：" + addr + "\n关键文件权限校验通过（无需扫描全盘文件）；直接点绿色按钮开玩！", 1000);
                             toast("✅ 权限本来就正常，已秒更配置！");
                             return;
                         }
@@ -1231,7 +1301,7 @@ public class InstallerActivity extends Activity {
                         boolean readable = verifyDirectGameDataReadable(gdir);
                         appendLog("[Direct-修复] fixedFiles=" + fixedFiles + " readable=" + readable);
                         if (readable && fixedFiles >= 80000) {
-                            setUi("🎉 权限与极速线路已就绪！", "已切换到目标服并修好 " + fixedFiles + " 个文件权限；玩前请关闭「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
+                            setUi("🎉 权限与服务器配置已就绪！", "已切换到 " + addr + " 并修好 " + fixedFiles + " 个文件权限；玩前请关闭「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
                             toast("✅ 权限与配置已修复，直接启动游戏！");
                         } else {
                             setUi("已更新服务器配置，但游戏数据还不完整", "当前检测到 " + fixedFiles + " 个文件，请点金色按钮安装完整资源包", 500);
@@ -1240,7 +1310,7 @@ public class InstallerActivity extends Activity {
                     } else if (isAdbReady()) {
                         setUi("正在修复游戏目录权限与服务器配置...", "约 2 秒完成（解决卡漫画/文件无法读取）", -1);
                         adbHelper.fixGameDirPermissions(GAME_PKG);
-                        adbHelper.writeConfigTxt(GAME_PKG, DEFAULT_SERVER_ADDR, DEFAULT_PATCH_HOST);
+                        adbHelper.writeConfigTxt(GAME_PKG, addr, DEFAULT_PATCH_HOST);
                         WirelessAdbHelper.GameDataStatus st = adbHelper.verifyGameDataReadable(GAME_PKG);
                         appendLog("[修复] " + st.summary);
                         if (st.isCompleteAndReadable()) {
@@ -1251,13 +1321,13 @@ public class InstallerActivity extends Activity {
                             toast("配置已修复，但检测到资源不完整（" + st.fileCount + " 文件）");
                         }
                     } else if (hasWorkingSafWrite()) {
-                        String content = "{\n\"server_addr\":\"" + DEFAULT_SERVER_ADDR + "\",\n\"patch_addr\":\"" + DEFAULT_PATCH_HOST + "\"\n}\n";
+                        String content = "{\n\"server_addr\":\"" + addr + "\",\n\"patch_addr\":\"" + DEFAULT_PATCH_HOST + "\"\n}\n";
                         new SafExtractor(getContentResolver(), safTreeUri).writeTextFile("config.txt", content);
                         toast("✅ 已修复服务器连接配置！");
                     } else {
                         File dir = getFallbackDownloadDir();
                         dir.mkdirs();
-                        writeConfigTxt(dir, DEFAULT_SERVER_ADDR);
+                        writeConfigTxt(dir, addr);
                         toast("请先完成「第 2 步」开启自动安装后再点修复");
                     }
                 } catch (Exception e) {
@@ -1496,7 +1566,7 @@ public class InstallerActivity extends Activity {
 
                     setUi("正在连接服务器获取最新资源...", "请稍候几秒", -1);
                     JSONObject manifest = fetchManifest(customBase);
-                    String serverAddr = manifest.optString("server_addr", DEFAULT_SERVER_ADDR);
+                    String serverAddr = prefs.contains(PREF_SERVER_ADDR) ? getActiveServerAddr() : manifest.optString("server_addr", DEFAULT_SERVER_ADDR);
                     JSONArray parts = manifest.optJSONArray("parts");
                     if (parts == null || parts.length() == 0) throw new IOException("未能获取到下载清单，请检查网络");
 
@@ -1667,9 +1737,9 @@ public class InstallerActivity extends Activity {
                         if (directOk) {
                             File gdir = getGameFilesDir();
                             if (verifyDirectGameDataReadable(gdir)) {
-                                writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
+                                writeConfigTxt(gdir, getActiveServerAddr());
                                 appendLog("[Direct-检查] 已有游戏数据权限正常，已秒更 config.txt");
-                                setUi("🎉 游戏数据已就绪并切至极速服！", "关键文件校验通过，已跳过重复解压与扫描；玩前请关闭「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
+                                setUi("🎉 游戏数据已就绪并更新服务器配置！", "关键文件校验通过，已跳过重复解压与扫描；玩前请关闭「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
                                 return;
                             }
                             if (new File(gdir, "pack.pck").length() > 1000000L) {
@@ -1678,8 +1748,8 @@ public class InstallerActivity extends Activity {
                                 boolean readable = verifyDirectGameDataReadable(gdir);
                                 appendLog("[Direct-检查] files=" + fixedFiles + " readable=" + readable);
                                 if (readable && fixedFiles >= 80000) {
-                                    writeConfigTxt(gdir, DEFAULT_SERVER_ADDR);
-                                    setUi("🎉 已切换极速服并修复权限！", "检测到 " + fixedFiles + " 个文件完整可读；玩前请先关闭手机「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
+                                    writeConfigTxt(gdir, getActiveServerAddr());
+                                    setUi("🎉 已切换服务器并修复权限！", "检测到 " + fixedFiles + " 个文件完整可读；玩前请先关闭手机「开发者选项/无线调试」（防 00000018），再点绿色按钮开玩！", 1000);
                                     return;
                                 }
                             }
@@ -1738,7 +1808,7 @@ public class InstallerActivity extends Activity {
                         });
                     }
 
-                    writeConfigAllModes(directOk, adbOk, saf, targetDir, DEFAULT_SERVER_ADDR);
+                    writeConfigAllModes(directOk, adbOk, saf, targetDir, getActiveServerAddr());
                     setUi("🎉 全部安装完成！", "如曾开启过「无线调试/开发者选项」，请先去系统设置将其关闭（防 00000018），再点下方绿色按钮开玩！", 1000);
                 } catch (Exception e) {
                     setUi("提示", String.valueOf(e.getMessage()), 0);
@@ -1805,7 +1875,7 @@ public class InstallerActivity extends Activity {
                         });
                         tmp.delete();
                     }
-                    writeConfigAllModes(directOk, adbOk, saf, targetDir, DEFAULT_SERVER_ADDR);
+                    writeConfigAllModes(directOk, adbOk, saf, targetDir, getActiveServerAddr());
                     setUi("🎉 全部安装完成！", "如曾开启过「无线调试/开发者选项」，请先去系统设置将其关闭（防 00000018），再点下方绿色按钮开玩！", 1000);
                 } catch (Exception e) {
                     setUi("提示", String.valueOf(e.getMessage()), 0);
