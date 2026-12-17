@@ -31,11 +31,18 @@ SANDBOX_DIR = os.environ.get("DC_STORY_WORKDIR", os.path.dirname(PREVIEW_DIR))
 CLIENT_DIR = os.environ.get("DC_CLIENT_DIR", r"d:\code\workspace\gemini\dc_client_files\com.NextFloor.DestinyChild\files")
 
 _BASE_ORIG_SCRIPT = os.path.join(SANDBOX_DIR, "00_orig_baseline", "script_orig.pck")
+_CLIENT_ORIG_SCRIPT = os.path.join(CLIENT_DIR, "asset", "scenario", "script.pck.orig")
+_CLIENT_CUR_SCRIPT = os.path.join(CLIENT_DIR, "asset", "scenario", "script.pck")
 ORIG_SCRIPT_PCK = os.environ.get(
     "DC_ORIG_SCRIPT_PCK",
-    _BASE_ORIG_SCRIPT if os.path.isfile(_BASE_ORIG_SCRIPT) else os.path.join(CLIENT_DIR, "asset", "scenario", "script.pck"),
+    _BASE_ORIG_SCRIPT if os.path.isfile(_BASE_ORIG_SCRIPT)
+    else (_CLIENT_ORIG_SCRIPT if os.path.isfile(_CLIENT_ORIG_SCRIPT) else _CLIENT_CUR_SCRIPT),
 )
-ML_SCRIPT_PCK = os.environ.get("DC_ML_SCRIPT_PCK", os.path.join(SANDBOX_DIR, "02_output", "script_ml.pck"))
+_BASE_ML_SCRIPT = os.path.join(SANDBOX_DIR, "02_output", "script_ml.pck")
+ML_SCRIPT_PCK = os.environ.get(
+    "DC_ML_SCRIPT_PCK",
+    _BASE_ML_SCRIPT if os.path.isfile(_BASE_ML_SCRIPT) else _CLIENT_CUR_SCRIPT,
+)
 BG_IMG_DIR = os.path.join(CLIENT_DIR, "asset", "scenario", "image")
 CHAR_DIR = os.path.join(CLIENT_DIR, "asset", "character")
 STATIC_DIR = os.path.join(PREVIEW_DIR, "static")
@@ -43,7 +50,14 @@ CHAR_CACHE_DIR = os.path.join(PREVIEW_DIR, ".char_cache")
 ROLE_DICT_PATH = os.path.join(SANDBOX_DIR, "01_config" if os.path.isdir(os.path.join(SANDBOX_DIR, "01_config")) else "config", "role_ml_dictionary.json")
 STAGING_REPORT_PATH = os.path.join(SANDBOX_DIR, "03_reports" if os.path.isdir(os.path.join(SANDBOX_DIR, "03_reports")) else "reports", "staging_changes.json")
 LOCALE_DIFF_PATH = os.path.join(SANDBOX_DIR, "03_reports" if os.path.isdir(os.path.join(SANDBOX_DIR, "03_reports")) else "reports", "locale_ml_diffs.json")
-LOCALE_ML_PCK = os.environ.get("DC_ML_LOCALE_PCK", os.path.join(SANDBOX_DIR, "02_output", "locale_ml.pck"))
+_BASE_ML_LOCALE = os.path.join(SANDBOX_DIR, "02_output", "locale_ml.pck")
+_CLIENT_CUR_LOCALE = os.path.join(CLIENT_DIR, "locale.pck")
+_REPO_PACK_LOCALE = os.path.abspath(os.path.join(PREVIEW_DIR, "..", "..", "..", "assets", "05_packs", "locale.pck"))
+LOCALE_ML_PCK = os.environ.get(
+    "DC_ML_LOCALE_PCK",
+    _BASE_ML_LOCALE if os.path.isfile(_BASE_ML_LOCALE)
+    else (_CLIENT_CUR_LOCALE if os.path.isfile(_CLIENT_CUR_LOCALE) else _REPO_PACK_LOCALE),
+)
 HTML_PATH = os.path.join(PREVIEW_DIR, "preview.html")
 
 L2D_FRAME_HTML = """<!DOCTYPE html>
