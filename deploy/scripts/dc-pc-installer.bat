@@ -38,16 +38,17 @@ if (-not $devs) {
     Write-Host '[错误] 未检测到在线安卓设备或模拟器！请先启动模拟器或打开手机 USB 调试后重试。' -ForegroundColor Red
     Pause; exit 1
 }
-$dev = @($devs)[0]
-Write-Host \"[设备] 已连接: $dev\" -ForegroundColor Green
+$usbDevs = @($devs | Where-Object { $_ -notmatch '^(emulator-|127\.0\.0\.1:)' })
+$dev = if ($usbDevs.Count -gt 0) { $usbDevs[0] } else { @($devs)[0] }
+Write-Host "[设备] 已连接: $dev" -ForegroundColor Green
 
-# 2. Download & install 295.apk if needed
+# 2. Download & install native 64-bit destiny-child-2.9.5.apk if needed
 $apkLocal = Join-Path $baseDir 'destiny-child-2.9.5.apk'
-if (-not (Test-Path $apkLocal) -or (Get-Item $apkLocal).Length -lt 50000000) {
-    Write-Host '[1/3] 正在从 Cloudflare R2 下载游戏本体 (50.4 MB)...' -ForegroundColor Yellow
+if (-not (Test-Path $apkLocal) -or (Get-Item $apkLocal).Length -lt 53000000) {
+    Write-Host '[1/3] 正在从 Cloudflare R2 下载官方原生 64 位游戏本体 (51.1 MB)...' -ForegroundColor Yellow
     & curl.exe -fL -C - -o $apkLocal 'https://res.example.com/destiny-child-2.9.5.apk'
 }
-Write-Host '[1/3] 正在安装游戏本体到设备...' -ForegroundColor Yellow
+Write-Host '[1/3] 正在安装官方原生 64 位 (arm64-v8a) 游戏本体到设备...' -ForegroundColor Yellow
 & $adb -s $dev install -r --no-incremental $apkLocal
 
 # 3. Fetch manifest & download all 7 R2 parts with resume + SHA256

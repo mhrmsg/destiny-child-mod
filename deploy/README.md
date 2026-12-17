@@ -11,11 +11,11 @@
 > 2. **基础二进制路径**：原版纯净 `295.apk`、服务端 `destinychild-1.0-SNAPSHOT.jar`、基础数据库 `destinychild.sql`、以及客户端 `files/` 目录（均来自 Releases 或用户本地）。
 > 3. **公网域名与凭证（仅方案二）**：游戏主域名（如 `dc.example.com`）、R2 公开域名（如 `res.example.com`）、R2 API Token、Cloudflare Tunnel Token、VPS SSH 连接方式。
 > 4. **5 条强制防坑规则（实测血泪总结）**：
->    - **绝对不要重打包 `295.apk`**（会触发 INCA AppGuard `Code:00000003`），必须原样内嵌进 `dc-installer`；
+>    - **绝对不要修改游戏 APK 内的 `classes*.dex`、`lib/*.so` 或 `assets/appguard/*`**（会触发 INCA AppGuard `Code:00000003` 或 31 秒静默强退），且**务必使用合并了官方 `lib/arm64-v8a/*.so` 的原生 64 位客户端 `295_arm64.apk`** 内嵌进 `dc-installer`（旧 32 位 `armeabi-v7a` 包在骁龙 8 Gen 3 / 8 至尊版等纯 64 位新旗舰真机的二进制转译层下运行约 10 分钟必弹 `00000018`）；
 >    - **服务端 JAR 必打 `deploy/java_patch/RespUtils.java` 补丁**，否则经 Nginx/Cloudflare 反代必报 `502`；
->    - **构建 `dc-installer` 使用 `build_installer_apk.py`（v2.2.1）**，脚本会自动下载 5 个无线调试依赖 JAR/AAR，支持 Android 11–16 16 KB 对齐、无线调试内置配对及直写 `Os.chmod(0777/0666)` 权限修复；
->    - **更新 R2 上的安装器 APK 时务必更换带版本号文件名**（如 `dc-installer-v2.2.1.apk`），并同步改 `deploy/admin/dc_admin.py` 中的下载链接，避免 Cloudflare Edge 缓存旧文件；
->    - **玩家装完资源准备开玩前，务必关闭手机「开发者选项 / 无线调试 / USB 调试」**，否则 INCA AppGuard 会弹出安全策略错误 `00000018`。
+>    - **构建 `dc-installer` 使用 `build_installer_apk.py`（v2.3.0）**，脚本会自动下载 5 个无线调试依赖 JAR/AAR，支持 Android 11–16 16 KB 对齐、无线调试内置配对及直写 `Os.chmod(0777/0666)` 权限修复；
+>    - **更新 R2 上的安装器 APK 时务必更换带版本号文件名**（如 `dc-installer-v2.3.0.apk`），并同步改 `deploy/admin/dc_admin.py` 中的下载链接，避免 Cloudflare Edge 缓存旧文件；
+>    - **日常游玩建议**：通过无线调试/USB 调试装完资源后，可顺手关闭手机「开发者选项 / 无线调试 / USB 调试」既省电又稳妥。
 
 ---
 
@@ -311,7 +311,7 @@ jar uf0 /path/to/destinychild-1.0-SNAPSHOT.jar BOOT-INF/classes/com/destinychild
 | 公网登录游戏报 `502 Bad Gateway` | 服务端 JAR 未打 `RespUtils.java` 补丁，重复发送 `Transfer-Encoding: chunked` | 按步骤 2 编译替换 `RespUtils.class` 后重启 `dc-server` |
 | 游戏内登录弹窗白屏/黑屏或超时 | 使用了旧版 `pack.pck`，在 HTTPS 域名后强行拼接了 `:8888` 端口 | 替换为本仓库 `assets/05_packs/pack.pck` 最新版 |
 | 启动游戏弹出 `Code:00000003` | 对 `295.apk` 进行了重打包/修改，触发 INCA AppGuard 完整性校验 | 始终使用未修改的原版 `295.apk`（通过 `dc-installer` 或 `dc-pc-installer.bat` 安装） |
-| 游玩时弹出 `检测到异常/违反安全策略 00000018` | INCA AppGuard 检测到手机仍开启着「开发者选项 / 无线调试 / USB 调试」或后台悬浮调试工具 | 装完游戏数据后，进入手机设置关闭 **无线调试、USB 调试与开发者选项总开关**，重启游戏即可 |
+| 游玩约 10 分钟弹出 `检测到异常，违反安全策略。[Code:00000018]` 并在 30 秒后强退 | 装了早期 32 位单架构 `armeabi-v7a` 客户端；在骁龙 8 Gen 3 / 8 至尊版等无硬件 32 位的新旗舰真机上，系统 32→64 位动态二进制转译器（如荣耀 `MageEngineRuntime` / Tango）生成的内存映射被 10 分钟周期性内存自检误判为异常 | **换装官方同源原生 64 位（`arm64-v8a`）客户端**（Releases 中的 `destiny-child-2.9.5-arm64.apk` 或 `v2.3.0+` 整合安装器），同签名可直接 `install -r` 无损覆盖升级，无需卸载手机其他应用 |
 | 游戏内加载页中文变方框乱码、一直卡在漫画界面（服务端报 `FileNotExist:ux/default/login_agreement.mvd`） | Android 11–16 下由外部安装器或 `adb shell` 解压的子目录默认权限为 `2770 / 0770 / 0660`，导致游戏 UID 无权读取 `font/` 和 `ux/` | 使用 **`v2.2.1+`** 安装器（内置 `Os.chmod(0777/0666)` 与 `tar 0777` 目录头自动修复），或清除游戏应用数据后用新版重装 |
 | 更新 R2 上的 `dc-installer.apk` 后浏览器仍下载到旧版 | Cloudflare Edge 对同名静态对象存在默认边缘缓存 | 每次发版改用带版本号文件名（如 `dc-installer-v2.2.1.apk`），并同步更新 `dc_admin.py` 中的落地页链接 |
 | Android 11–16 手机无法直写 `Android/data` | 安卓分区存储（Scoped Storage）系统限制 | 在 `v2.2.1` 安装器内点击「第 2 步：开启自动安装」用 6 位无线调试配对码全自动写入，或连接电脑运行 `dc-pc-installer.bat` |
