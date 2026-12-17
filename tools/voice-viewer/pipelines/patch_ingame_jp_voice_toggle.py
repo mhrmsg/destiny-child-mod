@@ -47,7 +47,7 @@ PACK_PCK = CLIENT_FILES / "pack.pck"
 LOCALE_PCK = CLIENT_FILES / "locale.pck"
 UNLUAC = TOOLS_SCRATCH / "unluac.jar"
 
-VOICE_LANG_KEY = 49992  # Verified unused integer key in data_table.lua
+VOICE_LANG_KEY = 49993  # Verified unused integer key in data_table.lua (0=JP default, 1=KR)
 
 
 def verify_unluac(chunk_name: str, raw_bytes: bytes, expect_substrings=()) -> str:
@@ -111,10 +111,10 @@ def patch_pack():
     hdr, ents = pack_patch.read_pck(str(bak_pack))
     idx_map = pack_patch.lua_index("lua_raw")
 
-    # 1. SoundManager:GetSoundFileName (proto[05]) — covers voice/, sound/tutorial/, and sound/sfx_scenario_*
+    # 1. SoundManager:GetSoundFileName (proto[05]) — default JP (49993 ~= 1); KR when 49993 == 1
     sm_src = f"""
 function __dcfix(self, fileName, isVoice)
-  if fileName and CONFIG_GetValueByValue and CONFIG_GetValueByValue({VOICE_LANG_KEY}) == 1 then
+  if fileName and not (CONFIG_GetValueByValue and CONFIG_GetValueByValue({VOICE_LANG_KEY}) == 1) then
     if string.find(fileName, "asset/sound/voice/", 1, true) then
       local jpFile = string.gsub(fileName, "asset/sound/voice/", "asset/sound/voice_jp/", 1)
       if FileManager:IsFileExist(jpFile) then
@@ -158,7 +158,7 @@ end
     sm_decomp = verify_unluac(
         "script/common/audio/sound_manager.lua",
         sm_raw,
-        ("49992", "asset/sound/voice_jp/", "sound/tutorial_jp/", "sound/sfx_jp/sfx_scenario_", "IsFileExist"),
+        ("49993", "asset/sound/voice_jp/", "sound/tutorial_jp/", "sound/sfx_jp/sfx_scenario_", "IsFileExist"),
     )
     print("[OK] sound_manager.lua proto[05] compiled & unluac verified!")
 
@@ -166,7 +166,7 @@ end
     pvd_name = "script/contents/home/popup_voice_download.lua"
     pvd_p4 = f"""
 function __dcfix(self)
-  local isJp = CONFIG_GetValueByValue and CONFIG_GetValueByValue({VOICE_LANG_KEY}) == 1 or false
+  local isJp = not (CONFIG_GetValueByValue and CONFIG_GetValueByValue({VOICE_LANG_KEY}) == 1)
   self:_updateButton(not isJp, "mvd_btn_voice_download_char", self.DownloadCharacterVoice)
   self:_updateButton(isJp, "mvd_btn_voice_download_scenario", self.DownloadScenarioVoice)
 end
@@ -199,11 +199,11 @@ end
 
     pvd_p6 = f"""
 function __dcfix(self, coroutineHandle)
-  if CONFIG_GetValueByValue and CONFIG_GetValueByValue({VOICE_LANG_KEY}) ~= 1 then
+  if CONFIG_GetValueByValue and CONFIG_GetValueByValue({VOICE_LANG_KEY}) == 1 then
     return
   end
   if CONFIG_SetValueByValue then
-    CONFIG_SetValueByValue({VOICE_LANG_KEY}, 0)
+    CONFIG_SetValueByValue({VOICE_LANG_KEY}, 1)
   end
   if SoundManager then
     SoundManager:FadeOutAllVoice()
@@ -231,11 +231,11 @@ end
 
     pvd_p7 = f"""
 function __dcfix(self, coroutineHandle)
-  if CONFIG_GetValueByValue and CONFIG_GetValueByValue({VOICE_LANG_KEY}) == 1 then
+  if not (CONFIG_GetValueByValue and CONFIG_GetValueByValue({VOICE_LANG_KEY}) == 1) then
     return
   end
   if CONFIG_SetValueByValue then
-    CONFIG_SetValueByValue({VOICE_LANG_KEY}, 1)
+    CONFIG_SetValueByValue({VOICE_LANG_KEY}, 0)
   end
   if SoundManager then
     SoundManager:FadeOutAllVoice()
@@ -263,7 +263,7 @@ end
     pvd_decomp = verify_unluac(
         pvd_name,
         pvd_raw,
-        ("49992", "FadeOutAllVoice", "DestroyIdx", "CONFIG_VOICE_DOWNLOAD_SCENARIO_COMPLETE_ONELINE"),
+        ("49993", "FadeOutAllVoice", "DestroyIdx", "CONFIG_VOICE_DOWNLOAD_SCENARIO_COMPLETE_ONELINE"),
     )
     print("[OK] popup_voice_download.lua proto[04..07] compiled & unluac verified!")
     print("\n--- Decompiled PopupVoiceDownload preview ---")
