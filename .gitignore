@@ -32,6 +32,8 @@ tools/model-viewer/.cache/
 tools/model-viewer/candidates/
 tools/story-modifier/02_output/*.pck
 tools/voice-viewer/audition/audio/
+tools/character-sdk/dist/
+*.bak_childsdk
 *.tmp
 *.bak
 .DS_Store

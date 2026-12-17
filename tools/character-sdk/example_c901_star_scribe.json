@@ -1,39 +1,203 @@
 {
-  "schema": "dc295_new_child_v1",
-  "character_idx": 10900001,
-  "base_view_idx": "c901_01",
-  "awakened_view_idx": "c901_02",
-  "name_cn": "星穹书姬·阿斯特蕾雅",
-  "title_base_cn": "观星的_阿斯特蕾雅",
-  "title_awakened_cn": "誓约星神_阿斯特蕾雅",
-  "description_cn": "记录群星轨迹的神秘书姬，只为唯一Master谱写命中注定的纯爱星图.",
-  "skin_desc_cn": "编织星辉与夜色而成的华丽礼装.",
-  "cv_cn": "李龙新",
-  "start_grade": 5,
-  "attribute": 4,
-  "role": 3,
-  "stats": {
-    "hp": 2380,
-    "atk": 1120,
-    "def": 1060,
-    "agi": 980,
-    "cri": 890
+  "schema": "dc295_new_child_v2",
+  "character_idx": 10200901,
+  "char_code": "c901",
+  "names": {
+    "cn": "阿斯特蕾亚",
+    "kr": "阿斯特蕾亚",
+    "title_base": "星轨观测者_阿斯特蕾亚",
+    "title_awakened": "极星誓约_阿斯特蕾亚",
+    "title_costume": "夜宴星纱_阿斯特蕾亚",
+    "cv": "早见沙织",
+    "biography": "掌管魔界星象书库的契约天子，跨越千重星轨只为观测并守护唯一Master的命运。\\「无论星辰如何流转，我的笔尖永远只追随你的身影。」",
+    "profile": "魔界星象书库的首席星记官。\\平日总是安静地握着银羽笔推演夜空，却把整卷观测录都写满了关于Master的日常细节。\\在莫娜与丽莎面前装作公事公办的参谋，一旦与Master独处便会露出毫无防备的羞怯微笑。\\「今晚的星轨显示……你哪儿也不许去，只能留在我的星图里。」",
+    "interest": "观测Master身边的每一颗吉星",
+    "like": "与Master共度的深夜茶会与星盘推演",
+    "hate": "任何试图篡改Master命运的裂界入侵者",
+    "archive_tags": [
+      {
+        "category": "所属",
+        "desc": "夜世界·星象秘典局"
+      },
+      {
+        "category": "定位",
+        "desc": "Master专属首席星记官"
+      },
+      {
+        "category": "契约信物",
+        "desc": "极星银羽笔"
+      }
+    ]
   },
-  "skills": {
-    "skill_1": "11040401",
-    "skill_2": "25430080",
-    "skill_3": "35430080",
-    "skill_4": "45430080",
-    "skill_5": "55430020"
+  "combat": {
+    "attribute": 4,
+    "role": 4,
+    "start_grade": 5,
+    "stats": {
+      "hp": 2160,
+      "atk": 1085,
+      "def": 945,
+      "agi": 1120,
+      "cri": 960
+    },
+    "skills": {
+      "leader_buff": 11040401,
+      "auto": 25440230,
+      "tap": 35440230,
+      "slide": 45440230,
+      "drive": 55440230
+    },
+    "drive_name": "极星天球·永恒誓约",
+    "enable_ignition": true
   },
-  "model_scale": 0.92,
-  "assets": {
-    "base_pck": "../04_待确认外部样板模型/staged_pcks/c481_00.pck",
-    "awakened_pck": "../04_待确认外部样板模型/staged_pcks/c481_00.pck",
-    "voice_dir": "../02_韩系顶级声优_IndexTTS2与GoogleFlow配音工程/output_ogg"
-  },
-  "summon_pool": {
+  "skins": [
+    {
+      "sub_type": 1,
+      "view_idx": "c901_01",
+      "donor_vid": "c040_01",
+      "hue_shift_deg": -28.0,
+      "sat_scale": 1.08,
+      "val_scale": 1.02,
+      "desc": "手持银羽星盘降临于Master身畔的初始契约盛装。",
+      "image_path": "artwork/c901/c901_01.png"
+    },
+    {
+      "sub_type": 2,
+      "view_idx": "c901_02",
+      "donor_vid": "c040_01",
+      "hue_shift_deg": -35.0,
+      "sat_scale": 1.14,
+      "val_scale": 1.04,
+      "desc": "与Master缔结至高灵魂誓约后绽放极星神辉的S级觉醒礼装。",
+      "image_path": "artwork/c901/c901_02.png"
+    },
+    {
+      "sub_type": 10,
+      "view_idx": "c901_10",
+      "donor_vid": "c040_01",
+      "hue_shift_deg": 24.0,
+      "sat_scale": 1.12,
+      "val_scale": 1.03,
+      "costume_idx": 509011,
+      "item_idx": 7900901,
+      "desc": "只为与Master独处晚宴而换上的月光星纱特别定制礼服。",
+      "image_path": "artwork/c901/c901_02.png"
+    }
+  ],
+  "spa": {
     "enabled": true,
-    "five_star_pool": true
+    "view_idx": "sc901_01",
+    "donor_vid": "sc001_01",
+    "hue_shift_deg": -24.0,
+    "costume_idx": 309011,
+    "bathing_hour": 6,
+    "towel_spend_count": 1,
+    "desc": "在魔界秘汤的氤氲热气中卸下防备、脸颊绯红的阿斯特蕾亚。",
+    "touch_lines": [
+      "呀……！Master，温泉水汽把星盘都熏得看不清了，别靠这么近嘛……♡",
+      "平日里都在替你记录作战日程，偶尔像这样并肩泡在热汤里，感觉心跳快要停不下来了。",
+      "后背……想要你帮我轻轻擦一下？只准这一次哦，绝对不可以告诉莫娜她们！",
+      "你看夜空里的那颗主星，在水面的倒影里离我好近……就像现在的Master一样。",
+      "泡完温泉之后，来我的书房喝杯热牛奶吧？今晚的私密观测日志，只写给你一个人看♡"
+    ],
+    "image_path": "artwork/c901/sc901_01.png"
+  },
+  "puppet": {
+    "enabled": true,
+    "item_idx": 11000901,
+    "static_vid": "yc901_10",
+    "live2d_vid": "xc901_10",
+    "donor_live2d_vid": "xc051_10",
+    "hue_shift_deg": -28.0,
+    "grade": 4,
+    "skill_1": 33220124,
+    "name_cn": "星记官_阿斯特蕾亚人偶",
+    "desc": "凝聚阿斯特蕾亚星辰守护之力的精致动态契约人偶，装备后在战斗中与主君同频共鸣。",
+    "image_path": "artwork/c901/c901_01.png"
+  },
+  "voice": {
+    "donor_prefix": "c573_01",
+    "subtitles": {
+      "boss_long": "星盘已锁定胜局——Master，早安！今天也请允许阿斯特蕾亚陪伴在你左右♡",
+      "boss_short": "星轨晴朗，随时可以出发哦，Master！",
+      "ctskill": "星辰流转，听我号令！",
+      "death_1": "对不起，Master……星光暂时黯淡了……",
+      "death_2": "只要你还在……我一定会再度回到你身边……",
+      "drive": "群星倾泻，铭刻只属于主君的胜利——极星天球·永恒誓约！",
+      "hit_1": "唔……！",
+      "hit_2": "别想越过我的星界防线！",
+      "hit_3": "这点冲击，休想伤到Master分毫！",
+      "prskill": "星辉加护，绽放吧！",
+      "skill": "命运的轨迹，由我改写！",
+      "spa": "呼……热腾腾的温泉，连指尖都暖起来了呢♡",
+      "startbt": "观测完毕，所有不利于Master的变数都将在此肃清。",
+      "story1": "从翻开星象秘典的第一页起，我就一直在寻找你的名字。",
+      "story2": "莫娜和丽莎总是笑我一提到你就停不下笔……可你是真的无可替代呀。",
+      "story3": "把你的手交给我吧，无论是今夜还是永恒，我都只属于你一人♡",
+      "true1": "第一重星印解封——我的视线，已经再也离不开你了。",
+      "true2": "第二重星印共鸣——听见了吗？这是只为你而跳动的脉搏。",
+      "true3": "最终极星觉醒！Master，请收下我全部的魔力、真名与爱意吧♡",
+      "victory": "完美的推演结果！Master，快夸夸我吧~"
+    }
+  },
+  "relations": {
+    "links": [
+      {
+        "target_idx": 10100001,
+        "backlink": true,
+        "note": "唯一挚爱与誓死守护的契约主君 Master"
+      },
+      {
+        "target_idx": 10100002,
+        "backlink": false,
+        "note": "共同辅佐主君起居与夜世界事务的前辈秘书莫娜"
+      },
+      {
+        "target_idx": 10100003,
+        "backlink": false,
+        "note": "每晚核对作战日程与战术演算的默契搭档丽莎"
+      }
+    ],
+    "unit_bond": {
+      "idx": 37,
+      "name_cn": "星夜秘书室·阿斯特蕾亚特辑",
+      "desc": "当首席星记官阿斯特蕾亚与莫娜、丽莎、达菲齐聚Master宅邸，连最棘手的魔王争霸战也变成了温馨甜蜜的夜茶会！",
+      "companions": [
+        10100002,
+        10100003,
+        10100004
+      ],
+      "buff_idx": 52020016,
+      "reward_gem_1": 300,
+      "reward_gem_2": 500
+    }
+  },
+  "story": {
+    "hecate_book_idx": 100901,
+    "hecate_group_idx": 4500,
+    "book_sort": 1,
+    "speaker_key": "C901",
+    "shelf_title": "星契\\阿斯特蕾亚\\专属卷",
+    "book_title": "极星观测录：阿斯特蕾亚的誓约",
+    "book_subtitle": "Destiny Child Special Bond",
+    "book_desc": "跨越万千星轨降临于Master身畔的首席星记官阿斯特蕾亚，与莫娜、丽莎、达菲交织出的三幕互动纯爱羁绊篇章。"
+  },
+  "gacha_and_grant": {
+    "up_pool": {
+      "enabled": true,
+      "pool_id": 901,
+      "group_idx": 3901,
+      "title": "星轨誓约 · 原创五星【阿斯特蕾亚】限定特选UP召唤",
+      "banner_mvd": "summon_child_gem_pick_01.mvd",
+      "up_rate_pct": 80,
+      "five_star_rate": 30,
+      "sort_order": 0
+    },
+    "grant_nfguids": [
+      "100",
+      "24"
+    ],
+    "set_as_lobby_leader": true,
+    "grant_full_awakening": true
   }
 }

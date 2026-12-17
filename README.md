@@ -34,7 +34,7 @@ destiny-child-mod/
 | **模型查看与双栏对比器** | [`tools/model-viewer/`](tools/model-viewer/) | Live2D `.pck`/`.moc` 离线渲染预览、新旧模型并排对比、温泉/人偶跨跳及审核打标清单服务 |
 | **语音查看器 & 配音母带管线** | [`tools/voice-viewer/`](tools/voice-viewer/) | 多方案语音网页盲听对比播放器（`audition/`）+ 响度标准化（`-13.2 dB`）、韩语/日语配音批处理管线（`pipelines/`） |
 | **Live2D 无切片封装管线** | [`tools/live2d-pipeline/`](tools/live2d-pipeline/) | 方案 2 `v12` 连续无切片贴图封装管线（`v12-texture-rig/`）+ `Al2d-DC21` / `NativeRig v3` 多部件工作流（`al2d-dc21/`） |
-| **自定义新天子 SDK** | [`tools/character-sdk/`](tools/character-sdk/) | 声明式 JSON 一键生成新天子客户端 `.pck` 覆层与服务端 SQL 迁移包 |
+| **自定义新天子 SDK (v2)** | [`tools/character-sdk/`](tools/character-sdk/) | 10 维多参与度新天子全链路编译器（多形态 Live2D、四规格图标、20 槽双语语音、赫卡特双分支互动剧情、关系网与羁绊组合、14 表无损 `.sav` 注入、12 表 MySQL 迁移与一键回滚，附原创 5★ 范例 `c901` 阿斯特蕾亚） |
 | **PCK 与数据包工具集** | [`tools/pck-toolkit/`](tools/pck-toolkit/) | 通用 AES-ECB / Yappy `.pck` 读写库（`pck_io.py` + `pck_tools/`）、数据包同步器与角色/温泉/人偶跨表索引生成器 |
 
 ---

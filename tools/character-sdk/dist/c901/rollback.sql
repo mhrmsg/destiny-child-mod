@@ -1,1 +1,0 @@
-DELETE FROM characters WHERE idx = 10900001;
